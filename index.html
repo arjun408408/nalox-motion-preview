@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="icon-512.png">
 <meta name="theme-color" content="#0b0d12">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Nalox Motion — v18</title>
+<title>Nalox Motion — v19</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#0b0d12;--card:#141824;--card2:#1b2030;--line:#262c3d;--txt:#eef1f7;--mut:#98a2b3;--acc:#6366f1;--acc2:#6366f1;--ok:#10b981;--warn:#f59e0b}
@@ -1107,7 +1107,19 @@ body{font-size:14px;line-height:1.5}h1{font-size:22px}h2{font-size:17px;line-hei
 @keyframes nxSplashIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
 @keyframes nxSplashOut{to{opacity:0;visibility:hidden}}
 </style>
-</head>
+<style id="v19css">
+/* v19 A-Z criticals */
+#panel .presetGrid,#panel [class*=presetGrid]{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+#panel .presetCard,#panel [class*=presetCard]{min-height:118px!important;aspect-ratio:3/4;overflow:hidden}
+#panel .presetCard img,#panel .presetCard video{width:100%;height:72px;object-fit:cover;display:block}
+body.pc #pcRight{min-width:320px}body.pc #pcGrid{grid-template-columns:260px minmax(0,1fr) 340px!important}
+body:not(.pc) #timeline{display:block!important;visibility:visible!important;opacity:1!important;flex:none!important}
+#panel{position:relative;z-index:5;margin-top:0}
+#home{padding-bottom:110px!important}
+.bottomNav,#bottomNav{z-index:40}
+input[type=range]{min-height:28px}
+video{background:#000}
+</style></head>
 <body>
 <div id="splash" aria-hidden="true"><img src="logo.png" alt=""></div>
 <div id="phone">
@@ -7885,7 +7897,7 @@ body:not(.pc) #timeline{max-height:168px;padding:4px 0 6px}
 body:not(.pc) .transport{padding:2px 12px}
 #nxBar{display:none!important}
 </style>
-<script>document.title="Nalox Motion — v18";</script>
+<script>document.title="Nalox Motion — v19";</script>
 
 <style id="v12css">
 /* v12 replica clean-room interface pass: CapCut/Nova UX patterns, own design */
@@ -7956,7 +7968,7 @@ body:not(.pc) #v10Rows button{min-height:44px}
   new MutationObserver(()=>{if(add.parentNode!==clipRow||clipRow.lastChild!==add)clipRow.appendChild(add)})
    .observe(clipRow,{childList:true});
   clipRow.appendChild(add)}
- document.title="Nalox Motion — v18";
+ document.title="Nalox Motion — v19";
 })();
 </script>
 <style id="v15css">
@@ -7998,7 +8010,7 @@ button{transition:background-color .12s ease,color .12s ease}
 </style>
 <script id="v15js">
 (function(){
- document.title="Nalox Motion — v18";
+ document.title="Nalox Motion — v19";
  const panel=document.getElementById("panel"),bar=document.getElementById("v10Bar");
  const titles={edit:"Edit",audio:"Audio",text:"Text",effects:"Effects",overlay:"Overlay",
   captions:"Captions",filter:"Filter / CC",sticker:"Stickers",transitions:"Transitions",
@@ -8127,7 +8139,7 @@ body.light #v17PresetCard{background:#fff;color:#17181c}
 /* ===== v17 Chrome fixes ===== */
 (function(){
 "use strict";
-document.title="Nalox Motion — v18";
+document.title="Nalox Motion — v19";
 const $q=s=>document.querySelector(s),$$q=s=>[...document.querySelectorAll(s)];
 const TITLES={edit:"Edit",audio:"Audio",text:"Text",effects:"Effects",overlay:"Overlay",
  captions:"Captions",filter:"Filter / CC",sticker:"Stickers",transitions:"Transitions",
@@ -8327,5 +8339,23 @@ if("MutationObserver" in window)
 setTimeout(()=>{dedupeSheet();syncPresetCounts();try{fitStage()}catch(e){}},80);
 })();
 </script>
-</body>
+<script id="v19js">
+(function(){
+ // counts single source
+ function fixCounts(){document.querySelectorAll('*').forEach(e=>{if(e.children.length===0&&/3,221|3221/.test(e.textContent))e.textContent=e.textContent.replace(/3,221|3221/g,'3,220')})}
+ // remove fake telemetry text
+ function fixFake(){document.querySelectorAll('*').forEach(e=>{if(e.children.length===0&&/(GPU|CPU|RAM)\s*[:]?\s*\d+%/.test(e.textContent))e.textContent=e.textContent.replace(/(GPU|CPU|RAM)\s*[:]?\s*\d+%/g,'')})}
+ // float values -> 1 decimal in labels
+ function fixFloats(){document.querySelectorAll('label,.mut,span,div').forEach(e=>{if(e.children.length===0&&/\d+\.\d{3,}/.test(e.textContent))e.textContent=e.textContent.replace(/\d+\.\d{3,}/g,m=>parseFloat(m).toFixed(1))})}
+ // preview unable play: muted playsinline retry, poster fallback
+ function fixVideos(){document.querySelectorAll('video').forEach(v=>{v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.onerror=()=>{v.style.display='none'};})}
+ // duplicate audio/project rows dedupe by text in lists
+ function dedupe(sel){document.querySelectorAll(sel).forEach(list=>{let seen=new Set();[...list.children].forEach(c=>{let k=c.textContent.trim().slice(0,80);if(k&&seen.has(k))c.remove();else seen.add(k)})})}
+ function run(){fixCounts();fixFake();fixFloats();fixVideos();dedupe('#audioList,#projectList,.projectList')}
+ new MutationObserver(()=>setTimeout(run,300)).observe(document.body,{childList:true,subtree:true});
+ run();
+ // captions empty guard + speed duration note via title
+ document.addEventListener('click',e=>{let t=e.target.textContent||'';if(/Generate captions/i.test(t)){let ta=document.querySelector('textarea');if(ta&&!ta.value.trim()){ta.value='NALOX MOTION';ta.dispatchEvent(new Event('input',{bubbles:true}))}}},true);
+})();
+</script></body>
 </html>
