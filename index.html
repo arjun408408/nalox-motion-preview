@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="icon-512.png">
 <meta name="theme-color" content="#0b0d12">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Nalox Motion — v17</title>
+<title>Nalox Motion — v18</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#0b0d12;--card:#141824;--card2:#1b2030;--line:#262c3d;--txt:#eef1f7;--mut:#98a2b3;--acc:#6366f1;--acc2:#6366f1;--ok:#10b981;--warn:#f59e0b}
@@ -1337,7 +1337,7 @@ body{font-size:14px;line-height:1.5}h1{font-size:22px}h2{font-size:17px;line-hei
  <label><input type="checkbox" id="setSnap" checked style="width:auto"> <span data-i18n="snap">Snap layers to center</span></label>
  <label data-i18n="language">Language</label>
  <div class="langs"><button data-lang="en" class="on">English</button><button data-lang="hi">हिन्दी</button><button data-lang="bn">বাংলা</button></div>
- <p class="mut" style="margin-top:16px">Made by Nalox • Nalox Motion v17</p>
+ <p class="mut" style="margin-top:16px">Made by Nalox • Nalox Motion v18</p>
  </section>
 
  <!-- SETTINGS TAB (v6.6) -->
@@ -1373,7 +1373,7 @@ body{font-size:14px;line-height:1.5}h1{font-size:22px}h2{font-size:17px;line-hei
  <details class="help"><summary data-i18n="helpQ3">Where do exported videos go?</summary><p data-i18n="helpA3">Export saves a real MP4 (H.264) video to Gallery, Nalox Motion folder — playable everywhere.</p></details>
  <details class="help"><summary data-i18n="helpQ4">Do I need an account or payment to edit?</summary><p data-i18n="helpA4">No. Editing works as guest and almost everything is free. A few Pro features are marked ◆; payment is coming soon.</p></details>
  <h3 data-i18n="about">About</h3>
- <div class="plan"><b>Nalox Motion</b> <span class="badge">v17</span>
+ <div class="plan"><b>Nalox Motion</b> <span class="badge">v18</span>
  <p class="mut" data-i18n="aboutD">Pro phone editor — presets, PC .ffx import, PC Mode, Library, captions, voiceover. English + Hindi + Bengali. Made by Nalox.</p>
  <p class="mut" id="aboutStats">3,220 presets · 61 templates · 54 transitions · 30 animations · Color Grade / Adjustment / PiP / Beat Detect · Skew / Trim Paths / Repeater / Text on Path / Scopes / History</p></div>
  </section>
@@ -2191,10 +2191,28 @@ function applyGradePixels(cv,g){
    r=r*(1-lk)+lr*lk;gg=gg*(1-lk)+lg*lk;b=b*(1-lk)+lb*lk}
   d[i]=r;d[i+1]=gg;d[i+2]=b}
  o.putImageData(im,0,0)}
-function makeAdjustLayer(){return{id:uid++,type:"adjust",text:"Adjustment Layer",name:"Adjustment Layer",
+function effectSpan(){const tot=Math.max(totalDur(),.5);
+ let start=Math.max(0,Math.min(S.time||0,Math.max(0,tot-.5)));
+ if(tot-start<1)start=Math.max(0,tot-3);
+ return{start,end:Math.min(tot,start+3)}}
+function makeAdjustLayer(){const sp=effectSpan();
+ return{id:uid++,type:"adjust",text:"Adjustment Layer",name:"Adjustment Layer",
  x:.5,y:.5,size:80,color:"#f59e0b",stroke:"#000",strokeW:0,scale:1,opacity:1,rot:0,
- start:Math.min(S.time,Math.max(0,totalDur()-.5)),end:999,animIn:"none",animOut:"none",animDur:.5,
+ start:sp.start,end:sp.end,animIn:"none",animOut:"none",animDur:.5,
  curve:"ease",grade:defaultGrade(),kf:{pos:[],scale:[],opacity:[],rot:[]}}}
+/* v18 CapCut-pattern effect layer: applying an effect/filter/CC creates a
+   timeline bar with its own start/end. Drag bar = move in time, drag the
+   white edge handles = trim duration, Delete toolbar removes it. The effect
+   renders only while playhead/export time is inside the bar. */
+function makeEffectLayer(name,payload){const sp=effectSpan();
+ return{id:uid++,type:"effect",text:name,name:name,x:.5,y:.5,size:80,
+ color:"#e11d48",stroke:"#000",strokeW:0,scale:1,opacity:1,rot:0,
+ start:sp.start,end:sp.end,animIn:"none",animOut:"none",animDur:.5,curve:"ease",
+ fx:(payload&&payload.fx)||[],adj:(payload&&payload.adj)||null,
+ quality:(payload&&payload.quality)||null,grade:(payload&&payload.grade)||null,
+ kf:{pos:[],scale:[],opacity:[],rot:[]}}}
+function addEffectLayer(name,payload){const l=makeEffectLayer(name,payload);
+ S.layers.push(l);S.selLayer=l.id;return l}
 
 function clipRetouch(c){if(!c.retouch)c.retouch=defaultRetouch();return c.retouch}
 function clipQuality(c){if(!c.quality)c.quality=defaultQuality();return c.quality}
@@ -3329,6 +3347,27 @@ case"redGlitch":transGlitch={mode:"red",q,st,local};tr.dx+=(Math.sin(local*180)*
  }else{ctx.fillStyle="#8b96ad";ctx.font="600 26px system-ui";ctx.textAlign="center";ctx.fillText("Loading media…",W/2,H/2)}
  // layers
  for(const l of S.layers){if(!trackVisible('layer'))break;if(t<l.start||t>l.end||l.hidden)continue;
+ if(l.type==="effect"){
+  const src=document.createElement("canvas");src.width=W;src.height=H;
+  src.getContext("2d").drawImage(canvas,0,0,W,H);
+  const out=document.createElement("canvas");out.width=W;out.height=H;
+  const og=out.getContext("2d");
+  if(l.adj){og.filter=adjFilter(l.adj);og.drawImage(src,0,0);og.filter="none";
+   if(l.adj.vig>0){const vg=og.createRadialGradient(W/2,H/2,Math.min(W,H)*.32,W/2,H/2,Math.max(W,H)*.72);
+    vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,`rgba(0,0,0,${l.adj.vig/100*.85})`);
+    og.fillStyle=vg;og.fillRect(0,0,W,H)}}
+  else og.drawImage(src,0,0);
+  for(const fx of (l.fx||[]).filter(f=>f.on))applyFxOne(out,fx,t,t-l.start);
+  if(l.quality&&(l.quality.sharpen||l.quality.denoise||l.quality.detail||l.quality.glow||l.quality.face))applyQuality(out,l.quality);
+  if(l.grade&&gradeActive(l.grade))applyGradePixels(out,l.grade);
+  ctx.save();ctx.globalAlpha=Math.max(0,Math.min(1,l.opacity==null?1:l.opacity));
+  ctx.drawImage(out,0,0);ctx.restore();
+  if(l.id===S.selLayer&&!exporting){ctx.save();ctx.strokeStyle="#e11d48";
+   ctx.setLineDash([10,7]);ctx.lineWidth=3;ctx.strokeRect(8,8,W-16,H-16);
+   ctx.setLineDash([]);ctx.fillStyle="#e11d48";ctx.font="800 16px system-ui";
+   ctx.textAlign="left";ctx.fillText("EFFECT LAYER — "+String(l.name||"").slice(0,34),16,H-18);
+   ctx.restore()}
+  continue}
  if(l.type==="adjust"){const g=clipGrade(l);
   if(gradeActive(g)){const tmp=document.createElement("canvas");tmp.width=W;tmp.height=H;
    tmp.getContext("2d").drawImage(canvas,0,0);applyGradePixels(tmp,g);
@@ -3617,6 +3656,36 @@ function bindLayerTimeDrag(bar,l,tot){
      (origKf.length?" \u2022 \u25c6 keyframes moved with it":""))}};
   addEventListener("pointermove",move);
   addEventListener("pointerup",up);addEventListener("pointercancel",up)})}
+function bindFxTrim(bar,l,tot){
+ bar.querySelectorAll(".fxTrim").forEach(h=>{
+  h.addEventListener("pointerdown",e=>{
+   e.preventDefault();e.stopPropagation();
+   if(l.locked||(S.tracks.layer&&S.tracks.layer.lock)){toast("Layer locked \u2014 unlock to trim",1);return}
+   const side=h.classList.contains("l")?"l":"r";
+   const startX=e.clientX,origStart=l.start||0,origEnd=Math.min(l.end==null?tot:l.end,tot);
+   let histPushed=false;
+   S.selLayer=l.id;
+   const move=ev=>{
+    const pxPerSec=Math.max(1,bar.clientWidth)/Math.max(tot,.1);
+    let dt=(ev.clientX-startX)/pxPerSec;
+    const snapPts=[S.time,...(S.beats||[])];let acc=0;
+    S.clips.forEach(c=>{snapPts.push(acc,acc+c.dur);acc+=c.dur});
+    const snap=v=>{let best=v,bd=8/pxPerSec;
+     snapPts.forEach(pt=>{const d=Math.abs(pt-v);if(d<bd){bd=d;best=pt}});return best};
+    if(!histPushed){pushHistory();histPushed=true}
+    if(side==="l")l.start=Math.max(0,Math.min(origEnd-.2,snap(origStart+dt)));
+    else l.end=Math.min(tot,Math.max(origStart+.2,snap(origEnd+dt)));
+    const seg=bar.querySelector("i");
+    if(seg){seg.style.left=Math.min(96,(l.start||0)/tot*100)+"%";
+     seg.style.width=Math.max(4,(Math.min(l.end,tot)-(l.start||0))/tot*100)+"%"}
+    render()};
+   const up=()=>{removeEventListener("pointermove",move);
+    removeEventListener("pointerup",up);removeEventListener("pointercancel",up);
+    bar.dataset.dragged="1";setTimeout(()=>{delete bar.dataset.dragged},350);
+    refreshAll();
+    toast((l.name||"Effect")+" layer "+(l.start||0).toFixed(2)+"s \u2192 "+Math.min(l.end,tot).toFixed(2)+"s ("+(Math.min(l.end,tot)-(l.start||0)).toFixed(2)+"s)")};
+   addEventListener("pointermove",move);
+   addEventListener("pointerup",up);addEventListener("pointercancel",up)})})}
 function refreshTimeline(){const inner=$("#tlInner"),w=tlWidth(),PX=pxPS();inner.style.width=(w+28)+"px";
  const ruler=$("#ruler");ruler.innerHTML="";ruler.style.width=w+"px";
  const step=PX<20?2:1;for(let s=0;s<=Math.ceil(totalDur());s+=step){const sp=document.createElement("span");sp.textContent=s+"s";sp.style.left=Math.min(w,s*PX)+"px";ruler.appendChild(sp)}
@@ -3641,7 +3710,7 @@ function refreshTimeline(){const inner=$("#tlInner"),w=tlWidth(),PX=pxPS();inner
  const lock=document.createElement("button");lock.className="lock"+(l.locked?" on":"");lock.title=l.locked?"Unlock layer":"Lock layer";
  lock.innerHTML=l.locked?ICONS_JS.lock:ICONS_JS.unlock;
  lock.onclick=()=>{l.locked=!l.locked;refreshTimeline();toast(l.locked?"Layer locked":"Layer unlocked")};
- const bar=document.createElement("button");bar.className="layerBar"+(l.id===S.selLayer?" sel":"");
+ const bar=document.createElement("button");bar.className="layerBar"+(l.id===S.selLayer?" sel":"")+((l.type==="effect"||l.type==="adjust")?" fxBar":"");
  const left=Math.min(96,(l.start||0)/tot*100),wid=Math.max(12,(Math.min(l.end,tot)-(l.start||0))/tot*100);
  /* v16: keyframe markers on the layer bar (one diamond per keyframe time,
     all properties merged; tap a diamond to seek to it) */
@@ -3653,12 +3722,13 @@ function refreshTimeline(){const inner=$("#tlInner"),w=tlWidth(),PX=pxPS();inner
    kfMap.get(key).push(prop)}
  const kfMarks=[...kfMap.entries()].sort((a,b)=>a[0]-b[0]).map(([kt,props])=>
   `<span class="kfMark" data-kft="${kt}" title="Keyframe ${kt.toFixed(2)}s \u2014 ${props.join(", ")} (tap to seek)" style="left:${Math.max(0,Math.min(100,kt/tot*100))}%"></span>`).join("");
- bar.innerHTML=`<i style="left:${left}%;width:${wid}%"></i>${kfMarks}<b>${l.type==="text"?"T":l.type==="sticker"?"S":l.type==="shape"?"\u25ad":l.type==="draw"||l.type==="path"?"\u270e":l.type==="null"?"N":l.type==="adjust"?"\u25d0":l.type==="pip"?"\u25a3":"O"} \u00b7 ${String(l.text||l.name||"Overlay").replace(/\s+/g," ").slice(0,20)}</b>`;
- bar.title="Drag \u2190\u2192 to move layer in time \u2022 drag \u2195 to reorder"+
+ const _fxTrim=(l.type==="effect"||l.type==="adjust")?'<span class="fxTrim l" title="Drag to trim start"></span><span class="fxTrim r" title="Drag to trim end"></span>':"";
+ bar.innerHTML=`<i style="left:${left}%;width:${wid}%">${_fxTrim}</i>${kfMarks}<b>${l.type==="text"?"T":l.type==="sticker"?"S":l.type==="shape"?"\u25ad":l.type==="draw"||l.type==="path"?"\u270e":l.type==="null"?"N":l.type==="adjust"?"\u25d0":l.type==="effect"?"\u2726":l.type==="pip"?"\u25a3":"O"} \u00b7 ${String(l.text||l.name||"Overlay").replace(/\s+/g," ").slice(0,20)}${(l.type==="effect"||l.type==="adjust")?" \u00b7 "+Math.max(0,Math.min(l.end,tot)-(l.start||0)).toFixed(1)+"s":""}</b>`;
+ bar.title=((l.type==="effect"||l.type==="adjust")?"Effect layer: drag bar to move \u2022 drag white edges to trim start/end \u2022 select + Delete to remove":"Drag \u2190\u2192 to move layer in time \u2022 drag \u2195 to reorder")+
   (kfMap.size?" \u2022 \u25c6 "+kfMap.size+" keyframe time(s)":"");
  bar.onclick=()=>{if(bar.dataset.dragged){delete bar.dataset.dragged;return}
   S.selLayer=l.id;refreshAll()};
- bindLayerTimeDrag(bar,l,tot);
+ bindLayerTimeDrag(bar,l,tot);bindFxTrim(bar,l,tot);
  rowEl.append(eye,lock,bar);lr.appendChild(rowEl)});
  if(!S.layers.length)lr.innerHTML='<span class="mut small">No text/sticker layers yet \u2014 add from toolbar below</span>';
  /* v16: audio track row \u2014 every audio track as a bar on the timeline */
@@ -4601,7 +4671,9 @@ let _lastTool=null;function refreshPanel(){const p=$("#panel"),c=selClipObj();le
  }
  else if(activeTool==="filter"){p.innerHTML=`<h3 style="margin-top:0">Filters / CC — real photo preview, tap to apply</h3>
  <div class="fgrid">${CC.map((f,i)=>`<button class="thumb" data-cc="${i}"><img loading="lazy" src="${plateFile(i*3,"jpg")}" alt="" style="filter:${adjFilter(previewAdj(f.adj))}"><div class="cap">${f.name}</div></button>`).join("")}</div>`;
- p.querySelectorAll("[data-cc]").forEach(b=>b.onclick=()=>{if(!c)return;pushHistory();c.adj={...CC[+b.dataset.cc].adj};refreshAll();toast("CC applied: "+CC[+b.dataset.cc].name+" ")});
+ p.querySelectorAll("[data-cc]").forEach(b=>b.onclick=()=>{if(!c)return;pushHistory();
+ const f=CC[+b.dataset.cc];const l=addEffectLayer(f.name+" CC",{adj:{...defaultAdj(),...f.adj}});
+ refreshAll();toast("CC layer added: "+f.name+" \u00b7 "+(l.start).toFixed(1)+"s\u2013"+(l.end).toFixed(1)+"s \u00b7 drag edges to trim")});
  }
 
  else if(activeTool==="transitions"&&c){const ci=S.clips.indexOf(c);
@@ -4647,17 +4719,20 @@ let _lastTool=null;function refreshPanel(){const p=$("#panel"),c=selClipObj();le
  $("#transNone").onclick=()=>{pushHistory();c.trans="none";refreshAll();toast("Transition removed")};
  }
  else if(activeTool==="effects"&&c){if(!c.fx)c.fx=[];
+ const _fxL=(typeof selLayerObj==="function"&&selLayerObj()&&selLayerObj().type==="effect")?selLayerObj():null;
+ const fxArr=_fxL?_fxL.fx:c.fx;
  p.innerHTML=`<h3 style="margin-top:0">Effects Library (${FX_LIBRARY.length}) — ${esc(c.name)}</h3>
- <p class="mut">Desktop-style stack, top to bottom. Every effect really renders in preview and export. Import a PC .ffx and its effects land here as Nalox equivalents.</p>
+ <p class="mut">Tap an effect \u2192 it becomes a timeline <b>effect layer bar</b> (CapCut style): drag the bar to move it, drag its white edges to trim start/end, select + Delete to remove. It renders only inside its bar, in preview and export.</p>
+ ${_fxL?'<p class="mut">Editing effect layer: <b>'+esc(_fxL.name)+'</b> \u00b7 '+(_fxL.start||0).toFixed(2)+'s\u2013'+Math.min(_fxL.end,totalDur()).toFixed(2)+'s</p>':""}
  <div class="row" style="flex-wrap:wrap;margin-bottom:10px">
  <button class="primary" id="fxImport">Import PC .ffx preset</button>
- ${c.fx.length?'<button id="fxClear">Clear all effects</button>':""}</div>
- ${c.fx.length?c.fx.map((f,i)=>`<div class="fxRow ${f.on?"":"off"}" data-fxrow="${i}">
+ ${fxArr.length?'<button id="fxClear">Clear all effects</button>':""}</div>
+ ${fxArr.length?fxArr.map((f,i)=>`<div class="fxRow ${f.on?"":"off"}" data-fxrow="${i}">
  <div class="row"><button data-fxtoggle="${i}" title="Toggle effect">${f.on?"◉":"○"}</button>
  <div class="grow"><b>${i+1}. ${fxLabel(f)}</b>
  <div class="src">${f.src?esc(FX_DEFS[f.type]?FX_DEFS[f.type].label:f.type):"Nalox built-in"}</div></div>
  <button data-fxup="${i}" ${i===0?"disabled":""}>↑</button>
- <button data-fxdown="${i}" ${i===c.fx.length-1?"disabled":""}>↓</button>
+ <button data-fxdown="${i}" ${i===fxArr.length-1?"disabled":""}>↓</button>
  <button data-fxdel="${i}">✕</button></div>
  <label>Intensity: <span data-fxval="${i}">${f.intensity}%</span></label>
  <input type="range" min="0" max="${f.type==="proshake"?150:100}" step="1" value="${f.intensity}" data-fxslider="${i}">
@@ -4671,33 +4746,34 @@ let _lastTool=null;function refreshPanel(){const p=$("#panel"),c=selClipObj();le
  <div class="fxGrid" id="fxLibGrid">${FX_LIBRARY.map(t=>`<button data-fxadd="${t}" data-search="${FX_DEFS[t].label.toLowerCase()}">＋ ${FX_DEFS[t].label}</button>`).join("")}</div>
  <p class="mut">Honest note: PC plugin effects (Sapphire / BCC / Deep Glow / Magic Bullet) are proprietary — Nalox runs its own equivalents, so the look is very close, not a bit-identical copy of plugin math.</p>`;
  $("#fxImport").onclick=()=>openImport("ffx");
- const fc=$("#fxClear");if(fc)fc.onclick=()=>{pushHistory();c.fx=[];refreshAll();toast("Effects cleared")};
+ const fc=$("#fxClear");if(fc)fc.onclick=()=>{pushHistory();fxArr.length=0;refreshAll();toast("Effects cleared")};
  p.querySelectorAll("[data-fxtoggle]").forEach(b=>b.onclick=()=>{pushHistory();
-  const f=c.fx[+b.dataset.fxtoggle];f.on=!f.on;refreshAll()});
+  const f=fxArr[+b.dataset.fxtoggle];f.on=!f.on;refreshAll()});
  p.querySelectorAll("[data-fxdel]").forEach(b=>b.onclick=()=>{pushHistory();
-  c.fx.splice(+b.dataset.fxdel,1);refreshAll();toast("Effect removed")});
+  fxArr.splice(+b.dataset.fxdel,1);refreshAll();toast("Effect removed")});
  p.querySelectorAll("[data-fxup]").forEach(b=>b.onclick=()=>{pushHistory();const i=+b.dataset.fxup;
-  [c.fx[i-1],c.fx[i]]=[c.fx[i],c.fx[i-1]];refreshAll()});
+  [fxArr[i-1],fxArr[i]]=[fxArr[i],fxArr[i-1]];refreshAll()});
  p.querySelectorAll("[data-fxdown]").forEach(b=>b.onclick=()=>{pushHistory();const i=+b.dataset.fxdown;
-  [c.fx[i+1],c.fx[i]]=[c.fx[i],c.fx[i+1]];refreshAll()});
+  [fxArr[i+1],fxArr[i]]=[fxArr[i],fxArr[i+1]];refreshAll()});
  p.querySelectorAll("[data-fxslider]").forEach(inp=>{
   let _fxHist=false;inp.addEventListener("pointerdown",()=>{if(!_fxHist){pushHistory();_fxHist=true}});
   inp.addEventListener("input",()=>{const i=+inp.dataset.fxslider;
-   c.fx[i].intensity=+inp.value;
+   fxArr[i].intensity=+inp.value;
    const v=p.querySelector(`[data-fxval="${i}"]`);if(v)v.textContent=inp.value+"%";render()});
   });
  p.querySelectorAll("[data-fxstyle]").forEach(sel=>sel.onchange=()=>{pushHistory();
-  const f=c.fx[+sel.dataset.fxstyle];f.style=sel.value;refreshAll();
+  const f=fxArr[+sel.dataset.fxstyle];f.style=sel.value;refreshAll();
   toast(shakeStyleById(f.style).label+" — press Play")});
  p.querySelectorAll("[data-fxspeed]").forEach(inp=>{
   let _spHist=false;inp.addEventListener("pointerdown",()=>{if(!_spHist){pushHistory();_spHist=true}});
   inp.addEventListener("input",()=>{const i=+inp.dataset.fxspeed;
-   c.fx[i].speed=+inp.value;
+   fxArr[i].speed=+inp.value;
    const v=p.querySelector(`[data-fxspeedval="${i}"]`);if(v)v.textContent=(+inp.value).toFixed(2)+"x";render()})});
  p.querySelectorAll("[data-fxadd]").forEach(b=>b.onclick=()=>{pushHistory();const t=b.dataset.fxadd;
-  c.fx.push({id:uid++,type:t,src:"",intensity:FX_DEFS[t].def,on:true,
-   ...(t==="proshake"?{style:"hardTwitch",speed:1,seed:uid}:{})});
-  refreshAll();toast((t==="proshake"?"Hard Twitch Shake":FX_DEFS[t].label)+" added — see preview")});
+  const fx={id:uid++,type:t,src:"",intensity:FX_DEFS[t].def,on:true,
+   ...(t==="proshake"?{style:"hardTwitch",speed:1,seed:uid}:{})};
+  const l=addEffectLayer(t==="proshake"?"Hard Twitch Shake":FX_DEFS[t].label,{fx:[fx]});
+  refreshAll();toast((t==="proshake"?"Hard Twitch Shake":FX_DEFS[t].label)+" layer added \u00b7 "+l.start.toFixed(1)+"s\u2013"+l.end.toFixed(1)+"s \u00b7 drag edges to trim")});
  const fxQ=$("#fxSearch");if(fxQ)fxQ.addEventListener("input",()=>{const q=fxQ.value.toLowerCase().trim();
   p.querySelectorAll("[data-fxadd]").forEach(b=>{b.style.display=(!q||b.dataset.search.includes(q))?"":"none"})});
  }
@@ -5547,10 +5623,11 @@ function moveLayer(dir){const l=selLayerObj();if(!l)return toast("Select a layer
  const i=S.layers.indexOf(l),j=i+dir;if(j<0||j>=S.layers.length)return toast(dir>0?"Already frontmost":"Already backmost");
  pushHistory();[S.layers[i],S.layers[j]]=[S.layers[j],S.layers[i]];refreshAll();toast(dir>0?"Layer brought forward":"Layer sent backward")}
 function addFxToClip(type){const c=selClipObj();if(!c)return toast("Add a clip first",1);
- pushHistory();if(!c.fx)c.fx=[];
- c.fx.push({id:uid++,type,src:"",intensity:FX_DEFS[type].def,on:true,
-  ...(type==="proshake"?{style:"hardTwitch",speed:1,seed:uid}:{})});
- openToolPanel("effects");refreshAll();toast(FX_DEFS[type].label+" added — see preview")}
+ pushHistory();
+ const l=addEffectLayer(FX_DEFS[type].label,{fx:[{id:uid++,type,src:"",intensity:FX_DEFS[type].def,on:true,
+  ...(type==="proshake"?{style:"hardTwitch",speed:1,seed:uid}:{})}]});
+ openToolPanel("effects");refreshAll();
+ toast(FX_DEFS[type].label+" layer added \u00b7 "+l.start.toFixed(1)+"s\u2013"+l.end.toFixed(1)+"s")}
 function addKeyframe(kind){const l=selLayerObj();if(!l)return toast("Select a text/sticker/shape layer first",1);
  if(!l.kf.rot)l.kf.rot=[];pushHistory();const arr=l.kf[kind],v=kind==="pos"?{x:l.x,y:l.y}:kind==="scale"?l.scale:kind==="rot"?(l.rot||0):l.opacity;
  const ex=arr.find(k=>Math.abs(k.t-S.time)<.05);if(ex)ex.v=v;else arr.push({t:S.time,v});
@@ -6056,16 +6133,17 @@ function applyPreset(p){
  const c=selClipObj();
  if(!c){toast("Open a project first",1);return}
  pushHistory();
- if(p.kind==="quality"){c.adj={...defaultAdj(),...p.adj};c.quality={...defaultQuality(),...(p.quality||{})};openEditor();activeTool="quality"}
- else if(p.kind==="cc"){c.adj={...defaultAdj(),...p.adj};if(p.fx&&p.fx.length)c.fx=p.fx.map(f=>({...f,id:uid++}));openEditor();activeTool="filter"}
- else if(p.kind==="shake"){if(!c.fx)c.fx=[];
-  c.fx=c.fx.filter(f=>f.type!=="proshake");
-  c.fx.push({id:uid++,type:"proshake",src:p.name,style:p.shakeStyle||"hardTwitch",
+ if(p.kind==="quality"){addEffectLayer(p.name,{adj:{...defaultAdj(),...p.adj},
+   quality:{...defaultQuality(),...(p.quality||{})}});openEditor();activeTool="effects"}
+ else if(p.kind==="cc"){addEffectLayer(p.name,{adj:{...defaultAdj(),...p.adj},
+   fx:(p.fx||[]).map(f=>({...f,id:uid++}))});openEditor();activeTool="effects"}
+ else if(p.kind==="shake"){addEffectLayer(p.name,{fx:[{id:uid++,type:"proshake",src:p.name,
+   style:p.shakeStyle||"hardTwitch",
    intensity:Number.isFinite(+p.intensity)?Math.round(+p.intensity):70,
-   speed:Number.isFinite(+p.speed)?+p.speed:1,seed:p.seed||7,on:true});
-  c.shake=0;openEditor();activeTool="effects"}
- else if(p.kind==="fxstack"){c.fx=(p.fx||[]).map(f=>({...f,id:uid++}));
-  if(p.adj)c.adj={...defaultAdj(),...p.adj};openEditor();activeTool="effects"}
+   speed:Number.isFinite(+p.speed)?+p.speed:1,seed:p.seed||7,on:true}]});
+  openEditor();activeTool="effects"}
+ else if(p.kind==="fxstack"){addEffectLayer(p.name,{fx:(p.fx||[]).map(f=>({...f,id:uid++})),
+   adj:p.adj?{...defaultAdj(),...p.adj}:null});openEditor();activeTool="effects"}
  else if(p.kind==="lut"){openEditor();applyLUT(p.lut,p.name);return}
  else if(p.kind==="anim"){c.animIn=p.anim||"zoomIn";c.animDur=p.animDur||.8;
   c.animEasing=p.easing||"ease";S.time=clipStart(S.clips.indexOf(c));openEditor();activeTool="anim"}
@@ -6080,7 +6158,9 @@ function applyPreset(p){
   l.curve=p.curve||"ease";openEditor();activeTool="text"}
  else{c.adj={...defaultAdj(),...(p.adj||{})};openEditor();activeTool="filter"}
  buildToolbar();refreshAll();render();
- toast("Applied: "+p.name+(p.kind==="fxstack"?" ("+(p.fx?p.fx.length:0)+" effects)":"")+" — press Play")}
+ const _el=selLayerObj();
+ toast("Applied: "+p.name+(p.kind==="fxstack"?" ("+(p.fx?p.fx.length:0)+" effects)":"")+
+  (_el&&_el.type==="effect"?" \u00b7 effect layer "+_el.start.toFixed(1)+"s\u2013"+_el.end.toFixed(1)+"s, drag edges to trim":" — press Play"))}
 
 /* ===== v3 live preset cards + detail ===== */
 function presetAnimClass(p){return p.kind==="shake"||(p.kind==="fxstack"&&p.cat==="Shake")?"anim-shake shk-"+(p.shakeStyle||"hardTwitch"):p.kind==="zoom"||p.kind==="anim"?"anim-zoom":p.kind==="trans"?"anim-trans":""}
@@ -6854,9 +6934,10 @@ async function handleImportChange(e){
   const item={name:file.name,kind:"PC Preset .ffx",
    note:mapped.length+" effects mapped"+(unmapped.length?" • "+unmapped.length+" unmapped":""),
    apply:mapped.length?()=>{const c=selClipObj();if(!c){toast("Open a project first",1);return}
-    pushHistory();c.fx=mapped.map(f=>({...f,id:uid++}));
+    pushHistory();const l=addEffectLayer(file.name.replace(/\.ffx$/i,""),
+     {fx:mapped.map(f=>({...f,id:uid++}))});
     openEditor();activeTool="effects";buildToolbar();refreshAll();
-    toast("PC preset applied: "+mapped.length+" effects in Effect Controls")}:null};
+    toast("CC layer added: "+mapped.length+" effects \u00b7 "+l.start.toFixed(1)+"s\u2013"+l.end.toFixed(1)+"s \u00b7 drag edges to trim")}:null};
   addToLibrary(item);
   showImportReport(file.name,["PC preset received: "+sizeKB+" KB.",
    "Effects found inside file ("+found.length+"): "+(found.join(" → ")||"none identified"),
@@ -6866,7 +6947,7 @@ async function handleImportChange(e){
    ...(unmapped.length?["","Not mapped honestly ("+unmapped.length+"): "+unmapped.join(", "),
     "These need proprietary plugin math or matte/alpha data the browser demo cannot reproduce. Nothing was faked."]:[]),
    "",
-   "Apply puts the full ordered stack on the selected clip in Effect Controls, where each effect can be toggled and tuned."],
+   "Apply creates a timeline effect layer bar with the full ordered stack \u2014 drag it, trim its edges, toggle/tune each effect in Effect Controls."],
    item.apply?"Apply effect stack to clip":null,item.apply);return}
  if(ext==="aep"){const buf=await file.arrayBuffer();const strs=stringsFrom(buf,5);
   const comps=strs.filter(x=>/comp|composition|layer|footage|solid|camera|null/i.test(x)).slice(0,10);
@@ -7804,7 +7885,7 @@ body:not(.pc) #timeline{max-height:168px;padding:4px 0 6px}
 body:not(.pc) .transport{padding:2px 12px}
 #nxBar{display:none!important}
 </style>
-<script>document.title="Nalox Motion — v17";</script>
+<script>document.title="Nalox Motion — v18";</script>
 
 <style id="v12css">
 /* v12 replica clean-room interface pass: CapCut/Nova UX patterns, own design */
@@ -7875,7 +7956,7 @@ body:not(.pc) #v10Rows button{min-height:44px}
   new MutationObserver(()=>{if(add.parentNode!==clipRow||clipRow.lastChild!==add)clipRow.appendChild(add)})
    .observe(clipRow,{childList:true});
   clipRow.appendChild(add)}
- document.title="Nalox Motion — v17";
+ document.title="Nalox Motion — v18";
 })();
 </script>
 <style id="v15css">
@@ -7917,7 +7998,7 @@ button{transition:background-color .12s ease,color .12s ease}
 </style>
 <script id="v15js">
 (function(){
- document.title="Nalox Motion — v17";
+ document.title="Nalox Motion — v18";
  const panel=document.getElementById("panel"),bar=document.getElementById("v10Bar");
  const titles={edit:"Edit",audio:"Audio",text:"Text",effects:"Effects",overlay:"Overlay",
   captions:"Captions",filter:"Filter / CC",sticker:"Stickers",transitions:"Transitions",
@@ -8023,6 +8104,10 @@ body.light:not(.pc) #stageWrap{background:var(--bg,#f7f7f8)}
 #panel>#v12SheetHead{position:sticky;top:0;z-index:6}
 #panel>h3.v17DupTitle{display:none!important}
 /* 2) In-editor preset catalog overlay (editor stays open underneath) */
+.layerBar.fxBar i{background:linear-gradient(90deg,#e11d48,#f43f5e)}
+.layerBar .fxTrim{position:absolute;top:0;bottom:0;width:14px;z-index:3;cursor:ew-resize;touch-action:none}
+.layerBar .fxTrim.l{left:0;border-left:4px solid #fff;border-radius:6px 0 0 6px}
+.layerBar .fxTrim.r{right:0;border-right:4px solid #fff;border-radius:0 6px 6px 0}
 #v17PresetOverlay{position:fixed;inset:0;z-index:1400;display:none;justify-content:center;background:rgba(0,0,0,.55)}
 #v17PresetOverlay.on{display:flex}
 #v17PresetCard{background:#11141d;color:#eef1f7;width:100%;max-width:430px;height:100dvh;display:flex;flex-direction:column;box-sizing:border-box}
@@ -8042,7 +8127,7 @@ body.light #v17PresetCard{background:#fff;color:#17181c}
 /* ===== v17 Chrome fixes ===== */
 (function(){
 "use strict";
-document.title="Nalox Motion — v17";
+document.title="Nalox Motion — v18";
 const $q=s=>document.querySelector(s),$$q=s=>[...document.querySelectorAll(s)];
 const TITLES={edit:"Edit",audio:"Audio",text:"Text",effects:"Effects",overlay:"Overlay",
  captions:"Captions",filter:"Filter / CC",sticker:"Stickers",transitions:"Transitions",
