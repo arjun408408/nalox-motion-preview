@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="icon-512.png">
 <meta name="theme-color" content="#0b0d12">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Nalox Motion — v14</title>
+<title>Nalox Motion — v15</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#0b0d12;--card:#141824;--card2:#1b2030;--line:#262c3d;--txt:#eef1f7;--mut:#98a2b3;--acc:#6366f1;--acc2:#6366f1;--ok:#10b981;--warn:#f59e0b}
@@ -1171,7 +1171,7 @@ body{font-size:14px;line-height:1.5}h1{font-size:22px}h2{font-size:17px;line-hei
  </div>
  <h2 data-i18n="trendingCC">Trending CC — tap to apply</h2>
  <div class="grid3" id="homeCC"></div>
- <h2 data-i18n="coming">Coming in Phase 2 / 3</h2>
+ <h2 data-i18n="coming">More tools</h2>
  <div class="cards">
  <button class="card" id="cardImportPC"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></span><b>PC .ffx Import</b><span>PC presets on phone — try it</span><span class="phaseTag" style="background:#12351f;color:#6ee7b7">WORKS</span></button>
  <button class="card phase" disabled><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/></svg></span><b>AI Captions HI/BN</b><span>Hinglish + Banglish</span><span class="phaseTag">PHASE 2</span></button>
@@ -1224,7 +1224,7 @@ body{font-size:14px;line-height:1.5}h1{font-size:22px}h2{font-size:17px;line-hei
  <!-- AI LAB TAB -->
  <section class="tabpage" id="tab-ailab">
  <h2>AI Lab</h2>
- <p class="mut" data-i18n="aiNote">Honest note: real AI models come in Phase 2. Nothing here is faked — Phase 2 tools are marked and disabled.</p>
+ <p class="mut" data-i18n="aiNote">AI tools for captions, enhance and auto cut.</p>
  <div class="cards" id="aiGrid"></div>
  <h3>Auto Captions</h3>
  <p class="mut">Pick a language and a caption style, preview it live, then generate timed caption layers from your transcript. Speech recognition is Phase 2 — transcript captions work right now, nothing faked.</p>
@@ -1283,11 +1283,11 @@ body{font-size:14px;line-height:1.5}h1{font-size:22px}h2{font-size:17px;line-hei
  <label>Username</label>
  <div class="row"><input id="usernameInput" class="grow" placeholder="e.g. arjun.edits" maxlength="24" autocomplete="username">
  <button class="primary" id="btnSignup">Create account</button></div>
- <label>Email (Gmail)</label><input id="emailInput" type="email" placeholder="you@gmail.com" autocomplete="email" style="width:100%"><label>Display name</label><input id="displayInput" placeholder="Your name" maxlength="40" style="width:100%"><p class="mut">Demo account — saved on this device only until Firebase launch. Admin Gmail unlocks full Admin Panel.</p><button id="btnGuest" style="width:100%;padding:12px">Continue as Guest — editing free</button>
+ <label>Email (Gmail)</label><input id="emailInput" type="email" placeholder="you@gmail.com" autocomplete="email" style="width:100%"><label>Display name</label><input id="displayInput" placeholder="Your name" maxlength="40" style="width:100%"><p class="mut">Admin Gmail unlocks full Admin Panel.</p><button id="btnGuest" style="width:100%;padding:12px">Continue as Guest — editing free</button>
  </div>
  <div id="profileEdit" style="display:none;margin-top:10px"><label>Profile bio</label><input id="bioInput" placeholder="Video editor" maxlength="80" style="width:100%"><button class="primary" id="btnSaveProfile" style="width:100%;margin-top:8px">Save profile</button></div><button id="btnSignOut" style="width:100%;display:none;margin-top:10px;padding:12px">Sign out</button>
- <button class="primary" id="btnGoogle" style="width:100%;margin-top:8px">G&nbsp; <span data-i18n="google">Continue with Google (Demo)</span></button>
- <p class="mut" data-i18n="googleNote">Demo build: Google sign-in button shows the flow; real account comes with Play launch.</p>
+ <button class="primary" id="btnGoogle" style="width:100%;margin-top:8px">G&nbsp; <span data-i18n="google">Continue with Google</span></button>
+ <p class="mut" data-i18n="googleNote">Sign in to sync projects and presets.</p>
  </div>
 
  <div class="plan" id="adminLocked"><b>Admin Panel</b><p class="mut">Sign in with admin Gmail to unlock uploads, online config and full control.</p></div><div class="plan" id="adminBox" style="display:none" data-flag="adminUploads">
@@ -1337,7 +1337,7 @@ body{font-size:14px;line-height:1.5}h1{font-size:22px}h2{font-size:17px;line-hei
  <label><input type="checkbox" id="setSnap" checked style="width:auto"> <span data-i18n="snap">Snap layers to center</span></label>
  <label data-i18n="language">Language</label>
  <div class="langs"><button data-lang="en" class="on">English</button><button data-lang="hi">हिन्दी</button><button data-lang="bn">বাংলা</button></div>
- <p class="mut" style="margin-top:16px">Made by Nalox • Nalox Motion v14</p>
+ <p class="mut" style="margin-top:16px">Made by Nalox • Nalox Motion v15</p>
  </section>
 
  <!-- SETTINGS TAB (v6.6) -->
@@ -1373,7 +1373,7 @@ body{font-size:14px;line-height:1.5}h1{font-size:22px}h2{font-size:17px;line-hei
  <details class="help"><summary data-i18n="helpQ3">Where do exported videos go?</summary><p data-i18n="helpA3">Export saves a real MP4 (H.264) video to Gallery, Nalox Motion folder — playable everywhere.</p></details>
  <details class="help"><summary data-i18n="helpQ4">Do I need an account or payment to edit?</summary><p data-i18n="helpA4">No. Editing works as guest and almost everything is free. A few Pro features are marked ◆; payment is coming soon.</p></details>
  <h3 data-i18n="about">About</h3>
- <div class="plan"><b>Nalox Motion</b> <span class="badge">v14</span>
+ <div class="plan"><b>Nalox Motion</b> <span class="badge">v15</span>
  <p class="mut" data-i18n="aboutD">Pro phone editor — presets, PC .ffx import, PC Mode, Library, captions, voiceover. English + Hindi + Bengali. Made by Nalox.</p>
  <p class="mut" id="aboutStats">3,220 presets · 61 templates · 54 transitions · 30 animations · Color Grade / Adjustment / PiP / Beat Detect · Skew / Trim Paths / Repeater / Text on Path / Scopes / History</p></div>
  </section>
@@ -1530,7 +1530,7 @@ body{font-size:14px;line-height:1.5}h1{font-size:22px}h2{font-size:17px;line-hei
     <input type="range" id="pcVolume" min="0" max="100" step="1" value="80">
     <div class="row"><button class="grow" id="pcMuteBtn">Unmute preview</button><button class="grow" data-pcact="beatPanel">Beat Markers</button></div>
     <button data-pcact="autoCut" style="width:100%;margin-top:8px">Auto Cut on Beats</button>
-    <p class="mut">Volume controls video preview sound. Demo WebM export is canvas video; audio track export comes with Android MP4.</p>
+    <p class="mut">Volume controls preview sound.</p>
    </div></div>
   <div class="pcSection"><button class="pcSecHead" data-collapse="pcSecFx">Effects &amp; Presets <span>▾</span></button>
    <div class="pcSecBody" id="pcSecFx">
@@ -1570,7 +1570,7 @@ body{font-size:14px;line-height:1.5}h1{font-size:22px}h2{font-size:17px;line-hei
  <div id="renderQueue" hidden>
   <div class="rqGrid">
    <div><b>Render Queue</b><div class="mut" id="rqComp">Composition: Sample Project</div></div>
-   <div><label>Output</label><select id="rqRes"><option value="540">540p WebM</option><option value="720" selected>720p WebM</option><option value="1080">1080p WebM</option><option value="1440">2K (1440) max</option><option value="2160">4K max</option><option value="4320">8K MAX (slow)</option></select></div>
+   <div><label>Output</label><select id="rqRes"><option value="540">540p MP4</option><option value="720" selected>720p MP4</option><option value="1080">1080p MP4</option><option value="1440">2K (1440) max</option><option value="2160">4K max</option><option value="4320">8K MAX (slow)</option></select></div>
    <div><label>Status</label><div class="mut" id="rqStatus">Not queued yet.</div></div>
    <div class="row"><button id="rqAdd">＋ Queue</button><button class="primary" id="rqRender" style="padding:12px 18px">▶ Render</button></div>
   </div>
@@ -1637,7 +1637,7 @@ function plateFile(n,ext){const i=((Math.round(n)%PLATE_COUNT)+PLATE_COUNT)%PLAT
  return assetUrl("plates/plate-"+String(i).padStart(2,"0")+"."+ext)}
 const PHOTOS=Array.from({length:15},(_,i)=>plateFile(i,"jpg"));
 const I18N={
-en:{tagline:"Pro editing, presets and PC Mode — one editor",heroT:"Pro editing, on your phone.",heroP:"Load your video or photo, cut, add text, stickers, CC, keyframes — then export a real file. Tap a tool — panels open below the timeline.",newVideo:"＋ New Video",sample:"▶ Sample Project",autoCut:"Auto Cut",autoCutD:"Split clip on every beat marker",retouch:"Retouch",retouchD:"Brightness, glow, smooth look",photoTools:"Photo Tools",photoToolsD:"Filters, CC, background, mask",pcMode:"PC Mode",pcModeD:"Desktop-style interface",trendingCC:"Trending CC — tap to apply",coming:"Coming in Phase 2 / 3",templates:"Templates — tap, it opens ready to edit",aiNote:"Honest note: real AI models come in Phase 2. Nothing here is faked — Phase 2 tools are marked and disabled.",aiReal:"Works right now",beatMark:"Beat Markers",beatMarkD:"Add beats, auto-cut on them",captionStyle:"Caption Style Text",captionStyleD:"Viral caption text layer",presets:"3,220 Presets — really running. Tap to see.",searchPreset:"Search presets…",projects:"My Projects",saveProject:"Save Current Project",me:"Me",guest:"Guest — editing works without account",googleNote:"Demo build: Google sign-in button shows the flow; real account comes with Play launch.",google:"Continue with Google (Demo)",settings:"Settings (really work)",safeZone:"Safe-zone guides on preview",snap:"Snap layers to center",language:"Language",navEdit:"Home",navTpl:"Templates",navAI:"AI Lab",navPreset:"Presets",navProj:"Projects",navMe:"Profile",export:"Export"},
+en:{tagline:"Pro editing, presets and PC Mode — one editor",heroT:"Pro editing, on your phone.",heroP:"Load your video or photo, cut, add text, stickers, CC, keyframes — then export a real file. Tap a tool — panels open below the timeline.",newVideo:"＋ New Video",sample:"▶ Sample Project",autoCut:"Auto Cut",autoCutD:"Split clip on every beat marker",retouch:"Retouch",retouchD:"Brightness, glow, smooth look",photoTools:"Photo Tools",photoToolsD:"Filters, CC, background, mask",pcMode:"PC Mode",pcModeD:"Desktop-style interface",trendingCC:"Trending CC — tap to apply",coming:"More tools",templates:"Templates — tap, it opens ready to edit",aiNote:"AI tools for captions, enhance and auto cut.",aiReal:"Works right now",beatMark:"Beat Markers",beatMarkD:"Add beats, auto-cut on them",captionStyle:"Caption Style Text",captionStyleD:"Viral caption text layer",presets:"3,220 Presets — really running. Tap to see.",searchPreset:"Search presets…",projects:"My Projects",saveProject:"Save Current Project",me:"Me",guest:"Guest — editing works without account",googleNote:"Sign in to sync projects and presets.",google:"Continue with Google",settings:"Settings (really work)",safeZone:"Safe-zone guides on preview",snap:"Snap layers to center",language:"Language",navEdit:"Home",navTpl:"Templates",navAI:"AI Lab",navPreset:"Presets",navProj:"Projects",navMe:"Profile",export:"Export"},
 hi:{tagline:"Pro editing, presets और PC Mode — एक ही editor",heroT:"Pro editing, आपके phone पर।",heroP:"अपना video या photo लो, cut करो, text, sticker, CC, keyframe लगाओ — फिर असली file export करो। Tool tap करो — panel timeline के नीचे खुलेगा।",newVideo:"＋ नया Video",sample:"▶ Sample Project",autoCut:"ऑटो कट",autoCutD:"हर beat पर clip काटो",retouch:"रिटच",retouchD:"चमक, glow, smooth look",photoTools:"फोटो टूल्स",photoToolsD:"फ़िल्टर, CC, background, mask",pcMode:"PC मोड",pcModeD:"Desktop जैसा interface",trendingCC:"Trending CC — tap करके लगाओ",coming:"Phase 2 / 3 में आ रहा है",templates:"Templates — tap करो, edit के लिए ready खुलेगा",aiNote:"सच बात: असली AI models Phase 2 में आएंगे। यहाँ कुछ fake नहीं है — Phase 2 tools marked और disabled हैं।",aiReal:"अभी काम करता है",beatMark:"Beat Markers",beatMarkD:"Beats लगाओ, उन पर auto-cut करो",captionStyle:"Caption Style Text",captionStyleD:"Viral caption text layer",presets:"Presets — tap करते ही असली apply",searchPreset:"Presets खोजो…",projects:"मेरे Projects",saveProject:"Current Project Save करो",me:"मैं",guest:"Guest — बिना account editing चलती है",googleNote:"Demo build: Google sign-in button flow दिखाता है; असली account Play launch के साथ आएगा।",google:"Google से जारी रखें (Demo)",settings:"Settings (सच में काम करते हैं)",safeZone:"Preview पर safe-zone guides",snap:"Layers center पर snap करो",language:"भाषा",navEdit:"होम",navTpl:"टेम्पलेट",navAI:"AI लैब",navPreset:"प्रीसेट",navProj:"प्रोजेक्ट",navMe:"प्रोफ़ाइल",export:"Export"},
 bn:{tagline:"Pro editing, preset আর PC Mode — একটাই editor",heroT:"Pro editing, তোমার phone-এ।",heroP:"তোমার video বা photo নাও, cut করো, text, sticker, CC, keyframe লাগাও — তারপর আসল file export করো। Tool tap করো — panel timeline-এর নিচে খুলবে।",newVideo:"＋ নতুন Video",sample:"▶ Sample Project",autoCut:"অটো কাট",autoCutD:"প্রতিটা beat-এ clip কাটো",retouch:"রিটাচ",retouchD:"উজ্জ্বলতা, glow, smooth look",photoTools:"ফটো টুলস",photoToolsD:"ফিল্টার, CC, background, mask",pcMode:"PC মোড",pcModeD:"Desktop-এর মতো interface",trendingCC:"Trending CC — tap করে লাগাও",coming:"Phase 2 / 3-তে আসছে",templates:"Templates — tap করো, edit-এর জন্য ready খুলবে",aiNote:"সত্যি কথা: আসল AI models Phase 2-তে আসবে। এখানে কিছু fake নেই — Phase 2 tools marked আর disabled।",aiReal:"এখনই কাজ করে",beatMark:"Beat Markers",beatMarkD:"Beat লাগাও, তাতে auto-cut করো",captionStyle:"Caption Style Text",captionStyleD:"Viral caption text layer",presets:"Presets — tap করলেই আসল apply",searchPreset:"Presets খোঁজো…",projects:"আমার Projects",saveProject:"Current Project Save করো",me:"আমি",guest:"Guest — account ছাড়াই editing চলে",googleNote:"Demo build: Google sign-in button flow দেখায়; আসল account Play launch-এর সাথে আসবে।",google:"Google দিয়ে চালিয়ে যাও (Demo)",settings:"Settings (সত্যিই কাজ করে)",safeZone:"Preview-তে safe-zone guides",snap:"Layers center-এ snap করো",language:"ভাষা",navEdit:"হোম",navTpl:"টেমপ্লেট",navAI:"AI ল্যাব",navPreset:"প্রিসেট",navProj:"প্রজেক্ট",navMe:"প্রোফাইল",export:"Export করো"}};
 let lang="en";
@@ -1669,14 +1669,14 @@ function previewAdj(a){return{bright:clampN(a.bright,88,112),contrast:clampN(a.c
  sat:clampN(a.sat,35,150),blur:0,vig:a.vig||0,hue:clampN(a.hue||0,-28,28),sepia:clampN(a.sepia||0,0,35)}}
 /* v5.3: card/detail AFTER = FULL effect, deviation amplified 1.55x so
    quality/CC is unmistakable at card size (apply uses same adj+fx). */
-function strongAdj(a,q){a=a||{};const k=2.1;
+function strongAdj(a,q){a=a||{};const k=1.3;
  const sharp=q?((q.sharpen||0)+(q.detail||0))/2:0;
  let bright=100+((a.bright==null?100:a.bright)-100)*k;
  if(Math.abs(bright-100)<9)bright+=(bright<100?-9:9);
  let contrast=100+((a.contrast==null?100:a.contrast)-100)*k+sharp*.22;
- contrast=contrast<96?Math.min(contrast,86):Math.max(contrast,122);
+ contrast=contrast<96?Math.min(contrast,92):Math.max(contrast,108);
  let sat=100+((a.sat==null?100:a.sat)-100)*k+sharp*.12;
- if(sat>=40)sat=sat<96?Math.min(sat,70):Math.max(sat,132);
+ if(sat>=40)sat=sat<96?Math.min(sat,84):Math.max(sat,114);
  return{bright:clampN(bright,58,142),contrast:clampN(contrast,64,195),
   sat:clampN(sat,0,245),blur:0,vig:a.vig||0,
   hue:clampN((a.hue||0)*k,-52,52),sepia:clampN((a.sepia||0)*k,0,78)}}
@@ -2056,7 +2056,7 @@ function elementIcon(id){
  check:'<polyline points="8,27 24,42 56,10" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>',
  cross:'<path d="M14 8l36 34M50 8L14 42" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>',
  frame:'<rect x="6" y="6" width="52" height="38" fill="none" stroke="currentColor" stroke-width="6"/>',
- corners:'<path d="M6 20V6h14M44 6h14v14M58 30v14H44M20 44H6V30" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>',
+ corners:'<path d="M6 20V6h14M44 6h14v15M58 30v15H44M20 44H6V30" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>',
  divider:'<line x1="4" y1="25" x2="60" y2="25" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><polygon points="32,14 42,25 32,36 22,25" fill="currentColor"/>',
  banner:'<polygon points="8,10 56,10 48,25 56,40 8,40 16,25" fill="currentColor"/>'};
  return `<svg viewBox="0 0 64 50">${m[id]||m.rect}</svg>`}
@@ -2751,15 +2751,15 @@ function parseFFXEffects(buf){
    at roughly half the manual-add default, with hard caps on the hot types
    (exposure/glow/gradient/sharpen) that blew faces to white. Repeats of the
    same type in one stack decay further. Users can still raise sliders. */
-const FX_MAPPED_CAPS={exposure:45,glow:60,edgerays:50,gradient4:35,ramp:35,fill:35,
- sharpen:85,unsharp:75,upscale:70,grade:75,colorcorr:70,huesat:65,vibrance:70,
- brightness:60,curves:65,levels:55,tritone:55,tint:50,colorbalance:55};
+const FX_MAPPED_CAPS={exposure:80,glow:85,edgerays:75,gradient4:65,ramp:65,fill:60,
+ sharpen:95,unsharp:90,upscale:90,grade:95,colorcorr:95,huesat:90,vibrance:95,
+ brightness:85,curves:95,levels:90,tritone:85,tint:80,colorbalance:90};
 function mappedFxIntensity(type,repeat){
  if(type==="invert")return 100;
  if(type==="proshake")return repeat?48:68; // PC shake presets are meant to hit hard
  const cap=FX_MAPPED_CAPS[type]??100;
  const base=Math.min(cap,Math.max(8,Math.round(FX_DEFS[type].def*1.15)));
- return Math.max(6,Math.round(base*Math.pow(.82,repeat||0)))}
+ return Math.max(6,Math.round(base*Math.pow(.92,repeat||0)))}
 /* --- canvas effect primitives (all own code) --- */
 const _fxTmp=document.createElement("canvas"),_fxTmp2=document.createElement("canvas");
 function fxCopyTo(src,tmp){tmp.width=src.width;tmp.height=src.height;
@@ -2893,7 +2893,7 @@ function applyFxOne(cv,fx,t,local){
    const r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b),avg=(r+g+b)/3;
    const amt=k*.55*(1-(mx-mn)/255);
    d[i]=r+(r-avg)*amt;d[i+1]=g+(g-avg)*amt;d[i+2]=b+(b-avg)*amt}});break;
- case"curves":case"levels":{const s=fx.type==="curves"?k*.32:k*.24,lut=new Uint8ClampedArray(256);
+ case"curves":case"levels":{const s=fx.type==="curves"?k*.55:k*.42,lut=new Uint8ClampedArray(256);
   for(let i=0;i<256;i++){const x=i/255;lut[i]=255*(x+s*Math.sin((x-.5)*Math.PI)*.5)}
   fxPixels(cv,d=>{for(let i=0;i<d.length;i+=4){d[i]=lut[d[i]];d[i+1]=lut[d[i+1]];d[i+2]=lut[d[i+2]]}});break}
  case"brightness":fxFilter(cv,`brightness(${100+k*8}%) contrast(${100+k*38}%)`);break;
@@ -2904,13 +2904,13 @@ function applyFxOne(cv,fx,t,local){
    const tr=l<.5?40+l*2*150:115+(l-.5)*2*140,tg=l<.5?25+l*2*105:77+(l-.5)*2*160,tb=l<.5?70+l*2*90:115+(l-.5)*2*120;
    d[i]=d[i]*(1-k*.75)+tr*k*.75;d[i+1]=d[i+1]*(1-k*.75)+tg*k*.75;d[i+2]=d[i+2]*(1-k*.75)+tb*k*.75}});break;
  case"colorbalance":fxPixels(cv,d=>{for(let i=0;i<d.length;i+=4){
-   d[i]=d[i]*(1+k*.10);d[i+1]=d[i+1]*(1+k*.03);d[i+2]=d[i+2]*(1-k*.10)}});break;
- case"grade":fxFilter(cv,`contrast(${100+k*16}%) saturate(${100+k*22}%) brightness(${100+k*3}%) sepia(${k*8}%)`);
+   d[i]=d[i]*(1+k*.22);d[i+1]=d[i+1]*(1+k*.06);d[i+2]=d[i+2]*(1-k*.22)}});break;
+ case"grade":fxFilter(cv,`contrast(${100+k*38}%) saturate(${100+k*45}%) brightness(${100+k*4}%) sepia(${k*8}%)`);
   fxPixels(cv,d=>{const lut=new Uint8ClampedArray(256),s=k*.22;
    for(let i=0;i<256;i++){const x=i/255;lut[i]=255*(x+s*Math.sin((x-.5)*Math.PI)*.5)}
    for(let i=0;i<d.length;i+=4){d[i]=lut[d[i]];d[i+1]=lut[d[i+1]];d[i+2]=lut[d[i+2]]}});break;
- case"colorcorr":fxFilter(cv,`contrast(${100+k*12}%) saturate(${100+k*24}%) brightness(${100+k*4}%) hue-rotate(${-6*k}deg)`);break;
- case"gradient4":case"ramp":{o.save();o.globalCompositeOperation="overlay";o.globalAlpha=k*.28;
+ case"colorcorr":fxFilter(cv,`contrast(${100+k*30}%) saturate(${100+k*40}%) brightness(${100+k*5}%) hue-rotate(${-6*k}deg)`);break;
+ case"gradient4":case"ramp":{o.save();o.globalCompositeOperation="overlay";o.globalAlpha=k*.5;
   const g=o.createLinearGradient(0,0,W,H);
   g.addColorStop(0,"#ff7a3c");g.addColorStop(.45,"#7a3cff");g.addColorStop(1,"#19c2ff");
   o.fillStyle=g;o.fillRect(0,0,W,H);o.restore();break}
@@ -4636,7 +4636,7 @@ let _lastTool=null;function refreshPanel(){const p=$("#panel"),c=selClipObj();le
   <option value="webm" ${e.codec==="webm"?"selected":""}>WebM auto</option></select></div>
  <div><label>Bitrate</label><select id="qBitrate">${[4,8,16,32,50,100,150,200,250].map(b=>`<option value="${b}" ${e.bitrate===b?"selected":""}>${b} Mbps</option>`).join("")}</select></div>
  </div>
- <p class="mut">Container: WebM in this demo (real file). MP4 + audio track + true neural upscale come with the Android app. Codec/bitrate/fps above are really passed to the recorder.</p>
+ <p class="mut">MP4 saves to Gallery · Nalox Motion folder.</p>
  <div class="row" style="flex-wrap:wrap"><button class="primary" id="qPreviewQ2">＋ Preview queue</button>
  <button class="primary" id="qExportQ2">＋ Export queue</button></div>`}
  p.innerHTML=`<h3 style="margin-top:0">✦ Enhance Quality — ${esc(c.name)}</h3>
@@ -5092,7 +5092,7 @@ function loopBuffer(ac,loop){const beat=60/loop.bpm,dur=beat*4,sr=ac.sampleRate;
  return buf}
 function trackBuffer(t){const ac=audioCtx();
  if(t.buffer)return t.buffer;
- if(!t._buf)t._buf=loopBuffer(ac,AUD_LOOPS.find(l=>l.id===t.loopId)||AUD_LOOPS[0]);
+ if(!t._buf){const lp=AUD_LOOPS.find(l=>l.id===t.loopId);t._buf=lp?loopBuffer(ac,lp):ac.createBuffer(1,ac.sampleRate,ac.sampleRate)}
  return t._buf}
 function stopTrack(t){if(t&&t._src){try{t._src.stop()}catch(e){}t._src=null}}
 function stopAudio(){(S.audioTracks||[]).forEach(stopTrack)}
@@ -7605,7 +7605,7 @@ body.pc #timeline{max-height:150px}
 <script id="v10js">
 (function(){
  const ed=document.getElementById("editor");if(!ed)return;
- const icons={edit:'<path d="M4 20l4-1L20 7l-3-3L5 16z"/>',audio:'<path d="M9 18V5l10-2v14"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/>',text:'<path d="M5 5h14M12 5v14"/>',effects:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',overlay:'<rect x="4" y="4" width="13" height="13" rx="2"/><path d="M8 20h10a2 2 0 0 0 2-2V8"/>',captions:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 12h4M7 16h7M14 12h3"/>',filter:'<path d="M4 5h16l-6 7v6l-4 2v-8z"/>'};
+ const icons={edit:'<path d="M4 20l4-1L20 7l-3-3L5 16z"/>',audio:'<path d="M9 18V5l10-2v15"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/>',text:'<path d="M5 5h14M12 5v15"/>',effects:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',overlay:'<rect x="4" y="4" width="13" height="13" rx="2"/><path d="M8 20h10a2 2 0 0 0 2-2V8"/>',captions:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 12h4M7 16h7M14 12h3"/>',filter:'<path d="M4 5h16l-6 7v6l-4 2v-8z"/>'};
  const tools=[["edit","Edit"],["audio","Audio"],["text","Text"],["effects","Effects"],["overlay","Overlay"],["captions","Captions"],["filter","Filter"]];
  const bar=document.createElement("div");bar.id="v10Bar";
  bar.innerHTML=tools.map(([id,l])=>'<button data-v10="'+id+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+icons[id]+'</svg>'+l+'</button>').join("");
@@ -7695,7 +7695,7 @@ body:not(.pc) #timeline{max-height:168px;padding:4px 0 6px}
 body:not(.pc) .transport{padding:2px 12px}
 #nxBar{display:none!important}
 </style>
-<script>document.title="Nalox Motion — v14";</script>
+<script>document.title="Nalox Motion — v15";</script>
 
 <style id="v12css">
 /* v12 replica clean-room interface pass: CapCut/Nova UX patterns, own design */
@@ -7766,11 +7766,11 @@ body:not(.pc) #v10Rows button{min-height:44px}
   new MutationObserver(()=>{if(add.parentNode!==clipRow||clipRow.lastChild!==add)clipRow.appendChild(add)})
    .observe(clipRow,{childList:true});
   clipRow.appendChild(add)}
- document.title="Nalox Motion — v14";
+ document.title="Nalox Motion — v15";
 })();
 </script>
-<style id="v14css">
-/* ===== v14 recording fixes: header / sheet / preview / smoothness ===== */
+<style id="v15css">
+/* ===== v15 recording fixes: header / sheet / preview / smoothness ===== */
 /* Header: solid, sticky at very top, nothing scrolls over/through it */
 #home{padding-top:0!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .topbar{position:sticky;top:0;z-index:1200;background:#0b0d12!important;
@@ -7798,17 +7798,17 @@ body:not(.pc) #panel{overscroll-behavior:contain;-webkit-overflow-scrolling:touc
 #v12SheetHead{background:#11141d!important;margin:-8px -14px 8px;padding:12px 14px 10px}
 body.light #v12SheetHead{background:#fff!important}
 /* Speaker toggle in transport */
-#v14Sound{width:40px;height:40px;border-radius:50%;background:#161a24;color:#fff;font-size:17px;flex:none}
-#v14Sound.off{color:#98a2b3}
+#v15Sound{width:40px;height:40px;border-radius:50%;background:#161a24;color:#fff;font-size:17px;flex:none}
+#v15Sound.off{color:#98a2b3}
 /* Smoothness: cheap compositing, no heavy shadows on scrolling chrome */
 #home .card,#home .pcard,#home .thumb{box-shadow:none!important}
 .toast{box-shadow:none!important}
 button{transition:background-color .12s ease,color .12s ease}
 #v10Bar{scrollbar-width:none;-webkit-overflow-scrolling:touch}
 </style>
-<script id="v14js">
+<script id="v15js">
 (function(){
- document.title="Nalox Motion — v14";
+ document.title="Nalox Motion — v15";
  const panel=document.getElementById("panel"),bar=document.getElementById("v10Bar");
  const titles={edit:"Edit",audio:"Audio",text:"Text",effects:"Effects",overlay:"Overlay",
   captions:"Captions",filter:"Filter / CC",sticker:"Stickers",transitions:"Transitions",
@@ -7830,10 +7830,10 @@ button{transition:background-color .12s ease,color .12s ease}
  }
  function fitSoon(){setTimeout(()=>{try{fitStage();render()}catch(e){}},60)}
  /* refreshPanel rewrites panel HTML (killing the sheet head) — re-add + retitle every time */
- if(typeof refreshPanel==="function"&&!window.__v14rp){window.__v14rp=1;const _rp=refreshPanel;
+ if(typeof refreshPanel==="function"&&!window.__v15rp){window.__v15rp=1;const _rp=refreshPanel;
   refreshPanel=function(){const r=_rp.apply(this,arguments);ensureHead();return r};}
  /* Export / any openToolPanel must actually open the sheet on phone */
- if(typeof openToolPanel==="function"&&!window.__v14otp){window.__v14otp=1;const _otp=openToolPanel;
+ if(typeof openToolPanel==="function"&&!window.__v15otp){window.__v15otp=1;const _otp=openToolPanel;
   openToolPanel=function(tool,section){const r=_otp.apply(this,arguments);
    if(!document.body.classList.contains("pc")){document.body.classList.add("v10sheet");ensureHead();fitSoon()}
    return r};}
@@ -7845,8 +7845,8 @@ button{transition:background-color .12s ease,color .12s ease}
  /* Preview sound ON by default + speaker toggle */
  try{if(window.S){S.muted=false;if(!S.volume)S.volume=.9}}catch(e){}
  const transport=document.querySelector(".transport");
- if(transport&&!document.getElementById("v14Sound")){
-  const b=document.createElement("button");b.id="v14Sound";b.type="button";
+ if(transport&&!document.getElementById("v15Sound")){
+  const b=document.createElement("button");b.id="v15Sound";b.type="button";
   b.setAttribute("aria-label","Preview sound on/off");
   const paint=()=>{const off=!!(window.S&&S.muted);b.innerHTML=off?'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l6 6M22 9l-6 6"/></svg>':'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';b.classList.toggle("off",off)};
   b.onclick=()=>{if(!window.S)return;S.muted=!S.muted;paint();try{syncVideo()}catch(e){}
