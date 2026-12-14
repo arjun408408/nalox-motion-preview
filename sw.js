@@ -2,7 +2,7 @@
    config.json / presets.json: network-first no-store (online updates land
    immediately, never stale pack); cache only as offline fallback.
    They are NOT precached, so an old pack can never be served as current. */
-const CACHE = "nalox-motion-v17";
+const CACHE = "nalox-motion-v17b";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-512.png", "./logo.png", "./icon-192.png",
   "./offline-assets.json", "./fonts/Archivo-Variable.ttf",
   "./fonts/NotoSansBengali-Bold.ttf", "./fonts/NotoSansDevanagari-Bold.ttf"];
@@ -20,7 +20,7 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
-  const freshFirst = /\/(config|presets)\.json$/.test(url.pathname);
+  const freshFirst = /\/(config|presets)\.json$/.test(url.pathname) || req.mode === "navigate" || /\/(index\.html)?$/.test(url.pathname);
   if (freshFirst) {
     e.respondWith(
       fetch(url.href, { cache: "no-store" })

@@ -7612,7 +7612,7 @@ if(cv){let lastTap=0,swipe=null;
   else lastTap=now})}
 /* --- PWA: offline shell --- */
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
- window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
+ window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}).catch(()=>{})})}
 })();
 </script>
 <script>
