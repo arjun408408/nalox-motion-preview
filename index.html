@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="icon-512.png">
 <meta name="theme-color" content="#0b0d12">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Nalox Motion — v15</title>
+<title>Nalox Motion — v17</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#0b0d12;--card:#141824;--card2:#1b2030;--line:#262c3d;--txt:#eef1f7;--mut:#98a2b3;--acc:#6366f1;--acc2:#6366f1;--ok:#10b981;--warn:#f59e0b}
@@ -1337,7 +1337,7 @@ body{font-size:14px;line-height:1.5}h1{font-size:22px}h2{font-size:17px;line-hei
  <label><input type="checkbox" id="setSnap" checked style="width:auto"> <span data-i18n="snap">Snap layers to center</span></label>
  <label data-i18n="language">Language</label>
  <div class="langs"><button data-lang="en" class="on">English</button><button data-lang="hi">हिन्दी</button><button data-lang="bn">বাংলা</button></div>
- <p class="mut" style="margin-top:16px">Made by Nalox • Nalox Motion v15</p>
+ <p class="mut" style="margin-top:16px">Made by Nalox • Nalox Motion v17</p>
  </section>
 
  <!-- SETTINGS TAB (v6.6) -->
@@ -1351,9 +1351,9 @@ body{font-size:14px;line-height:1.5}h1{font-size:22px}h2{font-size:17px;line-hei
  <div class="setRow"><div class="grow"><b data-i18n="expQuality">Default export quality</b><span data-i18n="expQualityD">Used when the export panel opens — you can still change it there.</span></div>
  <select id="setExpQuality" style="width:auto">
  <option value="540|4">540p · 4 Mbps (data saver)</option>
- <option value="720|8" selected>720p · 8 Mbps (balanced)</option>
+ <option value="720|8">720p · 8 Mbps (balanced)</option>
  <option value="1080|16">1080p · 16 Mbps (high)</option>
- <option value="1080|32">1080p · 32 Mbps (ultra)</option>
+ <option value="1080|32" selected>1080p · 32 Mbps (ultra — default)</option>
  <option value="1440|50">1440p · 50 Mbps (2K max)</option>
  <option value="2160|100">4K · 100 Mbps (max)</option>
  <option value="4320|200">8K · 200 Mbps (MAX — slow, big file)</option>
@@ -1373,7 +1373,7 @@ body{font-size:14px;line-height:1.5}h1{font-size:22px}h2{font-size:17px;line-hei
  <details class="help"><summary data-i18n="helpQ3">Where do exported videos go?</summary><p data-i18n="helpA3">Export saves a real MP4 (H.264) video to Gallery, Nalox Motion folder — playable everywhere.</p></details>
  <details class="help"><summary data-i18n="helpQ4">Do I need an account or payment to edit?</summary><p data-i18n="helpA4">No. Editing works as guest and almost everything is free. A few Pro features are marked ◆; payment is coming soon.</p></details>
  <h3 data-i18n="about">About</h3>
- <div class="plan"><b>Nalox Motion</b> <span class="badge">v15</span>
+ <div class="plan"><b>Nalox Motion</b> <span class="badge">v17</span>
  <p class="mut" data-i18n="aboutD">Pro phone editor — presets, PC .ffx import, PC Mode, Library, captions, voiceover. English + Hindi + Bengali. Made by Nalox.</p>
  <p class="mut" id="aboutStats">3,220 presets · 61 templates · 54 transitions · 30 animations · Color Grade / Adjustment / PiP / Beat Detect · Skew / Trim Paths / Repeater / Text on Path / Scopes / History</p></div>
  </section>
@@ -1558,19 +1558,20 @@ body{font-size:14px;line-height:1.5}h1{font-size:22px}h2{font-size:17px;line-hei
  <span class="trk">Zoom <input type="range" id="tlZoom" min="0.5" max="4" step="0.1" value="1"></span>
  <button id="tlMulti">Multi-select</button><button id="tlCopy">Copy sel.</button>
  <button id="tlRipple">Ripple delete</button><button id="tlFreeze">Freeze frame</button><button id="tlReverse">Reverse</button>
- <span id="trkBar"></span><span class="mut small" id="tlHint">Drag clip to reorder • drag edges to trim (snaps)</span>
+ <span id="trkBar"></span><span class="mut small" id="tlHint">Drag clip to reorder • trim edges (snaps) • drag layer bar ←→ to move in time • ◆ = keyframe</span>
  </div><div id="tlInner">
  <div id="playhead"></div><div id="snapLine"></div>
  <div id="ruler"></div>
  <div id="beatRow"></div>
  <div id="clipRow"></div>
  <div id="layerRow"></div>
+ <div id="audioRow"></div>
  </div></div>
 
  <div id="renderQueue" hidden>
   <div class="rqGrid">
    <div><b>Render Queue</b><div class="mut" id="rqComp">Composition: Sample Project</div></div>
-   <div><label>Output</label><select id="rqRes"><option value="540">540p MP4</option><option value="720" selected>720p MP4</option><option value="1080">1080p MP4</option><option value="1440">2K (1440) max</option><option value="2160">4K max</option><option value="4320">8K MAX (slow)</option></select></div>
+   <div><label>Output</label><select id="rqRes"><option value="540">540p MP4</option><option value="720">720p MP4</option><option value="1080" selected>1080p MP4</option><option value="1440">2K (1440) max</option><option value="2160">4K max</option><option value="4320">8K MAX (slow)</option></select></div>
    <div><label>Status</label><div class="mut" id="rqStatus">Not queued yet.</div></div>
    <div class="row"><button id="rqAdd">＋ Queue</button><button class="primary" id="rqRender" style="padding:12px 18px">▶ Render</button></div>
   </div>
@@ -2223,7 +2224,7 @@ function sampleProject(){S.clips=[];S.layers=[];S.beats=[1,2,3,4,5,6,7];S.time=0
  S.layers=[makeText("NALOX MOTION",0.5,0.77,44,"#ffffff","#6366f1"),
  makeSticker("vfx_energy_bolt",0.84,0.13,72)];
  S.selLayer=S.layers[0].id;S.title="Sample Project";}
-function makeText(text,x,y,size,color,stroke){return{id:uid++,type:"text",text,x,y,size:size||48,color:color||"#fff",stroke:stroke||"#000",strokeW:6,scale:1,opacity:1,rot:0,start:0,end:999,animIn:"fade",animOut:"none",animDur:0.5,curve:"ease",kf:{pos:[],scale:[],opacity:[],rot:[]}}}
+function makeText(text,x,y,size,color,stroke){return{id:uid++,type:"text",text,align:"center",x,y,size:size||48,color:color||"#fff",stroke:stroke||"#000",strokeW:6,scale:1,opacity:1,rot:0,start:0,end:999,animIn:"fade",animOut:"none",animDur:0.5,curve:"ease",kf:{pos:[],scale:[],opacity:[],rot:[]}}}
 /* ===== v8.0 Text Studio ===== */
 function tsOf(l){if(!l.ts)l.ts={};const d={shadowBlur:0,shadowX:4,shadowY:6,shadowColor:"#000000",glow:0,glowColor:"#22d3ee",gradientOn:false,grad1:"#facc15",grad2:"#ef4444",gradMid:"",gradAngle:90,bgOn:false,bgColor:"#000000",bgOpacity:.55,bgPad:18,bgRadius:16,letterSpacing:0,lineHeight:1.18,curve:0,pathMode:"none",pathAmt:160,extrude:0,extrudeColor:"#1e293b"};
 for(const k in d)if(l.ts[k]==null)l.ts[k]=d[k];return l.ts}
@@ -2572,6 +2573,7 @@ function normalizeLayerV9(l){if(!l||typeof l!=="object")return l;
  if(rp.rot==null)rp.rot=0;if(rp.scale==null)rp.scale=1;
  if(!l.kf||typeof l.kf!=="object")l.kf={pos:[],scale:[],opacity:[],rot:[]};
  ["pos","scale","opacity","rot","anchor","blur","color","skew"].forEach(k=>{if(!Array.isArray(l.kf[k]))l.kf[k]=[]});
+ if(l.type==="text"&&!["left","center","right"].includes(l.align))l.align="center";
  if(l.ts&&typeof l.ts==="object"){if(l.ts.pathMode==null)l.ts.pathMode="none";if(l.ts.pathAmt==null)l.ts.pathAmt=160}
  return l}
 function historyListHTML(){
@@ -3466,20 +3468,23 @@ case"redGlitch":transGlitch={mode:"red",q,st,local};tr.dx+=(Math.sin(local*180)*
    ctx.shadowOffsetX=ts.shadowX||0;ctx.shadowOffsetY=ts.shadowY||0}
   if(l.strokeW>0){ctx.lineWidth=l.strokeW;ctx.strokeStyle=l.stroke;ctx.lineJoin="round";ctx.strokeText(str,x,y)}
   ctx.fillStyle=fl;ctx.fillText(str,x,y);ctx.restore()};
- const drawLine=(line,y)=>{const chars=[...line];
+ const _maxLW=Math.max(...lines.map(lineW),1);
+ const _align=(l.align==="left"||l.align==="right")?l.align:"center";
+ const _alignOff=ln=>{const w=lineW(ln);return _align==="left"?(-_maxLW/2+w/2):_align==="right"?(_maxLW/2-w/2):0};
+ const drawLine=(line,y)=>{const chars=[...line],_off=_alignOff(line);
   if(ts.pathMode&&ts.pathMode!=="none"&&chars.length>1){const tot=lineW(line);
-   let cx=-tot/2;chars.forEach(ch=>{const w=ctx.measureText(ch).width;
+   let cx=-tot/2+_off;chars.forEach(ch=>{const w=ctx.measureText(ch).width;
     const pt=textPathPoint(ts.pathMode,cx+w/2,ts.pathAmt,fs);
     ctx.save();ctx.translate(pt.x,y+pt.y);ctx.rotate(pt.rot);
     paint(ch,0,0);ctx.restore();cx+=w+_ls});return}
   if(ts.curve&&chars.length>1){const tot=lineW(line),sgn=Math.sign(ts.curve),
    R=Math.max(60,tot/Math.max(.05,Math.abs(ts.curve)/100*1.7));
-   let cx=-tot/2;chars.forEach(ch=>{const w=ctx.measureText(ch).width,s=cx+w/2,th=s/R;
+   let cx=-tot/2+_off;chars.forEach(ch=>{const w=ctx.measureText(ch).width,s=cx+w/2,th=s/R;
     ctx.save();ctx.translate(Math.sin(th)*R,y+sgn*(1-Math.cos(th))*R);ctx.rotate(sgn*th);
     paint(ch,0,0);ctx.restore();cx+=w+_ls});return}
-  if(_ls){let cx=-lineW(line)/2;chars.forEach(ch=>{const w=ctx.measureText(ch).width;
+  if(_ls){let cx=-lineW(line)/2+_off;chars.forEach(ch=>{const w=ctx.measureText(ch).width;
    paint(ch,cx+w/2,y);cx+=w+_ls});return}
-  paint(line,0,y)};
+  paint(line,_off,y)};
  const _ta=l.textAnim||{};
  if(_ta.mode&&_ta.mode!=="none"&&lines.length===1&&!(ts.pathMode&&ts.pathMode!=="none")){
   const units=_ta.mode==="word"?_txt.split(/(\s+)/):[..._txt];
@@ -3557,6 +3562,61 @@ $("#scrub").addEventListener("change",()=>{refreshTimeline();refreshPanel()});
 /* ================= TIMELINE UI ================= */
 function pxPS(){const avail=Math.max(120,($("#timeline").clientWidth||360)-28);return Math.max(4,Math.min(180,avail/Math.max(totalDur(),.1)*(S.tlZoom||1)))}
 function tlWidth(){return Math.max(120,totalDur()*pxPS())}
+/* v16: drag a layer bar horizontally to move the layer in time.
+   Keyframes move with the layer; vertical drag still reorders (v10 handler). */
+function bindLayerTimeDrag(bar,l,tot){
+ bar.addEventListener("pointerdown",e=>{
+  const kfEl=e.target.closest?e.target.closest(".kfMark"):null;
+  if(kfEl){e.preventDefault();S.selLayer=l.id;seekTo(+kfEl.dataset.kft);refreshAll();
+   toast("\u25c6 Keyframe at "+(+kfEl.dataset.kft).toFixed(2)+"s");return}
+  if(e.button!=null&&e.button!==0)return;
+  const startX=e.clientX,startY=e.clientY;
+  const origStart=l.start||0,origEnd=(l.end==null?999:l.end);
+  const finiteEnd=origEnd<900;
+  const dur=finiteEnd?Math.max(.1,origEnd-origStart):null;
+  const origKf=[];
+  if(l.kf)for(const prop in l.kf)for(const k of (l.kf[prop]||[]))
+   if(k&&isFinite(k.t))origKf.push([k,k.t]);
+  let dragging=false,histPushed=false;
+  const cleanup=()=>{removeEventListener("pointermove",move);
+   removeEventListener("pointerup",up);removeEventListener("pointercancel",up)};
+  const move=ev=>{
+   const dx=ev.clientX-startX,dy=ev.clientY-startY;
+   if(!dragging){
+    if(Math.abs(dx)<6||Math.abs(dx)<=Math.abs(dy))return;
+    if(l.locked||(S.tracks.layer&&S.tracks.layer.lock)){
+     toast("Layer locked \u2014 unlock to move it in time",1);cleanup();return}
+    dragging=true;bar.classList.add("dragTime");S.selLayer=l.id;
+    try{bar.setPointerCapture(ev.pointerId)}catch(err){}}
+   ev.preventDefault();
+   const pxPerSec=Math.max(1,bar.clientWidth)/Math.max(tot,.1);
+   let ns=origStart+dx/pxPerSec;
+   const snapPts=[S.time,...(S.beats||[])];let acc=0;
+   S.clips.forEach(c=>{snapPts.push(acc,acc+c.dur);acc+=c.dur});
+   const th=8/pxPerSec;let best=ns,bd=th;
+   snapPts.forEach(pt=>{const d=Math.abs(pt-ns);if(d<bd){bd=d;best=pt}});
+   ns=Math.max(0,Math.min(Math.max(0,tot-.1),best));
+   if(finiteEnd&&ns+dur>tot&&origEnd<=tot+.001)ns=Math.max(0,tot-dur);
+   const delta=ns-origStart;
+   if(!histPushed){pushHistory();histPushed=true}
+   l.start=ns;l.end=finiteEnd?ns+dur:origEnd;
+   origKf.forEach(([k,t0])=>{k.t=Math.max(0,t0+delta)});
+   const seg=bar.querySelector("i");
+   if(seg){seg.style.left=Math.min(96,ns/tot*100)+"%";
+    seg.style.width=Math.max(4,(Math.min(l.end,tot)-ns)/tot*100)+"%"}
+   bar.querySelectorAll(".kfMark").forEach(m=>{
+    const kt=Math.max(0,(+m.dataset.kft)+delta);
+    m.style.left=Math.max(0,Math.min(100,kt/tot*100))+"%"});
+   bar.title="Layer start "+ns.toFixed(2)+"s";
+   render()};
+  const up=()=>{cleanup();bar.classList.remove("dragTime");
+   if(dragging){bar.dataset.dragged="1";
+    setTimeout(()=>{delete bar.dataset.dragged},350);
+    refreshAll();
+    toast("Layer moved \u2014 starts at "+(l.start||0).toFixed(2)+"s"+
+     (origKf.length?" \u2022 \u25c6 keyframes moved with it":""))}};
+  addEventListener("pointermove",move);
+  addEventListener("pointerup",up);addEventListener("pointercancel",up)})}
 function refreshTimeline(){const inner=$("#tlInner"),w=tlWidth(),PX=pxPS();inner.style.width=(w+28)+"px";
  const ruler=$("#ruler");ruler.innerHTML="";ruler.style.width=w+"px";
  const step=PX<20?2:1;for(let s=0;s<=Math.ceil(totalDur());s+=step){const sp=document.createElement("span");sp.textContent=s+"s";sp.style.left=Math.min(w,s*PX)+"px";ruler.appendChild(sp)}
@@ -3583,10 +3643,56 @@ function refreshTimeline(){const inner=$("#tlInner"),w=tlWidth(),PX=pxPS();inner
  lock.onclick=()=>{l.locked=!l.locked;refreshTimeline();toast(l.locked?"Layer locked":"Layer unlocked")};
  const bar=document.createElement("button");bar.className="layerBar"+(l.id===S.selLayer?" sel":"");
  const left=Math.min(96,(l.start||0)/tot*100),wid=Math.max(12,(Math.min(l.end,tot)-(l.start||0))/tot*100);
- bar.innerHTML=`<i style="left:${left}%;width:${wid}%"></i><b>${l.type==="text"?"T":l.type==="sticker"?"S":l.type==="shape"?"▭":l.type==="draw"||l.type==="path"?"✎":l.type==="null"?"N":l.type==="adjust"?"◐":l.type==="pip"?"▣":"O"} · ${String(l.text||l.name||"Overlay").slice(0,20)}</b>`;
- bar.onclick=()=>{S.selLayer=l.id;refreshAll()};
+ /* v16: keyframe markers on the layer bar (one diamond per keyframe time,
+    all properties merged; tap a diamond to seek to it) */
+ const kfMap=new Map();
+ if(l.kf)for(const prop of ["pos","scale","opacity","rot","anchor","blur","color","skew"])
+  for(const k of (l.kf[prop]||[])){if(!k||!isFinite(k.t))continue;
+   const key=Math.round(k.t*100)/100;
+   if(!kfMap.has(key))kfMap.set(key,[]);
+   kfMap.get(key).push(prop)}
+ const kfMarks=[...kfMap.entries()].sort((a,b)=>a[0]-b[0]).map(([kt,props])=>
+  `<span class="kfMark" data-kft="${kt}" title="Keyframe ${kt.toFixed(2)}s \u2014 ${props.join(", ")} (tap to seek)" style="left:${Math.max(0,Math.min(100,kt/tot*100))}%"></span>`).join("");
+ bar.innerHTML=`<i style="left:${left}%;width:${wid}%"></i>${kfMarks}<b>${l.type==="text"?"T":l.type==="sticker"?"S":l.type==="shape"?"\u25ad":l.type==="draw"||l.type==="path"?"\u270e":l.type==="null"?"N":l.type==="adjust"?"\u25d0":l.type==="pip"?"\u25a3":"O"} \u00b7 ${String(l.text||l.name||"Overlay").replace(/\s+/g," ").slice(0,20)}</b>`;
+ bar.title="Drag \u2190\u2192 to move layer in time \u2022 drag \u2195 to reorder"+
+  (kfMap.size?" \u2022 \u25c6 "+kfMap.size+" keyframe time(s)":"");
+ bar.onclick=()=>{if(bar.dataset.dragged){delete bar.dataset.dragged;return}
+  S.selLayer=l.id;refreshAll()};
+ bindLayerTimeDrag(bar,l,tot);
  rowEl.append(eye,lock,bar);lr.appendChild(rowEl)});
- if(!S.layers.length)lr.innerHTML='<span class="mut small">No text/sticker layers yet — add from toolbar below</span>';
+ if(!S.layers.length)lr.innerHTML='<span class="mut small">No text/sticker layers yet \u2014 add from toolbar below</span>';
+ /* v16: audio track row \u2014 every audio track as a bar on the timeline */
+ const ar=$("#audioRow");
+ if(ar){ar.innerHTML="";
+  const tracks=S.audioTracks||[];
+  if(!tracks.length){
+   ar.innerHTML='<button class="audioEmpty" type="button">\u266a Audio track \u2014 none yet, tap to add music / voice</button>';
+   ar.querySelector(".audioEmpty").onclick=()=>openToolPanel("audio")}
+  tracks.forEach(t=>{const rowEl=document.createElement("div");rowEl.className="audioRowItem";
+   const mute=document.createElement("button");
+   mute.className="audMute"+(t.muted?" off":"");
+   mute.textContent=t.muted?"\u{1f507}":"\u266a";
+   mute.title=t.muted?"Unmute track":"Mute track";
+   mute.onclick=()=>{t.muted=!t.muted;
+    if(t._gain)t._gain.gain.value=t.muted?0:t.volume;
+    refreshTimeline();
+    if(typeof activeTool!=="undefined"&&activeTool==="audio")refreshPanel();
+    toast(t.name+(t.muted?" muted":" unmuted"))};
+   const cv=document.createElement("canvas");
+   cv.className="audTlWave";cv.width=108;cv.height=22;
+   const bar=document.createElement("button");
+   bar.className="audioBar"+(t.muted?" muted":"");
+   const aStart=Math.max(0,t.start||0);
+   const aDur=(t.kind==="loop")?tot:
+    (t.buffer?t.buffer.duration/Math.max(.1,t.rate||1):tot);
+   const aLeft=Math.min(96,aStart/tot*100);
+   const aWid=Math.max(8,Math.min(100-aLeft,aDur/tot*100));
+   const safeName=String(t.name||"Audio").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+   bar.innerHTML=`<i style="left:${aLeft}%;width:${aWid}%"></i><b>\u266a ${safeName} \u00b7 ${t.kind||"audio"}${t.kind==="loop"?" \u00b7 loops":t.buffer?" \u00b7 "+aDur.toFixed(1)+"s":""}${t.muted?" \u00b7 muted":""}</b>`;
+   bar.title="Audio track \u2014 tap to open Audio panel";
+   bar.onclick=()=>openToolPanel("audio");
+   rowEl.append(mute,cv,bar);ar.appendChild(rowEl);
+   if(t.buffer)drawWave(cv,t)})}
  positionPlayhead();refreshTrackBar();renderPCLists()}
 function positionPlayhead(){const ph=$("#playhead");if(ph)ph.style.left=(14+Math.min(tlWidth(),S.time*pxPS()))+"px"}
 $("#ruler").addEventListener("pointerdown",e=>{const r=$("#ruler").getBoundingClientRect();
@@ -4046,9 +4152,11 @@ let _lastTool=null;function refreshPanel(){const p=$("#panel"),c=selClipObj();le
  }
  else if(activeTool==="text"){const isText=l&&l.type==="text";const _ts=isText?tsOf(l):tsOf({});
  p.innerHTML=`<h3 style="margin-top:0">Text layer</h3>
- <div class="row"><input id="txtInput" value="${isText?l.text.replace(/"/g,"&quot;"):"Your Text"}" class="grow">
+ <div class="row"><textarea id="txtInput" rows="2" class="grow" placeholder="Your Text — press Enter for a new line">${isText?esc(l.text||""):"Your Text"}</textarea>
  <button class="primary" id="txtAdd">${isText?"Update":"＋ Add Text"}</button>
  ${isText?'<button id="txtDel">Delete text</button>':""}</div>
+ <label>Text align — multiline lines line up left / center / right (Enter = new line)</label>
+ <div class="pills" id="txtAlign">${[["left","⇤ Left"],["center","↔ Center"],["right","⇥ Right"]].map(([v,n])=>`<button data-talign="${v}" class="${(isText?(l.align||"center"):"center")===v?"on":""}">${n}</button>`).join("")}</div>
  <div class="sliders">
  ${slider("Font size",20,140,1,isText?l.size:54,"{v}px","tSize")}
  ${slider("Scale",.3,2.5,.05,isText?l.scale:1,"{v}x","tScale")}
@@ -4148,6 +4256,7 @@ let _lastTool=null;function refreshPanel(){const p=$("#panel"),c=selClipObj();le
   refreshAll();toast("Font: "+f[0])});
  $("#txtAdd").onclick=()=>{pushHistory();const t=target();t.text=$("#txtInput").value||"Text";refreshAll();toast("Text updated T")};
  $("#txtInput").addEventListener("input",e=>{if(isText){l.text=e.target.value;render()}});
+ p.querySelectorAll("[data-talign]").forEach(b=>b.onclick=()=>{pushHistory();const t=target();t.align=b.dataset.talign;refreshAll();toast("Text align: "+b.dataset.talign)});
  $("#txtColor").addEventListener("input",e=>{target().color=e.target.value;render()});
  $("#txtStroke").addEventListener("input",e=>{target().stroke=e.target.value;render()});
  const _tsT=()=>tsOf(target());
@@ -4854,12 +4963,12 @@ let _lastTool=null;function refreshPanel(){const p=$("#panel"),c=selClipObj();le
  p.querySelectorAll("[data-loop]").forEach(b=>b.onclick=()=>{pushHistory();
   const l=AUD_LOOPS.find(x=>x.id===b.dataset.loop);
   S.audioTracks.push({id:uid++,name:l.name,kind:"loop",loopId:l.id,volume:.7,muted:false,buffer:null,duck:true,fadeIn:0,fadeOut:0});
-  refreshPanel();toast(l.name+" added — press Play")});
+  refreshTimeline();refreshPanel();toast(l.name+" added — press Play")});
  loadOfflineAudio(p);
  const extractAudio=async(file,name)=>{try{toast("Extracting audio…");
    const ac=audioCtx();const buf=await ac.decodeAudioData(await file.arrayBuffer());
    pushHistory();S.audioTracks.push({id:uid++,name:name+" (extracted audio)",kind:"extracted",volume:.9,muted:false,buffer:buf});
-   refreshPanel();toast("Audio extracted: "+buf.duration.toFixed(1)+"s track added — press Play")}
+   refreshTimeline();refreshPanel();toast("Audio extracted: "+buf.duration.toFixed(1)+"s track added — press Play")}
   catch(err){toast("Could not extract audio from that video in this browser — try MP4/WebM",1)}};
  $("#audExtract").addEventListener("change",e=>{const f=e.target.files[0];if(f)extractAudio(f,f.name.replace(/\.[^.]+$/,""));e.target.value=""});
  $("#audExtractClip").onclick=async()=>{const c=selClipObj();
@@ -4869,7 +4978,7 @@ let _lastTool=null;function refreshPanel(){const p=$("#panel"),c=selClipObj();le
  $("#audUp").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;
   try{const ac=audioCtx();const buf=await ac.decodeAudioData(await f.arrayBuffer());
    pushHistory();S.audioTracks.push({id:uid++,name:f.name,kind:"upload",volume:.8,muted:false,buffer:buf,duck:true,fadeIn:0,fadeOut:0});
-   refreshPanel();toast("Audio added: "+f.name)}catch(err){toast("Could not decode that audio file",1)}});
+   refreshTimeline();refreshPanel();toast("Audio added: "+f.name)}catch(err){toast("Could not decode that audio file",1)}});
  $("#audMic").onclick=()=>_micRec?stopMicRec():startMicRec();
  p.querySelectorAll("[data-vfx]").forEach(b=>b.onclick=()=>{const[i,fid]=b.dataset.vfx.split(":");
   const t=S.audioTracks[+i],f=VOICE_FX.find(x=>x.id===fid);if(!t||!f)return;
@@ -4884,9 +4993,9 @@ let _lastTool=null;function refreshPanel(){const p=$("#panel"),c=selClipObj();le
   inp.parentElement.querySelector(".val").textContent=Math.round(t.volume*100)+"%";
   if(t._gain)t._gain.gain.value=t.muted?0:t.volume}));
  p.querySelectorAll("[data-amute]").forEach(b=>b.onclick=()=>{const t=S.audioTracks[+b.dataset.amute];
-  t.muted=!t.muted;if(t._gain)t._gain.gain.value=t.muted?0:t.volume;refreshPanel()});
+  t.muted=!t.muted;if(t._gain)t._gain.gain.value=t.muted?0:t.volume;refreshTimeline();refreshPanel()});
  p.querySelectorAll("[data-adel]").forEach(b=>b.onclick=()=>{pushHistory();
-  stopTrack(S.audioTracks[+b.dataset.adel]);S.audioTracks.splice(+b.dataset.adel,1);refreshPanel()});
+  stopTrack(S.audioTracks[+b.dataset.adel]);S.audioTracks.splice(+b.dataset.adel,1);refreshTimeline();refreshPanel()});
  p.querySelectorAll(".audWave").forEach(cv=>drawWave(cv,S.audioTracks[+cv.dataset.i]));
  const duckBtn=$("#duckOn");if(duckBtn)duckBtn.onclick=()=>{if(!S.ducking)S.ducking={on:true,amount:.65};
   S.ducking.on=!S.ducking.on;refreshPanel();
@@ -4940,7 +5049,7 @@ let _lastTool=null;function refreshPanel(){const p=$("#panel"),c=selClipObj();le
  <button id="expNalox">⬇ .nalox project</button><label style="margin:0">⬆ Import .nalox<input type="file" id="impNalox" accept=".nalox,.json" style="display:block;margin-top:6px"></label></div>
  <div id="expProg" style="margin-top:10px"></div>`;
  p.querySelectorAll("#expFmt button").forEach(b=>b.onclick=()=>{SETTINGS.expFormat=b.dataset.fmt;saveSettings();refreshPanel();toast("Format: "+b.textContent)});
- const _est=()=>{const el=$("#expEstimate");if(!el)return;const r=+($("#expRes")||{}).value||SETTINGS.expRes||2160,f=SETTINGS.expFps||60,b=SETTINGS.bitrate||exportBitrateMbps(r,f),d=exportDims(r,S.W,S.H);
+ const _est=()=>{const el=$("#expEstimate");if(!el)return;const r=+($("#expRes")||{}).value||SETTINGS.expRes||1080,f=SETTINGS.expFps||60,b=SETTINGS.bitrate||exportBitrateMbps(r,f),d=exportDims(r,S.W,S.H);
  el.textContent="Output: "+d.W+"×"+d.H+" · "+f+"fps · "+b+" Mbps · ~"+exportEstimateMB(b,totalDur()).toFixed(0)+" MB for "+totalDur().toFixed(1)+"s"+(r>=4320?" · 8K needs lots of RAM — close other apps":"")};
  p.querySelectorAll("#expFpsPills button").forEach(b=>b.onclick=()=>{SETTINGS.expFps=+b.dataset.fps;saveSettings();refreshPanel();toast("Export "+SETTINGS.expFps+" fps")});
  const _er=$("#expRes");if(_er)_er.onchange=()=>{SETTINGS.expRes=+_er.value;saveSettings();_est();toast("Export "+exportTierLabel(SETTINGS.expRes))};
@@ -5012,7 +5121,7 @@ async function loadOfflineAudio(p){
    try{const ab=await (await fetch(assetBase()+it.file)).arrayBuffer();
     const buf=await audioCtx().decodeAudioData(ab.slice(0));
     pushHistory();S.audioTracks.push({id:uid++,name:it.name,kind:"loop",volume:.8,muted:false,buffer:buf,duck:true,fadeIn:0,fadeOut:0});
-    refreshPanel();toast(it.name+" added from offline pack — press Play")}
+    refreshTimeline();refreshPanel();toast(it.name+" added from offline pack — press Play")}
    catch(e){toast("Could not load "+it.name,1)}});
  }catch(e){box.innerHTML='<p class="mut">Offline music/SFX pack is inside the Android app.</p>'}
 }
@@ -5073,7 +5182,7 @@ async function finishMicRec(){clearInterval(_micTimer);cancelAnimationFrame(_mic
  try{const buf=await audioCtx().decodeAudioData(await blob.arrayBuffer());
   pushHistory();_voiceN++;
   S.audioTracks.push({id:uid++,name:"Voiceover "+_voiceN,kind:"voice",volume:.95,muted:false,buffer:buf,fx:"normal",rate:1});
-  refreshPanel();toast("Voiceover added: "+buf.duration.toFixed(1)+"s track with waveform — press Play, try voice effects")}
+  refreshTimeline();refreshPanel();toast("Voiceover added: "+buf.duration.toFixed(1)+"s track with waveform — press Play, try voice effects")}
  catch(e){refreshPanel();toast("Could not decode the recording in this browser",1)}}
 let _ac=null,_audDest=null;
 function audioCtx(){if(!_ac){_ac=new (window.AudioContext||window.webkitAudioContext)();
@@ -5173,7 +5282,7 @@ async function exportVideo(){const prog=$("#expProg");
  const oldW=S.W,oldH=S.H;
  const _enh=clipEnhance(selClipObj()||S.clips[0]||{});
  const _fps=[24,30,60].includes(SETTINGS.expFps)?SETTINGS.expFps:(_enh.interp?Math.min(60,_enh.fps||30):60);
- let _short=EXPORT_TIERS.includes(+($("#expRes")||{}).value)?+$("#expRes").value:(EXPORT_TIERS.includes(SETTINGS.expRes)?SETTINGS.expRes:2160);
+ let _short=EXPORT_TIERS.includes(+($("#expRes")||{}).value)?+$("#expRes").value:(EXPORT_TIERS.includes(SETTINGS.expRes)?SETTINGS.expRes:1080);
  const _wantShort=_short;let _dims=exportDims(_short,oldW,oldH);
  pause();exporting=true;
  if(prog)prog.innerHTML='<p class="mut">Preparing '+exportTierLabel(_short)+' canvas '+_dims.W+'×'+_dims.H+' @ '+_fps+'fps — checking this device can hold it…</p>';
@@ -5410,11 +5519,11 @@ function queuePreview(c){c=c||selClipObj();if(!c)return toast("Add a clip first"
  if(document.body.classList.contains("pc"))setPcBottom("render")}
 function queueExport(c){c=c||selClipObj();if(!c)return toast("Add a clip first",1);
  const e=clipEnhance(c);
- const res=e.outputRes==="original"?"2160":String(EXPORT_TIERS.includes(+e.outputRes)?+e.outputRes:2160);
+ const res=e.outputRes==="original"?"1080":String(EXPORT_TIERS.includes(+e.outputRes)?+e.outputRes:1080);
  pcExportQueue.push({name:S.title+" — "+c.name,status:"Queued",
   detail:exportTierLabel(+res)+" • "+e.codec.toUpperCase()+" • "+exportBitrateMbps(+res,60)+" Mbps • 60fps"+(res==="4320"?" • true 8K, slow":"")});
  renderQueues();rqSet(pcExportQueue.length+" item(s) in export queue — press Render");
- const rq=$("#rqRes");if(rq)rq.value=EXPORT_TIERS.includes(+res)?res:"2160";SETTINGS.expRes=+res;SETTINGS.expFps=60;saveSettings();
+ const rq=$("#rqRes");if(rq)rq.value=EXPORT_TIERS.includes(+res)?res:"1080";SETTINGS.expRes=+res;SETTINGS.expFps=60;saveSettings();
  toast("Export queued — "+exportTierLabel(+res)+" 60fps "+e.codec.toUpperCase());
  if(document.body.classList.contains("pc"))setPcBottom("render");
  else{activeTool="export";buildToolbar();refreshPanel();
@@ -5581,7 +5690,7 @@ function updatePcStatus(){const ram=$("#pcRam");if(!ram)return;
  else ram.textContent=Math.max(1,Math.round(S.W*S.H*4/1048576))+" MB preview buffer";
  $("#pcFps").textContent=(pcFps||"—")+" fps";
  $("#pcStatusComp").textContent=S.W+"×"+S.H+" • "+S.ratio;
- $("#pcStatusPresets").textContent=(PRESET_COUNTS.All||3060).toLocaleString("en-IN")}
+ $("#pcStatusPresets").textContent=(PRESET_COUNTS.All||PRESETS.length).toLocaleString("en-IN")}
 function updatePcChrome(){const c=selClipObj(),e=c?clipEnhance(c):defaultEnhance();
  const set=(id,v)=>{const el=$(id);if(el)el.textContent=v};
  set("#pcCompName",S.title);set("#pcCompMeta",S.ratio+" • "+S.W+"×"+S.H);
@@ -5712,7 +5821,7 @@ $$("[data-collapse]").forEach(b=>b.onclick=()=>{const el=document.getElementById
 $$("[data-align]").forEach(b=>b.onclick=()=>alignLayer(b.dataset.align));
 $$("[data-presetcat]").forEach(b=>b.onclick=()=>{const cat=b.dataset.presetcat;
  const list=(PRESET_BY_CAT[cat]||[]).filter(p=>!isProPreset(p));
- if(!list.length)return toast("Presets still loading — try All 3,220",1);
+ if(!list.length)return toast("Presets still loading — try All "+PRESETS.length.toLocaleString("en-IN"),1);
  applyPreset(list[0]);toast(cat+" preset applied: "+list[0].name)});
 const _ps=$("#pcProjectSearch");if(_ps)_ps.addEventListener("input",renderPCLists);
 const _fs=$("#pcFxSearch");if(_fs)_fs.addEventListener("input",renderPcFxList);
@@ -6828,7 +6937,7 @@ renderImportHome();
    Logo/sticker/font/intro/outro entries land in the real editor panels. */
 const PRESET_BY_ID={};PRESETS.forEach(p=>PRESET_BY_ID[p.id]=p);
 const CUSTOM_PRESETS=[],CUSTOM_ASSETS=[];
-let nextCustomId=3060,adminUploadSource="Admin",adminAssetKind="logo";
+let nextCustomId=PRESETS.length,adminUploadSource="Admin",adminAssetKind="logo";
 const ADMIN_KEY="naloxAdminUploadsV1";
 function currentCreditName(sourceLabel){
  const field=$("#adminCreditName");
@@ -6851,7 +6960,7 @@ function recountPresets(){if(typeof buildPresetIndex==="function")buildPresetInd
 function uniquePresetName(name){let n=(name||"My Preset").trim().slice(0,60)||"My Preset";
  if(!PRESETS.some(p=>p.name===n))return n;let i=2;while(PRESETS.some(p=>p.name===n+" ("+i+")"))i++;return n+" ("+i+")"}
 function addCustomPreset(p,skipSave){
- p.custom=true;p.id=p.id!=null&&p.id>=3060&&!PRESET_BY_ID[p.id]?p.id:nextCustomId++;
+ p.custom=true;p.id=p.id!=null&&p.id>=PRESETS.length&&!PRESET_BY_ID[p.id]?p.id:nextCustomId++;
  if(p.id>=nextCustomId)nextCustomId=p.id+1;
  p.name=uniquePresetName(p.name);
  p.cat=["Shake","CC","Quality","Zoom","Text","Transition"].includes(p.cat)?p.cat:"CC";
@@ -7157,7 +7266,7 @@ if(_faav)_faav.addEventListener("change",async e=>{
 /* restore persisted uploads before first preset/template render */
 (function loadAdminUploads(){
  try{const data=JSON.parse(localStorage.getItem(ADMIN_KEY)||"null");if(!data)return;
-  nextCustomId=Math.max(3000,+data.nextCustomId||3000);
+  nextCustomId=Math.max(PRESETS.length,+data.nextCustomId||PRESETS.length);
   (data.assets||[]).slice().reverse().forEach(a=>restoreAdminAsset(a,true));
   (data.presets||[]).slice().reverse().forEach(raw=>{
    const p=sanitizePreset(raw,raw.sourceLabel||"ADMIN",raw.author||raw.creditName);
@@ -7242,7 +7351,7 @@ async function loadPresetPack(manual){
   PRESETS.forEach(p=>{PRESET_BY_CAT[p.cat].push(p);if(p.viral)PRESET_BY_CAT.Viral.push(p)});
   Object.keys(PRESET_BY_ID).forEach(k=>delete PRESET_BY_ID[k]);
   PRESETS.forEach(p=>PRESET_BY_ID[p.id]=p);
-  nextCustomId=Math.max(3060,merged.length);
+  nextCustomId=merged.length;
   customs.slice().reverse().forEach(p=>{p.id=nextCustomId++;
    PRESETS.unshift(p);PRESET_BY_CAT[p.cat].unshift(p);PRESET_BY_ID[p.id]=p});
   recountPresets();renderHomePresets();renderPresets();renderAdminList();
@@ -7264,13 +7373,13 @@ async function loadPresetPack(manual){
 }
 
 /* ================= v6.6 SETTINGS ================= */
-const SETTINGS=(()=>{const d={lang:"en",theme:"dark",expRes:2160,bitrate:0,expEnhance:true,safe:false,snap:true,expFps:60,expFormat:"mp4",proxy:false,transparent:false};
+const SETTINGS=(()=>{const d={lang:"en",theme:"dark",expRes:1080,bitrate:0,expEnhance:true,safe:false,snap:true,expFps:60,expFormat:"mp4",proxy:false,transparent:false};
  try{return Object.assign(d,JSON.parse(localStorage.getItem("naloxSettings")||"{}"))}catch(e){return d}})();
 function saveSettings(){try{localStorage.setItem("naloxSettings",JSON.stringify(SETTINGS))}catch(e){}}
 function applySettings(){
  document.body.classList.toggle("light",SETTINGS.theme==="light");
  $$("#segTheme button").forEach(b=>b.classList.toggle("on",b.dataset.theme===SETTINGS.theme));
- const q=$("#setExpQuality");if(q){q.value=SETTINGS.expRes+"|"+(SETTINGS.bitrate||exportBitrateMbps(SETTINGS.expRes,60));if(!q.value)q.selectedIndex=2}
+ const q=$("#setExpQuality");if(q){q.value=SETTINGS.expRes+"|"+(SETTINGS.bitrate||exportBitrateMbps(SETTINGS.expRes,60));if(!q.value){const m=[...q.options].find(o=>o.value.startsWith(SETTINGS.expRes+"|"));q.value=m?m.value:"1080|32"}}
  S.safe=!!SETTINGS.safe;S.snap=SETTINGS.snap!==false;
  ["#setSafe","#setSafe2"].forEach(id=>{const el=$(id);if(el)el.checked=S.safe});
  ["#setSnap","#setSnap2"].forEach(id=>{const el=$(id);if(el)el.checked=S.snap});
@@ -7648,11 +7757,11 @@ body.pc #timeline{max-height:150px}
  document.addEventListener("pointerdown",e=>{
    const b=e.target.closest("#layerRow .layerBar");if(!b)return;
    const bars=[...document.querySelectorAll("#layerRow .layerBar")];
-   dragL={idx:bars.indexOf(b),y:e.clientY,moved:false,el:b};
+   dragL={idx:bars.indexOf(b),y:e.clientY,x:e.clientX,moved:false,el:b};
  },true);
  document.addEventListener("pointermove",e=>{
    if(!dragL)return;const dy=e.clientY-dragL.y;
-   if(Math.abs(dy)>14){dragL.moved=true;dragL.el.style.transform="translateY("+dy+"px)";dragL.el.style.opacity=".75";dragL.el.style.zIndex="5";dragL.el.style.position="relative"}
+   if(Math.abs(dy)>14&&Math.abs(dy)>Math.abs(e.clientX-dragL.x)){dragL.moved=true;dragL.el.style.transform="translateY("+dy+"px)";dragL.el.style.opacity=".75";dragL.el.style.zIndex="5";dragL.el.style.position="relative"}
  });
  document.addEventListener("pointerup",e=>{
    if(!dragL)return;const d=dragL;dragL=null;
@@ -7695,7 +7804,7 @@ body:not(.pc) #timeline{max-height:168px;padding:4px 0 6px}
 body:not(.pc) .transport{padding:2px 12px}
 #nxBar{display:none!important}
 </style>
-<script>document.title="Nalox Motion — v15";</script>
+<script>document.title="Nalox Motion — v17";</script>
 
 <style id="v12css">
 /* v12 replica clean-room interface pass: CapCut/Nova UX patterns, own design */
@@ -7743,7 +7852,7 @@ body:not(.pc) #v10Rows button{min-height:44px}
  const titles={edit:"Edit",audio:"Audio",text:"Text",effects:"Effects",overlay:"Overlay",captions:"Captions",filter:"Filter / CC",sticker:"Stickers",transitions:"Transitions",adjust:"Adjust",anim:"Animation",speed:"Speed",keyframe:"◆ Keyframe"};
  function syncTitle(){const t=document.getElementById("v12SheetTitle");
   if(t&&typeof activeTool!=="undefined")t.textContent=titles[activeTool]||"Edit";
-  if(panel.firstChild!==head)panel.prepend(head)}
+  if(!panel.querySelector("#v12SheetHead"))panel.prepend(head)}
  bar.addEventListener("click",e=>{
   const b=e.target.closest("[data-v12]");
   if(!b){setTimeout(syncTitle,60);return}
@@ -7766,7 +7875,7 @@ body:not(.pc) #v10Rows button{min-height:44px}
   new MutationObserver(()=>{if(add.parentNode!==clipRow||clipRow.lastChild!==add)clipRow.appendChild(add)})
    .observe(clipRow,{childList:true});
   clipRow.appendChild(add)}
- document.title="Nalox Motion — v15";
+ document.title="Nalox Motion — v17";
 })();
 </script>
 <style id="v15css">
@@ -7808,7 +7917,7 @@ button{transition:background-color .12s ease,color .12s ease}
 </style>
 <script id="v15js">
 (function(){
- document.title="Nalox Motion — v15";
+ document.title="Nalox Motion — v17";
  const panel=document.getElementById("panel"),bar=document.getElementById("v10Bar");
  const titles={edit:"Edit",audio:"Audio",text:"Text",effects:"Effects",overlay:"Overlay",
   captions:"Captions",filter:"Filter / CC",sticker:"Stickers",transitions:"Transitions",
@@ -7861,6 +7970,276 @@ button{transition:background-color .12s ease,color .12s ease}
   new MutationObserver(()=>{if(ed.classList.contains("on"))
    document.querySelectorAll("video[data-plate]").forEach(v=>{try{v.pause()}catch(e){}})})
    .observe(ed,{attributes:true,attributeFilter:["class"]});}
+})();
+</script>
+<style id="v16css">
+/* v16: keyframe markers, audio track row, layer time-drag */
+.layerBar{touch-action:pan-y;cursor:ew-resize}
+.layerBar.dragTime{outline:2px solid #facc15;outline-offset:-1px}
+.kfMark{position:absolute;top:50%;width:9px;height:9px;background:#facc15;
+ border:1.5px solid #111827;border-radius:1.5px;z-index:2;
+ transform:translate(-50%,-50%) rotate(45deg)}
+#audioRow{padding:2px 0 6px;max-height:62px;overflow-y:auto;scrollbar-width:none}
+.audioRowItem{display:flex;align-items:center;gap:6px;padding:2px 0}
+.audioRowItem .audMute{flex:none;width:26px;height:24px;padding:0;border-radius:7px;
+ background:var(--card2);color:#2dd4bf;display:grid;place-items:center;font-size:12px}
+.audioRowItem .audMute.off{color:var(--mut)}
+.audTlWave{flex:none;width:54px;height:22px;background:#0b0f18;border-radius:6px}
+.audioBar{position:relative;flex:1;height:24px;border-radius:7px;background:#10201e;
+ border:1px solid #134e4a;text-align:left;font-size:11px;padding:0 8px;
+ overflow:hidden;white-space:nowrap;color:#ccfbf1}
+.audioBar i{position:absolute;top:0;bottom:0;background:#115e59;border-radius:6px}
+.audioBar b{position:relative;z-index:1;font-weight:600}
+.audioBar.muted{opacity:.45}
+.audioEmpty{width:100%;text-align:left;font-size:11px;padding:5px 8px;border-radius:7px;
+ background:#10201e;border:1px dashed #134e4a;color:#5eead4}
+body:not(.pc) #timeline{max-height:186px}
+body:not(.pc).v10sheet #timeline{max-height:132px}
+#txtInput{resize:vertical;min-height:44px;line-height:1.35}
+</style>
+<style id="v17css">
+/* ===== v17 Chrome fixes ===== */
+/* 5) Import Studio Hide toggle: fixed width, never overflows the card */
+.importSec{max-width:100%;box-sizing:border-box}
+.importSecHead{padding-right:100px;box-sizing:border-box;min-width:0}
+.importSecHead .row{min-width:0;overflow:hidden}
+.importSecHead .row b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.importSecToggle{right:10px;width:82px;max-width:calc(100% - 20px);justify-content:center;white-space:nowrap;overflow:hidden;box-sizing:border-box;flex:none}
+@media(max-width:380px){.importSecHead{padding-right:96px}.importSecHead .phaseTag{display:none}}
+/* 6) Bottom nav never obscures last content */
+#home{padding-bottom:calc(var(--nav-h,68px) + 72px + env(safe-area-inset-bottom,0px))!important;
+ scroll-padding-bottom:calc(var(--nav-h,68px) + 72px + env(safe-area-inset-bottom,0px))}
+.tabpage{padding-bottom:28px}
+.modalWrap .sheet{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+body:not(.pc) #v10Bar{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+/* 7) Preview: fills width, wrap hugs the canvas aspect, no black bars */
+body:not(.pc) #pcGrid{flex:0 1 auto;min-height:0}
+body:not(.pc) #stageWrap{flex:none;width:100%;padding:0;background:var(--bg,#0b0d12);overflow:hidden}
+body:not(.pc) #stage{display:block;margin:0 auto;max-width:100%;border-radius:0}
+body:not(.pc) .transport{margin-top:auto}
+body:not(.pc).v10sheet #stageWrap{flex:none;min-height:0}
+body.light:not(.pc) #stageWrap{background:var(--bg,#f7f7f8)}
+/* 1) Exactly one sheet head; panel's own duplicate title h3 removed by JS */
+#panel>#v12SheetHead{position:sticky;top:0;z-index:6}
+#panel>h3.v17DupTitle{display:none!important}
+/* 2) In-editor preset catalog overlay (editor stays open underneath) */
+#v17PresetOverlay{position:fixed;inset:0;z-index:1400;display:none;justify-content:center;background:rgba(0,0,0,.55)}
+#v17PresetOverlay.on{display:flex}
+#v17PresetCard{background:#11141d;color:#eef1f7;width:100%;max-width:430px;height:100dvh;display:flex;flex-direction:column;box-sizing:border-box}
+body.light #v17PresetCard{background:#fff;color:#17181c}
+#v17PresetHead{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px 10px;border-bottom:1px solid var(--line,#262c3d)}
+#v17PresetHead b{flex:1;font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#v17PresetBack{flex:none;background:#222839;color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:700}
+#v17PresetTools{padding:10px 14px 4px}
+#v17PresetSearch{width:100%;box-sizing:border-box}
+#v17PresetCats{display:flex;gap:6px;overflow-x:auto;padding:10px 0 6px;scrollbar-width:none}
+#v17PresetCats button{flex:none;border-radius:99px;padding:7px 13px}
+#v17PresetCats button.on{background:var(--acc,#5b6cff);color:#fff;font-weight:800}
+#v17PresetGrid{flex:1;overflow-y:auto;padding:8px 14px calc(20px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-content:start}
+#v17PresetMore{margin:0 14px calc(14px + env(safe-area-inset-bottom,0px));padding:12px}
+</style>
+<script id="v17js">
+/* ===== v17 Chrome fixes ===== */
+(function(){
+"use strict";
+document.title="Nalox Motion — v17";
+const $q=s=>document.querySelector(s),$$q=s=>[...document.querySelectorAll(s)];
+const TITLES={edit:"Edit",audio:"Audio",text:"Text",effects:"Effects",overlay:"Overlay",
+ captions:"Captions",filter:"Filter / CC",sticker:"Stickers",transitions:"Transitions",
+ adjust:"Adjust",anim:"Animation",speed:"Speed",keyframe:"◆ Keyframe",export:"Export",
+ quality:"Quality / Enhance",color:"Color Grade",elements:"Elements",draw:"Draw",shape:"Shape",
+ null:"Null Object",pip:"Overlay / PiP",mask:"Mask",beat:"Beat / Auto Cut",retouch:"Retouch",
+ bg:"Background",presets:"Presets"};
+
+/* --- 1) Single sheet head, current title, no duplicate panel h3 --- */
+let deduping=false;
+function dedupeSheet(){
+ if(deduping)return;deduping=true;
+ try{
+  const panel=$q("#panel");if(!panel)return;
+  const heads=$$q("#panel > #v12SheetHead");
+  heads.slice(1).forEach(h=>h.remove());           /* duplicate heads (v12+v15 race) */
+  let head=heads[0];
+  if(!head){head=document.createElement("div");head.id="v12SheetHead";
+   head.innerHTML='<span class="handle"></span><b id="v12SheetTitle">Edit</b><button id="v12SheetX" aria-label="Close panel">✕</button>';
+   panel.prepend(head)}
+  if(panel.firstChild!==head)panel.prepend(head);
+  const x=head.querySelector("#v12SheetX");
+  if(x&&!x.dataset.v17){x.dataset.v17="1";x.onclick=()=>{document.body.classList.remove("v10sheet");
+   $$q("#v10Bar button").forEach(b=>b.classList.remove("on"));
+   setTimeout(()=>{try{fitStage()}catch(e){}},60)}}
+  /* first direct h3 in the panel is the panel's own title — the sheet
+     head already shows it, so drop that one; section h3s stay. */
+  const firstH3=panel.querySelector(":scope > h3");
+  if(firstH3&&firstH3.previousElementSibling===head)firstH3.remove();
+  const tool=(typeof activeTool!=="undefined"&&activeTool)||panel.dataset.tool||"edit";
+  const t=head.querySelector("#v12SheetTitle");
+  if(t)t.textContent=TITLES[tool]||(tool.charAt(0).toUpperCase()+tool.slice(1));
+ }finally{deduping=false}
+}
+if(typeof refreshPanel==="function"&&!window.__v17rp){window.__v17rp=1;const _rp=refreshPanel;
+ refreshPanel=function(){const r=_rp.apply(this,arguments);dedupeSheet();return r}}
+const panelEl=$q("#panel");
+if(panelEl&&"MutationObserver" in window)
+ new MutationObserver(()=>{if(!deduping)dedupeSheet()}).observe(panelEl,{childList:true});
+dedupeSheet();
+
+/* --- 3) Preset counts always = actual catalog --- */
+function catalogCount(){
+ try{return (typeof PRESETS!=="undefined"&&PRESETS.length)||
+  (typeof PRESET_COUNTS!=="undefined"&&PRESET_COUNTS.All)||0}catch(e){return 0}}
+function syncPresetCounts(){
+ const n=catalogCount();if(!n)return;
+ const s=n.toLocaleString("en-IN");
+ const hd=$q("#presetHeading");
+ if(hd)hd.textContent=s+" Presets — really running. Tap to see.";
+ const about=$q("#aboutStats");
+ if(about)about.textContent=about.textContent.replace(/^[\d,]+/,s);
+ const pc=$q("#pcStatusPresets");if(pc)pc.textContent=s;
+ $$q('[data-pcact="winPresets"]').forEach(b=>{
+  b.textContent=/^All\b/.test(b.textContent.trim())?"All "+s:"Preset Catalog ("+s+")"});
+ const note=$$q("#pcSecFx .mut").find(el=>/full catalog/.test(el.textContent));
+ if(note)note.textContent="Quick buttons apply a top preset from that category. All "+s+" opens the full catalog inside the editor.";
+ try{if(typeof I18N!=="undefined"&&I18N.en)I18N.en.presets=s+" Presets — really running. Tap to see."}catch(e){}
+ const ov=$q("#v17PresetTitle");if(ov&&ov.dataset.open)ov.textContent="Presets ("+s+") — tap to apply";
+}
+if(typeof recountPresets==="function"&&!window.__v17rc){window.__v17rc=1;const _rc=recountPresets;
+ recountPresets=function(){const r=_rc.apply(this,arguments);syncPresetCounts();return r}}
+if(typeof renderPresets==="function"&&!window.__v17rps){window.__v17rps=1;const _rps=renderPresets;
+ renderPresets=function(){const r=_rps.apply(this,arguments);syncPresetCounts();return r}}
+syncPresetCounts();
+
+/* --- 4) Export default 1080p (8K stays selectable); one-time reset of a
+       stored 8K default so Chrome no longer opens on the extreme tier --- */
+try{
+ if(typeof SETTINGS!=="undefined"){
+  if(!localStorage.getItem("naloxV17ExportDefault")){
+   if(+SETTINGS.expRes>2160){SETTINGS.expRes=1080;SETTINGS.bitrate=0;
+    if(typeof saveSettings==="function")saveSettings()}
+   localStorage.setItem("naloxV17ExportDefault","1")}
+  if(![540,720,1080,1440,2160,4320].includes(+SETTINGS.expRes))SETTINGS.expRes=1080;
+ }
+}catch(e){}
+const rq=$q("#rqRes");if(rq&&!rq.dataset.v17touched)rq.value="1080";
+
+/* --- 2) Presets tool stays inside the editor --- */
+let ov=null,ovCat="All",ovShown=0,ovList=[];
+function buildOverlay(){
+ if(ov)return ov;
+ ov=document.createElement("div");ov.id="v17PresetOverlay";ov.setAttribute("role","dialog");
+ ov.setAttribute("aria-label","Preset catalog");
+ ov.innerHTML='<div id="v17PresetCard">'+
+  '<div id="v17PresetHead"><button id="v17PresetBack">‹ Back</button>'+
+  '<b id="v17PresetTitle">Presets</b></div>'+
+  '<div id="v17PresetTools"><input id="v17PresetSearch" placeholder="Search presets…" aria-label="Search presets">'+
+  '<div id="v17PresetCats"></div><p class="mut" id="v17PresetCount" style="margin:2px 0 6px"></p></div>'+
+  '<div id="v17PresetGrid" class="grid3"></div>'+
+  '<button id="v17PresetMore">Show more presets</button></div>';
+ document.body.appendChild(ov);
+ ov.querySelector("#v17PresetBack").onclick=closeOverlay;
+ ov.addEventListener("click",e=>{if(e.target===ov)closeOverlay()});
+ ov.querySelector("#v17PresetSearch").addEventListener("input",()=>renderOverlay(true));
+ ov.querySelector("#v17PresetMore").onclick=()=>renderOverlay(false);
+ ov.querySelector("#v17PresetGrid").addEventListener("click",e=>{
+  const b=e.target.closest("[data-v17preset]");if(!b)return;
+  const p=(typeof PRESET_BY_ID!=="undefined")?PRESET_BY_ID[+b.dataset.v17preset]:null;
+  if(!p)return;
+  closeOverlay();                       /* back to the editor, project untouched */
+  try{applyPreset(p)}catch(err){if(typeof toast==="function")toast("Preset failed: "+err.message,1)}
+  if(!document.body.classList.contains("pc"))document.body.classList.add("v10sheet");
+  dedupeSheet();setTimeout(()=>{try{fitStage()}catch(e){}},60);
+ });
+ return ov;
+}
+function overlayList(){
+ const q=(ov.querySelector("#v17PresetSearch").value||"").trim().toLowerCase();
+ let list;
+ if(typeof searchPresets==="function")list=searchPresets(q,ovCat);
+ else list=(ovCat==="All"?PRESETS:(PRESET_BY_CAT[ovCat]||[]))
+  .filter(p=>!q||(p.searchText||p.name.toLowerCase()).includes(q));
+ return list||[];
+}
+function renderOverlay(reset){
+ if(reset)ovShown=0;
+ const cats=["All","Viral","Shake","CC","Quality","Zoom","Text","Transition"];
+ ov.querySelector("#v17PresetCats").innerHTML=cats.map(c=>{
+  const n=(typeof PRESET_COUNTS!=="undefined"&&PRESET_COUNTS[c]!=null)?PRESET_COUNTS[c]:"";
+  return '<button data-v17cat="'+c+'" class="'+(c===ovCat?"on":"")+'">'+c+(n!==""?" "+n:"")+"</button>"}).join("");
+ ov.querySelectorAll("[data-v17cat]").forEach(b=>b.onclick=()=>{ovCat=b.dataset.v17cat;renderOverlay(true)});
+ ovList=overlayList();
+ const grid=ov.querySelector("#v17PresetGrid");
+ const page=ovList.slice(ovShown,ovShown+60);
+ const card=p=>{
+  if(typeof presetCard==="function")
+   return presetCard(p).replace('data-preset="','data-v17preset="');
+  return '<button class="pcard" data-v17preset="'+p.id+'"><div class="cap">'+p.name+"</div></button>"};
+ if(reset)grid.innerHTML="";
+ grid.insertAdjacentHTML("beforeend",page.map(card).join(""));
+ ovShown+=page.length;
+ if(!ovList.length)grid.innerHTML='<p class="mut">No presets match — try another search.</p>';
+ ov.querySelector("#v17PresetCount").textContent=
+  "Showing "+ovShown+" of "+ovList.length+" in "+ovCat+" · catalog "+catalogCount().toLocaleString("en-IN")+" presets. Tap a card — it applies to your clip, you stay in the editor.";
+ const more=ov.querySelector("#v17PresetMore");
+ more.style.display=ovShown<ovList.length?"":"none";
+ more.textContent="Show more presets ("+Math.min(60,ovList.length-ovShown)+" more)";
+ const title=ov.querySelector("#v17PresetTitle");
+ title.dataset.open="1";
+ title.textContent="Presets ("+catalogCount().toLocaleString("en-IN")+") — tap to apply";
+}
+function openPresetOverlay(){
+ buildOverlay();ov.classList.add("on");renderOverlay(true);
+ const g=ov.querySelector("#v17PresetGrid");if(g)g.scrollTop=0;
+}
+function closeOverlay(){
+ if(ov)ov.classList.remove("on");
+ const title=$q("#v17PresetTitle");if(title)delete title.dataset.open;
+ /* editor was never closed — just refit the preview */
+ setTimeout(()=>{try{fitStage()}catch(e){}},60);
+}
+window.openPresetOverlay=openPresetOverlay;
+/* Capture on document: runs before the v12 bar handler that used to
+   closeEditor()+showTab("presets"), and before PC winPresets handling. */
+document.addEventListener("click",e=>{
+ const inEditor=$q("#editor")&&$q("#editor").classList.contains("on");
+ if(!inEditor)return;
+ const presetBtn=e.target.closest('[data-v12="presets"]');
+ const winBtn=e.target.closest('[data-pcact="winPresets"]');
+ if(presetBtn||winBtn){
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  $$q("#v10Bar button").forEach(b=>b.classList.toggle("on",b===presetBtn));
+  openPresetOverlay();
+ }
+},true);
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&ov&&ov.classList.contains("on"))closeOverlay()});
+
+/* --- 7) Preview fit: fill width, wrap hugs aspect (phone only) --- */
+if(typeof fitStage==="function"&&!window.__v17fit){window.__v17fit=1;const _fit=fitStage;
+ fitStage=function(){
+  const wrap=$q("#stageWrap"),cv=$q("#stage");
+  if(!wrap||!cv||document.body.classList.contains("pc")||
+     typeof S==="undefined"||!S.W||!S.H){
+   if(wrap&&document.body.classList.contains("pc"))wrap.style.height="";
+   return _fit.apply(this,arguments)}
+  const aw=wrap.clientWidth||wrap.parentElement.clientWidth;
+  if(aw<50)return _fit.apply(this,arguments);
+  const ed=$q("#editor");
+  const chromeH=[".edtop",".transport","#timeline","#v10Rows","#v10Sel","#v10Bar"]
+   .reduce((sum,sel)=>{const el=$q(sel);return sum+(el?el.offsetHeight:0)},0);
+  const panelH=document.body.classList.contains("v10sheet")&&panelEl?panelEl.offsetHeight:0;
+  const avail=Math.max(150,(ed?ed.clientHeight:window.innerHeight)-chromeH-panelH);
+  const cap=document.body.classList.contains("v10sheet")
+   ?Math.min(avail,window.innerHeight*0.42)
+   :Math.min(avail,window.innerHeight*0.62);
+  const w=Math.min(aw,cap*S.W/S.H),h=w*S.H/S.W;
+  cv.style.width=Math.round(w)+"px";cv.style.height=Math.round(h)+"px";
+  wrap.style.height=Math.round(h)+"px";
+ }}
+window.addEventListener("resize",()=>{try{fitStage()}catch(e){}});
+if("MutationObserver" in window)
+ new MutationObserver(()=>setTimeout(()=>{try{fitStage()}catch(e){}},40))
+  .observe(document.body,{attributes:true,attributeFilter:["class"]});
+setTimeout(()=>{dedupeSheet();syncPresetCounts();try{fitStage()}catch(e){}},80);
 })();
 </script>
 </body>
