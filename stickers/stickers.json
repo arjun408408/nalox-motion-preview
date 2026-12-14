@@ -1,0 +1,86 @@
+[
+ {
+  "id": "gaming_headshot_crosshair",
+  "name": "Headshot",
+  "cat": "Gaming",
+  "ratio": 1.0,
+  "file": "gaming_headshot_crosshair.svg"
+ },
+ {
+  "id": "gaming_kill_banner_hud",
+  "name": "Kill Banner",
+  "cat": "Gaming",
+  "ratio": 0.312,
+  "file": "gaming_kill_banner_hud.svg"
+ },
+ {
+  "id": "camera_rec_hud_pill",
+  "name": "REC HUD",
+  "cat": "Frames",
+  "ratio": 0.375,
+  "file": "camera_rec_hud_pill.svg"
+ },
+ {
+  "id": "film_sprocket_frame",
+  "name": "Film Frame",
+  "cat": "Frames",
+  "ratio": 0.65,
+  "file": "film_sprocket_frame.svg"
+ },
+ {
+  "id": "collage_kraft_tape_strip",
+  "name": "Tape Strip",
+  "cat": "Collage",
+  "ratio": 0.333,
+  "file": "collage_kraft_tape_strip.svg"
+ },
+ {
+  "id": "collage_polaroid_frame",
+  "name": "Polaroid",
+  "cat": "Collage",
+  "ratio": 1.188,
+  "file": "collage_polaroid_frame.svg"
+ },
+ {
+  "id": "comic_impact_starburst",
+  "name": "Starburst",
+  "cat": "Arrows",
+  "ratio": 1.0,
+  "file": "comic_impact_starburst.svg"
+ },
+ {
+  "id": "comic_speech_bubble",
+  "name": "Speech",
+  "cat": "Arrows",
+  "ratio": 0.688,
+  "file": "comic_speech_bubble.svg"
+ },
+ {
+  "id": "motion_curved_arrow",
+  "name": "Arrow",
+  "cat": "Arrows",
+  "ratio": 1.0,
+  "file": "motion_curved_arrow.svg"
+ },
+ {
+  "id": "social_subscribe_pill",
+  "name": "Subscribe",
+  "cat": "Social",
+  "ratio": 0.278,
+  "file": "social_subscribe_pill.svg"
+ },
+ {
+  "id": "vfx_energy_bolt",
+  "name": "Energy Bolt",
+  "cat": "VFX",
+  "ratio": 1.0,
+  "file": "vfx_energy_bolt.svg"
+ },
+ {
+  "id": "vfx_glitch_rgb_bars",
+  "name": "Glitch Bars",
+  "cat": "VFX",
+  "ratio": 0.375,
+  "file": "vfx_glitch_rgb_bars.svg"
+ }
+]

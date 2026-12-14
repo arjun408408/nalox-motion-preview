@@ -1,0 +1,54 @@
+{
+  "announcement": {
+    "enabled": true,
+    "id": "ff-cc-pack-v3",
+    "title": "New: 160 Free Fire CC quality presets",
+    "text": "DLSS-like, HDR, Ultra HD, White HDR, Viral Shorts, Anime, Football, Cricket and Evil King looks \u2014 arrived online, no app update needed."
+  },
+  "featureFlags": {
+    "adminUploads": true,
+    "aiLab": true,
+    "importStudio": true,
+    "inspiration": true,
+    "textStudio": true
+  },
+  "textPresets": [
+    {
+      "apply": {
+        "color": "#ecfdf5",
+        "stroke": "#065f46",
+        "strokeW": 2,
+        "ts": {
+          "bgOn": false,
+          "curve": 0,
+          "extrude": 0,
+          "glow": 40,
+          "glowColor": "#10b981",
+          "grad1": "#ecfdf5",
+          "grad2": "#065f46",
+          "gradAngle": 90,
+          "gradMid": "#34d399",
+          "gradientOn": true,
+          "letterSpacing": 1,
+          "shadowBlur": 0
+        }
+      },
+      "css": "color:#ecfdf5;text-shadow:0 0 10px #10b981,0 0 28px #059669",
+      "id": "emeraldglow",
+      "name": "Emerald Glow"
+    }
+  ],
+  "version": 3,
+  "transitions": [
+    {
+      "id": "emeraldflash",
+      "name": "Emerald Flash",
+      "category": "Light",
+      "engine": "glowFlash",
+      "dur": 0.5,
+      "strength": 1.15,
+      "dir": "auto",
+      "color": "#10b981"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 100" fill="none">
+ <rect x="6" y="6" width="348" height="88" rx="44" fill="#E53935" stroke="#FFFFFF" stroke-width="4"/>
+ <circle cx="52" cy="50" r="22" fill="#FFFFFF"/>
+ <path d="M46 40L64 50L46 60V40Z" fill="#E53935"/>
+ <text x="94" y="60" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="30" letter-spacing="1">SUBSCRIBE</text>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" fill="none">
+ <rect x="8" y="8" width="384" height="244" rx="12" stroke="#E8EAED" stroke-width="10"/>
+ <rect x="24" y="24" width="352" height="212" rx="6" stroke="#E8EAED" stroke-opacity="0.28" stroke-width="2"/>
+ <path d="M32 18V34M72 18V34M112 18V34M152 18V34M192 18V34M232 18V34M272 18V34M312 18V34M352 18V34M32 226V242M72 226V242M112 226V242M152 226V242M192 226V242M232 226V242M272 226V242M312 226V242M352 226V242" stroke="#E8EAED" stroke-width="8" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,32 @@
+{
+ "background_color": "#000000",
+ "description": "Pro phone video editor \u2014 presets, PC .ffx import, PC Mode. English + Hindi + Bengali. Made by Nalox.",
+ "display": "standalone",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "logo.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "lang": "en",
+ "name": "Nalox Motion",
+ "orientation": "portrait",
+ "scope": "./",
+ "short_name": "Nalox Motion",
+ "start_url": "./index.html",
+ "theme_color": "#000000"
+}

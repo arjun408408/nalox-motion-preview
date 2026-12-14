@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" fill="none">
+ <rect x="8" y="8" width="304" height="104" rx="16" fill="#11141C" stroke="#4F9BFF" stroke-width="4"/>
+ <circle cx="52" cy="60" r="14" fill="#FF2E4C"/>
+ <path d="M84 44H172L186 24H204L194 44H242C250 44 256 50 256 58V80C256 88 250 94 242 94H84V44Z" fill="#FFFFFF" fill-opacity="0.14"/>
+ <text x="92" y="70" fill="#FFFFFF" font-family="Arial, sans-serif" font-weight="800" font-size="24">REC • 4K 60</text>
+</svg>

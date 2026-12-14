@@ -1,0 +1,17 @@
+{
+ "version": "9.2",
+ "fonts": [
+  "NotoSansBengali-Regular.ttf",
+  "NotoSansBengali-Bold.ttf",
+  "NotoSansDevanagari-Regular.ttf",
+  "NotoSansDevanagari-Bold.ttf",
+  "LiberationSans-Regular.ttf",
+  "LiberationSans-Bold.ttf",
+  "LiberationSerif-Bold.ttf",
+  "DejaVuSans-Bold.ttf"
+ ],
+ "stickers": 12,
+ "templates": 61,
+ "plates": 24,
+ "note": "Bundled offline; config/presets still update online-first in Android app."
+}

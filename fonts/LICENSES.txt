@@ -1,0 +1,1 @@
+Noto fonts: SIL Open Font License 1.1. Liberation fonts: SIL Open Font License 1.1. DejaVu: permissive free license. Bundled for offline Bengali/Hindi/Latin text rendering.
