@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="icon-512.png">
 <meta name="theme-color" content="#0b0d12">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Nalox Motion — v37</title>
+<title>Nalox Motion — v38</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#0b0d12;--card:#141824;--card2:#1b2030;--line:#262c3d;--txt:#eef1f7;--mut:#98a2b3;--acc:#6366f1;--acc2:#6366f1;--ok:#10b981;--warn:#f59e0b}
@@ -1446,7 +1446,7 @@ body.pc #toolbarWrap:after{display:none!important}
  <label><input type="checkbox" id="setSnap" checked style="width:auto"> <span data-i18n="snap">Snap layers to center</span></label>
  <label data-i18n="language">Language</label>
  <div class="langs"><button data-lang="en" class="on">English</button><button data-lang="hi">हिन्दी</button><button data-lang="bn">বাংলা</button></div>
- <p class="mut" style="margin-top:16px">Made by Nalox • Nalox Motion v37</p>
+ <p class="mut" style="margin-top:16px">Made by Nalox • Nalox Motion v38</p>
  </section>
 
  <!-- SETTINGS TAB (v6.6) -->
@@ -1798,9 +1798,9 @@ function setLang(l){lang=l;document.querySelectorAll("[data-lang]").forEach(b=>b
  try{const ed=document.querySelector("#editor");if(ed&&ed.classList.contains("on")){
   if(typeof buildToolbar==="function")buildToolbar();
   if(typeof refreshPanel==="function")refreshPanel()}}catch(e){}}
-Object.assign(I18N.en,{settingsT:"Settings",theme:"Theme",dark:"Dark",light:"Light",expQuality:"Default export quality",expQualityD:"Used when the export panel opens — you can still change it there.",editorPrefs:"Editor",storage:"Storage",storageUsed:"App data on this device",refresh:"Refresh",clearCache:"Clear cache",clearCacheD:"Notifications + preset-pack info. Projects and uploads stay.",clearProjects:"Delete saved projects",clearProjectsD:"Removes projects saved on this device.",clearAll:"Clear all app data",clearAllD:"Account, projects, uploads, favorites, settings — everything on this device.",help:"Help",about:"About",aboutD:"Pro phone editor — presets, PC .ffx import, PC Mode, Library, captions, voiceover. English + Hindi + Bengali. Made by Nalox.",helpQ1:"How do I apply a preset?",helpA1:"Open Presets, tap any card to see the before/after, then tap Apply. The same effect renders in preview and export.",helpQ2:"How do I import a PC preset?",helpA2:"＋ New Project → Import Studio → choose your .ffx / .cube file. Nalox maps each effect to its own equivalent — no plugin-missing message.",helpQ3:"Where do exported videos go?",helpA3:"In the Android app, exports save to Gallery (Nalox Motion folder). In a browser, they save to Downloads.",helpQ4:"Do I need an account or payment to edit?",helpA4:"No. Editing works as guest and almost everything is free. A few Pro features are marked ◆; payment is coming soon."});
-Object.assign(I18N.hi,{settingsT:"Settings",theme:"Theme",dark:"Dark",light:"Light",expQuality:"Default export quality",expQualityD:"Export panel खुलने पर यही लगेगा — वहाँ बदल भी सकते हो।",editorPrefs:"Editor",storage:"Storage",storageUsed:"इस device पर app data",refresh:"Refresh",clearCache:"Cache साफ़ करो",clearCacheD:"Notifications + preset-pack info. Projects और uploads रहेंगे।",clearProjects:"Saved projects हटाओ",clearProjectsD:"इस device के saved projects हट जाएंगे।",clearAll:"सारा app data साफ़ करो",clearAllD:"Account, projects, uploads, favorites, settings — इस device का सब कुछ।",help:"मदद",about:"About",aboutD:"Pro phone editor — presets, PC .ffx import, PC Mode, Library, captions, voiceover. English + Hindi + Bengali. Made by Nalox.",helpQ1:"Preset कैसे लगाऊं?",helpA1:"Presets खोलो, किसी card पर tap करके before/after देखो, फिर Apply tap करो। Preview और export में एक जैसा effect आएगा।",helpQ2:"PC preset कैसे import करूं?",helpA2:"＋ नया Project → Import Studio → अपनी .ffx / .cube file चुनो। Nalox हर effect को अपने equivalent से map करता है — plugin-missing message नहीं आएगा।",helpQ3:"Export किया video कहाँ जाता है?",helpA3:"Android app में export Gallery (Nalox Motion folder) में save होता है। Browser में Downloads में save होता है।",helpQ4:"Edit करने के लिए account या payment चाहिए?",helpA4:"नहीं। Guest में editing चलती है और लगभग सब free है। कुछ Pro features ◆ marked हैं; payment जल्द आ रहा है।"});
-Object.assign(I18N.bn,{settingsT:"Settings",theme:"Theme",dark:"Dark",light:"Light",expQuality:"Default export quality",expQualityD:"Export panel খুললে এটাই থাকবে — ওখানে বদলাতেও পারবে।",editorPrefs:"Editor",storage:"Storage",storageUsed:"এই device-এ app data",refresh:"Refresh",clearCache:"Cache পরিষ্কার করো",clearCacheD:"Notifications + preset-pack info. Projects আর uploads থাকবে।",clearProjects:"Saved projects মুছো",clearProjectsD:"এই device-এর saved projects মুছে যাবে।",clearAll:"সব app data পরিষ্কার করো",clearAllD:"Account, projects, uploads, favorites, settings — এই device-এর সবকিছু।",help:"সাহায্য",about:"About",aboutD:"Pro phone editor — presets, PC .ffx import, PC Mode, Library, captions, voiceover. English + Hindi + Bengali. Made by Nalox.",helpQ1:"Preset কীভাবে লাগাব?",helpA1:"Presets খোলো, যেকোনো card-এ tap করে before/after দেখো, তারপর Apply tap করো। Preview আর export-এ একই effect আসবে।",helpQ2:"PC preset কীভাবে import করব?",helpA2:"＋ নতুন Project → Import Studio → তোমার .ffx / .cube file বেছে নাও। Nalox প্রতিটা effect নিজের equivalent দিয়ে map করে — plugin-missing message আসবে না।",helpQ3:"Export করা video কোথায় যায়?",helpA3:"Android app-এ export Gallery (Nalox Motion folder)-এ save হয়। Browser-এ Downloads-এ save হয়।",helpQ4:"Edit করতে account বা payment লাগবে?",helpA4:"না। Guest-এ editing চলে আর প্রায় সবই free। কিছু Pro feature ◆ marked; payment শীঘ্রই আসছে।"});
+Object.assign(I18N.en,{settingsT:"Settings",theme:"Theme",dark:"Dark",light:"Light",expQuality:"Default export quality",expQualityD:"Used when the export panel opens — you can still change it there.",editorPrefs:"एडिटर",storage:"स्टोरेज",storageUsed:"इस डिवाइस पर ऐप डेटा",refresh:"रिफ़्रेश",clearCache:"Clear cache",clearCacheD:"Notifications + preset-pack info. Projects and uploads stay.",clearProjects:"Delete saved projects",clearProjectsD:"Removes projects saved on this device.",clearAll:"Clear all app data",clearAllD:"Account, projects, uploads, favorites, settings — everything on this device.",help:"Help",about:"About",aboutD:"Pro phone editor — presets, PC .ffx import, PC Mode, Library, captions, voiceover. English + Hindi + Bengali. Made by Nalox.",helpQ1:"How do I apply a preset?",helpA1:"Open Presets, tap any card to see the before/after, then tap Apply. The same effect renders in preview and export.",helpQ2:"How do I import a PC preset?",helpA2:"＋ New Project → Import Studio → choose your .ffx / .cube file. Nalox maps each effect to its own equivalent — no plugin-missing message.",helpQ3:"Where do exported videos go?",helpA3:"In the Android app, exports save to Gallery (Nalox Motion folder). In a browser, they save to Downloads.",helpQ4:"Do I need an account or payment to edit?",helpA4:"No. Editing works as guest and almost everything is free. A few Pro features are marked ◆; payment is coming soon."});
+Object.assign(I18N.hi,{settingsT:"सेटिंग्स",theme:"थीम",dark:"डार्क",light:"लाइट",expQuality:"डिफ़ॉल्ट निर्यात गुणवत्ता",expQualityD:"Export panel खुलने पर यही लगेगा — वहाँ बदल भी सकते हो।",editorPrefs:"Editor",storage:"Storage",storageUsed:"इस device पर app data",refresh:"Refresh",clearCache:"Cache साफ़ करो",clearCacheD:"Notifications + preset-pack info. Projects और uploads रहेंगे।",clearProjects:"Saved projects हटाओ",clearProjectsD:"इस device के saved projects हट जाएंगे।",clearAll:"सारा app data साफ़ करो",clearAllD:"Account, projects, uploads, favorites, settings — इस device का सब कुछ।",help:"मदद",about:"About",aboutD:"Pro phone editor — presets, PC .ffx import, PC Mode, Library, captions, voiceover. English + Hindi + Bengali. Made by Nalox.",helpQ1:"Preset कैसे लगाऊं?",helpA1:"Presets खोलो, किसी card पर tap करके before/after देखो, फिर Apply tap करो। Preview और export में एक जैसा effect आएगा।",helpQ2:"PC preset कैसे import करूं?",helpA2:"＋ नया Project → Import Studio → अपनी .ffx / .cube file चुनो। Nalox हर effect को अपने equivalent से map करता है — plugin-missing message नहीं आएगा।",helpQ3:"Export किया video कहाँ जाता है?",helpA3:"Android app में export Gallery (Nalox Motion folder) में save होता है। Browser में Downloads में save होता है।",helpQ4:"Edit करने के लिए account या payment चाहिए?",helpA4:"नहीं। Guest में editing चलती है और लगभग सब free है। कुछ Pro features ◆ marked हैं; payment जल्द आ रहा है।"});
+Object.assign(I18N.bn,{settingsT:"সেটিংস",theme:"থিম",dark:"ডার্ক",light:"লাইট",expQuality:"ডিফল্ট রপ্তানির মান",expQualityD:"Export panel খুললে এটাই থাকবে — ওখানে বদলাতেও পারবে।",editorPrefs:"Editor",storage:"Storage",storageUsed:"এই device-এ app data",refresh:"Refresh",clearCache:"Cache পরিষ্কার করো",clearCacheD:"Notifications + preset-pack info. Projects আর uploads থাকবে।",clearProjects:"Saved projects মুছো",clearProjectsD:"এই device-এর saved projects মুছে যাবে।",clearAll:"সব app data পরিষ্কার করো",clearAllD:"Account, projects, uploads, favorites, settings — এই device-এর সবকিছু।",help:"সাহায্য",about:"About",aboutD:"Pro phone editor — presets, PC .ffx import, PC Mode, Library, captions, voiceover. English + Hindi + Bengali. Made by Nalox.",helpQ1:"Preset কীভাবে লাগাব?",helpA1:"Presets খোলো, যেকোনো card-এ tap করে before/after দেখো, তারপর Apply tap করো। Preview আর export-এ একই effect আসবে।",helpQ2:"PC preset কীভাবে import করব?",helpA2:"＋ নতুন Project → Import Studio → তোমার .ffx / .cube file বেছে নাও। Nalox প্রতিটা effect নিজের equivalent দিয়ে map করে — plugin-missing message আসবে না।",helpQ3:"Export করা video কোথায় যায়?",helpA3:"Android app-এ export Gallery (Nalox Motion folder)-এ save হয়। Browser-এ Downloads-এ save হয়।",helpQ4:"Edit করতে account বা payment লাগবে?",helpA4:"না। Guest-এ editing চলে আর প্রায় সবই free। কিছু Pro feature ◆ marked; payment শীঘ্রই আসছে।"});
 /* v25 batch G: panel i18n (Edit/Text/Audio/Export/BG/Speed + toolbar) */
 Object.assign(I18N.en,{"tool_edit": "Edit", "tool_text": "Text", "tool_sticker": "Stickers", "tool_elements": "Elements", "tool_overlay": "Overlay", "tool_filter": "Filter / CC", "tool_transitions": "Transitions", "tool_effects": "Effects Library", "tool_quality": "Quality / Upscale", "tool_adjust": "Adjust", "tool_color": "Color Grade", "tool_pip": "PiP / Split", "tool_retouch": "Retouch", "tool_captions": "Captions", "tool_anim": "Animation", "tool_speed": "Speed", "tool_keyframe": "◆ Keyframe", "tool_mask": "Mask", "tool_beat": "Beat", "tool_audio": "Audio / Music", "tool_bg": "Background", "tool_export": "Export", "tool_draw": "Draw", "tool_shape": "Shape", "tool_null": "Null", "grp_Edit": "Edit", "grp_Text": "Text", "grp_Audio": "Audio", "grp_Effects": "Effects", "grp_Color": "Color", "grp_More": "More", "searchTools": "Search tools… (skew, repeater, path, scopes, trim)", "noToolFound": "No tool found — try “text”, “audio”, “export”, “skew”, “trim”…", "openWord": "Open", "panelWord": "panel", "del": "Delete", "volume": "Volume", "mute": "Mute", "unmute": "Unmute", "off": "Off", "apply": "Apply", "selectClipLayer": "Select a clip or layer in the timeline first.", "editClip": "Edit clip", "splitPlayhead": "Split at playhead", "duplicate": "Duplicate", "addMedia": "＋ Add video/photo", "autoCutBeats": "Auto Cut on beats", "history": "History", "undoSteps": "Undo steps", "redoSteps": "Redo steps", "keeps60": "keeps last 60", "undo": "Undo", "redo": "Redo", "tapStepJump": "Tap any step to jump straight to it.", "trimStart": "Trim start (s)", "clipLength": "Clip length (s)", "clipAudio": "Clip audio", "muteClip": "Mute clip", "unmuteClip": "Unmute clip", "detachAudio": "Detach audio", "clipVolHint": "Volume 0–200% for this clip only. Detach moves its sound to its own audio bar and mutes the clip.", "editHint": "Tap a clip in timeline to select. Drag ruler to scrub. Trim start cuts from the front of the selected clip.", "histOlder": "older undo step(s)", "histStep": "Step", "histBack": "tap to go back", "histCurrent": "● Current state", "histRedoStep": "Redo step", "histForward": "tap to go forward", "histMore": "more redo step(s)", "histNone": "No edits yet — make a change and it will appear here.", "textLayer": "Text layer", "yourTextPh": "Your Text — press Enter for a new line", "yourText": "Your Text", "update": "Update", "addText": "＋ Add Text", "deleteText": "Delete text", "textAlign": "Text align — multiline lines line up left / center / right (Enter = new line)", "alignLeft": "⇤ Left", "alignCenter": "↔ Center", "alignRight": "⇥ Right", "fontSize": "Font size", "scale": "Scale", "opacity": "Opacity", "strokeWidth": "Stroke width", "gfontsLabel": "Google Fonts — search any real family, tap to apply", "gfontsPh": "Search Google Fonts… e.g. Poppins, Bebas Neue", "loadFont": "Load Font", "dafontLabel": "Not on Google Fonts? DaFont + import your own font file", "searchDafont": "Search on DaFont ↗", "importFont": "Import .ttf/.otf/.zip", "dafontHint": "DaFont opens in a new tab — download the font zip there, then Import it here and it applies to your text automatically. Check each font's licence before commercial use.", "builtinFonts": "Built-in fonts — tap to apply to text", "textColor": "Text color", "strokeColor": "Stroke color", "textStudioFx": "Text Studio — effects", "textFxPresets": "Text effect presets", "tapCardApply": "tap a card to apply", "textEffect": "text effect", "textStudioOff": "Text Studio is turned off by online config right now.", "gradientText": "Gradient text", "bgBox": "Background box", "gradient1": "Gradient 1", "gradient2": "Gradient 2", "glowColor": "Glow color", "shadowColor": "Shadow color", "boxColor": "Box color", "color3d": "3D color", "glow": "Glow", "shadowBlur": "Shadow blur", "shadowX": "Shadow X", "shadowY": "Shadow Y", "gradAngle": "Gradient angle", "letterSpacing": "Letter spacing", "lineHeight": "Line height", "curveText": "Curve text", "extrudeDepth": "3D extrude depth", "boxPadding": "Box padding", "boxRadius": "Box radius", "boxOpacity": "Box opacity", "textOnPath": "Text on Path", "pathShape": "Path shape — each letter follows the path", "pathCircle": "Circle", "pathArc": "Arc", "pathWave": "Wave", "pathRadius": "Path radius / wave length", "pathHint": "Circle wraps text around a ring, Arc bends it over a hill, Wave makes it ripple. Radius controls size — bigger ring fits longer text. Works with the Curve slider off; path wins over Text Animator.", "textFxHint": "Stroke/outline = Stroke width + Stroke color above. Curve bends the whole line; 3D extrude stacks offset copies behind the text. All Text Studio effects render in preview and export.", "textDragHint": "Drag text on preview to move it. Select a text chip in timeline to edit it.", "speedWord": "Speed", "customSpeed": "Custom speed", "speedCurvePreset": "Speed curve preset", "speedCurveHint": "Curve changes playback rate across the clip for real (preview + export); total clip length stays the same.", "speedAcross": "speed across clip", "sp_none": "Normal", "sp_montage": "Montage", "sp_hero": "Hero Slow-Mo", "sp_rampUp": "Ramp Up", "sp_rampDown": "Ramp Down", "sp_bullet": "Bullet Time", "sp_pulse": "Pulse", "spd_none": "Constant speed", "spd_montage": "Fast-slow-fast, edit style", "spd_hero": "Fast in, slow hero moment, fast out", "spd_rampUp": "Starts slow, ends fast", "spd_rampDown": "Starts fast, ends slow", "spd_bullet": "Near-freeze in the middle", "spd_pulse": "Beat pulse speed waves", "audioTitle": "Audio / Music / SFX", "audioIntro": "Generated loops are synthesized live (WebAudio) — no files needed. Upload your own MP3/WAV too. Tracks play with preview and are mixed into export.", "offlinePack": "Offline pack — music + SFX (in app)", "loadingOffline": "Loading offline pack…", "offlineTracks": "offline tracks bundled — tap to add, works without internet.", "offlineInApp": "Offline music/SFX pack is inside the Android app.", "fadeDucking": "Fade + Ducking", "duckHint": "Ducking lowers music automatically while a voice track plays. Mark your voiceover as Voice, tick Duck on music tracks. Fades and ducking are baked into export too.", "ducking": "Ducking", "duckAmount": "Duck amount", "extractFromVideo": "Extract audio from a video file", "extractFromClip": "Extract audio from selected clip", "micLabel": "Mic voiceover — record your voice, it becomes a timeline track", "stopRecording": "⏹ Stop recording", "recordVoiceover": "⏺ Record voiceover", "recording": "● recording…", "micHint": "Browser will ask mic permission. Voiceover plays with preview, mixes into export, and gets voice effects below. Saved with the project on this device.", "uploadAudio": "Upload audio (music / voice / SFX)", "voiceEffect": "Voice effect", "pitchSpeed": "Pitch + speed", "fadeIn": "Fade in", "fadeOut": "Fade out", "voiceTrack": "Voice track", "duckUnderVoice": "Duck under voice", "deleteTrack": "Delete track", "noAudioTracks": "No audio tracks yet — add a loop above.", "kind_loop": "loop", "kind_upload": "upload", "kind_voice": "voice", "kind_detached": "detached", "vfx_normal": "Normal", "vfx_deep": "Deep Voice", "vfx_chipmunk": "Chipmunk", "vfx_slow": "Slow-Mo", "vfx_fast": "Fast Talk", "vfx_echo": "Echo Hall", "vfx_robot": "Robot", "vfx_telephone": "Telephone", "bgCanvas": "Background & canvas", "aspectRatio": "Aspect ratio", "bgMode": "Background mode", "solidColor": "Solid color", "blurPhoto": "Blur photo", "bgColor": "Background color", "safeGuides": "Safe-zone guides", "format": "Format", "pngFrame": "PNG frame", "pngSeq": "PNG sequence", "exportMode": "Export mode", "preciseMode": "Precise · frame-by-frame", "quickMode": "Quick · real-time", "preciseHint": "Precise renders every frame at its exact time (duration always matches the timeline) and always saves MP4. Quick records in real time — faster, but a slow phone can stretch the duration.", "preciseNoHint": "Precise needs Chrome's VideoEncoder, not available here — Quick records in real time.", "keepScreenOn": "Keep the screen on and don't switch app while exporting.", "frameRate": "Frame rate", "resolution": "Resolution", "maxSlow": "★ MAX (slow, big file)", "recMax": "(recommended max)", "bitrate": "Bitrate", "autoMax": "Auto MAX for resolution + fps (recommended)", "expEnhance": "✦ Export enhance (preview shows same)", "expEnhOn": "ON — preview already shows the same sharpen/detail/denoise pass", "expEnhOff": "OFF — export matches the preview exactly", "expEnhHint": "Turn it on and the preview updates too.", "exportEnhanceIs": "Export enhance is", "transparentBg": "Transparent background", "proxyPreview": "Proxy preview (smoother)", "thumbCover": "Thumbnail / cover", "pngFramePlayhead": "PNG frame at playhead", "naloxProject": "⬇ .nalox project", "importNalox": "⬆ Import .nalox", "outputWord": "Output", "forWord": "for", "enhPreviewSame": "ON (preview shows same)", "ram8k": "8K needs lots of RAM — close other apps", "tutorialReplay": "Watch the tutorial again", "tutorialReplayD": "Onboarding tutorial — replay anytime.", "shuttleStop": "K to stop", "shortcuts": "Keyboard shortcuts", "scPlay": "Play / Pause", "scSplit": "Split clip at playhead", "scShuttle": "Shuttle reverse / stop / forward (repeat = faster)", "scSave": "Save project", "scHelp": "This help", "scGestures": "Gestures: preview double-tap = fit · swipe left/right on preview = scrub · snap vibrates.", "closeWord": "Close", "skip": "Skip", "next": "Next", "startWord": "Start", "ob1t": "Welcome to Nalox Motion", "ob1d": "Pro editing on your phone. No account needed.", "ob2t": "Tap a tool", "ob2d": "Panels open only when you tap. Nothing cluttered.", "ob3t": "Presets + CC", "ob3d": "Tap a preset, see quality, apply to your clip.", "ob4t": "PC Mode", "ob4d": "Rotate to landscape desktop editing.", "ob5t": "Export", "ob5d": "Free export has watermark. Membership removes it.", "tapToSee": "tap to see", "todaysPick": "Today's Pick", "openProject": "Open", "noProjects": "No saved projects yet. Edit something, then Save.", "notOnGfonts": "is not on Google Fonts.", "searchWord": "Search", "onDafont": "on DaFont ↗", "dafontZipHint": "— download the zip, then Import it below."});
 Object.assign(I18N.hi,{"tool_edit": "एडिट", "tool_text": "टेक्स्ट", "tool_sticker": "स्टिकर", "tool_elements": "एलिमेंट्स", "tool_overlay": "ओवरले", "tool_filter": "फ़िल्टर / CC", "tool_transitions": "ट्रांज़िशन", "tool_effects": "इफ़ेक्ट्स लाइब्रेरी", "tool_quality": "क्वालिटी / अपस्केल", "tool_adjust": "एडजस्ट", "tool_color": "कलर ग्रेड", "tool_pip": "PiP / स्प्लिट", "tool_retouch": "रिटच", "tool_captions": "कैप्शन", "tool_anim": "एनिमेशन", "tool_speed": "स्पीड", "tool_keyframe": "◆ कीफ़्रेम", "tool_mask": "मास्क", "tool_beat": "बीट", "tool_audio": "ऑडियो / म्यूज़िक", "tool_bg": "बैकग्राउंड", "tool_export": "Export", "tool_draw": "ड्रॉ", "tool_shape": "शेप", "tool_null": "नल", "grp_Edit": "एडिट", "grp_Text": "टेक्स्ट", "grp_Audio": "ऑडियो", "grp_Effects": "इफ़ेक्ट्स", "grp_Color": "कलर", "grp_More": "और", "searchTools": "Tools खोजो… (skew, repeater, path, scopes, trim)", "noToolFound": "कोई tool नहीं मिला — “text”, “audio”, “export”, “skew”, “trim” try करो…", "openWord": "खोलो", "panelWord": "पैनल", "del": "हटाओ", "volume": "वॉल्यूम", "mute": "म्यूट", "unmute": "अनम्यूट", "off": "बंद", "apply": "लगाओ", "selectClipLayer": "पहले timeline में कोई clip या layer चुनो।", "editClip": "Clip एडिट करो", "splitPlayhead": "Playhead पर काटो", "duplicate": "कॉपी बनाओ", "addMedia": "＋ Video/photo जोड़ो", "autoCutBeats": "Beats पर Auto Cut", "history": "History", "undoSteps": "Undo steps", "redoSteps": "Redo steps", "keeps60": "आख़िरी 60 रहते हैं", "undo": "Undo", "redo": "Redo", "tapStepJump": "किसी step पर tap करो, सीधे वहीं पहुँच जाओगे।", "trimStart": "शुरुआत काटो (s)", "clipLength": "Clip की लंबाई (s)", "clipAudio": "Clip का audio", "muteClip": "Clip म्यूट करो", "unmuteClip": "Clip अनम्यूट करो", "detachAudio": "Audio अलग करो", "clipVolHint": "Volume 0–200%, सिर्फ़ इस clip के लिए। Detach करने से आवाज़ अपने audio bar में चली जाएगी और clip म्यूट हो जाएगा।", "editHint": "चुनने के लिए timeline में clip tap करो। Scrub के लिए ruler खींचो। Trim start चुने clip के आगे से काटता है।", "histOlder": "पुराने undo step", "histStep": "Step", "histBack": "tap करके पीछे जाओ", "histCurrent": "● अभी की हालत", "histRedoStep": "Redo step", "histForward": "tap करके आगे जाओ", "histMore": "और redo step", "histNone": "अभी कोई edit नहीं — कुछ बदलो, यहाँ दिखेगा।", "textLayer": "Text layer", "yourTextPh": "तुम्हारा Text — नई line के लिए Enter दबाओ", "yourText": "तुम्हारा Text", "update": "Update करो", "addText": "＋ Text जोड़ो", "deleteText": "Text हटाओ", "textAlign": "Text align — कई lines बाएँ / बीच / दाएँ लगेंगी (Enter = नई line)", "alignLeft": "⇤ बाएँ", "alignCenter": "↔ बीच", "alignRight": "⇥ दाएँ", "fontSize": "Font size", "scale": "Scale", "opacity": "Opacity (पारदर्शिता)", "strokeWidth": "Stroke की मोटाई", "gfontsLabel": "Google Fonts — कोई भी असली font खोजो, tap करके लगाओ", "gfontsPh": "Google Fonts खोजो… जैसे Poppins, Bebas Neue", "loadFont": "Font लोड करो", "dafontLabel": "Google Fonts पर नहीं है? DaFont + अपनी font file import करो", "searchDafont": "DaFont पर खोजो ↗", "importFont": ".ttf/.otf/.zip Import करो", "dafontHint": "DaFont नए tab में खुलेगा — वहाँ font zip download करो, फिर यहाँ Import करो, text पर अपने आप लग जाएगा। Commercial use से पहले हर font का licence देख लो।", "builtinFonts": "Built-in fonts — tap करके text पर लगाओ", "textColor": "Text का रंग", "strokeColor": "Stroke का रंग", "textStudioFx": "Text Studio — effects", "textFxPresets": "Text effect presets", "tapCardApply": "card tap करके लगाओ", "textEffect": "text effect", "textStudioOff": "Text Studio अभी online config से बंद है।", "gradientText": "Gradient text", "bgBox": "Background box", "gradient1": "Gradient 1", "gradient2": "Gradient 2", "glowColor": "Glow का रंग", "shadowColor": "Shadow का रंग", "boxColor": "Box का रंग", "color3d": "3D रंग", "glow": "Glow", "shadowBlur": "Shadow blur", "shadowX": "Shadow X", "shadowY": "Shadow Y", "gradAngle": "Gradient angle", "letterSpacing": "अक्षरों की दूरी", "lineHeight": "Line की ऊँचाई", "curveText": "Text मोड़ो (curve)", "extrudeDepth": "3D गहराई", "boxPadding": "Box padding", "boxRadius": "Box के कोने (radius)", "boxOpacity": "Box opacity", "textOnPath": "Path पर Text", "pathShape": "Path की shape — हर अक्षर path पर चलेगा", "pathCircle": "गोला (Circle)", "pathArc": "Arc (मेहराब)", "pathWave": "Wave (लहर)", "pathRadius": "Path radius / wave की लंबाई", "pathHint": "Circle text को ring के चारों ओर लपेटता है, Arc पहाड़ी की तरह मोड़ता है, Wave लहर बनाता है। Radius से size बदलता है — बड़ा ring, लंबा text। Curve slider बंद रखो; path Text Animator से ऊपर रहता है।", "textFxHint": "Stroke/outline = ऊपर की Stroke width + Stroke color। Curve पूरी line मोड़ता है; 3D extrude text के पीछे copies लगाता है। सारे Text Studio effects preview और export दोनों में आते हैं।", "textDragHint": "Preview पर text खींचकर हटाओ। Edit करने के लिए timeline में text chip चुनो।", "speedWord": "स्पीड", "customSpeed": "अपनी speed", "speedCurvePreset": "Speed curve preset", "speedCurveHint": "Curve clip भर में playback rate सच में बदलता है (preview + export); clip की कुल लंबाई वही रहती है।", "speedAcross": "clip भर में speed", "sp_none": "Normal", "sp_montage": "Montage", "sp_hero": "Hero Slow-Mo", "sp_rampUp": "Ramp Up", "sp_rampDown": "Ramp Down", "sp_bullet": "Bullet Time", "sp_pulse": "Pulse", "spd_none": "एक जैसी speed", "spd_montage": "तेज़-धीमा-तेज़, edit style", "spd_hero": "तेज़ शुरुआत, धीमा hero moment, तेज़ अंत", "spd_rampUp": "धीमा शुरू, तेज़ ख़त्म", "spd_rampDown": "तेज़ शुरू, धीमा ख़त्म", "spd_bullet": "बीच में लगभग freeze", "spd_pulse": "Beat पर speed की लहरें", "audioTitle": "ऑडियो / म्यूज़िक / SFX", "audioIntro": "Loops live बनते हैं (WebAudio) — file नहीं चाहिए। अपना MP3/WAV भी upload कर सकते हो। Tracks preview के साथ बजते हैं और export में mix होते हैं।", "offlinePack": "Offline pack — music + SFX (app के अंदर)", "loadingOffline": "Offline pack लोड हो रहा है…", "offlineTracks": "offline tracks हैं — tap करके जोड़ो, बिना internet चलता है।", "offlineInApp": "Offline music/SFX pack Android app के अंदर है।", "fadeDucking": "Fade + Ducking", "duckHint": "Voice track बजते समय ducking music अपने आप धीमा कर देता है। Voiceover को Voice mark करो, music tracks पर Duck tick करो। Fades और ducking export में भी आते हैं।", "ducking": "Ducking", "duckAmount": "Duck कितना", "extractFromVideo": "Video file से audio निकालो", "extractFromClip": "चुने clip से audio निकालो", "micLabel": "Mic voiceover — अपनी आवाज़ record करो, timeline track बन जाएगी", "stopRecording": "⏹ Recording रोको", "recordVoiceover": "⏺ Voiceover record करो", "recording": "● recording हो रही है…", "micHint": "Browser mic permission मांगेगा। Voiceover preview के साथ बजता है, export में mix होता है, और नीचे voice effects मिलते हैं। Project के साथ इस device पर save रहता है।", "uploadAudio": "Audio upload करो (music / voice / SFX)", "voiceEffect": "Voice effect", "pitchSpeed": "Pitch + speed", "fadeIn": "Fade in", "fadeOut": "Fade out", "voiceTrack": "Voice track", "duckUnderVoice": "Voice के नीचे duck करो", "deleteTrack": "Track हटाओ", "noAudioTracks": "अभी कोई audio track नहीं — ऊपर से loop जोड़ो।", "kind_loop": "loop", "kind_upload": "upload", "kind_voice": "voice", "kind_detached": "अलग किया", "vfx_normal": "Normal", "vfx_deep": "भारी आवाज़", "vfx_chipmunk": "Chipmunk (पतली आवाज़)", "vfx_slow": "Slow-Mo", "vfx_fast": "तेज़ बोलना", "vfx_echo": "Echo Hall", "vfx_robot": "Robot", "vfx_telephone": "Telephone", "bgCanvas": "बैकग्राउंड और canvas", "aspectRatio": "Aspect ratio (आकार)", "bgMode": "Background mode", "solidColor": "सादा रंग", "blurPhoto": "Blur photo", "bgColor": "Background का रंग", "safeGuides": "Safe-zone guides", "format": "Format", "pngFrame": "PNG frame", "pngSeq": "PNG sequence", "exportMode": "Export mode", "preciseMode": "Precise · frame-by-frame", "quickMode": "Quick · real-time", "preciseHint": "Precise हर frame ठीक अपने समय पर render करता है (duration हमेशा timeline जितना) और हमेशा MP4 save करता है। Quick real time में record करता है — तेज़, पर धीमा phone duration बढ़ा सकता है।", "preciseNoHint": "Precise के लिए Chrome का VideoEncoder चाहिए, यहाँ नहीं है — Quick real time में record करेगा।", "keepScreenOn": "Export के समय screen चालू रखो और app मत बदलो।", "frameRate": "Frame rate", "resolution": "Resolution", "maxSlow": "★ MAX (धीमा, बड़ी file)", "recMax": "(recommended max)", "bitrate": "Bitrate", "autoMax": "Resolution + fps के लिए Auto MAX (recommended)", "expEnhance": "✦ Export enhance (preview में भी वैसा ही)", "expEnhOn": "ON — preview में वही sharpen/detail/denoise पहले से दिख रहा है", "expEnhOff": "OFF — export बिल्कुल preview जैसा होगा", "expEnhHint": "चालू करो तो preview भी update हो जाएगा।", "exportEnhanceIs": "Export enhance है", "transparentBg": "Transparent background", "proxyPreview": "Proxy preview (smooth चलेगा)", "thumbCover": "Thumbnail / cover", "pngFramePlayhead": "Playhead पर PNG frame", "naloxProject": "⬇ .nalox project", "importNalox": "⬆ .nalox Import करो", "outputWord": "Output", "forWord": "के लिए", "enhPreviewSame": "ON (preview में भी वैसा ही)", "ram8k": "8K के लिए बहुत RAM चाहिए — बाकी apps बंद करो", "tutorialReplay": "Tutorial फिर से देखो", "tutorialReplayD": "Onboarding tutorial — कभी भी फिर देखो।", "shuttleStop": "रोकने के लिए K", "shortcuts": "Keyboard shortcuts", "scPlay": "Play / Pause", "scSplit": "Playhead पर clip काटो", "scShuttle": "Shuttle पीछे / रोक / आगे (फिर दबाओ = तेज़)", "scSave": "Project save करो", "scHelp": "यह help", "scGestures": "Gestures: preview double-tap = fit · preview पर बाएँ/दाएँ swipe = scrub · snap पर vibrate होता है।", "closeWord": "बंद करो", "skip": "Skip करो", "next": "आगे", "startWord": "शुरू करो", "ob1t": "Nalox Motion में स्वागत है", "ob1d": "Phone पर pro editing। Account नहीं चाहिए।", "ob2t": "Tool tap करो", "ob2d": "Panel तभी खुलता है जब tap करो। कोई भीड़ नहीं।", "ob3t": "Presets + CC", "ob3d": "Preset tap करो, quality देखो, clip पर लगाओ।", "ob4t": "PC Mode", "ob4d": "Landscape घुमाओ, desktop जैसी editing।", "ob5t": "Export", "ob5d": "Free export में watermark है। Membership से हटता है।", "tapToSee": "tap करके देखो", "todaysPick": "आज की पसंद", "openProject": "खोलो", "noProjects": "अभी कोई saved project नहीं। कुछ edit करो, फिर Save करो।", "notOnGfonts": "Google Fonts पर नहीं है।", "searchWord": "खोजो", "onDafont": "DaFont पर ↗", "dafontZipHint": "— zip download करो, फिर नीचे Import करो।"});
@@ -5995,7 +5995,8 @@ case"redGlitch":transGlitch={mode:"red",q,st,local};tr.dx+=(Math.sin(local*180)*
     window.__posterCache[_poster]=_im}
    if(_im.complete&&_im.naturalWidth){ctx.save();
     if(_pc&&_pc.mask&&_pc.mask!=="none")applyMask(W,H,_pc);
-    drawCover(_im,W,H,1,0,0,_pc?_pc.focusY:null);ctx.restore();_drew=true}}
+    try{ctx.filter=adjFilter(effectiveAdj(_pc))}catch(e){}
+    drawCover(_im,W,H,1,0,0,_pc?_pc.focusY:null);ctx.filter="none";ctx.restore();_drew=true}}
   if(!_drew){ctx.fillStyle="#8b96ad";ctx.font="600 "+Math.round(26*_u)+"px system-ui";ctx.textAlign="center";ctx.fillText("Loading media…",W/2,H/2)}}
  // layers
  for(const l of S.layers){if(!trackVisible('layer'))break;if(!layerSpanActive(l,t)||l.hidden)continue;
@@ -12667,7 +12668,7 @@ body:not(.pc) #timeline{max-height:168px;padding:4px 0 6px}
 body:not(.pc) .transport{padding:2px 12px}
 #nxBar{display:none!important}
 </style>
-<script>document.title="Nalox Motion — v37";</script>
+<script>document.title="Nalox Motion — v38";</script>
 
 <style id="v12css">
 /* v12 clean-room interface pass: own design */
@@ -12739,7 +12740,7 @@ body:not(.pc) #v10Rows button{min-height:44px}
   new MutationObserver(()=>{if(add.parentNode!==clipRow||clipRow.lastChild!==add)clipRow.appendChild(add)})
    .observe(clipRow,{childList:true});
   clipRow.appendChild(add)}
- document.title="Nalox Motion — v37";
+ document.title="Nalox Motion — v38";
 })();
 </script>
 <style id="v15css">
@@ -12781,7 +12782,7 @@ button{transition:background-color .12s ease,color .12s ease}
 </style>
 <script id="v15js">
 (function(){
- document.title="Nalox Motion — v37";
+ document.title="Nalox Motion — v38";
  const panel=document.getElementById("panel"),bar=document.getElementById("v10Bar");
  const titles={edit:"Edit",audio:"Audio",text:"Text",effects:"Effects",overlay:"Overlay",
   captions:"Captions",filter:"Filter / CC",sticker:"Stickers",transitions:"Transitions",
@@ -12917,7 +12918,7 @@ body.pc .toast{top:calc(env(safe-area-inset-top,0px) + 52px)!important;bottom:au
 /* ===== v17 Chrome fixes ===== */
 (function(){
 "use strict";
-document.title="Nalox Motion — v37";
+document.title="Nalox Motion — v38";
 const $q=s=>document.querySelector(s),$$q=s=>[...document.querySelectorAll(s)];
 const TITLES={edit:"Edit",audio:"Audio",text:"Text",effects:"Effects",overlay:"Overlay",
  captions:"Captions",filter:"Filter / CC",sticker:"Stickers",transitions:"Transitions",
@@ -13162,11 +13163,11 @@ setTimeout(()=>{dedupeSheet();syncPresetCounts();try{fitStage()}catch(e){}},80);
 })();
 </script><script id="v20js">
 (function(){
- document.title="Nalox Motion — v37";
+ document.title="Nalox Motion — v38";
  function walk(fn){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())fn(n)}
  function fix(){
   walk(n=>{let t=n.nodeValue,o=t;
-   t=t.replace(/Nalox Motion v(1[89]|2[0-9]|3[012])/g,"Nalox Motion v37");
+   t=t.replace(/Nalox Motion v(1[89]|2[0-9]|3[012])/g,"Nalox Motion v38");
    t=t.replace(/\d+\.\d{3,}/g,m=>parseFloat(m).toFixed(2));
    if(t!==o)n.nodeValue=t});
   // export estimate format-aware + sync render queue resolution
@@ -13184,7 +13185,7 @@ setTimeout(()=>{dedupeSheet();syncPresetCounts();try{fitStage()}catch(e){}},80);
 })();
 </script><script id="v21js">
 (function(){
- document.title="Nalox Motion — v37";
+ document.title="Nalox Motion — v38";
  /* Preset count unify: one total everywhere. Built-in pack = rows loaded;
     catalog total includes user's own uploads, and pack line says both. */
  function unify(){
@@ -13918,7 +13919,7 @@ profProjects:"Projects",profCredits:"Credits",profPlan:"Plan",profUsername:"User
 profGuest:"Guest",profGuestSub:"Guest — editing works without account",profFree:"Free",profAdmin:"Admin",profSavedDevice:"saved on this device",profAccountW:"Account",
 freeNote:"Almost everything is FREE — editor, presets, stickers, keyframes, PC Mode and export. Only a few Pro features are marked ◆.",
 perMonth:"/month",proLi1:"◆ Pro presets pack (marked presets)",proLi2:"◆ 4K export",proLi3:"PC .ffx import — free for everyone",proLi4:"◆ AI captions HI/BN (Phase 2 — coming soon)",proLi5:"No watermark • Priority support",seePro:"See Pro — ₹79/month",
-ultraLi1:"Everything in Pro",ultraLi2:"◆ Cloud render",ultraLi3:"◆ AI upscale 4x",ultraLi4:"◆ Community Rooms",ultraLi5:"Priority everything",seeUltra:"See Ultra — ₹179/month",madeBy:"Made by Nalox • Nalox Motion v37",
+ultraLi1:"Everything in Pro",ultraLi2:"◆ Cloud render",ultraLi3:"◆ AI upscale 4x",ultraLi4:"◆ Community Rooms",ultraLi5:"Priority everything",seeUltra:"See Ultra — ₹179/month",madeBy:"Made by Nalox • Nalox Motion v38",
 planClose:"Close",planComing:"Membership coming soon",planComingD:"No payment is taken now. Everything stays free until membership opens.",loginTitle:"Continue with email",loginCancel:"Cancel",loginNote:"Account is saved on this device for now — Google sign-in coming soon.",loginEmail:"Email (Gmail)",loginGo:"Continue",
 admTitle:"Admin Uploads",admTag:"YOUR FILES",admNote:"Upload your own presets, logo, intro/outro, stickers and fonts. They appear in the app immediately and stay saved on this device. Only upload files you own or have rights to use.",
 admPresetName:"Preset name (optional, single file)",admPresetNamePh:"e.g. My 4K Quality CC",admCredit:"Credit name (shown as preset author)",admCreditPh:"e.g. @yourname",admCreditNote:"Your credit stays with the preset in its detail page and exported pack. Leave blank to use your account username.",admCat:"Preset category",admCatAuto:"Auto detect",
@@ -13961,7 +13962,7 @@ profProjects:"Projects (प्रोजेक्ट)",profCredits:"Credits (क�
 profGuest:"Guest (मेहमान)",profGuestSub:"Guest — बिना account editing चलती है",profFree:"Free (मुफ़्त)",profAdmin:"Admin (एडमिन)",profSavedDevice:"इसी device पर save है",profAccountW:"Account (हिन्दी)",
 freeNote:"लगभग सब FREE है — editor, presets, stickers, keyframes, PC Mode और export। सिर्फ़ कुछ Pro features ◆ marked हैं।",
 perMonth:"/महीना",proLi1:"◆ Pro presets pack (marked presets) (हिन्दी)",proLi2:"◆ 4K export (एक्सपोर्ट)",proLi3:"PC .ffx import — सबके लिए free",proLi4:"◆ AI captions HI/BN (Phase 2 — coming soon) (कैप्शन)",proLi5:"No watermark • Priority support (वॉटरमार्क)",seePro:"Pro देखो — ₹79/महीना",
-ultraLi1:"Pro का सब कुछ",ultraLi2:"◆ Cloud render (क्लाउड)",ultraLi3:"◆ AI upscale 4x (बड़ा करो)",ultraLi4:"◆ Community Rooms (समुदाय)",ultraLi5:"सबमें Priority",seeUltra:"Ultra देखो — ₹179/महीना",madeBy:"Made by Nalox • Nalox Motion v37 (बनाया)",
+ultraLi1:"Pro का सब कुछ",ultraLi2:"◆ Cloud render (क्लाउड)",ultraLi3:"◆ AI upscale 4x (बड़ा करो)",ultraLi4:"◆ Community Rooms (समुदाय)",ultraLi5:"सबमें Priority",seeUltra:"Ultra देखो — ₹179/महीना",madeBy:"Made by Nalox • Nalox Motion v38 (बनाया)",
 planClose:"बंद करो",planComing:"Membership जल्द आ रही है",planComingD:"अभी कोई payment नहीं लिया जाता। Membership खुलने तक सब free रहेगा।",loginTitle:"Email से जारी रखो",loginCancel:"रद्द करो",loginNote:"Account अभी इसी device पर save होता है — Google sign-in जल्द आ रहा है।",loginEmail:"Email (Gmail) (ईमेल)",loginGo:"जारी रखो",
 admTitle:"Admin Uploads (अपलोड)",admTag:"तुम्हारी FILES",admNote:"अपने presets, logo, intro/outro, stickers और fonts upload करो। App में तुरंत दिखेंगे और इसी device पर save रहेंगे। सिर्फ़ वही files upload करो जिनके अधिकार तुम्हारे पास हैं।",
 admPresetName:"Preset नाम (optional, single file)",admPresetNamePh:"जैसे My 4K Quality CC",admCredit:"Credit नाम (preset author दिखेगा)",admCreditPh:"जैसे @yourname",admCreditNote:"तुम्हारा credit preset की detail page और exported pack में रहेगा। खाली छोड़ो तो account username लगेगा।",admCat:"Preset category (प्रीसेट)",admCatAuto:"Auto detect (अपने आप)",
@@ -14004,7 +14005,7 @@ profProjects:"Projects (প্রজেক্ট)",profCredits:"Credits (ক্�
 profGuest:"Guest (অতিথি)",profGuestSub:"Guest — account ছাড়াই editing চলে",profFree:"Free (ফ্রি)",profAdmin:"Admin (অ্যাডমিন)",profSavedDevice:"এই device-এ save আছে",profAccountW:"Account (বাংলা)",
 freeNote:"প্রায় সবই FREE — editor, presets, stickers, keyframes, PC Mode আর export। শুধু কিছু Pro feature ◆ marked।",
 perMonth:"/মাস",proLi1:"◆ Pro presets pack (marked presets) (বাংলা)",proLi2:"◆ 4K export (এক্সপোর্ট)",proLi3:"PC .ffx import — সবার জন্য free",proLi4:"◆ AI captions HI/BN (Phase 2 — coming soon) (ক্যাপশন)",proLi5:"No watermark • Priority support (ওয়াটারমার্ক)",seePro:"Pro দেখো — ₹79/মাস",
-ultraLi1:"Pro-র সবকিছু",ultraLi2:"◆ Cloud render (ক্লাউড)",ultraLi3:"◆ AI upscale 4x (বড় করো)",ultraLi4:"◆ Community Rooms (সম্প্রদায়)",ultraLi5:"সবকিছুতে Priority",seeUltra:"Ultra দেখো — ₹179/মাস",madeBy:"Made by Nalox • Nalox Motion v37 (বানিয়েছে)",
+ultraLi1:"Pro-র সবকিছু",ultraLi2:"◆ Cloud render (ক্লাউড)",ultraLi3:"◆ AI upscale 4x (বড় করো)",ultraLi4:"◆ Community Rooms (সম্প্রদায়)",ultraLi5:"সবকিছুতে Priority",seeUltra:"Ultra দেখো — ₹179/মাস",madeBy:"Made by Nalox • Nalox Motion v38 (বানিয়েছে)",
 planClose:"বন্ধ করো",planComing:"Membership শীঘ্রই আসছে",planComingD:"এখন কোনো payment নেওয়া হয় না। Membership খোলার আগে সব free থাকবে।",loginTitle:"Email দিয়ে চালিয়ে যাও",loginCancel:"বাতিল করো",loginNote:"Account এখন এই device-এই save হয় — Google sign-in শীঘ্রই আসছে।",loginEmail:"Email (Gmail) (ইমেল)",loginGo:"চালিয়ে যাও",
 admTitle:"Admin Uploads (আপলোড)",admTag:"তোমার FILES",admNote:"নিজের presets, logo, intro/outro, stickers আর fonts upload করো। App-এ সঙ্গে সঙ্গে দেখা যাবে আর এই device-এ save থাকবে। শুধু সেই file upload করো যার অধিকার তোমার আছে।",
 admPresetName:"Preset নাম (optional, single file)",admPresetNamePh:"যেমন My 4K Quality CC",admCredit:"Credit নাম (preset author দেখাবে)",admCreditPh:"যেমন @yourname",admCreditNote:"তোমার credit preset-এর detail page আর exported pack-এ থাকবে। ফাঁকা রাখলে account username লাগবে।",admCat:"Preset category (প্রিসেট)",admCatAuto:"Auto detect (নিজে বুঝবে)",
@@ -17160,7 +17161,7 @@ function watchSearch(){guard('search',function(){
 function fixCopy(){guard('copy',function(){
  var wm=document.querySelector('.wordmark,h1');
  if(wm)wm.setAttribute('aria-label','Nalox Motion');
- document.title='Nalox Motion — v37';
+ document.title='Nalox Motion — v38';
  /* speed + mask copy, panel re-renders: observe panel text */
  var panel=$('#panel');
  if(panel&&!panel.dataset.v32m){panel.dataset.v32m='1';
@@ -17387,7 +17388,7 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
 function langNow(){try{return (typeof lang!=="undefined"&&lang)||"en"}catch(e){return"en"}}
 var SOON={en:"Coming soon",hi:"जल्द आ रहा है",bn:"শীঘ্রই আসছে"};
 function soon(){return SOON[langNow()]||SOON.en}
-document.title="Nalox Motion — v37";
+document.title="Nalox Motion — v38";
 
 /* ---------- dictionary: visible body HI/BN ---------- */
 var MAP={
@@ -17446,7 +17447,7 @@ var MAP={
 "Delete this?":["इसे मिटाएँ?","এটা মুছবে?"],"Keep it":["रहने दो","রেখে দাও"],
 "Library":["लाइब्रेरी","লাইব্রেরি"],"AI Lab":["AI लैब","AI ল্যাব"],
 "Inspiration Boards":["प्रेरणा बोर्ड","অনুপ্রেরণা বোর্ড"],
-"Made by Nalox • Nalox Motion v37":["Nalox ने बनाया • Nalox Motion v37","Nalox বানিয়েছে • Nalox Motion v37"],
+"Made by Nalox • Nalox Motion v38":["Nalox ने बनाया • Nalox Motion v38","Nalox বানিয়েছে • Nalox Motion v38"],
 "Search presets…":["प्रीसेट खोजो…","প্রিসেট খোঁজো…"],
 "Search stickers…":["स्टिकर खोजो…","স্টিকার খোঁজো…"],
 "Choose a username (saved on this device)":["यूज़रनेम चुनो (इस डिवाइस पर सेव)","ইউজারনেম বাছো (এই ডিভাইসে সেভ)"],
@@ -17493,9 +17494,9 @@ guard("i18n-copy",function(){
   I18N[l].settings={en:"Settings",hi:"सेटिंग्स",bn:"সেটিংস"}[l];
   I18N[l].aiPhaseNote=SOON[l];
   I18N[l].proLi4="◆ AI captions HI/BN";
-  I18N[l].madeBy=trMap("Made by Nalox • Nalox Motion v37")=== "Made by Nalox • Nalox Motion v37"&&l!=="en"
-    ?MAP["Made by Nalox • Nalox Motion v37"][l==="hi"?0:1]:"Made by Nalox • Nalox Motion v37";
-  if(l!=="en")I18N[l].madeBy=MAP["Made by Nalox • Nalox Motion v37"][l==="hi"?0:1];
+  I18N[l].madeBy=trMap("Made by Nalox • Nalox Motion v38")=== "Made by Nalox • Nalox Motion v38"&&l!=="en"
+    ?MAP["Made by Nalox • Nalox Motion v38"][l==="hi"?0:1]:"Made by Nalox • Nalox Motion v38";
+  if(l!=="en")I18N[l].madeBy=MAP["Made by Nalox • Nalox Motion v38"][l==="hi"?0:1];
  });
  if(typeof PLAN_FEATURES!=="undefined"&&PLAN_FEATURES.Pro)
   PLAN_FEATURES.Pro=PLAN_FEATURES.Pro.map(function(x){
@@ -18210,7 +18211,7 @@ body.pc #v34FfxStatus{bottom:24px}
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 function guard(n,f){try{f()}catch(e){try{console.warn("v34 "+n,e)}catch(_){}}}
-document.title="Nalox Motion — v37";
+document.title="Nalox Motion — v38";
 var FALLBACK="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(
  "<svg xmlns='http://www.w3.org/2000/svg' width='360' height='480'>"+
  "<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>"+
@@ -19283,7 +19284,7 @@ body.pc{overflow:hidden}
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 function guard(n,f){try{f()}catch(e){try{console.warn("v35 "+n,e)}catch(_){}}}
-document.title="Nalox Motion — v37";
+document.title="Nalox Motion — v38";
 function langNow(){try{return (typeof lang!=="undefined"&&lang)||
  localStorage.getItem("naloxLang")||"en"}catch(e){return "en"}}
 
@@ -20071,7 +20072,7 @@ body.pc #layerRow,body.pc .layerRow,body.pc #audioRow{display:block!important;
 var $=function(s,r){return (r||document).querySelector(s)};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 function guard(n,f){try{f()}catch(e){try{console.warn("v36 "+n,e)}catch(_){}}}
-document.title="Nalox Motion — v37";
+document.title="Nalox Motion — v38";
 function curLang(){try{if(typeof lang!=="undefined")return lang}catch(e){}
  return document.documentElement.lang||"en"}
 /* ---------- clean first run: audit seeds out, safe grid off ------ */
@@ -20093,7 +20094,7 @@ function cleanTitle(s){
   .replace(/\s+\d+\.\d{3,}\s*$/,"")
   .replace(/Mask:\s*\w+\s+\d+%/gi,"")
   .replace(/\bPRESET\s*\/\s*LAB\b/gi,"NALOX")
-  .replace(/Nalox Motion( —)? v3[0-5]\b/g,"Nalox Motion$1 v37")
+  .replace(/Nalox Motion( —)? v3[0-5]\b/g,"Nalox Motion$1 v38")
   .replace(/\s{2,}/g," ")}
 var HI_FIX=[["Notifications","सूचनाएँ"],["Onboarding","शुरुआती गाइड"],
  ["autosave","स्वतः सेव"],["file(s)","फ़ाइलें"],["झटका करो","झटका लगाओ"],
@@ -20153,7 +20154,7 @@ function scrub(){
  /* mask dev label + watermarks hidden */
  $$(".v31MaskTag,[class*=watermark],[class*=Watermark]").forEach(function(el){
   if(/mask:|preset\s*\/\s*lab/i.test(el.textContent))el.classList.add("v36Hide")});
- document.title="Nalox Motion — v37";
+ document.title="Nalox Motion — v38";
 }
 /* ---------- preset media manager: cap 6, poster always moves ----- */
 var cool={};
@@ -20659,7 +20660,7 @@ body.pc #layerRow,body.pc #audioRow{display:block!important;visibility:visible!i
 var $=function(s,r){return (r||document).querySelector(s)};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 function guard(n,f){try{f()}catch(e){try{console.warn("v37 "+n,e)}catch(_){}}}
-document.title="Nalox Motion — v37";
+document.title="Nalox Motion — v38";
 function curLang(){try{if(typeof lang!=="undefined")return lang}catch(e){}
  return document.documentElement.lang||"en"}
 /* ---------- title/text sanitizer (render-time, any source) ---------- */
@@ -20676,7 +20677,7 @@ function clean37(s){
   .replace(/\b3,22\d\b/g,"3,220").replace(/\b322[1-9]\b/g,"3220")
   .replace(/etc\.,\s*so/g,"etc. — so")
   .replace(/presets templates/g,"templates")
-  .replace(/Nalox Motion( —)? v3[0-6]\b/g,"Nalox Motion$1 v37")
+  .replace(/Nalox Motion( —)? v3[0-6]\b/g,"Nalox Motion$1 v38")
   .replace(/\s{2,}/g," ").trim()===s.trim()?s:
   s.replace(/@audit\.[\w]+/gi,"@nalox.creator")
    .replace(/\bAUDIT TEST\b/g,"NALOX MOTION")
@@ -20688,7 +20689,7 @@ function clean37(s){
    .replace(/\b3,22\d\b/g,"3,220").replace(/\b322[1-9]\b/g,"3220")
    .replace(/etc\.,\s*so/g,"etc. — so")
    .replace(/presets templates/g,"templates")
-   .replace(/Nalox Motion( —)? v3[0-6]\b/g,"Nalox Motion$1 v37")
+   .replace(/Nalox Motion( —)? v3[0-6]\b/g,"Nalox Motion$1 v38")
    .replace(/\s{2,}/g," ")}
 /* ---------- one-time dirty-state migration (existing users) ---------- */
 guard("migrate",function(){
@@ -21071,6 +21072,64 @@ if(document.readyState==="loading")
 else setTimeout(applyAll37,140);
 window.__v37={applyAll:applyAll37,killCardVideos:killCardVideos,
  clean37:clean37,scrub:scrub,searchFix:searchFix};
+})();
+</script>
+<style id="v38-css">
+body #pdView .splitline{left:var(--split,50%)!important}
+body #pdView .pview img.before{filter:none!important}
+body.pc .transport #btnStart,body.pc .transport #btnPlay,body.pc .transport #btnEnd{display:none!important}
+</style>
+<script id="v38-js">
+(function(){"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+document.title="Nalox Motion — v38";
+function apply38(){
+ /* PC: one Play/Start/End/Fit set only */
+ if(document.body.classList.contains("pc")){
+  ["#btnStart","#btnPlay","#btnEnd"].forEach(function(id){
+   var el=$(id);if(el)el.style.display="none"});
+  var fits=$$('[data-pcact="zoomFit"]').filter(function(b){return b.offsetParent!==null});
+  fits.slice(1).forEach(function(b){b.style.display="none"})}
+ /* search: hide extras grids while querying, dedupe by action id */
+ var inp=$("#v26ToolSearch");
+ var q=inp?(inp.value||"").trim():"";
+ ["#v32MoreExtras"].forEach(function(id){var el=$(id);
+  if(el)el.style.display=q?"none":""});
+ $$("#panel .v26Grid").forEach(function(g){
+  if(g.closest("#v26MoreBody"))return;
+  if(q&&g.querySelector("[data-v26extra]"))g.style.display="none";
+  else if(!q)g.style.display=""});
+ var seen={};
+ $$("#v26MoreBody button").forEach(function(b){
+  var k=b.dataset.v26tool||b.dataset.v26feature||b.dataset.v35tool||
+        (b.textContent||"").trim().toLowerCase();
+  if(seen[k]&&b.style.display!=="none")b.style.display="none";
+  seen[k]=1});
+ /* language buttons never blank (v36 scrub script-deletion) */
+ $$("[data-lang]").forEach(function(b){
+  var want={en:"English",hi:"हिन्दी",bn:"বাংলা"}[b.dataset.lang];
+  if(want&&b.textContent.trim()!==want)b.textContent=want});
+ /* Adjust opens on selected clip so preview visibly changes */
+ try{if(typeof activeTool!=="undefined"&&activeTool==="adjust"&&
+   typeof S!=="undefined"&&S.clips&&S.clips.length){
+  var panel=$("#panel");
+  if(panel&&panel.dataset.v38adj!==String(S.selClip)){
+   panel.dataset.v38adj=String(S.selClip);
+   var idx=S.clips.findIndex(function(c){return c.id===S.selClip});
+   if(idx>=0&&typeof clipStart==="function"&&typeof clipAt==="function"){
+    var cur=clipAt(S.time);
+    if(!cur||cur.clip!==S.clips[idx]){S.time=clipStart(idx)+0.01;
+     if(typeof render==="function")render()}}}}}catch(e){}
+}
+var t=null;function sched(){if(t)return;t=setTimeout(function(){t=null;apply38()},160)}
+new MutationObserver(function(ms){if(ms.some(function(m){return m.addedNodes&&m.addedNodes.length}))sched()})
+ .observe(document.body,{childList:true,subtree:true});
+document.addEventListener("click",function(){setTimeout(sched,90)},true);
+document.addEventListener("input",function(e){
+ if(e.target&&e.target.id==="v26ToolSearch")setTimeout(apply38,80)},true);
+setTimeout(apply38,200);
+window.__v38={applyAll:apply38};
 })();
 </script>
 </body>
