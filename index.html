@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="icon-512.png">
 <meta name="theme-color" content="#0b0d12">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Nalox Motion — v33</title>
+<title>Nalox Motion — v34</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#0b0d12;--card:#141824;--card2:#1b2030;--line:#262c3d;--txt:#eef1f7;--mut:#98a2b3;--acc:#6366f1;--acc2:#6366f1;--ok:#10b981;--warn:#f59e0b}
@@ -1446,7 +1446,7 @@ body.pc #toolbarWrap:after{display:none!important}
  <label><input type="checkbox" id="setSnap" checked style="width:auto"> <span data-i18n="snap">Snap layers to center</span></label>
  <label data-i18n="language">Language</label>
  <div class="langs"><button data-lang="en" class="on">English</button><button data-lang="hi">हिन्दी</button><button data-lang="bn">বাংলা</button></div>
- <p class="mut" style="margin-top:16px">Made by Nalox • Nalox Motion v33</p>
+ <p class="mut" style="margin-top:16px">Made by Nalox • Nalox Motion v34</p>
  </section>
 
  <!-- SETTINGS TAB (v6.6) -->
@@ -1483,7 +1483,7 @@ body.pc #toolbarWrap:after{display:none!important}
  <details class="help"><summary data-i18n="helpQ3">Where do exported videos go?</summary><p data-i18n="helpA3">In the Android app, exports save to Gallery (Nalox Motion folder). In a browser, they save to Downloads.</p></details>
  <details class="help"><summary data-i18n="helpQ4">Do I need an account or payment to edit?</summary><p data-i18n="helpA4">No. Editing works as guest and almost everything is free. A few Pro features are marked ◆; payment is coming soon.</p></details>
  <h3 data-i18n="about">About</h3>
- <div class="plan"><b>Nalox Motion</b> <span class="badge">v33</span>
+ <div class="plan"><b>Nalox Motion</b> <span class="badge">v34</span>
  <p class="mut" data-i18n="aboutD">Pro phone editor — presets, PC .ffx import, PC Mode, Library, captions, voiceover. English + Hindi + Bengali. Made by Nalox.</p>
  <p class="mut" id="aboutStats">3,220 preset variants · 61 templates · 54 transitions · 30 animations · Color Grade / Adjustment / PiP / Beat Detect · Skew / Trim Paths / Repeater / Text on Path / Scopes / History</p></div>
  </section>
@@ -12219,7 +12219,7 @@ async function loadPresetPack(manual){
 }
 
 /* ================= v6.6 SETTINGS ================= */
-const SETTINGS=(()=>{const d={lang:"en",theme:"dark",expRes:1080,bitrate:0,expEnhance:false,safe:false,snap:true,expFps:60,expFormat:"mp4",expMode:null,proxy:false,transparent:false};
+const SETTINGS=(()=>{const d={lang:"en",theme:"dark",expRes:720,bitrate:8,expEnhance:false,safe:false,snap:true,expFps:60,expFormat:"mp4",expMode:null,proxy:false,transparent:false};
  try{return Object.assign(d,JSON.parse(localStorage.getItem("naloxSettings")||"{}"))}catch(e){return d}})();
 function saveSettings(){try{localStorage.setItem("naloxSettings",JSON.stringify(SETTINGS))}catch(e){}}
 try{if(!localStorage.getItem("naloxEnhanceDefaultOff")){SETTINGS.expEnhance=false;saveSettings();localStorage.setItem("naloxEnhanceDefaultOff","1")}}catch(e){}
@@ -12667,7 +12667,7 @@ body:not(.pc) #timeline{max-height:168px;padding:4px 0 6px}
 body:not(.pc) .transport{padding:2px 12px}
 #nxBar{display:none!important}
 </style>
-<script>document.title="Nalox Motion — v33";</script>
+<script>document.title="Nalox Motion — v34";</script>
 
 <style id="v12css">
 /* v12 clean-room interface pass: own design */
@@ -12739,7 +12739,7 @@ body:not(.pc) #v10Rows button{min-height:44px}
   new MutationObserver(()=>{if(add.parentNode!==clipRow||clipRow.lastChild!==add)clipRow.appendChild(add)})
    .observe(clipRow,{childList:true});
   clipRow.appendChild(add)}
- document.title="Nalox Motion — v33";
+ document.title="Nalox Motion — v34";
 })();
 </script>
 <style id="v15css">
@@ -12781,7 +12781,7 @@ button{transition:background-color .12s ease,color .12s ease}
 </style>
 <script id="v15js">
 (function(){
- document.title="Nalox Motion — v33";
+ document.title="Nalox Motion — v34";
  const panel=document.getElementById("panel"),bar=document.getElementById("v10Bar");
  const titles={edit:"Edit",audio:"Audio",text:"Text",effects:"Effects",overlay:"Overlay",
   captions:"Captions",filter:"Filter / CC",sticker:"Stickers",transitions:"Transitions",
@@ -12917,7 +12917,7 @@ body.pc .toast{top:calc(env(safe-area-inset-top,0px) + 52px)!important;bottom:au
 /* ===== v17 Chrome fixes ===== */
 (function(){
 "use strict";
-document.title="Nalox Motion — v33";
+document.title="Nalox Motion — v34";
 const $q=s=>document.querySelector(s),$$q=s=>[...document.querySelectorAll(s)];
 const TITLES={edit:"Edit",audio:"Audio",text:"Text",effects:"Effects",overlay:"Overlay",
  captions:"Captions",filter:"Filter / CC",sticker:"Stickers",transitions:"Transitions",
@@ -13162,11 +13162,11 @@ setTimeout(()=>{dedupeSheet();syncPresetCounts();try{fitStage()}catch(e){}},80);
 })();
 </script><script id="v20js">
 (function(){
- document.title="Nalox Motion — v33";
+ document.title="Nalox Motion — v34";
  function walk(fn){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())fn(n)}
  function fix(){
   walk(n=>{let t=n.nodeValue,o=t;
-   t=t.replace(/Nalox Motion v(1[89]|2[0-9]|3[012])/g,"Nalox Motion v33");
+   t=t.replace(/Nalox Motion v(1[89]|2[0-9]|3[012])/g,"Nalox Motion v34");
    t=t.replace(/\d+\.\d{3,}/g,m=>parseFloat(m).toFixed(2));
    if(t!==o)n.nodeValue=t});
   // export estimate format-aware + sync render queue resolution
@@ -13184,7 +13184,7 @@ setTimeout(()=>{dedupeSheet();syncPresetCounts();try{fitStage()}catch(e){}},80);
 })();
 </script><script id="v21js">
 (function(){
- document.title="Nalox Motion — v33";
+ document.title="Nalox Motion — v34";
  /* Preset count unify: one total everywhere. Built-in pack = rows loaded;
     catalog total includes user's own uploads, and pack line says both. */
  function unify(){
@@ -13918,7 +13918,7 @@ profProjects:"Projects",profCredits:"Credits",profPlan:"Plan",profUsername:"User
 profGuest:"Guest",profGuestSub:"Guest — editing works without account",profFree:"Free",profAdmin:"Admin",profSavedDevice:"saved on this device",profAccountW:"Account",
 freeNote:"Almost everything is FREE — editor, presets, stickers, keyframes, PC Mode and export. Only a few Pro features are marked ◆.",
 perMonth:"/month",proLi1:"◆ Pro presets pack (marked presets)",proLi2:"◆ 4K export",proLi3:"PC .ffx import — free for everyone",proLi4:"◆ AI captions HI/BN (Phase 2 — coming soon)",proLi5:"No watermark • Priority support",seePro:"See Pro — ₹79/month",
-ultraLi1:"Everything in Pro",ultraLi2:"◆ Cloud render",ultraLi3:"◆ AI upscale 4x",ultraLi4:"◆ Community Rooms",ultraLi5:"Priority everything",seeUltra:"See Ultra — ₹179/month",madeBy:"Made by Nalox • Nalox Motion v33",
+ultraLi1:"Everything in Pro",ultraLi2:"◆ Cloud render",ultraLi3:"◆ AI upscale 4x",ultraLi4:"◆ Community Rooms",ultraLi5:"Priority everything",seeUltra:"See Ultra — ₹179/month",madeBy:"Made by Nalox • Nalox Motion v34",
 planClose:"Close",planComing:"Membership coming soon",planComingD:"No payment is taken now. Everything stays free until membership opens.",loginTitle:"Continue with email",loginCancel:"Cancel",loginNote:"Account is saved on this device for now — Google sign-in coming soon.",loginEmail:"Email (Gmail)",loginGo:"Continue",
 admTitle:"Admin Uploads",admTag:"YOUR FILES",admNote:"Upload your own presets, logo, intro/outro, stickers and fonts. They appear in the app immediately and stay saved on this device. Only upload files you own or have rights to use.",
 admPresetName:"Preset name (optional, single file)",admPresetNamePh:"e.g. My 4K Quality CC",admCredit:"Credit name (shown as preset author)",admCreditPh:"e.g. @yourname",admCreditNote:"Your credit stays with the preset in its detail page and exported pack. Leave blank to use your account username.",admCat:"Preset category",admCatAuto:"Auto detect",
@@ -13961,7 +13961,7 @@ profProjects:"Projects (प्रोजेक्ट)",profCredits:"Credits (क�
 profGuest:"Guest (मेहमान)",profGuestSub:"Guest — बिना account editing चलती है",profFree:"Free (मुफ़्त)",profAdmin:"Admin (एडमिन)",profSavedDevice:"इसी device पर save है",profAccountW:"Account (हिन्दी)",
 freeNote:"लगभग सब FREE है — editor, presets, stickers, keyframes, PC Mode और export। सिर्फ़ कुछ Pro features ◆ marked हैं।",
 perMonth:"/महीना",proLi1:"◆ Pro presets pack (marked presets) (हिन्दी)",proLi2:"◆ 4K export (एक्सपोर्ट)",proLi3:"PC .ffx import — सबके लिए free",proLi4:"◆ AI captions HI/BN (Phase 2 — coming soon) (कैप्शन)",proLi5:"No watermark • Priority support (वॉटरमार्क)",seePro:"Pro देखो — ₹79/महीना",
-ultraLi1:"Pro का सब कुछ",ultraLi2:"◆ Cloud render (क्लाउड)",ultraLi3:"◆ AI upscale 4x (बड़ा करो)",ultraLi4:"◆ Community Rooms (समुदाय)",ultraLi5:"सबमें Priority",seeUltra:"Ultra देखो — ₹179/महीना",madeBy:"Made by Nalox • Nalox Motion v33 (बनाया)",
+ultraLi1:"Pro का सब कुछ",ultraLi2:"◆ Cloud render (क्लाउड)",ultraLi3:"◆ AI upscale 4x (बड़ा करो)",ultraLi4:"◆ Community Rooms (समुदाय)",ultraLi5:"सबमें Priority",seeUltra:"Ultra देखो — ₹179/महीना",madeBy:"Made by Nalox • Nalox Motion v34 (बनाया)",
 planClose:"बंद करो",planComing:"Membership जल्द आ रही है",planComingD:"अभी कोई payment नहीं लिया जाता। Membership खुलने तक सब free रहेगा।",loginTitle:"Email से जारी रखो",loginCancel:"रद्द करो",loginNote:"Account अभी इसी device पर save होता है — Google sign-in जल्द आ रहा है।",loginEmail:"Email (Gmail) (ईमेल)",loginGo:"जारी रखो",
 admTitle:"Admin Uploads (अपलोड)",admTag:"तुम्हारी FILES",admNote:"अपने presets, logo, intro/outro, stickers और fonts upload करो। App में तुरंत दिखेंगे और इसी device पर save रहेंगे। सिर्फ़ वही files upload करो जिनके अधिकार तुम्हारे पास हैं।",
 admPresetName:"Preset नाम (optional, single file)",admPresetNamePh:"जैसे My 4K Quality CC",admCredit:"Credit नाम (preset author दिखेगा)",admCreditPh:"जैसे @yourname",admCreditNote:"तुम्हारा credit preset की detail page और exported pack में रहेगा। खाली छोड़ो तो account username लगेगा।",admCat:"Preset category (प्रीसेट)",admCatAuto:"Auto detect (अपने आप)",
@@ -14004,7 +14004,7 @@ profProjects:"Projects (প্রজেক্ট)",profCredits:"Credits (ক্�
 profGuest:"Guest (অতিথি)",profGuestSub:"Guest — account ছাড়াই editing চলে",profFree:"Free (ফ্রি)",profAdmin:"Admin (অ্যাডমিন)",profSavedDevice:"এই device-এ save আছে",profAccountW:"Account (বাংলা)",
 freeNote:"প্রায় সবই FREE — editor, presets, stickers, keyframes, PC Mode আর export। শুধু কিছু Pro feature ◆ marked।",
 perMonth:"/মাস",proLi1:"◆ Pro presets pack (marked presets) (বাংলা)",proLi2:"◆ 4K export (এক্সপোর্ট)",proLi3:"PC .ffx import — সবার জন্য free",proLi4:"◆ AI captions HI/BN (Phase 2 — coming soon) (ক্যাপশন)",proLi5:"No watermark • Priority support (ওয়াটারমার্ক)",seePro:"Pro দেখো — ₹79/মাস",
-ultraLi1:"Pro-র সবকিছু",ultraLi2:"◆ Cloud render (ক্লাউড)",ultraLi3:"◆ AI upscale 4x (বড় করো)",ultraLi4:"◆ Community Rooms (সম্প্রদায়)",ultraLi5:"সবকিছুতে Priority",seeUltra:"Ultra দেখো — ₹179/মাস",madeBy:"Made by Nalox • Nalox Motion v33 (বানিয়েছে)",
+ultraLi1:"Pro-র সবকিছু",ultraLi2:"◆ Cloud render (ক্লাউড)",ultraLi3:"◆ AI upscale 4x (বড় করো)",ultraLi4:"◆ Community Rooms (সম্প্রদায়)",ultraLi5:"সবকিছুতে Priority",seeUltra:"Ultra দেখো — ₹179/মাস",madeBy:"Made by Nalox • Nalox Motion v34 (বানিয়েছে)",
 planClose:"বন্ধ করো",planComing:"Membership শীঘ্রই আসছে",planComingD:"এখন কোনো payment নেওয়া হয় না। Membership খোলার আগে সব free থাকবে।",loginTitle:"Email দিয়ে চালিয়ে যাও",loginCancel:"বাতিল করো",loginNote:"Account এখন এই device-এই save হয় — Google sign-in শীঘ্রই আসছে।",loginEmail:"Email (Gmail) (ইমেল)",loginGo:"চালিয়ে যাও",
 admTitle:"Admin Uploads (আপলোড)",admTag:"তোমার FILES",admNote:"নিজের presets, logo, intro/outro, stickers আর fonts upload করো। App-এ সঙ্গে সঙ্গে দেখা যাবে আর এই device-এ save থাকবে। শুধু সেই file upload করো যার অধিকার তোমার আছে।",
 admPresetName:"Preset নাম (optional, single file)",admPresetNamePh:"যেমন My 4K Quality CC",admCredit:"Credit নাম (preset author দেখাবে)",admCreditPh:"যেমন @yourname",admCreditNote:"তোমার credit preset-এর detail page আর exported pack-এ থাকবে। ফাঁকা রাখলে account username লাগবে।",admCat:"Preset category (প্রিসেট)",admCatAuto:"Auto detect (নিজে বুঝবে)",
@@ -17160,7 +17160,7 @@ function watchSearch(){guard('search',function(){
 function fixCopy(){guard('copy',function(){
  var wm=document.querySelector('.wordmark,h1');
  if(wm)wm.setAttribute('aria-label','Nalox Motion');
- document.title='Nalox Motion — v33';
+ document.title='Nalox Motion — v34';
  /* speed + mask copy, panel re-renders: observe panel text */
  var panel=$('#panel');
  if(panel&&!panel.dataset.v32m){panel.dataset.v32m='1';
@@ -17387,7 +17387,7 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
 function langNow(){try{return (typeof lang!=="undefined"&&lang)||"en"}catch(e){return"en"}}
 var SOON={en:"Coming soon",hi:"जल्द आ रहा है",bn:"শীঘ্রই আসছে"};
 function soon(){return SOON[langNow()]||SOON.en}
-document.title="Nalox Motion — v33";
+document.title="Nalox Motion — v34";
 
 /* ---------- dictionary: visible body HI/BN ---------- */
 var MAP={
@@ -17446,7 +17446,7 @@ var MAP={
 "Delete this?":["इसे मिटाएँ?","এটা মুছবে?"],"Keep it":["रहने दो","রেখে দাও"],
 "Library":["लाइब्रेरी","লাইব্রেরি"],"AI Lab":["AI लैब","AI ল্যাব"],
 "Inspiration Boards":["प्रेरणा बोर्ड","অনুপ্রেরণা বোর্ড"],
-"Made by Nalox • Nalox Motion v33":["Nalox ने बनाया • Nalox Motion v33","Nalox বানিয়েছে • Nalox Motion v33"],
+"Made by Nalox • Nalox Motion v34":["Nalox ने बनाया • Nalox Motion v34","Nalox বানিয়েছে • Nalox Motion v34"],
 "Search presets…":["प्रीसेट खोजो…","প্রিসেট খোঁজো…"],
 "Search stickers…":["स्टिकर खोजो…","স্টিকার খোঁজো…"],
 "Choose a username (saved on this device)":["यूज़रनेम चुनो (इस डिवाइस पर सेव)","ইউজারনেম বাছো (এই ডিভাইসে সেভ)"],
@@ -17493,9 +17493,9 @@ guard("i18n-copy",function(){
   I18N[l].settings={en:"Settings",hi:"सेटिंग्स",bn:"সেটিংস"}[l];
   I18N[l].aiPhaseNote=SOON[l];
   I18N[l].proLi4="◆ AI captions HI/BN";
-  I18N[l].madeBy=trMap("Made by Nalox • Nalox Motion v33")=== "Made by Nalox • Nalox Motion v33"&&l!=="en"
-    ?MAP["Made by Nalox • Nalox Motion v33"][l==="hi"?0:1]:"Made by Nalox • Nalox Motion v33";
-  if(l!=="en")I18N[l].madeBy=MAP["Made by Nalox • Nalox Motion v33"][l==="hi"?0:1];
+  I18N[l].madeBy=trMap("Made by Nalox • Nalox Motion v34")=== "Made by Nalox • Nalox Motion v34"&&l!=="en"
+    ?MAP["Made by Nalox • Nalox Motion v34"][l==="hi"?0:1]:"Made by Nalox • Nalox Motion v34";
+  if(l!=="en")I18N[l].madeBy=MAP["Made by Nalox • Nalox Motion v34"][l==="hi"?0:1];
  });
  if(typeof PLAN_FEATURES!=="undefined"&&PLAN_FEATURES.Pro)
   PLAN_FEATURES.Pro=PLAN_FEATURES.Pro.map(function(x){
@@ -18054,6 +18054,1116 @@ else setTimeout(applyAll33,80);
 window.__v33={openVolume:openVolume33,openDelete:openDelete33,
  applyAll:applyAll33,animIcon:animIcon,maskIcon:maskIcon,
  fixPresetMedia:fixPresetMedia,preloadPosters:preloadPosters};
+})();
+</script>
+<!-- v34 worker1: preset motion/poster, 0s lit frame, dev-copy strip,
+     nav safe area, PC fit, mask centre, search + .ffx feedback,
+     settings wrap, toolbar fade/dedupe, slider fill. No feature
+     removed: renamed/hidden items stay reachable (details/More). -->
+<style id="v34-css">
+.v34Hide{display:none!important}
+/* ---- preset media: poster always lit + moving, video only when ready ---- */
+.pview{isolation:isolate}
+.pview img.main{position:absolute!important;inset:0;width:100%;height:100%;
+ object-fit:cover;z-index:1;background:linear-gradient(150deg,#2b3350,#141824)}
+.pview video.main{position:absolute;inset:0;width:100%;height:100%;
+ object-fit:cover;z-index:2;opacity:0!important;transition:opacity .3s;
+ pointer-events:none}
+.pview video.main.v34Ready{opacity:1!important}
+.pview img.before{z-index:3}
+.pview .vigOverlay{z-index:2}
+.pview .transFlash{z-index:4}
+.pview .splitline{z-index:5}.pview .pdHandle{z-index:6}
+.pview .baTag{z-index:7}.pview .txtAnim{z-index:8}
+.pview .badgeStack{z-index:9}.pview .naloxChip{z-index:9}
+.pview img.main.v34Broken,.pview video.main.v34Broken{display:none!important}
+@keyframes v34Ken{from{transform:scale(1.08) translate(-1.5%,-1%)}
+ to{transform:scale(1.24) translate(1.5%,1.5%)}}
+@keyframes v34Pan{from{transform:scale(1.18) translateX(-3.5%)}
+ to{transform:scale(1.18) translateX(3.5%)}}
+@keyframes v34Pulse{0%,100%{transform:scale(1.1)}50%{transform:scale(1.26)}}
+@keyframes v34Shake{0%,100%{transform:translate(0,0) scale(1.14) rotate(0)}
+ 20%{transform:translate(-7px,3px) scale(1.16) rotate(-1.2deg)}
+ 40%{transform:translate(6px,-4px) scale(1.15) rotate(1.2deg)}
+ 60%{transform:translate(-5px,-3px) scale(1.18) rotate(-.8deg)}
+ 80%{transform:translate(7px,4px) scale(1.15) rotate(.8deg)}}
+@keyframes v34Tilt{from{transform:scale(1.16) rotate(-1.6deg)}
+ to{transform:scale(1.16) rotate(1.6deg)}}
+.pview.v34m0 :is(img.main,video.main){animation:v34Ken var(--v34dur,3.4s) ease-in-out infinite alternate}
+.pview.v34m1 :is(img.main,video.main){animation:v34Pan var(--v34dur,3s) ease-in-out infinite alternate}
+.pview.v34m2 :is(img.main,video.main){animation:v34Pulse var(--v34dur,2.6s) ease-in-out infinite}
+.pview.v34m3 :is(img.main,video.main){animation:v34Shake var(--v34dur,.8s) linear infinite}
+.pview.v34m4 :is(img.main,video.main){animation:v34Tilt var(--v34dur,3.2s) ease-in-out infinite alternate}
+#pdView .pview :is(img.main,video.main){animation:v34Ken 3.2s ease-in-out infinite alternate}
+#pdView .pview.anim-shake :is(img.main,video.main){animation:v34Shake .8s linear infinite}
+#pdView .pview img.before{animation:none!important}
+@media(prefers-reduced-motion:reduce){
+ .pview :is(img.main,video.main){animation-duration:9s}}
+/* ---- 0s lit first frame overlay ---- */
+#v34FirstFrame{position:absolute;z-index:3;pointer-events:none;
+ object-fit:cover;border-radius:8px;opacity:0;transition:opacity .25s;
+ background:#1b2030}
+#v34FirstFrame.on{opacity:1}
+/* ---- bottom nav: safe padding + unmistakable selected tab ---- */
+#bottomnav{bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;
+ padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px)*.35)!important}
+.tabpage{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))!important}
+#bottomnav>button{position:relative;color:#a1a1aa}
+#bottomnav>button.on{background:var(--acc,#6366f1)!important;color:#fff!important;
+ box-shadow:0 6px 18px rgba(99,102,241,.45)}
+#bottomnav>button.on .ic{color:#fff!important}
+#bottomnav>button.on::after{content:"";position:absolute;bottom:4px;left:50%;
+ transform:translateX(-50%);width:18px;height:3px;border-radius:99px;background:#fff}
+/* ---- settings cards wrap, never clip ---- */
+#tab-settings .setRow{flex-wrap:wrap!important;box-sizing:border-box;
+ max-width:100%;overflow:hidden}
+#tab-settings .setRow .grow{flex:1 1 170px;min-width:0}
+#tab-settings .setRow .grow b,#tab-settings .setRow .grow span{
+ overflow-wrap:anywhere;white-space:normal}
+#tab-settings .setRow select{flex:1 1 100%;min-width:0;max-width:100%;
+ width:100%!important;box-sizing:border-box;text-overflow:ellipsis}
+#tab-settings .setRow button{flex:none;max-width:100%}
+#tab-settings .langs,#tab-settings .seg{flex-wrap:wrap}
+#tab-settings .plan{box-sizing:border-box;max-width:100%;overflow-wrap:anywhere}
+/* ---- PC mode fits: transport, grid, bars wrap/scroll inside ---- */
+.transport{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;
+ box-sizing:border-box;overflow:hidden}
+.transport>*{flex:none;min-width:0}
+.transport #scrub{flex:1 1 40px!important;min-width:40px!important;
+ width:auto!important;max-width:none}
+.transport #timeLabel{white-space:nowrap}
+#benchFps{display:none!important}
+body.pc #editor{width:100%;max-width:100vw;overflow:hidden}
+body.pc #pcGrid{min-width:0;max-width:100%}
+body.pc #pcLeft,body.pc #pcCenter,body.pc #pcRight{min-width:0!important;
+ max-width:100%;overflow-x:hidden}
+body.pc #pcRight{overflow-y:auto}
+body.pc #menubar,body.pc #pcTools{max-width:100%;overflow-x:auto;
+ scrollbar-width:none}
+body.pc #pcStatus{flex-wrap:wrap;white-space:normal;row-gap:2px;
+ overflow-x:hidden}
+@media(max-width:900px){
+ body.pc #pcGrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  grid-template-rows:minmax(190px,1fr) minmax(140px,40%)!important}
+ body.pc #pcCenter{grid-column:1/-1;grid-row:1}
+ body.pc #pcLeft{grid-column:1;grid-row:2}
+ body.pc #pcRight{grid-column:2;grid-row:2;width:auto!important}
+ body.pc #menubar,body.pc #pcTools{flex-wrap:wrap!important;
+  overflow-x:visible!important;height:auto!important}
+ body.pc #stage{max-width:100%;max-height:100%}
+}
+/* ---- toolbars: stable height, edge fade, no duplicate Effects ---- */
+#v32Bar,#v32ClipBar{height:59px;box-sizing:border-box;flex:none;
+ overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
+ scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#v32ClipBar{height:57px}
+#v32Bar::-webkit-scrollbar,#v32ClipBar::-webkit-scrollbar{display:none}
+#v32Bar.v34FadeR,#v32ClipBar.v34FadeR{
+ -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);
+ mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)}
+#v32Bar.v34FadeL,#v32ClipBar.v34FadeL{
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 44px);
+ mask-image:linear-gradient(90deg,transparent,#000 44px)}
+#v32Bar.v34FadeL.v34FadeR,#v32ClipBar.v34FadeL.v34FadeR{
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent);
+ mask-image:linear-gradient(90deg,transparent,#000 44px,#000 calc(100% - 44px),transparent)}
+#v32Bar [data-v32tool="effects"]{display:none!important}
+/* ---- sliders: fill matches value ---- */
+input[type=range]{-webkit-appearance:none;appearance:none;height:6px;
+ border-radius:99px;outline:none;cursor:pointer;
+ background:linear-gradient(90deg,var(--acc,#6366f1) var(--v34fill,50%),
+ #2a3042 var(--v34fill,50%))!important}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;
+ background:transparent}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
+ width:20px;height:20px;border-radius:50%;background:#fff;
+ border:2px solid var(--acc,#6366f1);box-shadow:0 2px 8px rgba(0,0,0,.45);
+ margin-top:0}
+input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:#2a3042}
+input[type=range]::-moz-range-progress{height:6px;border-radius:99px;
+ background:var(--acc,#6366f1)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;
+ background:#fff;border:2px solid var(--acc,#6366f1)}
+input[type=range]:disabled{opacity:.45}
+/* ---- mask overlay tag clear of the shape ---- */
+#v31MaskOverlay .v31MaskTag{top:auto!important;bottom:8px}
+#v31MaskOverlay .v34MaskCentre{position:absolute;left:50%;top:50%;
+ width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;
+ border:2px solid #fff;background:rgba(99,102,241,.85);
+ box-shadow:0 0 0 2px rgba(0,0,0,.35)}
+/* ---- .ffx feedback panel ---- */
+#v34FfxStatus{position:fixed;left:50%;transform:translateX(-50%);
+ bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:3200;
+ width:min(430px,calc(100% - 24px));box-sizing:border-box;display:none;
+ background:#171b28;color:#eef1f7;border:1px solid #2a3042;border-radius:16px;
+ padding:13px 15px;box-shadow:0 14px 40px rgba(0,0,0,.55);font-size:13.5px}
+#v34FfxStatus.on{display:block}
+#v34FfxStatus b{display:block;font-size:14.5px;margin-bottom:3px;
+ overflow-wrap:anywhere}
+#v34FfxStatus span{color:#98a2b3;line-height:1.45}
+#v34FfxStatus button{float:right;border:0;background:#222839;color:#eef1f7;
+ border-radius:99px;width:30px;height:30px;font-weight:800}
+body.pc #v34FfxStatus{bottom:24px}
+</style>
+<script id="v34-js">
+(function(){"use strict";
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function guard(n,f){try{f()}catch(e){try{console.warn("v34 "+n,e)}catch(_){}}}
+document.title="Nalox Motion — v34";
+var FALLBACK="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(
+ "<svg xmlns='http://www.w3.org/2000/svg' width='360' height='480'>"+
+ "<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>"+
+ "<stop offset='0' stop-color='#2b3350'/><stop offset='.6' stop-color='#141824'/>"+
+ "<stop offset='1' stop-color='#3b2f63'/></linearGradient></defs>"+
+ "<rect width='360' height='480' fill='url(#g)'/>"+
+ "<circle cx='180' cy='210' r='62' fill='none' stroke='#a5b4fc' stroke-width='10'/>"+
+ "<path d='M165 180l55 30-55 30z' fill='#eef1f7'/></svg>");
+
+/* ---------- 1. preset media: real motion on poster, zero broken ---- */
+function fixImg(img){
+ if(!img||img.dataset.v34img)return;img.dataset.v34img="1";
+ img.alt="";
+ img.addEventListener("error",function(){
+  if(img.dataset.v34fb!=="1"){img.dataset.v34fb="1";
+   img.src="plates/plate-00.jpg"}
+  else if(img.dataset.v34fb!=="2"){img.dataset.v34fb="2";img.src=FALLBACK}
+  else img.classList.add("v34Broken")});
+ if(img.complete&&img.src&&!img.naturalWidth){
+  if(img.dataset.v34fb!=="1"){img.dataset.v34fb="1";
+   img.src="plates/plate-00.jpg"}
+  else if(img.dataset.v34fb!=="2"){img.dataset.v34fb="2";img.src=FALLBACK}}
+}
+function fixVideo(v){
+ if(!v||v.dataset.v34vid)return;v.dataset.v34vid="1";
+ v.removeAttribute("controls");v.muted=true;v.loop=true;
+ v.setAttribute("playsinline","");v.setAttribute("disablepictureinpicture","");
+ if(!v.getAttribute("poster"))v.setAttribute("poster","plates/plate-00.jpg");
+ var ready=function(){if(v.readyState>=2&&!v.error){
+   v.classList.remove("v34Broken");v.style.display="";
+   v.classList.add("v34Ready")}};
+ v.addEventListener("loadeddata",ready);
+ v.addEventListener("canplay",ready);
+ v.addEventListener("playing",ready);
+ v.addEventListener("error",function(){
+  v.classList.remove("v34Ready");v.classList.add("v34Broken")},true);
+ if(v.error||v.networkState===3){
+  v.classList.remove("v34Ready");v.classList.add("v34Broken")}
+ else ready();
+}
+function presetMedia(root){
+ $$(".pview",root||document).forEach(function(pv,i){
+  if(!pv.dataset.v34m){
+   var card=pv.closest("[data-preset],[data-pick],[data-viral],[data-hcc]");
+   var seed=card?parseInt(card.dataset.preset||card.dataset.pick||
+     card.dataset.viral||card.dataset.hcc,10):NaN;
+   if(!isFinite(seed))seed=i;
+   var m=pv.classList.contains("anim-shake")?3:
+     pv.classList.contains("anim-zoom")?2:
+     pv.classList.contains("anim-trans")?1:Math.abs(seed)%3;
+   if(m===2&&!pv.classList.contains("anim-zoom"))m=4;
+   pv.dataset.v34m=String(m);pv.classList.add("v34m"+m);
+   pv.style.setProperty("--v34dur",
+     (m===3?.75:2.6+(Math.abs(seed)%5)*.35)+"s");
+   $$("img.main,video.main",pv).forEach(function(el){
+    el.style.animationDelay=(-(Math.abs(seed)%7)*.43)+"s"});
+  }
+  $$("img.main,img.before",pv).forEach(fixImg);
+  $$("video.main",pv).forEach(fixVideo);
+ });
+ /* no native/error text ever visible inside a card */
+ $$(".pview",root||document).forEach(function(pv){
+  var w=document.createTreeWalker(pv,NodeFilter.SHOW_TEXT),n;
+  while((n=w.nextNode())){if(/unable to play|media.*(error|failed)/i.test(n.nodeValue))
+   n.nodeValue=""}});
+}
+document.addEventListener("error",function(e){
+ var el=e.target;if(!el||!el.closest||!el.closest(".pview"))return;
+ if(el.tagName==="VIDEO"){el.classList.remove("v34Ready");
+  el.classList.add("v34Broken")}
+ if(el.tagName==="IMG"){fixImg(el);
+  if(el.dataset.v34fb==="2")el.classList.add("v34Broken");
+  else if(el.dataset.v34fb==="1"){el.dataset.v34fb="2";el.src=FALLBACK}
+  else{el.dataset.v34fb="1";el.src="plates/plate-00.jpg"}}
+},true);
+
+/* ---------- 2. 0s preview lit first frame ---------- */
+function posterSrc(){
+ try{
+  if(typeof S==="undefined"||!S.clips||!S.clips.length)return "plates/plate-00.jpg";
+  var c=null;
+  if(typeof clipAt==="function"){var cur=clipAt(S.time||0);c=cur&&cur.clip}
+  if(!c)c=(typeof selClipObj==="function"&&selClipObj())||S.clips[0];
+  if(!c)return "plates/plate-00.jpg";
+  if(c.thumbPoster)return c.thumbPoster;
+  if(c.poster)return c.poster;
+  if(c.type==="image"&&c.src)return c.src;
+  if(c.src&&/\.mp4($|\?)/i.test(c.src))return c.src.replace(/\.mp4/i,".jpg");
+ }catch(e){}
+ return "plates/plate-00.jpg"}
+function canvasLit(){
+ var cv=$("#stage");if(!cv||!cv.width)return false;
+ try{var g=cv.getContext("2d");
+  var d=g.getImageData(0,0,cv.width,cv.height).data,s=0,n=0;
+  for(var i=0;i<d.length;i+=1600){s+=d[i]+d[i+1]+d[i+2];n++}
+  return n>0&&(s/n)>70}catch(e){return false}}
+var ffUntil=0;
+function firstFrame(){
+ var wrap=$("#stageWrap"),cv=$("#stage"),ed=$("#editor");
+ if(!wrap||!cv||!ed||!ed.classList.contains("on"))return;
+ var img=$("#v34FirstFrame");
+ if(!img){img=document.createElement("img");img.id="v34FirstFrame";
+  img.alt="";img.setAttribute("aria-hidden","true");
+  img.addEventListener("error",function(){
+   if(img.dataset.fb!=="1"){img.dataset.fb="1";img.src="plates/plate-00.jpg"}
+   else{img.dataset.fb="2";img.src=FALLBACK}});
+  wrap.appendChild(img)}
+ var t=(typeof S!=="undefined"&&+S.time)||0;
+ var playing=(typeof S!=="undefined"&&S.playing);
+ var maskOn=wrap.classList.contains("maskTransparent");
+ if(playing||t>0.08||maskOn){img.classList.remove("on");return}
+ var src=posterSrc();
+ if(img.dataset.src!==src){img.dataset.src=src;img.dataset.fb="";img.src=src}
+ var wr=wrap.getBoundingClientRect(),cr=cv.getBoundingClientRect();
+ if(cr.width<20){img.classList.remove("on");return}
+ img.style.left=(cr.left-wr.left)+"px";img.style.top=(cr.top-wr.top)+"px";
+ img.style.width=cr.width+"px";img.style.height=cr.height+"px";
+ if(canvasLit()&&Date.now()>ffUntil){img.classList.remove("on");return}
+ img.classList.add("on");
+}
+guard("ff-hooks",function(){
+ if(typeof openEditor==="function"&&!window.__v34open){
+  window.__v34open=1;var orig=openEditor;
+  openEditor=function(){ffUntil=Date.now()+900;
+   var r=orig.apply(this,arguments);
+   [0,60,200,500,1000].forEach(function(ms){
+    setTimeout(function(){guard("ff",firstFrame)},ms)});
+   return r}}
+ document.addEventListener("click",function(e){
+  if(e.target.closest&&e.target.closest("#btnStart,#v26NavEditor"))
+   {ffUntil=Date.now()+900;setTimeout(firstFrame,60)}},true);
+ setInterval(function(){guard("ff-tick",firstFrame)},450);
+});
+
+/* ---------- 3. strip audit/lab/dev metrics/test-account copy ---- */
+var DEVRE=/\baudit\b|\blab\b|benchmark|diagnostic|dev metrics|test account|online config|config\.json|catalog total|admin uploads|admin preset|admin asset|export online|check online|measured preview|memory .*heap|variants?\s*3,?220|3,?220\s*(preset\s*)?variants/i;
+function stripDev34(){
+ /* AI Lab -> AI Tools (same tab/feature, plain name) */
+ $$("#cardAILab b,#tab-ailab h2").forEach(function(el){
+  if(/AI Lab/i.test(el.textContent))el.textContent="AI Tools"});
+ $$("button").forEach(function(b){
+  if(b.children.length===0&&/^\s*AI Lab\s*$/.test(b.textContent))
+   b.textContent="AI Tools";
+  else if(b.children.length===0&&/^\s*Admin Uploads\s*$/.test(b.textContent))
+   b.textContent="Your Uploads"});
+ /* profile metrics: keep Projects + Plan, drop variant metric */
+ var sc=$("#statCredits");
+ if(sc){var cell=sc.parentElement;
+  if(cell&&/variant|credit/i.test(cell.textContent))
+   cell.classList.add("v34Hide");
+  var row=sc.closest(".statRow");
+  if(row)row.style.gridTemplateColumns="repeat(2,1fr)"}
+ /* PC status metrics + bench readout */
+ ["#pcRam","#pcFps","#pcStatusPresets"].forEach(function(id){
+  var el=$(id);if(el&&el.parentElement)
+   el.parentElement.classList.add("v34Hide")});
+ var bench=$("#benchFps");if(bench)bench.classList.add("v34Hide");
+ /* admin/config wording -> your files; config tools into details */
+ var admin=$("#adminBox");
+ if(admin){
+  $$("b,button,label",admin).forEach(function(el){
+   var t=el.textContent;
+   if(/Admin Uploads/.test(t)&&el.tagName==="B")el.textContent="Upload your files";
+   else if(/Admin Preset Upload/.test(t))
+    el.innerHTML=el.innerHTML.replace(/Admin Preset Upload/,"Upload Preset");
+   else if(/Admin preset file/.test(t))
+    el.textContent=t.replace(/Admin preset file/,"Preset file");
+   else if(/Admin asset file/.test(t))
+    el.textContent=t.replace(/Admin asset file/,"Asset file")});
+  var cfg=$("#cfgStatus");if(cfg)cfg.classList.add("v34Hide");
+  var cnt=$("#adminCount");
+  if(cnt){var ct=cnt.textContent
+   .replace(/Catalog total [\d,]+\.?/i,"").trim();
+   if(ct!==cnt.textContent)cnt.textContent=ct}
+  if(!$("#v34CfgMore",admin)){
+   var det=document.createElement("details");det.id="v34CfgMore";
+   det.innerHTML="<summary>More options</summary>";
+   ["#btnExportConfig","#btnCheckConfig"].forEach(function(id){
+    var b=$(id,admin);if(b)det.appendChild(b)});
+   admin.appendChild(det)}
+ }
+ /* generic visible dev lines (leaf text only, controls untouched) */
+ $$("p,li,h2,h3,span.mut,div.mut,.phaseTag",document).forEach(function(el){
+  if(el.closest("#v34FfxStatus,#panel"))return;
+  if(el.querySelector&&el.querySelector("button,input,select,textarea,a"))return;
+  var t=(el.textContent||"").trim();if(!t||t.length>220)return;
+  if(DEVRE.test(t)){
+   if(/preset variants/i.test(t)&&el.id==="presetHeading")
+    el.textContent="Presets — tap to see.";
+   else if(el.id==="aboutStats")
+    el.textContent="Presets · Templates · Transitions · Animations";
+   else el.classList.add("v34Hide")}});
+ var pack=$("#packInfo");
+ if(pack&&DEVRE.test(pack.textContent))pack.textContent="Presets";
+ $$("[data-pcact='winPresets']").forEach(function(b){
+  if(DEVRE.test(b.textContent))b.textContent="All presets"});
+}
+
+/* ---------- 4. bottom nav selected sync ---------- */
+function navSync(){
+ var nav=$("#bottomnav");if(!nav)return;
+ var cur=(typeof curTab!=="undefined"&&curTab)||null;
+ $$(":scope > button",nav).forEach(function(b){
+  var on=b.classList.contains("on")||
+    (b.dataset.tab&&cur&&b.dataset.tab===cur);
+  if(b.dataset.tab&&cur)on=b.dataset.tab===cur;
+  b.classList.toggle("on",!!on);
+  b.setAttribute("aria-selected",on?"true":"false");
+  if(on)b.setAttribute("aria-current","page");
+  else b.removeAttribute("aria-current")});
+}
+
+/* ---------- 5/8. PC fit + settings wrap (CSS) + stage refit ---- */
+guard("pc-refit",function(){
+ if(typeof setPC==="function"&&!window.__v34pc){
+  window.__v34pc=1;var orig=setPC;
+  setPC=function(on){var r=orig.apply(this,arguments);
+   [80,300].forEach(function(ms){setTimeout(function(){
+    guard("pc-fit",function(){
+     if(typeof fitStage==="function")fitStage();
+     if(typeof render==="function")render();firstFrame()})},ms)});
+   return r}}
+});
+
+/* ---------- 6. mask centred on preview ---------- */
+function maskCentre(){
+ var wrap=$("#stageWrap"),cv=$("#stage"),ov=$("#v31MaskOverlay");
+ if(!wrap||!cv||!ov||!ov.classList.contains("on"))return;
+ var wr=wrap.getBoundingClientRect(),cr=cv.getBoundingClientRect();
+ if(cr.width<20)return;
+ ov.style.left=(cr.left-wr.left)+"px";ov.style.top=(cr.top-wr.top)+"px";
+ ov.style.width=cr.width+"px";ov.style.height=cr.height+"px";
+ if(!$(".v34MaskCentre",ov)){
+  var dot=document.createElement("span");dot.className="v34MaskCentre";
+  dot.setAttribute("aria-hidden","true");ov.appendChild(dot)}
+ var svg=$("svg",ov);
+ if(svg){svg.setAttribute("preserveAspectRatio","none");
+  svg.style.width="100%";svg.style.height="100%"}
+}
+guard("mask-tick",function(){
+ setInterval(function(){
+  if(typeof activeTool!=="undefined"&&activeTool==="mask")
+   guard("mask",maskCentre)},160);
+ window.addEventListener("resize",function(){guard("mask-rs",maskCentre)});
+});
+
+/* ---------- 7. search tools works + .ffx feedback ---------- */
+function renderSearch34(inp){
+ var body=$("#v26MoreBody");if(!body||!inp)return;
+ var q=(inp.value||"").trim().toLowerCase();if(!q)return;
+ var tools=(typeof TOOLS!=="undefined"?TOOLS:[]).filter(function(x){
+  return (x[1]+" "+x[0]).toLowerCase().indexOf(q)>=0});
+ var feats=(typeof TOOL_FEATURES!=="undefined"?TOOL_FEATURES:[])
+  .filter(function(f){
+   return (f.label+" "+f.key+" "+f.kw).toLowerCase().indexOf(q)>=0});
+ var esc=function(s){return String(s).replace(/[<>&"]/g,"")};
+ body.innerHTML='<div class="v26Grid">'+
+  feats.map(function(f){
+   return '<button data-v26feature="'+esc(f.key)+'">'+esc(f.label)+"</button>"}).join("")+
+  tools.map(function(x){
+   return '<button data-v26tool="'+esc(x[0])+'">'+esc(x[1])+"</button>"}).join("")+
+  (!tools.length&&!feats.length?
+   '<span class="mut">No tool found — try “mask”, “text”, “export”.</span>':"")+
+  "</div>";
+}
+guard("search",function(){
+ document.addEventListener("input",function(e){
+  if(e.target&&e.target.id==="v26ToolSearch")renderSearch34(e.target)});
+ document.addEventListener("keydown",function(e){
+  if(e.target&&e.target.id==="v26ToolSearch"&&e.key==="Enter"){
+   var first=$("#v26MoreBody button");if(first)first.click()}});
+ document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("#v32SearchBtn");
+  if(b){setTimeout(function(){
+    var inp=$("#v26ToolSearch");
+    if(inp){inp.scrollIntoView({block:"center"});
+     try{inp.focus({preventScroll:true})}catch(_){inp.focus()}}
+   },180);return}
+  var t=e.target.closest&&e.target.closest("#v26MoreBody [data-v26tool]");
+  if(t&&(typeof moreOpen==="undefined"||!moreOpen)){
+   if(typeof openTool==="function")openTool(t.dataset.v26tool)}
+  var f=e.target.closest&&e.target.closest("#v26MoreBody [data-v26feature]");
+  if(f&&(typeof moreOpen==="undefined"||!moreOpen)){
+   if(typeof openFeature==="function")openFeature(f.dataset.v26feature)}
+ },true);
+});
+function ffxStatus(title,msg,sticky){
+ var box=$("#v34FfxStatus");
+ if(!box){box=document.createElement("div");box.id="v34FfxStatus";
+  box.setAttribute("role","status");box.setAttribute("aria-live","polite");
+  document.body.appendChild(box)}
+ box.innerHTML="<button type='button' aria-label='Close'>×</button><b></b><span></span>";
+ $("b",box).textContent=title;$("span",box).textContent=msg;
+ $("button",box).onclick=function(){box.classList.remove("on")};
+ box.classList.add("on");
+ clearTimeout(box._t);
+ if(!sticky)box._t=setTimeout(function(){box.classList.remove("on")},7000);
+ return box}
+guard("ffx",function(){
+ var pending=0;
+ document.addEventListener("click",function(e){
+  var el=e.target.closest&&e.target.closest(
+   "label[for],#cardImportPC,[data-import='ffx'],#btnAdminPreset,#btnCommunityPreset,#btnCommunityPreset2");
+  if(!el)return;
+  var lab=(el.getAttribute&&el.getAttribute("for"))||"";
+  if(/ffx|preset/i.test(lab+" "+el.id+" "+el.textContent)){
+   pending=Date.now();
+   ffxStatus("Choose your .ffx file",
+    "Pick the preset file — Nalox will read it and show the result here.",true)}
+ },true);
+ document.addEventListener("change",function(e){
+  var inp=e.target;
+  if(!inp||inp.type!=="file"||!inp.files||!inp.files.length)return;
+  var names=Array.prototype.map.call(inp.files,function(f){return f.name});
+  if(!names.some(function(n){return /\.ffx$/i.test(n)}))return;
+  pending=0;
+  var before=(typeof CUSTOM_PRESETS!=="undefined"?CUSTOM_PRESETS.length:0)+
+   (typeof IMPORT_LIB!=="undefined"?IMPORT_LIB.length:0);
+  ffxStatus("Reading "+names.join(", ")+"…",
+   "Reading the effects inside your file.",true);
+  if(typeof toast==="function")toast("Reading "+names[0]+"…");
+  var tries=0;
+  var iv=setInterval(function(){
+   tries++;
+   var modal=$("#importModal");
+   var after=(typeof CUSTOM_PRESETS!=="undefined"?CUSTOM_PRESETS.length:0)+
+    (typeof IMPORT_LIB!=="undefined"?IMPORT_LIB.length:0);
+   if(modal&&modal.classList.contains("on")){
+    clearInterval(iv);
+    ffxStatus(names[0]+" read ✓",
+     "Effects are in the report — tap Apply there to use them.");
+    return}
+   if(after>before){
+    clearInterval(iv);
+    ffxStatus(names[0]+" added ✓",
+     "Your preset is saved — find it in Presets (Mine) and tap to apply.");
+    if(typeof toast==="function")toast("Preset added: "+names[0]);
+    return}
+   if(tries>=10){clearInterval(iv);
+    ffxStatus(names[0]+" received",
+     "If it did not appear in Presets, try the file again — "+
+     "some .ffx files need the Import Studio on Home.")}
+  },450);
+ },true);
+ window.addEventListener("focus",function(){
+  if(pending&&Date.now()-pending>600){
+   var at=pending;pending=0;
+   setTimeout(function(){
+    var box=$("#v34FfxStatus");
+    if(box&&box.classList.contains("on")&&
+       /Choose your/.test(box.textContent)&&Date.now()-at>600)
+     ffxStatus("No file chosen","Tap Import again whenever you are ready.");
+   },700)}});
+});
+
+/* ---------- 9. toolbar fade affordance, stable layout ---------- */
+function barFade(bar){
+ if(!bar)return;
+ var max=bar.scrollWidth-bar.clientWidth;
+ bar.classList.toggle("v34FadeR",max>4&&bar.scrollLeft<max-4);
+ bar.classList.toggle("v34FadeL",max>4&&bar.scrollLeft>4);
+}
+guard("bars",function(){
+ ["#v32Bar","#v32ClipBar"].forEach(function(sel){
+  var bar=$(sel);if(!bar||bar.dataset.v34fade)return;
+  bar.dataset.v34fade="1";
+  bar.addEventListener("scroll",function(){barFade(bar)},{passive:true});
+  barFade(bar)});
+ window.addEventListener("resize",function(){
+  $$("#v32Bar,#v32ClipBar").forEach(barFade)});
+});
+
+/* ---------- 10. slider fill matches value ---------- */
+function sliderFill(el){
+ if(!el||el.type!=="range")return;
+ var min=parseFloat(el.min||"0"),max=parseFloat(el.max||"100"),
+  val=parseFloat(el.value);
+ if(!isFinite(min))min=0;if(!isFinite(max)||max<=min)max=min+1;
+ if(!isFinite(val))val=min;
+ var pct=Math.max(0,Math.min(100,(val-min)/(max-min)*100));
+ var s=pct.toFixed(1)+"%";
+ if(el.style.getPropertyValue("--v34fill")!==s)
+  el.style.setProperty("--v34fill",s);
+ el.setAttribute("aria-valuenow",String(el.value));
+}
+function sliders34(root){
+ $$("input[type=range]",root||document).forEach(sliderFill)}
+guard("sliders",function(){
+ document.addEventListener("input",function(e){sliderFill(e.target)},true);
+ document.addEventListener("change",function(e){sliderFill(e.target)},true);
+ setInterval(function(){guard("slider-tick",function(){sliders34(document)})},350);
+});
+
+/* ---------- apply loop ---------- */
+var applying=false,timer=null;
+function applyAll34(){
+ if(applying)return;applying=true;
+ guard("media",function(){presetMedia(document)});
+ guard("strip",stripDev34);
+ guard("nav",navSync);
+ guard("bars",function(){$$("#v32Bar,#v32ClipBar").forEach(barFade)});
+ guard("sliders",function(){sliders34(document)});
+ guard("ff",firstFrame);
+ guard("mask",maskCentre);
+ applying=false;
+}
+function schedule(){if(timer)return;
+ timer=setTimeout(function(){timer=null;applyAll34()},160)}
+guard("obs",function(){
+ new MutationObserver(function(ms){
+  if(applying)return;
+  if(ms.some(function(m){return m.addedNodes&&m.addedNodes.length}))
+   schedule()}).observe(document.body,{childList:true,subtree:true});
+});
+if(document.readyState==="loading")
+ document.addEventListener("DOMContentLoaded",function(){
+  setTimeout(applyAll34,90)});
+else setTimeout(applyAll34,90);
+window.__v34={applyAll:applyAll34,presetMedia:presetMedia,
+ firstFrame:firstFrame,sliderFill:sliderFill,barFade:barFade,
+ maskCentre:maskCentre,ffxStatus:ffxStatus,renderSearch:renderSearch34};
+})();
+</script>
+<!-- v34 worker2: same-frame anim/effects/filter previews, icon-first
+     short panels, stickers first, proper Devanagari Hindi, export
+     720p default + lit thumbnail. No feature removed: long text
+     moves into More details, every control stays reachable. -->
+<style id="v34b-css">
+/* ---- same poster frame, effect visibly applied ---- */
+#panel button[data-a] .aprev.v34bPrev,#animOut button[data-a] .v34bPrev{
+ display:block;width:100%;height:58px;border-radius:10px;overflow:hidden;
+ background:#1a2033;position:relative}
+#panel button[data-a] .v34bPrev img{width:100%;height:100%;display:block;
+ object-fit:cover;object-position:center 18%;will-change:transform,opacity,filter}
+#panel button[data-a]{padding:6px 4px!important;gap:4px}
+#panel button[data-a] .v33AnimIco{width:18px;height:18px}
+#panel button[data-a] span:last-child{font-size:11px;line-height:1.15}
+@keyframes v34b-fade{from{opacity:.12}to{opacity:1}}
+@keyframes v34b-fadeUp{from{opacity:.15;transform:translateY(26%)}to{opacity:1;transform:none}}
+@keyframes v34b-fadeDown{from{opacity:.15;transform:translateY(-26%)}to{opacity:1;transform:none}}
+@keyframes v34b-slideL{from{opacity:.4;transform:translateX(55%)}to{opacity:1;transform:none}}
+@keyframes v34b-slideR{from{opacity:.4;transform:translateX(-55%)}to{opacity:1;transform:none}}
+@keyframes v34b-slideU{from{opacity:.4;transform:translateY(55%)}to{opacity:1;transform:none}}
+@keyframes v34b-slideD{from{opacity:.4;transform:translateY(-55%)}to{opacity:1;transform:none}}
+@keyframes v34b-zoomIn{from{opacity:.5;transform:scale(.45)}to{opacity:1;transform:scale(1.08)}}
+@keyframes v34b-zoomOut{from{transform:scale(1.7)}to{transform:scale(1)}}
+@keyframes v34b-pop{0%{transform:scale(.25)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes v34b-bounce{0%{transform:translateY(-38%)}55%{transform:translateY(6%)}75%{transform:translateY(-10%)}100%{transform:none}}
+@keyframes v34b-drop{from{transform:translateY(-70%)}to{transform:none}}
+@keyframes v34b-spin{from{opacity:.4;transform:rotate(-160deg) scale(.55)}to{opacity:1;transform:none}}
+@keyframes v34b-flipX{from{transform:scaleX(.06)}to{transform:scaleX(1)}}
+@keyframes v34b-flipY{from{transform:scaleY(.06)}to{transform:scaleY(1)}}
+@keyframes v34b-swing{0%{transform:rotate(14deg)}50%{transform:rotate(-11deg)}100%{transform:rotate(6deg)}}
+@keyframes v34b-wobble{0%{transform:scale(1.16,.84) skewX(-7deg)}50%{transform:scale(.88,1.12) skewX(6deg)}100%{transform:scale(1.06,.95)}}
+@keyframes v34b-elastic{0%{transform:scale(.3)}45%{transform:scale(1.22)}70%{transform:scale(.9)}100%{transform:scale(1.05)}}
+@keyframes v34b-blurIn{from{opacity:.35;filter:blur(7px);transform:scale(1.14)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes v34b-typewriter{from{clip-path:inset(0 88% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes v34b-wave{0%{transform:translateY(9%) skewX(-6deg)}50%{transform:translateY(-9%) skewX(6deg)}100%{transform:translateY(5%)}}
+@keyframes v34b-glitchIn{0%{transform:translate(-7%,3%);filter:hue-rotate(120deg) saturate(3)}35%{transform:translate(6%,-4%);filter:hue-rotate(-90deg)}70%{transform:translate(-3%,0);filter:invert(.35)}100%{transform:none;filter:none}}
+@keyframes v34b-roll{from{transform:translateX(-65%) rotate(-130deg)}to{transform:none}}
+@keyframes v34b-rise{from{opacity:.3;transform:translateY(48%) scale(.92)}to{opacity:1;transform:none}}
+@keyframes v34b-shrink{from{transform:scale(1.55)}to{transform:scale(.82)}}
+@keyframes v34b-expand{from{transform:scale(.55)}to{transform:scale(1.12)}}
+@keyframes v34b-rotateZoom{from{opacity:.4;transform:rotate(-70deg) scale(.45)}to{opacity:1;transform:rotate(0) scale(1.08)}}
+@keyframes v34b-heartbeat{0%,100%{transform:scale(1)}25%{transform:scale(1.18)}45%{transform:scale(.94)}65%{transform:scale(1.13)}}
+@keyframes v34b-flashIn{0%{filter:brightness(3.2)}45%{filter:brightness(.55)}100%{filter:brightness(1.15)}}
+@keyframes v34b-kenburns{from{transform:scale(1) translate(3%,2%)}to{transform:scale(1.32) translate(-4%,-4%)}}
+.v34bPrev img{animation-duration:1.7s;animation-timing-function:ease-in-out;
+ animation-iteration-count:infinite;animation-direction:alternate}
+[data-v34b-anim="none"] img{animation:none}
+[data-v34b-anim="fade"] img{animation-name:v34b-fade}
+[data-v34b-anim="fadeUp"] img{animation-name:v34b-fadeUp}
+[data-v34b-anim="fadeDown"] img{animation-name:v34b-fadeDown}
+[data-v34b-anim="slideL"] img{animation-name:v34b-slideL}
+[data-v34b-anim="slideR"] img{animation-name:v34b-slideR}
+[data-v34b-anim="slideU"] img{animation-name:v34b-slideU}
+[data-v34b-anim="slideD"] img{animation-name:v34b-slideD}
+[data-v34b-anim="zoomIn"] img{animation-name:v34b-zoomIn}
+[data-v34b-anim="zoomOut"] img{animation-name:v34b-zoomOut}
+[data-v34b-anim="pop"] img{animation-name:v34b-pop}
+[data-v34b-anim="bounce"] img{animation-name:v34b-bounce}
+[data-v34b-anim="drop"] img{animation-name:v34b-drop}
+[data-v34b-anim="spin"] img{animation-name:v34b-spin}
+[data-v34b-anim="flipX"] img{animation-name:v34b-flipX}
+[data-v34b-anim="flipY"] img{animation-name:v34b-flipY}
+[data-v34b-anim="swing"] img{animation-name:v34b-swing;transform-origin:50% 0}
+[data-v34b-anim="wobble"] img{animation-name:v34b-wobble}
+[data-v34b-anim="elastic"] img{animation-name:v34b-elastic}
+[data-v34b-anim="blurIn"] img{animation-name:v34b-blurIn}
+[data-v34b-anim="typewriter"] img{animation-name:v34b-typewriter}
+[data-v34b-anim="wave"] img{animation-name:v34b-wave}
+[data-v34b-anim="glitchIn"] img{animation-name:v34b-glitchIn;animation-direction:normal}
+[data-v34b-anim="roll"] img{animation-name:v34b-roll}
+[data-v34b-anim="rise"] img{animation-name:v34b-rise}
+[data-v34b-anim="shrink"] img{animation-name:v34b-shrink}
+[data-v34b-anim="expand"] img{animation-name:v34b-expand}
+[data-v34b-anim="rotateZoom"] img{animation-name:v34b-rotateZoom}
+[data-v34b-anim="heartbeat"] img{animation-name:v34b-heartbeat}
+[data-v34b-anim="flashIn"] img{animation-name:v34b-flashIn}
+[data-v34b-anim="kenburns"] img{animation-name:v34b-kenburns;animation-duration:3.2s}
+/* effects + filter + LUT: one frame, full subject, strong look */
+#panel .v33FxPrev{height:64px!important;background-size:cover!important;
+ background-position:center 18%!important;position:relative;overflow:hidden}
+#panel .v33FxPrev::after{content:"";position:absolute;inset:0;pointer-events:none}
+#panel [data-v34b-fx="vignette"]::after{background:radial-gradient(ellipse at center,transparent 38%,rgba(0,0,0,.88) 100%)}
+#panel [data-v34b-fx="scanlines"]::after{background:repeating-linear-gradient(0deg,rgba(0,0,0,.55) 0 2px,transparent 2px 5px)}
+#panel [data-v34b-fx="filmdamage"]::after{background:repeating-linear-gradient(90deg,transparent 0 14px,rgba(255,255,255,.4) 14px 15px,transparent 15px 29px)}
+#panel [data-v34b-fx="fractal"]::after{background:radial-gradient(circle at 25% 30%,rgba(34,211,238,.55),transparent 42%),radial-gradient(circle at 78% 72%,rgba(236,72,153,.55),transparent 45%)}
+#panel [data-v34b-fx="gradient4"]::after{background:conic-gradient(from 20deg,rgba(245,158,11,.5),rgba(99,102,241,.5),rgba(34,211,238,.5),rgba(236,72,153,.5),rgba(245,158,11,.5));mix-blend-mode:overlay}
+#panel [data-v34b-fx="ramp"]::after{background:linear-gradient(180deg,rgba(245,158,11,.55),rgba(99,102,241,.6));mix-blend-mode:overlay}
+#panel [data-v34b-fx="lightsweep"]::after,#panel [data-v34b-fx="lightrays"]::after,
+#panel [data-v34b-fx="edgerays"]::after{background:linear-gradient(105deg,transparent 28%,rgba(255,255,255,.85) 50%,transparent 72%)}
+#panel [data-v34b-fx="bevel"]::after{box-shadow:inset 0 5px 0 rgba(255,255,255,.65),inset 0 -6px 0 rgba(0,0,0,.7),inset 5px 0 0 rgba(255,255,255,.3),inset -5px 0 0 rgba(0,0,0,.45)}
+#panel [data-v34b-fx="dropshadow"]::after{box-shadow:inset -14px -14px 0 rgba(0,0,0,.55)}
+#panel [data-v34b-fx="tile"]{transform:scaleX(-1)}
+#panel [data-v34b-fx="stroke"]::after{box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 7px #111}
+#panel [data-v34b-fx="choker"]::after{box-shadow:inset 0 0 0 12px rgba(0,0,0,.75)}
+#panel [data-v34b-fx="wipeclouds"]::after{background:radial-gradient(ellipse at 20% 85%,rgba(255,255,255,.85),transparent 55%),radial-gradient(ellipse at 80% 90%,rgba(255,255,255,.75),transparent 52%)}
+#panel button[data-cc] img,#panel button[data-lut] img{object-fit:cover!important;
+ object-position:center 18%!important;width:100%}
+#panel button[data-cc],#panel button[data-lut]{padding:5px!important}
+#panel button[data-cc] img{height:76px!important;border-radius:10px}
+/* ---- icon-first short panels ---- */
+#panel h3{font-size:17px;margin:2px 0 8px}
+#panel .v34bIco{width:17px;height:17px;flex:0 0 auto;vertical-align:-3px;margin-right:5px}
+#panel button{font-size:13px}
+.v34bMoreInfo{margin:10px 0 4px}
+.v34bMoreInfo>summary{font-size:12px;opacity:.75;cursor:pointer;padding:6px 2px}
+.v34bMoreInfo p,.v34bMoreInfo .mut,.v34bMoreInfo small{font-size:12px;line-height:1.45}
+#panel label{font-size:12px}
+/* ---- stickers first, above the fold ---- */
+#panel .stickers{display:grid!important;grid-template-columns:repeat(4,1fr);gap:8px}
+#panel .stickers button{height:74px!important;padding:5px 2px!important;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+#panel .stickers button svg{width:40px;height:40px}
+#panel .stickers button img{height:42px!important}
+#panel .stickers button span{font-size:10px;line-height:1.1;white-space:nowrap;
+ overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#panel #stSearch{height:34px;margin:0 0 5px}
+#panel[data-tool="sticker"]{padding-top:8px}
+#panel #stCats{margin:0 0 6px!important;flex-wrap:nowrap!important;overflow-x:auto}
+#panel #stCats button{padding:4px 10px!important;white-space:nowrap}
+#panel[data-tool="sticker"]>h3{display:none}
+#panel .stickers button{height:62px!important}
+#panel .stickers button svg{width:30px;height:30px}
+#panel [data-sc]{padding:5px 11px!important;font-size:12px!important}
+/* ---- export: clean lit thumbnail ---- */
+#v33ExpThumb{width:86px!important;height:128px!important;object-fit:cover;
+ object-position:center 18%;border-radius:14px;display:block;margin:4px auto 10px;
+ filter:brightness(1.14) saturate(1.12);border:1px solid rgba(255,255,255,.22);
+ background:linear-gradient(160deg,#3b4370,#171c2e)}
+#expEstimate{font-size:12px;text-align:center}
+</style>
+<script id="v34b-js">
+/* v34 worker2 */
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function guard(n,f){try{f()}catch(e){}}
+var POSTER="plates/plate-00.jpg";
+function langNow(){try{return (typeof lang!=="undefined"&&lang)||
+ localStorage.getItem("naloxLang")||"en"}catch(e){return "en"}}
+
+/* ---------- 1. same-frame previews ---------- */
+var FX_LOOK={sharpen:"contrast(1.65) saturate(1.35)",unsharp:"contrast(1.85) brightness(1.05)",
+ glow:"brightness(1.45) saturate(1.7) blur(.7px)",huesat:"hue-rotate(85deg) saturate(2.1)",
+ vibrance:"saturate(2.6) contrast(1.15)",curves:"contrast(1.75) brightness(.96)",
+ brightness:"brightness(1.65)",exposure:"brightness(2) contrast(.82)",
+ tint:"sepia(.95) hue-rotate(-18deg) saturate(1.5)",tritone:"sepia(1) hue-rotate(38deg) saturate(2)",
+ colorbalance:"hue-rotate(-55deg) saturate(1.9)",grade:"sepia(.55) contrast(1.4) saturate(1.45)",
+ colorcorr:"saturate(1.8) contrast(1.3)",gradient4:"hue-rotate(130deg) saturate(2.3)",
+ ramp:"saturate(1.5) contrast(1.2)",dirblur:"blur(3px) brightness(1.1)",blur:"blur(4.5px)",
+ wave:"saturate(1.9) hue-rotate(28deg)",turbulent:"contrast(1.5) hue-rotate(-80deg) saturate(1.7)",
+ dropshadow:"brightness(1.08) contrast(1.2)",upscale:"contrast(1.45) brightness(1.28) saturate(1.35)",
+ fractal:"hue-rotate(165deg) contrast(1.6) saturate(2)",tile:"saturate(2) hue-rotate(-25deg)",
+ invert:"invert(1) hue-rotate(180deg)",bevel:"contrast(1.8) brightness(1.14)",
+ shake:"saturate(1.9) contrast(1.25)",proshake:"saturate(2.2) contrast(1.45)",
+ flicker:"brightness(2.1) saturate(.6)",twitch:"hue-rotate(105deg) contrast(1.8) saturate(2)",
+ vignette:"brightness(1.02) contrast(1.25)",lightsweep:"brightness(1.35) sepia(.35)",
+ edgerays:"brightness(1.45) hue-rotate(50deg) saturate(1.8)",scanlines:"contrast(1.45) brightness(.94)",
+ filmdamage:"sepia(1) contrast(1.35) brightness(1.05)",texture:"sepia(.75) contrast(1.6)",
+ wipeclouds:"brightness(1.35) saturate(.55)",ripple:"hue-rotate(42deg) saturate(2.1)",
+ lightrays:"brightness(1.55) sepia(.55)",fill:"hue-rotate(205deg) saturate(2.4)",
+ stroke:"contrast(2) saturate(1.3)",transform:"saturate(1.7) hue-rotate(-35deg)",
+ levels:"contrast(1.9) brightness(.92)",radialblur:"blur(2.6px) brightness(1.3) saturate(1.5)",
+ roughen:"contrast(1.65) sepia(.45)",displace:"hue-rotate(-115deg) saturate(1.9)",
+ optics:"saturate(2.3) contrast(1.35)",choker:"brightness(.95) contrast(1.5)"};
+function sameFrame(){
+ var p=$("#panel");if(!p)return;
+ $$("button[data-a]",p).forEach(function(b){
+  var id=b.dataset.a,prev=b.querySelector(".aprev");
+  if(!prev){prev=document.createElement("span");prev.className="aprev";
+   var ico=b.querySelector("svg");if(ico)ico.after(prev);else b.prepend(prev)}
+  if(prev.dataset.v34bAnim!==id){
+   prev.dataset.v34bAnim=id;prev.classList.add("v34bPrev");
+   prev.removeAttribute("style");
+   prev.innerHTML='<img alt="" loading="lazy" src="'+POSTER+'">'}});
+ $$("button[data-fxadd] .v33FxPrev",p).forEach(function(prev){
+  var type=prev.closest("button").dataset.fxadd;
+  prev.dataset.v34bFx=type;
+  prev.style.backgroundImage="url("+POSTER+")";
+  prev.style.filter=FX_LOOK[type]||"saturate(1.9) contrast(1.3)"});
+ $$("button[data-cc] img,button[data-lut] img",p).forEach(function(img){
+  if(img.getAttribute("src")!==POSTER)img.src=POSTER;
+  img.dataset.v34bFrame="1"});
+}
+
+/* ---------- 2. icon-first, short labels, no text walls ---------- */
+var ICONS={
+ play:'<path d="M7 4l13 8-13 8z" fill="currentColor" stroke="none"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
+ check:'<path d="M4 12l5 5L20 6"/>',
+ undo:'<path d="M8 5L4 9l4 4M4 9h9a7 7 0 0 1 0 14h-3"/>',
+ redo:'<path d="M16 5l4 4-4 4M20 9h-9a7 7 0 0 0 0 14h3"/>',
+ music:'<path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/>',
+ text:'<path d="M5 5h14M12 5v14"/>',
+ image:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-4 4 3 4-4 5 5"/>',
+ sliders:'<path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/>',
+ spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+ search:'<circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L21 21"/>',
+ download:'<path d="M12 4v11M6 10l6 6 6-6M5 21h14"/>',
+ upload:'<path d="M12 15V4M6 9l6-6 6 6M5 21h14"/>',
+ copy:'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
+ cut:'<circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8 8.5L20 19M8 15.5L20 5"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ refresh:'<path d="M20 12a8 8 0 1 1-2.3-5.6M20 3v5h-5"/>',
+ dot:'<circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/>'};
+function iconFor(t){
+ t=t.toLowerCase();
+ if(/delete|remove|clear|trash/.test(t))return "trash";
+ if(/undo/.test(t))return "undo";if(/redo/.test(t))return "redo";
+ if(/split|cut|trim/.test(t))return "cut";
+ if(/copy|duplicate|paste/.test(t))return "copy";
+ if(/play|preview|record/.test(t))return /record|voice|mic/.test(t)?"mic":"play";
+ if(/music|audio|sound|voice|sfx|beat/.test(t))return "music";
+ if(/text|caption|font/.test(t))return "text";
+ if(/photo|image|overlay|sticker|background|frame|thumbnail/.test(t))return "image";
+ if(/search/.test(t))return "search";
+ if(/export|download|save|render/.test(t))return "download";
+ if(/import|upload|add|new|＋|\+/.test(t))return "plus";
+ if(/reset|refresh|restore/.test(t))return "refresh";
+ if(/favou?rite|star/.test(t))return "star";
+ if(/enhance|effect|glow|quality|ai|magic|auto/.test(t))return "spark";
+ if(/adjust|volume|speed|blend|mask|color|filter|grade/.test(t))return "sliders";
+ if(/apply|done|ok|yes|on$/.test(t))return "check";
+ return "dot"}
+var SHORT={
+ "＋ Add Overlay Photo":"＋ Overlay","Delete selected layer":"Delete",
+ "Delete selected sticker":"Delete","Delete text":"Delete",
+ "Extract audio from a video file":"Extract audio",
+ "Extract audio from selected clip":"Extract clip audio",
+ "Mic voiceover — record your voice, it becomes a timeline track":"Voiceover",
+ "Upload audio (music / voice / SFX)":"Upload audio",
+ "Google Fonts — search any real family, tap to apply":"Fonts",
+ "Built-in fonts — tap to apply to text":"Built-in fonts",
+ "Not on Google Fonts? DaFont + import your own font file":"More fonts",
+ "Text align — multiline lines line up left / center / right (Enter = new line)":"Align",
+ "Transcript (one phrase per line for tap-to-time, or plain text)":"Transcript",
+ "Last phrase shows for (seconds)":"Last phrase (s)",
+ "Generate timed captions":"Make captions","Apply timed captions":"Apply captions",
+ "Apply to all junctions":"Apply to all","Preview transition":"Preview",
+ "Preview animation":"Preview","Copy grade to all clips":"Copy to all clips",
+ "＋ Adjustment layer":"＋ Adjustment","Enhance Now — Instant 4K":"Enhance now",
+ "Full export sheet":"More export","PNG frame at playhead":"PNG frame",
+ "Auto MAX for resolution + fps (recommended)":"Auto (max)",
+ "Precise · frame-by-frame":"Precise","Quick · real-time":"Quick",
+ "Local stickers — always available offline":"Stickers",
+ "Copy / paste attributes":"Copy look","Paste attributes":"Paste look",
+ "Copy attributes":"Copy look","Split at playhead":"Split",
+ "⇄ Replace clip media":"Replace","＋ Add video/photo":"＋ Add media",
+ "Auto Cut on beats":"Auto cut","Detach audio":"Detach",
+ "Pick from preview":"Pick color","Reset adjustments":"Reset",
+ "Reset grade":"Reset","Reset retouch":"Reset"};
+function shortText(el){
+ var t=(el.textContent||"").trim().replace(/\s+/g," ");
+ if(SHORT[t])return SHORT[t];
+ if(t.length>34){var cut=t.split(/\s+[—–-]\s+|:\s+|\s+\(/)[0];
+  if(cut.length>=4&&cut.length<=34)return cut}
+ return null}
+function iconFirst(){
+ var p=$("#panel");if(!p)return;
+ $$("button",p).forEach(function(b){
+  if(b.querySelector("svg,img,.v33FxPrev,.v34bPrev,.v33BlendPrev"))return;
+  var t=(b.textContent||"").trim();if(!t||t==="✕"||t.length>60)return;
+  var s=shortText(b);
+  if(s&&s!==t){b.setAttribute("aria-label",t);
+   b.innerHTML="";b.appendChild(document.createTextNode(s))}
+  b.insertAdjacentHTML("afterbegin",
+   '<svg class="v34bIco" data-v34b-ico="'+iconFor(b.textContent)+
+   '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '+
+   'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+
+   ICONS[iconFor(b.textContent)]+"</svg>")});
+ $$("h3,label",p).forEach(function(h){
+  if(h.querySelector("input,select,button"))return;
+  var s=shortText(h);if(s){h.setAttribute("aria-label",h.textContent.trim());
+   h.textContent=s}});
+}
+function stripWalls(){
+ var p=$("#panel");if(!p)return;
+ var long=$$("p,.mut,.hint,small",p).filter(function(el){
+  return !el.closest("details")&&el.children.length===0&&
+   (el.textContent||"").trim().length>64&&el.id!=="expEstimate"});
+ if(long.length){
+  var det=$("#v34bMoreInfo",p);
+  if(!det){det=document.createElement("details");det.id="v34bMoreInfo";
+   det.className="v34bMoreInfo";
+   det.innerHTML="<summary>More</summary>";p.appendChild(det)}
+  long.forEach(function(el){det.appendChild(el)})}
+ /* home hero + banner: keep heading/buttons, drop paragraph wall */
+ $$("#tab-edit p,#tab-me p").forEach(function(el){
+  if(el.children.length===0&&(el.textContent||"").trim().length>90)
+   el.classList.add("v34Hide")});
+}
+
+/* ---------- 3. stickers first ---------- */
+function stickersFirst(){
+ var p=$("#panel");if(!p||p.dataset.tool!=="sticker")return;
+ var grid=$(".stickers",p);if(!grid)return;
+ var search=$("#stSearch",p),cats=$$("[data-sc]",p);
+ var catRow=cats.length?cats[0].parentElement:null;
+ var head=p.querySelector("h3");
+ var anchor=head?head.nextSibling:p.firstChild;
+ if(search&&search.parentElement===p)p.insertBefore(search,anchor);
+ if(catRow&&catRow.parentElement===p)
+  p.insertBefore(catRow,search?search.nextSibling:anchor);
+ p.insertBefore(grid,catRow?catRow.nextSibling:
+  (search?search.nextSibling:anchor));
+ var online=$("#v33OnlineStickers",p);
+ if(online)grid.after(online);
+ $$("label",p).forEach(function(l){
+  if(/Local stickers/.test(l.textContent))l.classList.add("v34Hide")});
+ if(p.scrollTop>4&&!p.dataset.v34bStTop){p.scrollTop=0;p.dataset.v34bStTop="1"}
+}
+
+/* ---------- 4. export: 720p default, 1080 option, lit thumb ---------- */
+function export720(){
+ guard("exp720",function(){
+  if(typeof SETTINGS==="undefined")return;
+  if(!localStorage.getItem("naloxV34Exp720")){
+   localStorage.setItem("naloxV34Exp720","1");
+   SETTINGS.expRes=720;SETTINGS.bitrate=8;
+   if(+SETTINGS.expFps>30)SETTINGS.expFps=30;
+   if(typeof saveSettings==="function")saveSettings()}
+  var res=$("#expRes");
+  if(res&&document.activeElement!==res&&+res.value!==+SETTINGS.expRes)
+   res.value=String(SETTINGS.expRes);
+  $$("#expRes option").forEach(function(o){
+   o.textContent=o.textContent.replace(/\s*\((default|डिफ़ॉल्ट)\)/g,"")+
+    (+o.value===720?" (default)":"")});
+  var q=$("#setExpQuality");
+  if(q){$$("option",q).forEach(function(o){
+    o.textContent=o.textContent.replace(/\s*\((default|डिफ़ॉल्ट)\)/g,"")+
+     (o.value==="720|8"?" (default)":"")});
+   var want=SETTINGS.expRes+"|"+(SETTINGS.bitrate||8);
+   if(Array.prototype.some.call(q.options,function(o){return o.value===want}))
+    q.value=want}
+  var est=$("#expEstimate");
+  if(est&&est.textContent.length>46){
+   var m=est.textContent.match(/(\d+)×(\d+).*?(\d+)fps.*?~([\d.]+) MB/);
+   if(m)est.textContent=m[1]+"×"+m[2]+" · "+m[3]+"fps · ~"+m[4]+" MB"}
+  var img=$("#v33ExpThumb");
+  if(img&&img.dataset.v34bLit!=="1"){
+   img.dataset.v34bLit="1";img.alt="Export thumbnail";
+   var lit=false;
+   guard("thumb-mean",function(){
+    var cv=$("#stage");if(!cv||!cv.width)return;
+    var t=document.createElement("canvas");t.width=24;t.height=24;
+    var x=t.getContext("2d");x.drawImage(cv,0,0,24,24);
+    var d=x.getImageData(0,0,24,24).data,sum=0;
+    for(var i=0;i<d.length;i+=4)sum+=d[i]+d[i+1]+d[i+2];
+    lit=sum/(d.length/4)/3>42;
+    if(lit)img.src=cv.toDataURL("image/jpeg",.85)});
+   if(!lit)img.src=POSTER}
+ })}
+
+/* ---------- 5. proper Devanagari Hindi ---------- */
+var HI_PHRASE=[
+ ["Pro editing, on your phone.","फ़ोन पर प्रो एडिटिंग।"],
+ ["Load your video or photo, cut, add text, stickers, CC, keyframes — then export a real file. Tap a tool — panels open below the timeline.","वीडियो या फ़ोटो लो, काटो, टेक्स्ट, स्टिकर और रंग जोड़ो, फिर निर्यात करो।"],
+ ["AI-style sharp, HDR, Ultra HD, White HDR, Viral Shorts, Anime, Football, Cricket and Evil King looks — arrived online, no app update needed.","नए लुक आ गए हैं।"],
+ ["tap to see","देखने के लिए छुओ"],["tap करके देखो","देखने के लिए छुओ"],
+ ["live preview","लाइव झलक"],["Today's Pick","आज की पसंद"],
+ ["आज की पसंद — live, tap करके देखो","आज की पसंद"],
+ ["Sample Project (autosave)","नमूना प्रोजेक्ट (स्वतः सेव)"],
+ ["Your Uploads","तुम्हारे अपलोड"],["Upload your files","अपनी फ़ाइलें अपलोड करो"],
+ ["AI Tools","एआई टूल"],["Guest में जारी रखो — editing free","अतिथि के रूप में जारी रखो — एडिटिंग मुफ़्त"],
+ ["Email से जारी रखो (इसी device पर)","ईमेल से जारी रखो (इसी डिवाइस पर)"],
+ ["Account बनाओ","खाता बनाओ"],["Preset नाम (optional, single file)","प्रीसेट नाम (वैकल्पिक)"],
+ ["Credit नाम (preset author दिखेगा)","श्रेय नाम"],
+ ["तुम्हारा credit preset की detail page और exported pack में रहेगा। खाली छोड़ो तो account username लगेगा।","तुम्हारा श्रेय प्रीसेट पेज पर रहेगा।"],
+ ["अपने presets, logo, intro/outro, stickers और fonts upload करो। App में तुरंत दिखेंगे और इसी device पर save रहेंगे। सिर्फ़ वही files upload करो जिनके अधिकार तुम्हारे पास हैं।","अपने प्रीसेट, लोगो, स्टिकर और फ़ॉन्ट अपलोड करो।"],
+ ["Community Upload (अपलोड)","समुदाय अपलोड"],["वही flow, community label","समुदाय के लिए"],
+ ["Logo Upload करो","लोगो अपलोड करो"],["Intro Upload करो","इंट्रो अपलोड करो"],
+ ["Outro Upload करो","आउट्रो अपलोड करो"],["Sticker Upload करो","स्टिकर अपलोड करो"],
+ ["Font Upload करो","फ़ॉन्ट अपलोड करो"],["Preset Pack Export करो","प्रीसेट पैक निर्यात करो"],
+ ["JSON download करो","जेसन डाउनलोड करो"],["image → logo layer (तस्वीर)","तस्वीर → लोगो परत"],
+ ["Presets — tap to see.","प्रीसेट — देखने के लिए छुओ।"],
+ ["Default एक्सपोर्ट quality","डिफ़ॉल्ट निर्यात गुणवत्ता"],
+ ["Export panel खुलने पर यही लगेगा — वहाँ बदल भी सकते हो।","निर्यात में यही लगेगा।"],
+ ["अभी का default:","अभी का डिफ़ॉल्ट:"],["Preview पर safe-zone guides","झलक पर सुरक्षित-क्षेत्र रेखाएँ"],
+ ["Layers center पर snap करो","परतें बीच में चिपकाओ"],["इस device पर app data","इस डिवाइस पर ऐप डेटा"],
+ ["Refresh","ताज़ा करो"],["Tutorial फिर से देखो","ट्यूटोरियल फिर देखो"],
+ ["Onboarding tutorial — कभी भी फिर देखो।","ट्यूटोरियल कभी भी फिर देखो।"],
+ ["Cache साफ़ करो","कैश साफ़ करो"],["Notifications + preset-pack info. Projects और uploads रहेंगे।","सूचनाएँ और प्रीसेट जानकारी। प्रोजेक्ट रहेंगे।"],
+ ["Saved projects हटाओ","सेव प्रोजेक्ट हटाओ"],["इस device के saved projects हट जाएंगे।","इस डिवाइस के सेव प्रोजेक्ट हटेंगे।"],
+ ["Clear unused saved media","बेकार मीडिया साफ़ करो"],
+ ["Deletes imported videos/photos/audio not used by any saved project or autosave. Projects keep their media.","जो मीडिया किसी प्रोजेक्ट में नहीं है, वह हटेगा।"],
+ ["सारा app data साफ़ करो","सारा ऐप डेटा साफ़ करो"],
+ ["Account, projects, uploads, favorites, settings — इस device का सब कुछ।","खाता, प्रोजेक्ट, अपलोड, पसंद, सेटिंग — सब कुछ।"],
+ ["Preset कैसे लगाऊं?","प्रीसेट कैसे लगाऊँ?"],["PC preset कैसे import करूं?","पीसी प्रीसेट कैसे लाऊँ?"],
+ ["Export किया video कहाँ जाता है?","निर्यात किया वीडियो कहाँ जाता है?"],
+ ["Edit करने के लिए account या payment चाहिए?","एडिट के लिए खाता या भुगतान चाहिए?"],
+ ["About","जानकारी"],["In animation:","आने का एनिमेशन:"],
+ ["Animation duration:","एनिमेशन समय:"],["Pro shake intensity:","शेक ताक़त:"],
+ ["More options","और विकल्प"],["More","और"],["Coming soon","जल्द आ रहा है"],
+ ["data saver","डेटा बचत"],["balanced","संतुलित"],["high","ऊँची"],["ultra","अल्ट्रा"],
+ ["2K max","2के अधिकतम"],["max","अधिकतम"],["MAX — slow, big file","अधिकतम — धीमा, बड़ी फ़ाइल"],
+ ["default","डिफ़ॉल्ट"]];
+var HI_WORD={Home:"होम",Editor:"एडिटर",Presets:"प्रीसेट",Preset:"प्रीसेट",Profile:"प्रोफ़ाइल",
+ Animation:"एनिमेशन",Effects:"इफ़ेक्ट",Effect:"इफ़ेक्ट",Filter:"फ़िल्टर",Filters:"फ़िल्टर",
+ Stickers:"स्टिकर",Sticker:"स्टिकर",Export:"निर्यात",Text:"टेक्स्ट",Audio:"ऑडियो",
+ Overlay:"ओवरले",Captions:"कैप्शन",Caption:"कैप्शन",Edit:"एडिट",Apply:"लगाओ",
+ Search:"खोजो",All:"सभी",Gaming:"गेमिंग",Frames:"फ़्रेम",Frame:"फ़्रेम",Collage:"कोलाज",
+ Arrows:"तीर",Arrow:"तीर",Social:"सोशल",Shapes:"आकार",Shape:"आकार",Icons:"आइकन",Icon:"आइकन",
+ Online:"ऑनलाइन",Local:"स्थानीय",None:"कोई नहीं",Fade:"फ़ेड",Up:"ऊपर",Down:"नीचे",
+ Left:"बाएँ",Right:"दाएँ",Slide:"सरको",Zoom:"ज़ूम",In:"अंदर",Out:"बाहर",Pop:"पॉप",
+ Bounce:"उछाल",Drop:"गिरो",Spin:"घूमो",Flip:"पलटो",Swing:"झूलो",Wobble:"डगमग",
+ Elastic:"लचीला",Blur:"धुंधला",Typewriter:"टाइपराइटर",Wave:"लहर",Glitch:"ग्लिच",
+ Roll:"लुढ़को",Rise:"उठो",Shrink:"सिकुड़ो",Expand:"फैलो",Rotate:"घुमाओ",
+ Heartbeat:"धड़कन",Flash:"चमक",Ken:"केन",Burns:"बर्न्स",Preview:"झलक",
+ Sharpen:"तीखा",Glow:"चमक",Film:"फ़िल्म",Grade:"ग्रेड",Curves:"वक्र",Hue:"रंगत",
+ Saturation:"संतृप्ति",Vibrance:"चमक-रंग",Unsharp:"तीखापन",Mask:"मास्क",Exposure:"रोशनी",
+ Directional:"दिशा",Warp:"मोड़",Turbulent:"उथल-पुथल",Displace:"खिसकाओ",Shadow:"छाया",
+ Fractal:"फ्रैक्टल",Noise:"शोर",Tile:"टाइल",Mirror:"आईना",Invert:"उल्टा",Bevel:"किनारा",
+ Emboss:"उभार",Shake:"शेक",Twitch:"झटका",Vignette:"विन्येट",Light:"रोशनी",Sweep:"झाड़ू-रोशनी",
+ Scan:"स्कैन",Lines:"रेखाएँ",Tritone:"त्रिरंग",Color:"रंग",Gradient:"ढाल",Detail:"विवरण",
+ Upscale:"बड़ा करो",Brightness:"चमक",Contrast:"कंट्रास्ट",Tint:"रंग-छाया",Balance:"संतुलन",
+ Correction:"सुधार",Ramp:"ढाल",Ripple:"लहरें",Flicker:"झिलमिल",Damage:"खराबी",
+ Original:"मूल",Dark:"गहरा",Moody:"मूडी",Punch:"पंच",Teal:"टील",Orange:"नारंगी",
+ Cine:"सिने",Vivid:"चटख",Reels:"रील",Soft:"नरम",Drama:"ड्रामा",Warm:"गर्म",
+ Sunset:"सूर्यास्त",Cold:"ठंडा",Blue:"नीला",Neon:"नियॉन",Night:"रात",Vintage:"पुराना",
+ Headshot:"हेडशॉट",Kill:"किल",Banner:"बैनर",Tape:"टेप",Strip:"पट्टी",Polaroid:"पोलरॉइड",
+ Starburst:"तारा-फट",Speech:"बोली",Subscribe:"सदस्यता",Energy:"ऊर्जा",Bolt:"बिजली",
+ Bars:"पट्टियाँ",Gold:"सोना",Cyan:"सियान",Pink:"गुलाबी",Star:"तारा",Heart:"दिल",
+ Crown:"मुकुट",Flame:"आग",Check:"सही",Cross:"क्रॉस",Plus:"प्लस",Play:"चलाओ",
+ Diamond:"हीरा",Hexagon:"षट्भुज",Ring:"छल्ला",Music:"संगीत",Note:"नोट",Shield:"ढाल",
+ Sparkle:"चमक",Red:"लाल",Lightning:"बिजली",Fire:"आग",Mark:"निशान",Button:"बटन",
+ Target:"निशाना",Sparkles:"चमकें",Moon:"चाँद",Sun:"सूरज",Format:"फ़ॉर्मेट",
+ Resolution:"रेज़ोल्यूशन",Bitrate:"बिटरेट",Thumbnail:"थंबनेल",cover:"कवर",
+ Precise:"सटीक",Quick:"तेज़",Auto:"स्वतः",Library:"लाइब्रेरी",Templates:"टेम्पलेट",
+ Template:"टेम्पलेट",Inspiration:"प्रेरणा",Boards:"बोर्ड",Projects:"प्रोजेक्ट",
+ Project:"प्रोजेक्ट",Guest:"अतिथि",Username:"उपयोगकर्ता नाम",Email:"ईमेल",
+ Free:"मुफ़्त",Plan:"प्लान",Trending:"ट्रेंडिंग",Viral:"वायरल",Quality:"क्वालिटी",
+ Transition:"ट्रांज़िशन",Transitions:"ट्रांज़िशन",Favorites:"पसंदीदा",Recent:"हाल के",
+ Settings:"सेटिंग्स",Language:"भाषा",Theme:"थीम",Storage:"स्टोरेज",Help:"मदद",
+ Video:"वीडियो",Photo:"फ़ोटो",New:"नया",Sample:"नमूना",Continue:"जारी रखो",
+ Tools:"टूल",Tool:"टूल",Upload:"अपलोड",Uploads:"अपलोड",Files:"फ़ाइलें",file:"फ़ाइल",
+ device:"डिवाइस",account:"खाता",username:"उपयोगकर्ता नाम",credit:"श्रेय",
+ presets:"प्रीसेट",logo:"लोगो",stickers:"स्टिकर",fonts:"फ़ॉन्ट",font:"फ़ॉन्ट",
+ app:"ऐप",App:"ऐप",save:"सेव",saved:"सेव",online:"ऑनलाइन",live:"लाइव",tap:"छुओ",
+ editing:"एडिटिंग",free:"मुफ़्त",optional:"वैकल्पिक",single:"एक",author:"लेखक",
+ detail:"विवरण",page:"पेज",exported:"निर्यात",pack:"पैक",community:"समुदाय",
+ flow:"तरीका",label:"नाम",image:"तस्वीर",layer:"परत",layers:"परतें",center:"बीच",
+ snap:"चिपकाओ",data:"डेटा",items:"चीज़ें",projects:"प्रोजेक्ट",uploads:"अपलोड",
+ favorites:"पसंदीदा",settings:"सेटिंग",media:"मीडिया",browser:"ब्राउज़र",
+ storage:"स्टोरेज",used:"इस्तेमाल",clean:"साफ़",Snappy:"तेज़",Hard:"कड़ा",
+ One:"एक",Two:"दो",Velocity:"रफ़्तार",Turbo:"टर्बो",Crash:"क्रैश",Kinetic:"गति",
+ Poster:"पोस्टर",Clean:"साफ़",Difference:"फ़र्क़",Bright:"चमकीला",Insane:"ज़बरदस्त",
+ Anime:"एनिमे",Best:"सबसे अच्छा",Master:"मास्टर",Instant:"तुरंत",Sharp:"तीखा",
+ Style:"स्टाइल",styles:"स्टाइल",Showing:"दिख रहे हैं",of:"में से",
+ Delete:"मिटाओ",Remove:"हटाओ",Add:"जोड़ो",Split:"काटो",Duplicate:"नकल",
+ Replace:"बदलो",History:"इतिहास",Undo:"वापस",Redo:"फिर करो",Volume:"वॉल्यूम",
+ Mute:"मौन",Detach:"अलग करो",Copy:"नकल",Paste:"चिपकाओ",look:"लुक",
+ Adjust:"समायोजन",Speed:"रफ़्तार",Background:"पृष्ठभूमि",Draw:"बनाओ",
+ Beat:"बीट",Keyframe:"कीफ़्रेम",Retouch:"रिटच",Elements:"तत्व",Element:"तत्व",
+ Enhance:"बेहतर करो",Normal:"सामान्य",Circle:"गोला",Rounded:"गोल",rect:"आयत",
+ Triangle:"त्रिकोण",Cinematic:"सिनेमा",Blend:"मिश्रण",mode:"तरीका",
+ Smooth:"चिकना",Whiten:"गोरा",Natural:"प्राकृतिक",Studio:"स्टूडियो",
+ Aspect:"आकार",ratio:"अनुपात",Solid:"ठोस",color:"रंग",guides:"रेखाएँ",
+ Safe:"सुरक्षित",zone:"क्षेत्र",Custom:"अपना",curve:"वक्र",Montage:"मोंटाज",
+ Hero:"हीरो",Slow:"धीमा",Motion:"मोशन",RampUp:"रफ़्तार बढ़ाओ",Bullet:"गोली",
+ Time:"समय",Pulse:"धड़कन",Duration:"समय",strength:"ताक़त",Direction:"दिशा",
+ RemoveTransition:"ट्रांज़िशन हटाओ",Basic:"मूल",Camera:"कैमरा",Whip:"चाबुक",
+ Pan:"घुमाओ",Push:"धकेलो",Pull:"खींचो",RGB:"आरजीबी",Digital:"डिजिटल",
+ Tear:"फाड़",Tracking:"ट्रैकिंग",Pixel:"पिक्सेल",Steps:"कदम",Data:"डेटा",
+ Slice:"टुकड़ा",Leak:"रिसाव",Lens:"लेंस",Flare:"चमक",Prism:"प्रिज़्म",Burn:"जलन",
+ Voice:"आवाज़",SFX:"ध्वनि",FavoritesStar:"पसंदीदा",Loop:"लूप",BPM:"बीपीएम",
+ synth:"सिंथ",loops:"लूप",Ducking:"डकिंग",amount:"मात्रा",Extract:"निकालो",
+ UploadAudio:"ऑडियो अपलोड",Record:"रिकॉर्ड",voiceover:"आवाज़",Mic:"माइक",
+ Align:"पंक्ति",size:"आकार",Scale:"माप",Opacity:"अपारदर्शिता",Stroke:"किनारा",
+ width:"चौड़ाई",Load:"लोड करो",Built:"बने-बनाए",in:"में",Import:"लाओ",
+ SearchStickers:"स्टिकर खोजो",star:"तारा",crown:"मुकुट",gaming:"गेमिंग",
+ Coming:"जल्द",soon:"आ रहा है",Transcript:"लिखा पाठ",words:"शब्द",per:"प्रति",
+ position:"जगह",Top:"ऊपर",Middle:"बीच",Bottom:"नीचे",Generate:"बनाओ",
+ timed:"समयबद्ध",Prepare:"तैयार करो",phrases:"वाक्य",Next:"अगला",phrase:"वाक्य",
+ Last:"आख़िरी",shows:"दिखता है",seconds:"सेकंड",UndoLast:"आख़िरी वापस",
+ Clear:"साफ़ करो",stamps:"निशान",Subtitle:"उपशीर्षक",ImportSrt:"लाओ",ExportSrt:"निर्यात",
+ sequence:"क्रम",recommended:"सुझाया",sheet:"शीट",Playhead:"प्लेहेड",MAX:"अधिकतम",
+ Pro:"प्रो",phone:"फ़ोन",style:"स्टाइल",FILES:"फ़ाइलें",StickersTitle:"स्टिकर",
+ EnhanceNow:"बेहतर करो",enhance:"बेहतर करो",transparent:"पारदर्शी",Proxy:"प्रॉक्सी",
+ Full:"पूरा",frame:"फ़्रेम",project:"प्रोजेक्ट",ImportNalox:"लाओ",VFX:"वीएफ़एक्स",
+ HUD:"हुड",SUBSCRIBE:"सदस्यता"};
+function hiText(s){
+ if(!s||!/[\x41-\x7A]/.test(s))return s;
+ var out=s;
+ HI_PHRASE.forEach(function(pair){out=out.split(pair[0]).join(pair[1])});
+ out=out.replace(/[A-Za-z][A-Za-z'’-]*/g,function(w){
+  if(w==="NALOX"||w==="Nalox"||w==="MP4"||w==="WebM"||w==="GIF"||w==="PNG"||
+     w==="CC"||w==="AI"||w==="PC"||w==="HDR"||w==="REC"||w==="PRO"||w==="fps"||
+     w==="Mbps"||w==="MB"||w==="KB"||w==="srt"||w==="ffx"||w==="json"||w==="cube"||
+     w==="ttf"||w==="otf"||w==="woff"||w==="nalox"||w==="Android"||w==="English"||
+     w==="Hindi"||w==="Bengali"||w==="Hinglish"||w==="Banglish")return w;
+  return HI_WORD[w]||HI_WORD[w.charAt(0).toUpperCase()+w.slice(1)]||w});
+ return out}
+function hindi(){
+ if(langNow()!=="hi")return;
+ var walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+ nodes.forEach(function(n){
+  var p=n.parentElement;
+  if(!p||/SCRIPT|STYLE|TEXTAREA/.test(p.tagName))return;
+  if(p.closest("#captionLang"))return;
+  var out=hiText(n.nodeValue);
+  if(out!==n.nodeValue)n.nodeValue=out});
+ $$("input[placeholder]").forEach(function(i){
+  var out=hiText(i.placeholder);if(out!==i.placeholder)i.placeholder=out});
+ document.documentElement.lang="hi";
+}
+
+/* ---------- apply loop (throttle, worker1-safe) ---------- */
+var applying=false,timer=null;
+function applyAll34b(){
+ if(applying)return;applying=true;
+ guard("frame",sameFrame);guard("icons",iconFirst);
+ guard("walls",stripWalls);guard("stickers",stickersFirst);
+ guard("export",export720);guard("hindi",hindi);
+ applying=false}
+function schedule(){if(timer)return;
+ timer=setTimeout(function(){timer=null;applyAll34b()},170)}
+guard("obs",function(){
+ new MutationObserver(function(ms){
+  if(applying)return;
+  if(ms.some(function(m){return m.addedNodes&&m.addedNodes.length}))
+   schedule()}).observe(document.body,{childList:true,subtree:true})});
+if(document.readyState==="loading")
+ document.addEventListener("DOMContentLoaded",function(){
+  setTimeout(applyAll34b,120)});
+else setTimeout(applyAll34b,120);
+window.__v34b={applyAll:applyAll34b,sameFrame:sameFrame,hiText:hiText,
+ export720:export720,stickersFirst:stickersFirst,poster:POSTER};
 })();
 </script>
 </body>
