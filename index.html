@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="icon-512.png">
 <meta name="theme-color" content="#0b0d12">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Nalox Motion — v26</title>
+<title>Nalox Motion — v27</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#0b0d12;--card:#141824;--card2:#1b2030;--line:#262c3d;--txt:#eef1f7;--mut:#98a2b3;--acc:#6366f1;--acc2:#6366f1;--ok:#10b981;--warn:#f59e0b}
@@ -38,7 +38,6 @@ h1{font-size:20px;margin:0}h2{font-size:16px;margin:20px 0 10px}h3{font-size:14p
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:left}
 .card .ic{display:block;margin-bottom:10px;color:#a5b4fc}.card .ic svg{width:24px;height:24px}
 .card b{font-size:15px}.card span{display:block;color:var(--mut);font-size:12px;margin-top:3px;line-height:1.4}
-.card.phase{opacity:.62}
 .phaseTag{display:inline-block!important;background:#3a2c07;color:var(--warn);font-size:10px;font-weight:800;padding:2px 8px;border-radius:20px;margin-top:8px!important}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .thumb{border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);padding:0;text-align:left}
@@ -84,6 +83,7 @@ details.help p{color:var(--mut);font-size:13px;line-height:1.55;margin:8px 0 2px
 .transport{flex:none;display:flex;align-items:center;gap:8px;padding:6px 12px;background:#0e1320}
 .transport button{width:38px;height:38px;border-radius:50%;font-size:17px;padding:0}
 #timeLabel{font-variant-numeric:tabular-nums;font-size:13px;min-width:96px;text-align:center}
+#benchFps{font-variant-numeric:tabular-nums;font-size:11px;color:#7dd3fc;white-space:nowrap}
 #timeline{flex:none;background:#0a0e17;border-top:1px solid var(--line);padding:6px 0 2px;overflow:hidden;position:relative}
 #tlInner{position:relative;min-width:100%;padding:0 14px}
 #ruler{height:18px;position:relative;color:var(--mut);font-size:9px;border-bottom:1px solid var(--line);cursor:pointer}
@@ -697,6 +697,9 @@ body.pc #panel{overflow:visible}
 .clip .thumbStrip{position:absolute;left:0;right:0;top:0;height:34px;background-repeat:repeat-x;background-size:auto 34px;opacity:.9;pointer-events:none}
 .clip canvas.wave{position:absolute;left:0;right:0;bottom:13px;width:100%;height:16px;pointer-events:none}
 .clip .badge69{position:absolute;top:2px;right:16px;background:#000c;color:#ffd60a;font-size:9px;padding:1px 5px;border-radius:8px;z-index:2}
+.modalWrap .sheet.expSheetFull{height:100dvh;max-height:100dvh!important;border-radius:0;overflow-y:auto;width:min(560px,100%);box-sizing:border-box}
+#proxyBadge{position:absolute;top:8px;left:8px;z-index:5;background:#000c;color:#7dd3fc;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;pointer-events:none;max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clip .proxyClipBadge{position:absolute;top:2px;left:2px;background:#000c;color:#7dd3fc;font-size:9px;font-weight:800;padding:1px 5px;border-radius:8px;z-index:2}
 #snapLine{position:absolute;top:0;bottom:0;width:2px;background:#22c55e;z-index:7;display:none;pointer-events:none;box-shadow:0 0 8px #22c55e}
 /* PC Mode: always light-on-dark, dropdowns above everything, timeline scrolls */
 body.pc,body.pc #editor,body.pc #menubar,body.pc #pcTools,body.pc #pcLeft,body.pc #pcRight,body.pc #timeline,body.pc #panel,body.pc #toolbar{background:#0d111c!important;color:#e8ecf6!important}
@@ -1074,10 +1077,7 @@ input,select,textarea{border-radius:10px;background:var(--card)}
 .topActions{display:flex;gap:8px;flex:0 0 auto;margin-left:auto}
 .topActions .bellBtn{width:44px;height:44px;flex:0 0 44px}
 .tagline{width:100%;font-size:13px;line-height:1.4}
-.langRow{display:flex;justify-content:flex-end}
-.langRow .langs{flex-wrap:nowrap}
-.langRow .langs button{min-height:36px;padding:6px 12px;white-space:nowrap}
-@media(max-width:380px){.appTitle{font-size:20px}.topRow{gap:8px}.topActions{gap:6px}.topActions .bellBtn{width:42px;height:42px;flex-basis:42px}.langRow .langs button{padding:6px 10px}}
+@media(max-width:380px){.appTitle{font-size:20px}.topRow{gap:8px}.topActions{gap:6px}.topActions .bellBtn{width:42px;height:42px;flex-basis:42px}}
 /* perf: no expensive blur/shadow on chrome, cheap transitions */
 #bottomnav,.modalWrap,.reactionDock,.liveDl,.importSecToggle{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .modalWrap .sheet,.importSecToggle,#stage,.toast{box-shadow:none!important}
@@ -1224,9 +1224,6 @@ body.pc #toolbarWrap:after{display:none!important}
  <div class="topbar">
  <div class="topRow"><img class="logo logoImg" src="logo.png" alt="Nalox Motion logo"><h1 class="appTitle wordmark"><span class="wmA">NALOX</span><span class="wmDot"></span><span class="wmB">MOTION</span></h1><div class="topActions"><button class="bellBtn" id="btnBell" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span class="bellBadge" id="bellBadge" hidden>0</span></button><button class="bellBtn" id="btnSettingsTop" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.23.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg></button></div></div>
  <div class="tagline mut" data-i18n="tagline">Pro editing, presets and PC Mode — one editor</div>
- <div class="langRow"><div class="langs">
- <button data-lang="en" class="on">EN</button><button data-lang="hi">हिन्दी</button><button data-lang="bn">বাংলা</button>
- </div></div>
  </div>
 
  <!-- EDIT TAB -->
@@ -1242,49 +1239,46 @@ body.pc #toolbarWrap:after{display:none!important}
  </div>
 
  <div class="importBox" id="importBox" data-flag="importStudio">
-  <div class="row"><b class="grow" style="font-size:15px">Import Studio — PC files on phone</b><span class="phaseTag" style="background:#12351f;color:#6ee7b7">NEW</span></div>
-  <p class="mut" style="margin:5px 0 0">Bring PC preset, project, photo-look and motion XML files. We read what we can and give you a clear Import Report.</p>
+  <div class="row"><b class="grow" style="font-size:15px" data-i18n="importStudioT">Import Studio — PC files on phone</b><span class="phaseTag" style="background:#12351f;color:#6ee7b7" data-i18n="newTag">NEW</span></div>
+  <p class="mut" style="margin:5px 0 0" data-i18n="importStudioD">Bring PC preset, project, photo-look and motion XML files. We read what we can and give you a clear Import Report.</p>
   <div class="importGrid">
-   <button data-import="ffx">PC Preset<span>.ffx</span></button>
-   <button data-import="aep">PC Project<span>.aep</span></button>
-   <button data-import="videoproject">Video Project<span>.prproj / .prfpset</span></button>
-   <button data-import="photolook">Photo Look<span>.xmp / .dng</span></button>
+   <button data-import="ffx"><span data-i18n="impPreset">PC Preset</span><span>.ffx</span></button>
+   <button data-import="aep"><span data-i18n="impProject">PC Project</span><span>.aep</span></button>
+   <button data-import="videoproject"><span data-i18n="impVideoProject">Video Project</span><span>.prproj / .prfpset</span></button>
+   <button data-import="photolook"><span data-i18n="impPhotoLook">Photo Look</span><span>.xmp / .dng</span></button>
    <button data-import="lut">LUT<span>.cube</span></button>
-   <button data-import="psd">Layered Image<span>.psd</span></button>
-   <button data-import="motionxml">Motion XML<span>.xml</span></button>
-   <button data-import="font">Font<span>.ttf / .otf</span></button>
-   <button data-import="sticker">Sticker Pack<span>.zip / image</span></button>
-   <button data-import="media">Video / Photo<span>any media</span></button>
-   <button data-import="any">Any File<span>auto-detect</span></button>
-   <button id="btnLibrary">My Library<span id="libCount">0 imported</span></button>
+   <button data-import="psd"><span data-i18n="impLayered">Layered Image</span><span>.psd</span></button>
+   <button data-import="motionxml"><span data-i18n="impMotionXml">Motion XML</span><span>.xml</span></button>
+   <button data-import="font"><span data-i18n="impFont">Font</span><span>.ttf / .otf</span></button>
+   <button data-import="sticker"><span data-i18n="impStickerPack">Sticker Pack</span><span>.zip / image</span></button>
+   <button data-import="media"><span data-i18n="impMedia">Video / Photo</span><span data-i18n="impAnyMedia">any media</span></button>
+   <button data-import="any"><span data-i18n="impAny">Any File</span><span data-i18n="impAutoDetect">auto-detect</span></button>
+   <button id="btnLibrary"><span data-i18n="impMyLibrary">My Library</span><span id="libCount" data-i18n="libImported">0 imported</span></button>
   </div>
-  <div class="filePick"><label for="fileImportVisible">Import a PC file (.ffx / .aep / .cube / .xmp / media)</label>
+  <div class="filePick"><label for="fileImportVisible" data-i18n="impFileLabel">Import a PC file (.ffx / .aep / .cube / .xmp / media)</label>
  <input type="file" id="fileImportVisible"></div>
  <div id="importLibHome" style="margin-top:10px"></div>
  </div>
- <h2>Today's Pick — live, tap to see</h2>
+ <h2 data-i18n="todaysPickH">Today's Pick — live, tap to see</h2>
  <div class="pickRow" id="todayPick"></div>
- <h2>Viral Now — trending shake, CC, text</h2>
+ <h2 data-i18n="viralH">Viral Now — trending shake, CC, text</h2>
  <div class="pickRow" id="viralNow"></div>
  <div class="cards">
  <button class="card" id="cardAutoCut"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8.5 20 20M8.5 15.5 20 4"/></svg></span><b data-i18n="autoCut">Auto Cut</b><span data-i18n="autoCutD">Split clip on every beat marker</span></button>
  <button class="card" id="cardRetouch"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span><b data-i18n="retouch">Retouch</b><span data-i18n="retouchD">Brightness, glow, smooth look</span></button>
  <button class="card" id="cardPhoto"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 16l-5-5-9 9"/></svg></span><b data-i18n="photoTools">Photo Tools</b><span data-i18n="photoToolsD">Filters, CC, background, mask</span></button>
- <button class="card" id="cardTemplates"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></span><b data-i18n="navTpl">Templates</b><span>Ready edits, tap to open</span></button>
- <button class="card" id="cardAILab" data-flag="aiLab"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19L16 8"/><path d="M17 3l.7 1.8L19.5 5.5l-1.8.7L17 8l-.7-1.8L14.5 5.5l1.8-.7zM21 11l.5 1.2 1.2.5-1.2.5L21 14.5l-.5-1.3-1.2-.5 1.2-.5z"/></svg></span><b data-i18n="navAI">AI Lab</b><span>Captions, cutout, upscale</span></button>
- <button class="card" id="cardInspire" data-flag="inspiration"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="12" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="17" width="8" height="4" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span><b>Inspiration Boards</b><span>Save edit ideas into your boards</span></button>
- <button class="card" id="cardLibrary"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><b>Nalox Library</b><span>Search stickers, photos, fonts, templates — tap to import</span></button>
+ <button class="card" id="cardTemplates"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg></span><b data-i18n="navTpl">Templates</b><span data-i18n="templatesD">Ready edits, tap to open</span></button>
+ </div>
+ <details id="homeMore"><summary data-i18n="moreTools">More tools</summary><div class="cards">
+ <button class="card" id="cardAILab" data-flag="aiLab"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19L16 8"/><path d="M17 3l.7 1.8L19.5 5.5l-1.8.7L17 8l-.7-1.8L14.5 5.5l1.8-.7zM21 11l.5 1.2 1.2.5-1.2.5L21 14.5l-.5-1.3-1.2-.5 1.2-.5z"/></svg></span><b data-i18n="navAI">AI Lab</b><span data-i18n="aiLabD">Captions, cutout, upscale</span></button>
+ <button class="card" id="cardInspire" data-flag="inspiration"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="12" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="17" width="8" height="4" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span><b data-i18n="boardsT">Inspiration Boards</b><span data-i18n="boardsD">Save edit ideas into your boards</span></button>
+ <button class="card" id="cardLibrary"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><b data-i18n="libraryT">Nalox Library</b><span data-i18n="libraryD">Search stickers, photos, fonts, templates — tap to import</span></button>
  <button class="card" id="cardPC"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg></span><b data-i18n="pcMode">PC Mode</b><span data-i18n="pcModeD">Desktop-style interface</span></button>
  </div>
  <h2 data-i18n="trendingCC">Trending CC — tap to apply</h2>
  <div class="grid3" id="homeCC"></div>
- <h2 data-i18n="coming">More tools</h2>
- <div class="cards">
- <button class="card" id="cardImportPC"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></span><b>PC .ffx Import</b><span>PC presets on phone — try it</span><span class="phaseTag" style="background:#12351f;color:#6ee7b7">WORKS</span></button>
- <button class="card phase" disabled><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="8" width="16" height="11" rx="2"/><path d="M12 8V4M8 4h8"/><circle cx="9" cy="13.5" r="1" fill="currentColor"/><circle cx="15" cy="13.5" r="1" fill="currentColor"/></svg></span><b>AI Captions HI/BN</b><span>Hinglish + Banglish</span><span class="phaseTag">PHASE 2</span></button>
- <button class="card phase" disabled><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12L4 7.5M12 12v9"/></svg></span><b>3D Camera</b><span>Tracking + puppet warp</span><span class="phaseTag">PHASE 3</span></button>
- <button class="card phase" disabled><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 5.2a3.5 3.5 0 0 1 0 6.1M18.5 14.9c1.6.8 2.5 2.4 2.5 5.1"/></svg></span><b>Community Rooms</b><span>Co-edit with team</span><span class="phaseTag">PHASE 3</span></button>
- </div>
+ <button class="card" id="cardImportPC"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></span><b data-i18n="ffxImportT">PC .ffx Import</b><span data-i18n="ffxImportD">PC presets on phone — try it</span><span class="phaseTag" style="background:#12351f;color:#6ee7b7" data-i18n="worksTag">WORKS</span></button>
+    </div></details>
  </section>
 
  <!-- TEMPLATES TAB -->
@@ -1358,16 +1352,16 @@ body.pc #toolbarWrap:after{display:none!important}
  <!-- PRESETS TAB -->
  <section class="tabpage" id="tab-presets">
  <h2 id="presetHeading">3,220 preset variants — tap to see.</h2><div class="tiles" id="presetTiles"></div>
- <div class="packBar"><span aria-hidden="true">●</span><span class="grow" id="packInfo">Preset pack: checking online…</span><button id="btnPackCheck">Check updates</button></div>
+ <div class="packBar"><span aria-hidden="true">●</span><span class="grow" id="packInfo" data-i18n="packChecking">Preset pack: checking online…</span><button id="btnPackCheck" data-i18n="checkUpdates">Check updates</button></div>
  <input id="presetSearch" data-i18n-ph="searchPreset" placeholder="Search presets…">
  <div class="pills" id="presetCats" style="margin-top:10px"></div>
  <div class="pills" id="presetFolders"></div>
  <div class="pills" id="presetFilters"></div>
- <button id="btnCommunityPreset2" style="width:100%;margin-top:10px">Community Upload — add your preset (.ffx / .json / .cube)</button>
- <div class="filePick"><label for="fileCommunityVisible">Community preset file (.ffx / .json / .cube)</label>
+ <button id="btnCommunityPreset2" style="width:100%;margin-top:10px" data-i18n="communityUpload">Community Upload — add your preset (.ffx / .json / .cube)</button>
+ <div class="filePick"><label for="fileCommunityVisible" data-i18n="communityFileLabel">Community preset file (.ffx / .json / .cube)</label>
  <input type="file" id="fileCommunityVisible" accept=".ffx,.json,.cube" multiple></div>
  <div class="grid3" id="presetGrid"></div>
- <button id="presetMore" style="width:100%;margin-top:10px">Show more presets</button><p class="mut" id="presetCount"></p>
+ <button id="presetMore" style="width:100%;margin-top:10px" data-i18n="showMorePresets">Show more presets</button><p class="mut" id="presetCount"></p>
  </section>
 
  <!-- PROJECTS TAB -->
@@ -1447,7 +1441,7 @@ body.pc #toolbarWrap:after{display:none!important}
  <label><input type="checkbox" id="setSnap" checked style="width:auto"> <span data-i18n="snap">Snap layers to center</span></label>
  <label data-i18n="language">Language</label>
  <div class="langs"><button data-lang="en" class="on">English</button><button data-lang="hi">हिन्दी</button><button data-lang="bn">বাংলা</button></div>
- <p class="mut" style="margin-top:16px">Made by Nalox • Nalox Motion v26</p>
+ <p class="mut" style="margin-top:16px">Made by Nalox • Nalox Motion v27</p>
  </section>
 
  <!-- SETTINGS TAB (v6.6) -->
@@ -1484,18 +1478,16 @@ body.pc #toolbarWrap:after{display:none!important}
  <details class="help"><summary data-i18n="helpQ3">Where do exported videos go?</summary><p data-i18n="helpA3">In the Android app, exports save to Gallery (Nalox Motion folder). In a browser, they save to Downloads.</p></details>
  <details class="help"><summary data-i18n="helpQ4">Do I need an account or payment to edit?</summary><p data-i18n="helpA4">No. Editing works as guest and almost everything is free. A few Pro features are marked ◆; payment is coming soon.</p></details>
  <h3 data-i18n="about">About</h3>
- <div class="plan"><b>Nalox Motion</b> <span class="badge">v26</span>
+ <div class="plan"><b>Nalox Motion</b> <span class="badge">v27</span>
  <p class="mut" data-i18n="aboutD">Pro phone editor — presets, PC .ffx import, PC Mode, Library, captions, voiceover. English + Hindi + Bengali. Made by Nalox.</p>
  <p class="mut" id="aboutStats">3,220 preset variants · 61 templates · 54 transitions · 30 animations · Color Grade / Adjustment / PiP / Beat Detect · Skew / Trim Paths / Repeater / Text on Path / Scopes / History</p></div>
  </section>
 </div>
 
-<nav id="bottomnav" aria-label="Liquid tabs"><span id="liquidPill" aria-hidden="true"></span>
+<nav id="bottomnav" aria-label="Tabs"><span id="liquidPill" aria-hidden="true"></span>
  <button data-tab="edit" class="on"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg></span><span data-i18n="navEdit">Home</span></button>
- <button data-tab="projects"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span data-i18n="navProj">Projects</span></button>
- <button class="fab" id="btnNewFab" aria-label="Create new project"><span>+</span><small>Create</small></button>
+ <button id="v26NavEditor" type="button"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20l4-1L20 7l-3-3L5 16z"/><path d="M13.5 6.5l3 3"/></svg></span><span data-v26i18n="navEditor">Editor</span></button>
  <button data-tab="presets"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 7h9M18 7h1M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg></span><span data-i18n="navPreset">Presets</span></button>
- <button data-tab="library"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span><span>Library</span></button>
  <button data-tab="me"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M5 20c.8-3.4 3.6-5 7-5s6.2 1.6 7 5"/></svg></span><span data-i18n="navMe">Profile</span></button>
 </nav>
 
@@ -1582,10 +1574,10 @@ body.pc #toolbarWrap:after{display:none!important}
  </div>
 
  <div class="edtop">
- <button id="btnBack">←</button>
+ <button id="btnBack" data-i18n-aria="backWord" aria-label="Back">←</button>
  <b id="projTitle">Sample Project</b>
- <button id="btnUndo" title="Undo">↩</button><button id="btnRedo" title="Redo">↪</button>
- <button id="btnImportEd">Import</button><button class="enhanceBtn" id="btnEnhance" title="One-tap Instant 4K enhance + Quality panel">✦ Enhance 4K</button><button id="btnPC">PC Mode</button>
+ <button id="btnUndo" data-i18n-aria="undoWord" aria-label="Undo" title="Undo">↩</button><button id="btnRedo" data-i18n-aria="redoWord" aria-label="Redo" title="Redo">↪</button>
+ <button id="btnImportEd" data-i18n="importWord">Import</button><button class="enhanceBtn" id="btnEnhance" title="One-tap Instant 4K enhance + Quality panel" data-i18n="enhanceWord">✦ Enhance 4K</button><button id="btnPC" data-i18n="pcMode">PC Mode</button>
  <button class="primary" id="btnExportTop" data-i18n="export">Export</button>
  </div>
 
@@ -1605,7 +1597,7 @@ body.pc #toolbarWrap:after{display:none!important}
   <div id="pcCompHead"><span class="compTab">Composition: <span id="pcCompName">Sample Project</span></span>
   <span class="mut" id="pcCompMeta">9:16 • 540×960</span><span class="grow"></span>
   <button class="enhanceBtn" data-pcact="enhance">✦ Enhance</button></div>
-  <div id="stageWrap"><canvas id="stage" width="540" height="960"></canvas></div>
+  <div id="stageWrap"><canvas id="stage" width="540" height="960"></canvas><div id="proxyBadge" hidden></div></div>
   <div id="pcCompFoot"><span>Zoom</span><button data-pcact="zoomOut">−</button><b id="pcZoomLabel">Fit</b><button data-pcact="zoomIn">＋</button>
   <button data-pcact="zoomFit">Fit</button><span class="mut" id="pcCompInfo">540×960 • 8.0s</span><span class="grow"></span>
   <button data-pcact="safe">Safe Zones</button><button data-pcact="snap">Snap</button><span class="mut" id="pcPreviewInfo">Preview Full</span></div>
@@ -1658,18 +1650,18 @@ body.pc #toolbarWrap:after{display:none!important}
 
  <div class="transport">
  <button id="btnStart">⏮</button>
- <button id="btnPlay" class="primary">▶</button>
+ <button id="btnPlay" class="primary" data-i18n-aria="playWord" aria-label="Play / Pause">▶</button>
  <button id="btnEnd">⏭</button>
- <span id="timeLabel">0.0s / 0.0s</span>
+ <span id="timeLabel">0.0s / 0.0s</span><span id="benchFps" title="Measured preview fps"></span>
  <input type="range" id="scrub" min="0" max="1000" value="0" class="grow">
  </div>
 
  <div id="pcBottomTabs"><button data-pcbottom="timeline" class="on">Timeline</button><button data-pcbottom="render">Render Queue</button><span class="grow"></span><span class="mut small" id="pcBottomInfo"></span></div>
  <div id="timeline"><div id="tlBar">
- <span class="trk">Zoom <input type="range" id="tlZoom" min="0.5" max="4" step="0.1" value="1"></span>
- <button id="tlMulti">Multi-select</button><button id="tlCopy">Copy sel.</button>
- <button id="tlRipple">Ripple delete</button><button id="tlFreeze">Freeze frame</button><button id="tlReverse">Reverse</button>
- <span id="trkBar"></span><span class="mut small" id="tlHint">Drag clip to reorder • trim edges (snaps) • drag layer bar ←→ to move in time • ◆ = keyframe</span>
+ <span class="trk"><span data-i18n="tlZoomWord">Zoom</span> <input type="range" id="tlZoom" min="0.25" max="8" step="0.1" value="1"></span>
+ <button id="tlMulti" data-i18n="tlMulti">Multi-select</button><button id="tlCopy" data-i18n="tlCopy">Copy sel.</button>
+ <button id="tlRipple" data-i18n="tlRipple">Ripple delete</button><button id="tlFreeze" data-i18n="tlFreeze">Freeze frame</button><button id="tlReverse" data-i18n="tlReverse">Reverse</button>
+ <span id="trkBar"></span><span class="mut small" id="tlHint" data-i18n="tlHint">Drag clip to reorder • trim edges (snaps) • drag layer bar ←→ to move in time • ◆ = keyframe</span>
  </div><div id="tlInner">
  <div id="playhead"></div><div id="snapLine"></div>
  <div id="ruler"></div>
@@ -1746,6 +1738,7 @@ body.pc #toolbarWrap:after{display:none!important}
  <button class="primary" id="loginGo" style="width:100%;padding:14px">Continue</button>
 </div></div>
 <div class="modalWrap" id="importModal"><div class="sheet" id="importSheet"></div></div>
+ <div class="modalWrap" id="expSheetModal"><div class="sheet expSheetFull" id="expSheet"></div></div>
 <div class="modalWrap" id="libraryModal"><div class="sheet" id="librarySheet"></div></div>
 <input type="file" id="fileImport" hidden>
 <input type="file" id="fileAdminPreset" accept=".ffx,.json,.cube" multiple hidden>
@@ -1783,14 +1776,15 @@ function plateFile(n,ext){const i=((Math.round(n)%PLATE_COUNT)+PLATE_COUNT)%PLAT
  return assetUrl("plates/plate-"+String(i).padStart(2,"0")+"."+ext)}
 const PHOTOS=Array.from({length:15},(_,i)=>plateFile(i,"jpg"));
 const I18N={
-en:{tagline:"Pro editing, presets and PC Mode — one editor",heroT:"Pro editing, on your phone.",heroP:"Load your video or photo, cut, add text, stickers, CC, keyframes — then export a real file. Tap a tool — panels open below the timeline.",newVideo:"＋ New Video",sample:"▶ Sample Project",autoCut:"Auto Cut",autoCutD:"Split clip on every beat marker",retouch:"Retouch",retouchD:"Brightness, glow, smooth look",photoTools:"Photo Tools",photoToolsD:"Filters, CC, background, mask",pcMode:"PC Mode",pcModeD:"Desktop-style interface",trendingCC:"Trending CC — tap to apply",coming:"More tools",templates:"Templates — tap, it opens ready to edit",aiNote:"AI tools for captions, enhance and auto cut.",aiReal:"Works right now",beatMark:"Beat Markers",beatMarkD:"Add beats, auto-cut on them",captionStyle:"Caption Style Text",captionStyleD:"Viral caption text layer",presets:"3,220 preset variants — tap to see.",searchPreset:"Search presets…",projects:"My Projects",saveProject:"Save Current Project",me:"Me",guest:"Guest — editing works without account",googleNote:"Account is saved on this device for now — Google sign-in coming soon.",google:"Continue with Google",settings:"Settings (really work)",safeZone:"Safe-zone guides on preview",snap:"Snap layers to center",language:"Language",navEdit:"Home",navTpl:"Templates",navAI:"AI Lab",navPreset:"Presets",navProj:"Projects",navMe:"Profile",export:"Export"},
-hi:{tagline:"Pro editing, presets और PC Mode — एक ही editor",heroT:"Pro editing, आपके phone पर।",heroP:"अपना video या photo लो, cut करो, text, sticker, CC, keyframe लगाओ — फिर असली file export करो। Tool tap करो — panel timeline के नीचे खुलेगा।",newVideo:"＋ नया Video",sample:"▶ Sample Project",autoCut:"ऑटो कट",autoCutD:"हर beat पर clip काटो",retouch:"रिटच",retouchD:"चमक, glow, smooth look",photoTools:"फोटो टूल्स",photoToolsD:"फ़िल्टर, CC, background, mask",pcMode:"PC मोड",pcModeD:"Desktop जैसा interface",trendingCC:"Trending CC — tap करके लगाओ",coming:"और tools जल्द आ रहे हैं",templates:"Templates — tap करो, edit के लिए ready खुलेगा",aiNote:"Captions, enhance और auto cut के लिए AI tools।",aiReal:"अभी काम करता है",beatMark:"Beat Markers",beatMarkD:"Beats लगाओ, उन पर auto-cut करो",captionStyle:"Caption Style Text",captionStyleD:"Viral caption text layer",presets:"Preset variants — tap करते ही apply",searchPreset:"Presets खोजो…",projects:"मेरे Projects",saveProject:"Current Project Save करो",me:"मैं",guest:"Guest — बिना account editing चलती है",googleNote:"Account अभी इसी device पर save होता है — Google sign-in जल्द आ रहा है।",google:"Google से जारी रखें",settings:"Settings (सच में काम करते हैं)",safeZone:"Preview पर safe-zone guides",snap:"Layers center पर snap करो",language:"भाषा",navEdit:"होम",navTpl:"टेम्पलेट",navAI:"AI लैब",navPreset:"प्रीसेट",navProj:"प्रोजेक्ट",navMe:"प्रोफ़ाइल",export:"Export"},
-bn:{tagline:"Pro editing, preset আর PC Mode — একটাই editor",heroT:"Pro editing, তোমার phone-এ।",heroP:"তোমার video বা photo নাও, cut করো, text, sticker, CC, keyframe লাগাও — তারপর আসল file export করো। Tool tap করো — panel timeline-এর নিচে খুলবে।",newVideo:"＋ নতুন Video",sample:"▶ Sample Project",autoCut:"অটো কাট",autoCutD:"প্রতিটা beat-এ clip কাটো",retouch:"রিটাচ",retouchD:"উজ্জ্বলতা, glow, smooth look",photoTools:"ফটো টুলস",photoToolsD:"ফিল্টার, CC, background, mask",pcMode:"PC মোড",pcModeD:"Desktop-এর মতো interface",trendingCC:"Trending CC — tap করে লাগাও",coming:"আরও tools শীঘ্রই আসছে",templates:"Templates — tap করো, edit-এর জন্য ready খুলবে",aiNote:"Captions, enhance আর auto cut-এর জন্য AI tools।",aiReal:"এখনই কাজ করে",beatMark:"Beat Markers",beatMarkD:"Beat লাগাও, তাতে auto-cut করো",captionStyle:"Caption Style Text",captionStyleD:"Viral caption text layer",presets:"Preset variants — tap করলেই apply",searchPreset:"Preset variants খোঁজো…",projects:"আমার Projects",saveProject:"Current Project Save করো",me:"আমি",guest:"Guest — account ছাড়াই editing চলে",googleNote:"Account এখন এই device-এই save হয় — Google sign-in শীঘ্রই আসছে।",google:"Google দিয়ে চালিয়ে যাও",settings:"Settings (সত্যিই কাজ করে)",safeZone:"Preview-তে safe-zone guides",snap:"Layers center-এ snap করো",language:"ভাষা",navEdit:"হোম",navTpl:"টেমপ্লেট",navAI:"AI ল্যাব",navPreset:"প্রিসেট",navProj:"প্রজেক্ট",navMe:"প্রোফাইল",export:"Export করো"}};
+en:{tagline:"Pro editing, presets and PC Mode — one editor",heroT:"Pro editing, on your phone.",heroP:"Load your video or photo, cut, add text, stickers, CC, keyframes — then export a real file. Tap a tool — panels open below the timeline.",newVideo:"＋ New Video",sample:"▶ Sample Project",autoCut:"Auto Cut",autoCutD:"Split clip on every beat marker",retouch:"Retouch",retouchD:"Brightness, glow, smooth look",photoTools:"Photo Tools",photoToolsD:"Filters, CC, background, mask",pcMode:"PC Mode",pcModeD:"Desktop-style interface",trendingCC:"Trending CC — tap to apply",coming:"More tools",templates:"Templates — tap, it opens ready to edit",aiNote:"AI tools for captions, enhance and auto cut.",aiReal:"Works right now",beatMark:"Beat Markers",beatMarkD:"Add beats, auto-cut on them",captionStyle:"Caption Style Text",captionStyleD:"Viral caption text layer",presets:"3,220 preset variants — tap to see.",searchPreset:"Search presets…",projects:"My Projects",saveProject:"Save Current Project",me:"Me",guest:"Guest — editing works without account",googleNote:"Account is saved on this device for now — Google sign-in coming soon.",google:"Continue with Google",settings:"Settings (really work)",safeZone:"Safe-zone guides on preview",snap:"Snap layers to center",language:"Language",navEdit:"Home",navTpl:"Templates",navAI:"AI Lab",navPreset:"Presets",navProj:"Projects",navMe:"Profile",export:"Export",applyWord:"Apply",libImported:"{n} imported",importStudioT:"Import Studio — PC files on phone",importStudioD:"Bring PC preset, project, photo-look and motion XML files. We read what we can and give you a clear Import Report.",impPreset:"PC Preset",impProject:"PC Project",impVideoProject:"Video Project",impPhotoLook:"Photo Look",impLayered:"Layered Image",impMotionXml:"Motion XML",impFont:"Font",impStickerPack:"Sticker Pack",impMedia:"Video / Photo",impAny:"Any File",impMyLibrary:"My Library",impAnyMedia:"any media",impAutoDetect:"auto-detect",impFileLabel:"Import a PC file (.ffx / .aep / .cube / .xmp / media)",todaysPickH:"Today's Pick — live, tap to see",viralH:"Viral Now — trending shake, CC, text",templatesD:"Ready edits, tap to open",aiLabD:"Captions, cutout, upscale",boardsT:"Inspiration Boards",boardsD:"Save edit ideas into your boards",libraryT:"Nalox Library",libraryD:"Search stickers, photos, fonts, templates — tap to import",ffxImportT:"PC .ffx Import",ffxImportD:"PC presets on phone — try it",worksTag:"WORKS",newTag:"NEW",packChecking:"Preset pack: checking online…",checkUpdates:"Check updates",communityUpload:"Community Upload — add your preset (.ffx / .json / .cube)",communityFileLabel:"Community preset file (.ffx / .json / .cube)",showMorePresets:"Show more presets",presetVariants:"{n} preset variants — tap to see.",tlZoomWord:"Zoom",tlMulti:"Multi-select",tlCopy:"Copy sel.",tlRipple:"Ripple delete",tlFreeze:"Freeze frame",tlReverse:"Reverse",tlHint:"Drag clip to reorder • trim edges (snaps) • drag layer bar ←→ to move in time • ◆ = keyframe",expResume:"Resume export",backWord:"Back",undoWord:"Undo",redoWord:"Redo",playWord:"Play / Pause",kfGraphW:"Graph editor — drag the red handles",kfGraphHint:"Handles set the cubic-bezier easing for keyframes at the playhead. Curve = speed of change.",chromaW:"Chroma key (green/blue screen)",chromaTol:"Tolerance",chromaSoftW:"Softness",chromaSpillW:"Spill removal",chromaKeyColor:"Key color",chromaPick:"Pick from preview",chromaHint:"Chroma removes the key color for real in preview + export. Blend composites the clip over the background.",chromaPickHint:"Tap the green/blue area in the preview",chromaPicked:"Key color picked",chromaPickFail:"Could not pick that colour — try the colour box",groupAll:"Group all layers",groupHint:"Groups unparented layers under one Null controller — move/scale/rotate/keyframe the Null and the group follows. Ungroup: select the Null, Unparent all.",groupNeed2:"Need at least 2 unparented layers to group",groupDone:"Grouped under Null",moreTools:"More tools",aiPhaseNote:"Voice-to-text captions, AI background remove, AI upscale, Hindi/Bengali AI voice and slow-mo are coming with the Android app (Phase 2). Everything below works now."},
+hi:{tagline:"Pro editing, presets और PC Mode — एक ही editor",heroT:"Pro editing, आपके phone पर।",heroP:"अपना video या photo लो, cut करो, text, sticker, CC, keyframe लगाओ — फिर असली file export करो। Tool tap करो — panel timeline के नीचे खुलेगा।",newVideo:"＋ नया Video",sample:"▶ Sample Project",autoCut:"ऑटो कट",autoCutD:"हर beat पर clip काटो",retouch:"रिटच",retouchD:"चमक, glow, smooth look",photoTools:"फोटो टूल्स",photoToolsD:"फ़िल्टर, CC, background, mask",pcMode:"PC मोड",pcModeD:"Desktop जैसा interface",trendingCC:"Trending CC — tap करके लगाओ",coming:"और tools जल्द आ रहे हैं",templates:"Templates — tap करो, edit के लिए ready खुलेगा",aiNote:"Captions, enhance और auto cut के लिए AI tools।",aiReal:"अभी काम करता है",beatMark:"Beat Markers",beatMarkD:"Beats लगाओ, उन पर auto-cut करो",captionStyle:"Caption Style Text",captionStyleD:"Viral caption text layer",presets:"Preset variants — tap करते ही apply",searchPreset:"Presets खोजो…",projects:"मेरे Projects",saveProject:"Current Project Save करो",me:"मैं",guest:"Guest — बिना account editing चलती है",googleNote:"Account अभी इसी device पर save होता है — Google sign-in जल्द आ रहा है।",google:"Google से जारी रखें",settings:"Settings (सच में काम करते हैं)",safeZone:"Preview पर safe-zone guides",snap:"Layers center पर snap करो",language:"भाषा",navEdit:"होम",navTpl:"टेम्पलेट",navAI:"AI लैब",navPreset:"प्रीसेट",navProj:"प्रोजेक्ट",navMe:"प्रोफ़ाइल",export:"Export",applyWord:"लगाओ",libImported:"{n} imported",importStudioT:"Import Studio — PC files phone पर",importStudioD:"PC preset, project, photo-look और motion XML files लाओ। जो पढ़ सकते हैं पढ़कर साफ़ Import Report देंगे।",impPreset:"PC Preset",impProject:"PC Project",impVideoProject:"Video Project",impPhotoLook:"Photo Look",impLayered:"Layered Image",impMotionXml:"Motion XML",impFont:"Font",impStickerPack:"Sticker Pack",impMedia:"Video / Photo",impAny:"कोई भी File",impMyLibrary:"मेरी Library",impAnyMedia:"कोई media",impAutoDetect:"auto-detect",impFileLabel:"PC file Import करो (.ffx / .aep / .cube / .xmp / media)",todaysPickH:"Today's Pick — live, tap करके देखो",viralH:"Viral Now — trending shake, CC, text",templatesD:"Ready edits, tap करके खोलो",aiLabD:"Captions, cutout, upscale",boardsT:"Inspiration Boards",boardsD:"Edit ideas अपने boards में save करो",libraryT:"Nalox Library",libraryD:"Stickers, photos, fonts, templates खोजो — tap करके import करो",ffxImportT:"PC .ffx Import",ffxImportD:"PC presets phone पर — try करो",worksTag:"WORKS",newTag:"NEW",packChecking:"Preset pack: online check हो रहा है…",checkUpdates:"Updates check करो",communityUpload:"Community Upload — अपना preset जोड़ो (.ffx / .json / .cube)",communityFileLabel:"Community preset file (.ffx / .json / .cube)",showMorePresets:"और presets दिखाओ",presetVariants:"{n} preset variants — tap करके देखो।",tlZoomWord:"Zoom",tlMulti:"Multi-select",tlCopy:"Copy sel.",tlRipple:"Ripple delete",tlFreeze:"Freeze frame",tlReverse:"Reverse",tlHint:"Clip drag करके reorder • किनारे trim (snap) • layer bar ←→ drag करके time बदलो • ◆ = keyframe",expResume:"Export फिर से शुरू करो",backWord:"वापस",undoWord:"Undo",redoWord:"Redo",playWord:"Play / Pause",kfGraphW:"Graph editor — लाल handles drag करो",kfGraphHint:"Handles playhead वाले keyframes की cubic-bezier easing तय करते हैं। Curve = बदलाव की रफ़्तार।",chromaW:"Chroma key (green/blue screen)",chromaTol:"Tolerance",chromaSoftW:"Softness",chromaSpillW:"Spill हटाना",chromaKeyColor:"Key color",chromaPick:"Preview से चुनो",chromaHint:"Chroma key color को preview + export दोनों में सच में हटाता है। Blend clip को background के ऊपर रखता है।",chromaPickHint:"Preview में green/blue जगह tap करो",chromaPicked:"Key color चुना गया",chromaPickFail:"वह color नहीं चुना गया — colour box try करो",groupAll:"सभी layers Group करो",groupHint:"बिना parent वाली layers एक Null controller के नीचे group होती हैं — Null को move/scale/rotate/keyframe करो, group साथ चलेगा। Ungroup: Null चुनकर Unparent all।",groupNeed2:"Group के लिए कम से कम 2 बिना-parent layers चाहिए",groupDone:"Null के नीचे group हुआ",moreTools:"और tools",aiPhaseNote:"Voice-to-text captions, AI background remove, AI upscale, Hindi/Bengali AI voice और slow-mo Android app के साथ आएंगे (Phase 2)। नीचे वाला सब अभी काम करता है।"},
+bn:{tagline:"Pro editing, preset আর PC Mode — একটাই editor",heroT:"Pro editing, তোমার phone-এ।",heroP:"তোমার video বা photo নাও, cut করো, text, sticker, CC, keyframe লাগাও — তারপর আসল file export করো। Tool tap করো — panel timeline-এর নিচে খুলবে।",newVideo:"＋ নতুন Video",sample:"▶ Sample Project",autoCut:"অটো কাট",autoCutD:"প্রতিটা beat-এ clip কাটো",retouch:"রিটাচ",retouchD:"উজ্জ্বলতা, glow, smooth look",photoTools:"ফটো টুলস",photoToolsD:"ফিল্টার, CC, background, mask",pcMode:"PC মোড",pcModeD:"Desktop-এর মতো interface",trendingCC:"Trending CC — tap করে লাগাও",coming:"আরও tools শীঘ্রই আসছে",templates:"Templates — tap করো, edit-এর জন্য ready খুলবে",aiNote:"Captions, enhance আর auto cut-এর জন্য AI tools।",aiReal:"এখনই কাজ করে",beatMark:"Beat Markers",beatMarkD:"Beat লাগাও, তাতে auto-cut করো",captionStyle:"Caption Style Text",captionStyleD:"Viral caption text layer",presets:"Preset variants — tap করলেই apply",searchPreset:"Preset variants খোঁজো…",projects:"আমার Projects",saveProject:"Current Project Save করো",me:"আমি",guest:"Guest — account ছাড়াই editing চলে",googleNote:"Account এখন এই device-এই save হয় — Google sign-in শীঘ্রই আসছে।",google:"Google দিয়ে চালিয়ে যাও",settings:"Settings (সত্যিই কাজ করে)",safeZone:"Preview-তে safe-zone guides",snap:"Layers center-এ snap করো",language:"ভাষা",navEdit:"হোম",navTpl:"টেমপ্লেট",navAI:"AI ল্যাব",navPreset:"প্রিসেট",navProj:"প্রজেক্ট",navMe:"প্রোফাইল",export:"Export করো",applyWord:"লাগাও",libImported:"{n} imported",importStudioT:"Import Studio — PC file phone-এ",importStudioD:"PC preset, project, photo-look আর motion XML file আনো। যা পড়া যায় পড়ে পরিষ্কার Import Report দেব।",impPreset:"PC Preset",impProject:"PC Project",impVideoProject:"Video Project",impPhotoLook:"Photo Look",impLayered:"Layered Image",impMotionXml:"Motion XML",impFont:"Font",impStickerPack:"Sticker Pack",impMedia:"Video / Photo",impAny:"যেকোনো File",impMyLibrary:"আমার Library",impAnyMedia:"যেকোনো media",impAutoDetect:"auto-detect",impFileLabel:"PC file Import করো (.ffx / .aep / .cube / .xmp / media)",todaysPickH:"Today's Pick — live, tap করে দেখো",viralH:"Viral Now — trending shake, CC, text",templatesD:"Ready edit, tap করে খোলো",aiLabD:"Captions, cutout, upscale",boardsT:"Inspiration Boards",boardsD:"Edit idea নিজের board-এ save করো",libraryT:"Nalox Library",libraryD:"Sticker, photo, font, template খোঁজো — tap করে import করো",ffxImportT:"PC .ffx Import",ffxImportD:"PC preset phone-এ — try করো",worksTag:"WORKS",newTag:"NEW",packChecking:"Preset pack: online check হচ্ছে…",checkUpdates:"Update check করো",communityUpload:"Community Upload — নিজের preset যোগ করো (.ffx / .json / .cube)",communityFileLabel:"Community preset file (.ffx / .json / .cube)",showMorePresets:"আরও preset দেখাও",presetVariants:"{n} preset variants — tap করে দেখো।",tlZoomWord:"Zoom",tlMulti:"Multi-select",tlCopy:"Copy sel.",tlRipple:"Ripple delete",tlFreeze:"Freeze frame",tlReverse:"Reverse",tlHint:"Clip drag করে reorder • ধার trim (snap) • layer bar ←→ drag করে time বদলাও • ◆ = keyframe",expResume:"Export আবার শুরু করো",backWord:"ফিরে যাও",undoWord:"Undo",redoWord:"Redo",playWord:"Play / Pause",kfGraphW:"Graph editor — লাল handle drag করো",kfGraphHint:"Handle playhead-এর keyframe-এর cubic-bezier easing ঠিক করে। Curve = বদলের গতি।",chromaW:"Chroma key (green/blue screen)",chromaTol:"Tolerance",chromaSoftW:"Softness",chromaSpillW:"Spill সরানো",chromaKeyColor:"Key color",chromaPick:"Preview থেকে বাছো",chromaHint:"Chroma key color preview + export দুটোতেই সত্যি সরায়। Blend clip-কে background-এর উপরে রাখে।",chromaPickHint:"Preview-তে green/blue জায়গা tap করো",chromaPicked:"Key color বাছা হলো",chromaPickFail:"ওই color বাছা যায়নি — colour box try করো",groupAll:"সব layer Group করো",groupHint:"Parent-ছাড়া layer-গুলো এক Null controller-এর নিচে group হয় — Null move/scale/rotate/keyframe করলে group সঙ্গে চলবে। Ungroup: Null বেছে Unparent all।",groupNeed2:"Group-এর জন্য অন্তত 2টি parent-ছাড়া layer চাই",groupDone:"Null-এর নিচে group হলো",moreTools:"আরও tools",aiPhaseNote:"Voice-to-text captions, AI background remove, AI upscale, Hindi/Bengali AI voice আর slow-mo Android app-এর সঙ্গে আসবে (Phase 2)। নিচের সব এখনই কাজ করে।"}};
 let lang="en";
 const T=k=>(I18N[lang]&&I18N[lang][k])||I18N.en[k]||k;
 function setLang(l){lang=l;document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===l));
  document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(I18N[l][k])el.textContent=I18N[l][k]});
  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{const k=el.dataset.i18nPh;if(I18N[l][k])el.placeholder=I18N[l][k]});
+ document.querySelectorAll("[data-i18n-aria]").forEach(el=>{const k=el.dataset.i18nAria;if(I18N[l][k]){el.setAttribute("aria-label",I18N[l][k]);el.title=I18N[l][k]}});
  try{const tb=document.querySelector("#btnTutorial");if(tb)tb.innerHTML='<span class="grow"><b>'+T("tutorialReplay")+'</b><span>'+T("tutorialReplayD")+'</span></span>'}catch(e){}
  try{if(window._shRefresh)window._shRefresh()}catch(e){}
  try{if(window._obRefresh&&document.querySelector("#onboard.on"))window._obRefresh()}catch(e){}
@@ -1812,20 +1806,74 @@ Object.assign(I18N.en,{proxyFull:"Full",proxyHalf:"Half",proxyQuarter:"Quarter",
  proxyHint:"Preview only — export always uses full quality.",
  gpuColorOn:"GPU colour: ON (WebGL2 shader, same settings in preview + export)",
  gpuColorCpu:"GPU colour: OFF on this device — CPU colour path is used, same settings",
+ gpuFloat16:"16-bit float colour chain",gpuFloat8:"8-bit colour chain (this device has no float buffers)",
  cubeActive:"3D LUT (.cube) active on this clip",cubeRemove:"Remove 3D LUT",
  proxySet:"Proxy preview: "});
 Object.assign(I18N.hi,{proxyFull:"Full",proxyHalf:"Half (आधा)",proxyQuarter:"Quarter (चौथाई)",proxyAuto:"Auto",
  proxyHint:"सिर्फ preview के लिए — export हमेशा full quality में होगा।",
  gpuColorOn:"GPU colour: ON (WebGL2 shader, preview + export में same settings)",
  gpuColorCpu:"GPU colour: इस device पर OFF — CPU colour path चलेगा, settings same रहेंगी",
+ gpuFloat16:"16-bit float colour chain",gpuFloat8:"8-bit colour chain (इस device में float buffer नहीं है)",
  cubeActive:"इस clip पर 3D LUT (.cube) active है",cubeRemove:"3D LUT हटाएँ",
  proxySet:"Proxy preview: "});
 Object.assign(I18N.bn,{proxyFull:"Full",proxyHalf:"Half (অর্ধেক)",proxyQuarter:"Quarter (এক-চতুর্থাংশ)",proxyAuto:"Auto",
  proxyHint:"শুধু preview-এর জন্য — export সবসময় full quality-তে হবে।",
  gpuColorOn:"GPU colour: ON (WebGL2 shader, preview + export-এ same settings)",
  gpuColorCpu:"GPU colour: এই device-এ OFF — CPU colour path চলবে, settings same থাকবে",
+ gpuFloat16:"16-bit float colour chain",gpuFloat8:"8-bit colour chain (এই device-এ float buffer নেই)",
  cubeActive:"এই clip-এ 3D LUT (.cube) active আছে",cubeRemove:"3D LUT সরান",
  proxySet:"Proxy preview: "});
+/* v27 batch5: export sheet + read-back strings */
+Object.assign(I18N.en,{expDestination:"Destination",expSizeEst:"Estimated size",
+ expStart:"Start export",expClose:"Close",expVerifying:"Verifying exported file…",
+ expVerified:"Verified file",expDoneWord:"Export done",
+ expSavedWarn:"Saved file needs a check — not verified",
+ expSaveAnyway:"Save anyway",expDestGallery:"Gallery · Nalox Motion folder",
+ expDestDownloads:"Downloads folder",expSheetOpen:"Full export sheet",
+ expFrameWord:"Frame",expCancelledWord:"Export cancelled. No file made."});
+Object.assign(I18N.hi,{expDestination:"Destination (कहाँ save होगा)",expSizeEst:"अंदाज़न size",
+ expStart:"Export शुरू करो",expClose:"बंद करो",expVerifying:"Export file verify हो रही है…",
+ expVerified:"Verified file",expDoneWord:"Export हो गया",
+ expSavedWarn:"Saved file check करो — verify नहीं हुआ",
+ expSaveAnyway:"फिर भी save करो",expDestGallery:"Gallery · Nalox Motion folder",
+ expDestDownloads:"Downloads folder",expSheetOpen:"Full export sheet",
+ expFrameWord:"Frame",expCancelledWord:"Export रद्द। कोई file नहीं बनी।"});
+Object.assign(I18N.bn,{expDestination:"Destination (কোথায় save হবে)",expSizeEst:"আনুমানিক size",
+ expStart:"Export শুরু করো",expClose:"বন্ধ করো",expVerifying:"Export file verify হচ্ছে…",
+ expVerified:"Verified file",expDoneWord:"Export হয়ে গেছে",
+ expSavedWarn:"Saved file check করো — verify হয়নি",
+ expSaveAnyway:"তবুও save করো",expDestGallery:"Gallery · Nalox Motion folder",
+ expDestDownloads:"Downloads folder",expSheetOpen:"Full export sheet",
+ expFrameWord:"Frame",expCancelledWord:"Export বাতিল। কোনো file তৈরি হয়নি।"});
+/* v27 batch4: playback benchmark strings */
+Object.assign(I18N.en,{benchMeasured:"Measured preview",benchWait:"play to measure fps",
+ benchFrames:"frames"});
+Object.assign(I18N.hi,{benchMeasured:"Measured preview",benchWait:"fps measure करने के लिए play करो",
+ benchFrames:"frames"});
+Object.assign(I18N.bn,{benchMeasured:"Measured preview",benchWait:"fps measure করতে play করো",
+ benchFrames:"frames"});
+/* v27 batch3: proxy-first strings */
+Object.assign(I18N.en,{proxyGen:"Making proxy…",proxyReady:"Proxy",
+ proxyUnavailable:"Proxy unavailable on this device — preview uses original",
+ proxyNotNeeded:"Original is already small — no proxy needed",
+ proxyPreviewOnly:"preview only, export full quality",
+ proxyTooLong:"Proxy skipped — clip too long for real-time proxy, preview uses original",
+ expStepDown:"This device cannot hold {want}. Export will step down to {actual} ({dims}) before rendering — file metadata will match {actual}.",
+ expStepDownGo:"Export at {actual}",expCancelWord:"Cancel"});
+Object.assign(I18N.hi,{proxyGen:"Proxy बन रहा है…",proxyReady:"Proxy",
+ proxyUnavailable:"इस device पर proxy नहीं बन सका — preview original से चलेगा",
+ proxyNotNeeded:"Original पहले से छोटा है — proxy की ज़रूरत नहीं",
+ proxyPreviewOnly:"सिर्फ preview, export full quality",
+ proxyTooLong:"Proxy छोड़ा — clip real-time proxy के लिए बहुत लंबा है, preview original से चलेगा",
+ expStepDown:"यह device {want} नहीं संभाल सकता। Render से पहले export {actual} ({dims}) पर step down होगा — file metadata {actual} से match करेगा।",
+ expStepDownGo:"{actual} पर export करो",expCancelWord:"रद्द करो"});
+Object.assign(I18N.bn,{proxyGen:"Proxy তৈরি হচ্ছে…",proxyReady:"Proxy",
+ proxyUnavailable:"এই device-এ proxy তৈরি হয়নি — preview original দিয়েই চলবে",
+ proxyNotNeeded:"Original ইতিমধ্যে ছোট — proxy দরকার নেই",
+ proxyPreviewOnly:"শুধু preview, export full quality",
+ proxyTooLong:"Proxy বাদ — clip real-time proxy-র জন্য অনেক লম্বা, preview original দিয়েই চলবে",
+ expStepDown:"এই device {want} ধরে রাখতে পারবে না। Render-এর আগে export {actual} ({dims})-এ step down হবে — file metadata {actual}-এর সঙ্গে মিলবে।",
+ expStepDownGo:"{actual}-এ export করো",expCancelWord:"বাতিল"});
 /* v26 batch4: main-clip keyframes strings */
 Object.assign(I18N.en,{clipKf:"Clip keyframes",clipKfHint:"Move the playhead inside this clip, set position / scale / rotation / opacity, tap Add. Diamonds on the clip seek to a keyframe. Same in preview + export.",
  kfPosX:"Position X",kfPosY:"Position Y",kfScaleW:"Scale",kfRotW:"Rotation",kfOpW:"Opacity",
@@ -2484,19 +2532,41 @@ function curveLUT(cv){
 const HSL_RANGES=[["reds",0,"#ef4444"],["oranges",30,"#f97316"],["yellows",60,"#eab308"],
  ["greens",120,"#22c55e"],["cyans",180,"#06b6d4"],["blues",240,"#3b82f6"],
  ["purples",275,"#a855f7"],["magentas",320,"#ec4899"]];
-/* ===== v26 batch3: GPU CC path (WebGL2) with CPU fallback =====
-   One quad shader, three jobs: adj (bright/contrast/sat/hue/sepia/vig,
-   the exact existing adj fields), grade (curves LUT texture + selective
-   HSL + colour wheels + parametric LUT + real .cube 3D LUT texture),
-   glow (threshold -> separable blur FBOs -> screen composite).
-   Preview and export call the SAME passes with the SAME uniform builder
-   (gpuBuildUniforms) through the same render() graph, so params cannot
-   diverge; only resolution differs (proxy preview vs export size).
-   Any failure (no WebGL2, shader compile, context lost, oversize frame,
-   tainted canvas, transparent export, adj blur) returns false and the
-   existing CPU/filter path runs unchanged. Blur adj stays on ctx.filter
-   (spatial, already hardware-accelerated); sharpen/detail/denoise/face
-   stay CPU in applyQuality, only its glow moves to GPU. */
+/* ===== v27 batches 1-2: GPU-resident chain (WebGL2) + CPU fallback =====
+   Batch 1: persistent ping-pong FBO chain. The 2D canvas is uploaded
+   ONCE per chain run; adj / grade (curves+HSL+wheels+parametric LUT+
+   .cube LUT fused in one uber-shader draw, zero stages skipped via the
+   uStages bitmask) / glow / CAS / quality stages then ping-pong between
+   two persistent FBO textures with ZERO 2D readback between passes, and
+   only the final tonemap+encode pass blits back to 2D once. Internal
+   space is linear light in RGBA16F when EXT_color_buffer_float or
+   EXT_color_buffer_half_float is present (framebuffer completeness is
+   verified, else honest RGBA8 — see gpuStatusText). Authored colour
+   ops (adj/curves/HSL/wheels/LUT) run in sRGB values inside the uber
+   shader (encode in / decode out) so their look matches the CPU
+   reference; spatial stages (Kawase glow, CAS, denoise, face) run in
+   linear light, which is what kills glow banding ("gizimiji").
+   Batch 2: glow = 4-level Kawase pyramid in linear light; sharpen /
+   detail / unsharp = GPU CAS (contrast-adaptive) instead of the
+   getImageData convolve in the playback path. Preview and export call
+   the SAME chain with the SAME stage plan + uniform builder
+   (gpuStagePlan/gpuBuildUniforms) through the same render() graph, so
+   params cannot diverge; only resolution differs.
+   Flip-Y audit (all ratios, GPU + CPU): the ONLY flip is
+   UNPACK_FLIP_Y_WEBGL=true on the single canvas upload. Vertex uv is
+   aPos*.5+.5 (no flip), FBO-to-FBO passes sample with the same uv (no
+   flip), and drawImage of the WebGL canvas into 2D presents its top
+   row at the top (the presentation flip cancels the upload flip), so
+   the image is upright at every aspect ratio. Curve/.cube textures are
+   uploaded with flipY=false (data order, not image rows). CPU paths
+   (getImageData/putImageData, ctx.filter) never flip. Vignette/face
+   ellipse are symmetric in y, Kawase/CAS offsets are texel-sized per
+   axis, so no stage is aspect- or orientation-sensitive. See
+   gpuOrientation() + v27-b1-2.test.mjs.
+   Any failure (no WebGL2, shader compile, context lost, oversize
+   frame, tainted canvas, transparent export, adj blur, a CPU-only fx
+   in the stack) returns false BEFORE the 2D canvas is touched, and the
+   existing CPU/filter path runs unchanged. */
 /*GPU-PURE-START*/
 const GPU_HSL_ORDER=["reds","oranges","yellows","greens","cyans","blues","purples","magentas"];
 function gpuPickPath(hasGL2,disabled){return hasGL2&&!disabled?"gpu":"cpu"}
@@ -2541,8 +2611,8 @@ function gpuBuildUniforms(o){o=o||{};const a=o.adj||{},g=o.grade||{},gl=o.glow||
    fx glow = threshold bloom, two screen draws (radius*.6 alpha
    min(.92,strength*.9); radius*.18 alpha min(.6,strength*.5));
    quality glow = blur(5+glow*20) brightness/saturate screen alpha
-   glow*.34, no threshold. Blur kernel differs from browser filter
-   blur (9-tap gaussian), params identical. */
+   glow*.34, no threshold. Kernel is now the 4-level Kawase pyramid
+   (batch 2), params identical. */
 function glowFromFx(fx){const k=(fx.intensity||0)/100,pr=fx.params||{};
  const thr=pr.threshold==null?.55:pr.threshold;
  const strength=pr.amt==null?k:pr.amt*k;
@@ -2585,22 +2655,224 @@ function proxyAdaptScale(cur,emaMs){
  return cur}
 function proxyDims(W,H,scale){return[Math.max(2,Math.round(W*scale)),
  Math.max(2,Math.round(H*scale))]}
+/*V27B3-PURE-START*/
+/* Proxy-first (v27 batch3): import makes a 540/720-short-side proxy
+   where feasible; preview may draw it, export NEVER does (same render
+   graph, full-res original media). Pure decisions, unit-tested. */
+function proxyTargetDims(srcW,srcH){
+ srcW=Math.round(+srcW)||0;srcH=Math.round(+srcH)||0;
+ if(srcW<16||srcH<16)return null;
+ const short=Math.min(srcW,srcH);
+ if(short<=560)return null; /* already small: proxy would not help */
+ const cap=short>720?720:540,sc=cap/short;
+ const even=v=>Math.max(2,Math.round(v/2)*2);
+ return{W:even(srcW*sc),H:even(srcH*sc),cap}}
+function proxyPlan(o){o=o||{};
+ const dims=proxyTargetDims(o.srcW,o.srcH);
+ if(!dims)return{ok:false,reason:"not-needed",dims:null};
+ if(!(o.dur>0)||o.dur>180)return{ok:false,reason:"too-long",dims};
+ if(!o.hasRecorder||!o.hasCapture)return{ok:false,reason:"unavailable",dims};
+ return{ok:true,reason:"generate",dims}}
+/* Which media the preview draws. Full mode + export always original;
+   Half/Quarter/Auto use a ready proxy; Auto while scrubbing too. */
+function proxyUseForPreview(o){o=o||{};
+ if(o.exporting||!o.hasProxy)return false;
+ if(o.mode==="full")return false;
+ return o.mode==="half"||o.mode==="quarter"||o.mode==="auto"}
+/* Auto proxy during scrub: canvas scale drops to at most half while
+   scrubbing, restores the adapted scale after (existing modes reused). */
+function proxyScrubScale(mode,scrubbing,curScale){
+ const cur=curScale>0?curScale:1;
+ if(mode!=="auto"||!scrubbing)return cur;
+ return Math.min(cur,.5)}
+/* Explicit export step-down preflight: probe tiers from wanted down.
+   canHold(short)->bool is injected (canvas probe in app, stub in tests).
+   Result is what render + container metadata must actually use. */
+function exportStepDownPlan(wantShort,tiers,canHold){
+ const list=(tiers||[]).slice().sort((a,b)=>a-b);
+ let idx=list.indexOf(wantShort);
+ if(idx<0){idx=list.length-1;wantShort=list[idx]}
+ for(let i=idx;i>=0;i--){
+  if(i===0||canHold(list[i]))
+   return{want:wantShort,short:list[i],stepped:list[i]<wantShort,
+    probed:list.slice(i,idx+1).reverse()}}
+ return{want:wantShort,short:list[0],stepped:list[0]<wantShort,probed:[]}}
+/*V27B3-PURE-END*/
+/*V27B4-PURE-START*/
+/* Playback scheduling (v27 batch4): drift handling without seek storms.
+   Small drift while playing = playback-rate nudge; large drift = one
+   seek, then a cooldown; a seek already in flight is never stacked
+   unless drift is huge. Explicit user seeks (force) skip cooldown. */
+function driftDecision(o){o=o||{};
+ const drift=+o.drift||0,ad=Math.abs(drift);
+ const base=o.baseRate>0?o.baseRate:1;
+ const cooldown=o.cooldownMs==null?500:o.cooldownMs;
+ const sinceSeek=(o.nowMs||0)-(o.lastSeekMs||0);
+ if(ad<=.04)return{action:"none",rate:base,drift};
+ if(o.playing&&!o.seeking&&ad<=.28){
+  const f=Math.max(.92,Math.min(1.08,1-drift*.35));
+  return{action:"rate",rate:base*f,drift}}
+ if(o.seeking&&ad<=2&&!o.force)return{action:"wait-seeking",rate:base,drift};
+ if(o.seeking&&ad<=1)return{action:"wait-seeking",rate:base,drift};
+ if(!o.force&&sinceSeek<cooldown&&ad<=2)
+  return{action:"wait-cooldown",rate:base,drift};
+ return{action:"seek",rate:base,drift}}
+/* Bounded LRU frame cache: MRU first, evicted keys returned so the
+   caller can reuse/drop their canvases. */
+function lruTouch(list,key,max){
+ const out=(list||[]).filter(k=>k!==key);out.unshift(key);
+ const evicted=out.splice(Math.max(1,max||8));
+ return{list:out,evicted}}
+function frameCacheMax(W,H){const px=(+W||0)*(+H||0);
+ return px>4000000?2:px>2000000?4:8}
+/* Honest measured fps: stats over real render durations only.
+   n<10 is reported as not measured yet, never invented. */
+function fpsStats(samples){
+ const s=(samples||[]).filter(v=>isFinite(v)&&v>0).slice().sort((a,b)=>a-b);
+ if(!s.length)return{n:0,avgMs:0,fps:0,p95Ms:0,worstMs:0,medianMs:0,ready:false};
+ const avg=s.reduce((a,b)=>a+b,0)/s.length;
+ const p95=s[Math.min(s.length-1,Math.ceil(s.length*.95)-1)];
+ return{n:s.length,avgMs:avg,fps:1000/avg,p95Ms:p95,
+  worstMs:s[s.length-1],medianMs:s[Math.floor(s.length/2)],
+  ready:s.length>=10}}
+/*V27B4-PURE-END*/
+/*V27B5-PURE-START*/
+/* Export reliability (v27 batch5): size estimate includes audio +
+   container overhead; probe fps from presented frames over media time.
+   Success is claimed only when read-back matches promised dims,
+   duration, fps and audio-track expectation (expProbeVerdict). */
+function exportSizeEstimate(o){o=o||{};
+ const mbps=Math.max(0,+o.mbps||0),dur=Math.max(0,+o.durSec||0);
+ const audio=Math.max(0,o.audioMbps==null?.32:+o.audioMbps||0);
+ const overhead=o.overhead==null?1.02:+o.overhead||1;
+ return (mbps+audio)*dur/8*overhead}
+function probeFps(frames,spanSec){
+ if(!(frames>=2)||!(spanSec>0))return null;
+ const fps=frames/spanSec;
+ return isFinite(fps)&&fps>0?fps:null}
+/*V27B5-PURE-END*/
+/* --- v27 pure helpers (JS mirrors of the shader math) --- */
+/* sRGB <-> linear, sign-preserving extension outside [0,1] so float
+   headroom (>1 highlights, CAS undershoot) survives the round trip. */
+function srgbToLinear(x){const a=Math.abs(x);
+ const y=a<=.04045?a/12.92:Math.pow((a+.055)/1.055,2.4);
+ return x<0?-y:y}
+function linearToSrgb(x){const a=Math.abs(x);
+ const y=a<=.0031308?a*12.92:1.055*Math.pow(a,1/2.4)-.055;
+ return x<0?-y:y}
+/* Soft-shoulder tonemap in linear light: identity up to the knee,
+   highlights above it roll off toward 1.05 instead of hard-clipping. */
+function tonemapSoft(x){if(x<=.9)return x;
+ return .9+.15*(1-Math.exp(-(x-.9)/.15))}
+/* FBO format pick: RGBA16F only when a colour-buffer-float extension
+   is present; otherwise the honest 8-bit path (shown in the UI). */
+function gpuFloatFormat(hasColorBufferFloat,hasColorBufferHalfFloat){
+ return (hasColorBufferFloat||hasColorBufferHalfFloat)?"RGBA16F":"RGBA8"}
+/* Flip-Y decision table (audit result, every aspect ratio): exactly
+   one flip, on upload; vertex/FBO/blit never flip; the WebGL canvas
+   presentation flip cancels the upload flip -> upright. */
+function gpuOrientation(){return{uploadFlipY:true,vertexFlipY:false,
+ fboFlipY:false,blitFlipY:false,dataTexFlipY:false,cpuFlipY:false,
+ netUpright:true}}
+/* 4-level Kawase pyramid geometry: dims halve per level (min 2px),
+   per-level diagonal offset in that level's pixels, scaled from the
+   authored glow radius so small radii stay tight. Offsets are turned
+   into uv by dividing by the level dims (aspect-correct). */
+function kawaseLevels(W,H,radius){const out=[];let w=W,h=H;
+ for(let i=0;i<4;i++){w=Math.max(2,w>>1);h=Math.max(2,h>>1);
+  const off=Math.max(.5,Math.min(4,(radius||8)/Math.pow(2,i+2)));
+  out.push({w,h,offset:off,uv:[off/w,off/h]})}
+ return out}
+/* CAS (contrast-adaptive sharpening, own clean-room formula):
+   amount = the old convolve cross-coefficient a (detail det*.75,
+   sharpen sharp*.85, fx sharpen up to ~1.5). sharpness 0..1, peak is
+   the max neighbour weight magnitude; the actual weight adapts to the
+   local min/max so flat areas and hard edges are not over-sharpened. */
+function casParams(amount){const sharpness=_clamp01((amount||0)/1.2);
+ return{sharpness,peak:1/(8-3*sharpness)}}
+function casWeight(sharpness,mn,mx){
+ const amp=Math.sqrt(_clamp01(Math.min(mn,2-mx)/Math.max(mx,1e-4)));
+ return -amp/(8-3*_clamp01(sharpness))}
+/* Old fx sharpen/upscale convolve coefficient, unchanged numbers. */
+function sharpenAmountFromFx(fx){const k=(fx.intensity||0)/100,pr=fx.params;
+ if(fx.type==="unsharp")return (pr&&pr.amt!=null?pr.amt*k:k)*.9;
+ return fx.type==="upscale"?k*.9
+  :pr&&pr.amp!=null?Math.min(1.7,pr.amp*.85)*k:k*1.5}
+/* Which grade sub-stages are actually on (zero stages are skipped). */
+function gradeParts(g){g=g||{};
+ return{curve:Object.values(g.curve||{}).some(v=>v),
+  hsl:Object.values(g.hsl||{}).some(v=>v),
+  wheels:Object.values(g.wheels||{}).some(w=>w&&(w.x||w.y||w.lum)),
+  lut:!!(g.lut&&g.lut.id!=="none"&&(g.lut.intensity||0)>0),
+  cube:!!(g.lutCube&&(g.lutCubeIntensity==null||g.lutCubeIntensity>0))}}
+const GPU_FX_CHAIN_TYPES=["sharpen","upscale","unsharp","glow","edgerays"];
+/* Stage plan for one chain run, in the exact old render order:
+   adj -> fx stack -> quality (denoise, face, detail, sharpen, glow)
+   -> grade. Adj+grade fuse into ONE uber draw when nothing sits
+   between them. Returns {ok,reason,stages,uploads,readbacks}:
+   uploads is 1 and readbacks 0 for every ok non-empty plan (the final
+   blit back to 2D is a drawImage, not a pixel readback). */
+function gpuStagePlan(spec){spec=spec||{};
+ const adj=spec.adj||null,grade=spec.grade||null,q=spec.quality||null;
+ const fx=(spec.fx||[]).filter(f=>f&&f.on&&(f.intensity||0)>0);
+ if(adj&&(adj.blur||0)>0)return{ok:false,reason:"adj blur stays on ctx.filter",stages:[]};
+ for(const f of fx)if(!GPU_FX_CHAIN_TYPES.includes(f.type))
+  return{ok:false,reason:"cpu fx in stack: "+f.type,stages:[]};
+ const adjForPlan=adj?(spec.includeVig?adj:{...adj,vig:0}):null;
+ const adjOn=!!adjForPlan&&!adjIsNeutral(adjForPlan);
+ const parts=gradeParts(grade);
+ const gradeOn=Object.values(parts).some(Boolean);
+ const mid=[];
+ for(const f of fx){
+  if(f.type==="glow"||f.type==="edgerays"){
+   const gl=glowFromFx(f);
+   if(gl.alpha1>0||gl.alpha2>0)mid.push({kind:"glow",glow:gl,src:f.type})}
+  else{const a=sharpenAmountFromFx(f);
+   if(a>0)mid.push({kind:"cas",amount:a,src:f.type})}}
+ for(const a of spec.cas||[])if(a>0)mid.push({kind:"cas",amount:a,src:"cas"});
+ if(q){const den=Math.min(100,q.denoise||0)/100,face=Math.min(100,q.face||0)/100,
+   det=Math.min(100,q.detail||0)/100,sharp=Math.min(100,q.sharpen||0)/100,
+   glow=Math.min(100,q.glow||0)/100;
+  if(den>0)mid.push({kind:"denoise",amt:den});
+  if(face>0)mid.push({kind:"face",amt:face});
+  if(det>0)mid.push({kind:"cas",amount:det*.75,src:"detail"});
+  if(sharp>0)mid.push({kind:"cas",amount:sharp*.85,src:"sharpen"});
+  if(glow>0)mid.push({kind:"glow",glow:glowFromQuality(q),src:"quality"})}
+ if(spec.glow&&(spec.glow.alpha1>0||spec.glow.alpha2>0))
+  mid.push({kind:"glow",glow:spec.glow,src:"glow"});
+ const bits=(a,g)=>(a?1:0)|(g&&parts.curve?2:0)|(g&&parts.hsl?4:0)|
+  (g&&parts.wheels?8:0)|(g&&parts.lut?16:0)|(g&&parts.cube?32:0);
+ const stages=[];
+ if(adjOn&&gradeOn&&!mid.length)
+  stages.push({kind:"uber",adj:true,grade:true,bits:bits(true,true)});
+ else{
+  if(adjOn)stages.push({kind:"uber",adj:true,grade:false,bits:bits(true,false)});
+  stages.push(...mid);
+  if(gradeOn)stages.push({kind:"uber",adj:false,grade:true,bits:bits(false,true)})}
+ if(!stages.length)return{ok:true,reason:"empty",stages:[],uploads:0,readbacks:0};
+ if(stages[0].kind!=="uber")stages.unshift({kind:"decode"});
+ stages.push({kind:"final"});
+ return{ok:true,reason:"",stages,uploads:1,readbacks:0}}
 /*GPU-PURE-END*/
-let _proxyScale=1,_proxyModeCache="auto",_proxyEma=0,_proxyFrames=0;
-function proxyMode(){return _proxyModeCache}
 const _GPU_VS="#version 300 es\nlayout(location=0) in vec2 aPos;out vec2 vUv;"+
  "void main(){vUv=aPos*.5+.5;gl_Position=vec4(aPos,0.,1.);}";
 const _GPU_FS="#version 300 es\nprecision highp float;precision highp sampler3D;\n"+
 "in vec2 vUv;out vec4 outColor;\n"+
 "uniform sampler2D uSrc;uniform sampler2D uCurve;uniform sampler3D uCube;\n"+
 "uniform sampler2D uBlur1;uniform sampler2D uBlur2;\n"+
-"uniform int uMode;uniform vec2 uRes;uniform vec2 uDir;\n"+
+"uniform int uMode;uniform int uStages;uniform int uInputSrgb;\n"+
+"uniform vec2 uRes;uniform vec2 uDir;uniform vec2 uTexel;\n"+
 "uniform float uBright,uContrast,uSat,uHue,uSepia,uVig;\n"+
 "uniform float uHsl[8];uniform vec4 uWheel[3];\n"+
 "uniform float uLutK,uLutCon,uLutSat,uLutBright,uLutFade,uCubeK;\n"+
 "uniform vec3 uLutTint,uLutSh,uLutHi;\n"+
 "uniform float uGlowThr,uGlowA1,uGlowA2,uGlowBoostB,uGlowBoostS;\n"+
 "uniform vec3 uGlowTint;\n"+
+"uniform float uCasSharp,uCasPeak,uMix,uFaceAmt;\n"+
+"vec3 toLin(vec3 c){vec3 a=abs(c);vec3 y=mix(a/12.92,\n"+
+" pow((a+.055)/1.055,vec3(2.4)),step(.04045,a));return sign(c)*y;}\n"+
+"vec3 toSrgb(vec3 c){vec3 a=abs(c);vec3 y=mix(a*12.92,\n"+
+" 1.055*pow(a,vec3(1./2.4))-.055,step(.0031308,a));return sign(c)*y;}\n"+
 "vec3 satMat(vec3 c,float s){return mat3(\n"+
 " .213+.787*s,.213-.213*s,.213-.213*s,\n"+
 " .715-.715*s,.715+.285*s,.715-.715*s,\n"+
@@ -2610,56 +2882,112 @@ const _GPU_FS="#version 300 es\nprecision highp float;precision highp sampler3D;
 " .715-ca*.715-sa*.715,.715+ca*.285+sa*.140,.715-ca*.715+sa*.715,\n"+
 " .072-ca*.072+sa*.928,.072-ca*.072-sa*.283,.072+ca*.928+sa*.072)*c;}\n"+
 "void main(){vec4 src=texture(uSrc,vUv);vec3 c=src.rgb;\n"+
-"if(uMode==0){c*=uBright;c=(c-.5)*uContrast+.5;c=satMat(c,uSat);\n"+
-" c=hueMat(c,uHue);\n"+
-" vec3 sep=mat3(.393,.349,.272,.769,.686,.534,.189,.168,.131)*c;\n"+
-" c=mix(c,sep,clamp(uSepia,0.,1.));\n"+
-" if(uVig>0.){vec2 p=(vUv-.5)*uRes;float d=length(p);\n"+
-"  float r0=min(uRes.x,uRes.y)*.32,r1=max(uRes.x,uRes.y)*.72;\n"+
-"  c*=1.-clamp((d-r0)/max(1.,r1-r0),0.,1.)*uVig*.85;}\n"+
-" outColor=vec4(c,src.a);return;}\n"+
-"if(uMode==1){vec3 q=(clamp(c,0.,1.)*255.+.5)/256.;\n"+
-" c=vec3(texture(uCurve,vec2(q.r,.5)).r,texture(uCurve,vec2(q.g,.5)).r,\n"+
-"        texture(uCurve,vec2(q.b,.5)).r);\n"+
-" float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b)),df=mx-mn;\n"+
-" if(df>4./255.){float h;\n"+
-"  if(mx==c.r)h=mod((c.g-c.b)/df,6.);\n"+
-"  else if(mx==c.g)h=(c.b-c.r)/df+2.;else h=(c.r-c.g)/df+4.;\n"+
-"  h*=60.;if(h<0.)h+=360.;\n"+
-"  float centers[8]=float[8](0.,30.,60.,120.,180.,240.,275.,320.);\n"+
-"  float adj=0.,wsum=0.;\n"+
-"  for(int i=0;i<8;i++){float v=uHsl[i];if(v==0.)continue;\n"+
-"   float dist=abs(h-centers[i]);if(dist>180.)dist=360.-dist;\n"+
-"   float w=max(0.,1.-dist/55.);adj+=v*w;wsum+=w;}\n"+
-"  if(wsum>0.){float amt=adj/max(1.,wsum),avg=(c.r+c.g+c.b)/3.;\n"+
-"   c=vec3(avg)+(c-vec3(avg))*(1.+amt);}}\n"+
-" float l=dot(c,vec3(.299,.587,.114));\n"+
-" float ws=(1.-l)*(1.-l),wm=max(0.,1.-abs(l-.5)*2.),wh=l*l;\n"+
-" c+=uWheel[0].xyz*ws+uWheel[1].xyz*wm+uWheel[2].xyz*wh\n"+
-"   +(uWheel[0].w*ws+uWheel[1].w*wm+uWheel[2].w*wh)*.55;\n"+
-" if(uLutK>0.){float avg=(c.r+c.g+c.b)/3.;\n"+
+/* mode 0: fused uber (adj/curves/HSL/wheels/LUT/cube, bit-skipped).
+   Input may be the sRGB upload or linear FBO; authored ops run in
+   sRGB values, output is always linear float. */
+"if(uMode==0){if(uInputSrgb==0)c=toSrgb(c);\n"+
+" if((uStages&1)!=0){c*=uBright;c=(c-.5)*uContrast+.5;c=satMat(c,uSat);\n"+
+"  c=hueMat(c,uHue);\n"+
+"  vec3 sep=mat3(.393,.349,.272,.769,.686,.534,.189,.168,.131)*c;\n"+
+"  c=mix(c,sep,clamp(uSepia,0.,1.));\n"+
+"  if(uVig>0.){vec2 p=(vUv-.5)*uRes;float d=length(p);\n"+
+"   float r0=min(uRes.x,uRes.y)*.32,r1=max(uRes.x,uRes.y)*.72;\n"+
+"   c*=1.-clamp((d-r0)/max(1.,r1-r0),0.,1.)*uVig*.85;}}\n"+
+" if((uStages&2)!=0){vec3 q=(clamp(c,0.,1.)*255.+.5)/256.;\n"+
+"  c=vec3(texture(uCurve,vec2(q.r,.5)).r,texture(uCurve,vec2(q.g,.5)).r,\n"+
+"         texture(uCurve,vec2(q.b,.5)).r);}\n"+
+" if((uStages&4)!=0){float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b)),df=mx-mn;\n"+
+"  if(df>4./255.){float h;\n"+
+"   if(mx==c.r)h=mod((c.g-c.b)/df,6.);\n"+
+"   else if(mx==c.g)h=(c.b-c.r)/df+2.;else h=(c.r-c.g)/df+4.;\n"+
+"   h*=60.;if(h<0.)h+=360.;\n"+
+"   float centers[8]=float[8](0.,30.,60.,120.,180.,240.,275.,320.);\n"+
+"   float adj=0.,wsum=0.;\n"+
+"   for(int i=0;i<8;i++){float v=uHsl[i];if(v==0.)continue;\n"+
+"    float dist=abs(h-centers[i]);if(dist>180.)dist=360.-dist;\n"+
+"    float w=max(0.,1.-dist/55.);adj+=v*w;wsum+=w;}\n"+
+"   if(wsum>0.){float amt=adj/max(1.,wsum),avg=(c.r+c.g+c.b)/3.;\n"+
+"    c=vec3(avg)+(c-vec3(avg))*(1.+amt);}}}\n"+
+" if((uStages&8)!=0){float l=dot(c,vec3(.299,.587,.114));\n"+
+"  float ws=(1.-l)*(1.-l),wm=max(0.,1.-abs(l-.5)*2.),wh=l*l;\n"+
+"  c+=uWheel[0].xyz*ws+uWheel[1].xyz*wm+uWheel[2].xyz*wh\n"+
+"    +(uWheel[0].w*ws+uWheel[1].w*wm+uWheel[2].w*wh)*.55;}\n"+
+" if((uStages&16)!=0&&uLutK>0.){float avg=(c.r+c.g+c.b)/3.;\n"+
 "  vec3 lc=(c-128./255.)*uLutCon+128./255.+uLutBright;\n"+
 "  float la=(lc.r+lc.g+lc.b)/3.;lc=vec3(la)+(lc-vec3(la))*uLutSat;\n"+
 "  float l2=clamp(avg,0.,1.),w2=(1.-l2)*(1.-l2),h2=l2*l2;\n"+
 "  lc=lc*uLutTint+uLutFade+uLutSh*w2+uLutHi*h2;\n"+
 "  c=mix(c,lc,uLutK);}\n"+
-" if(uCubeK>0.)c=mix(c,texture(uCube,clamp(c,0.,1.)).rgb,uCubeK);\n"+
-" outColor=vec4(c,src.a);return;}\n"+
-"if(uMode==2){float lum=dot(c,vec3(.299,.587,.114));\n"+
+" if((uStages&32)!=0&&uCubeK>0.)\n"+
+"  c=mix(c,texture(uCube,clamp(c,0.,1.)).rgb,uCubeK);\n"+
+" outColor=vec4(toLin(c),src.a);return;}\n"+
+/* mode 1: glow threshold (linear in/out, threshold on sRGB luma so
+   the authored .55 keeps its old meaning) */
+"if(uMode==1){vec3 s=toSrgb(c);float lum=dot(s,vec3(.299,.587,.114));\n"+
 " float f=uGlowThr<=0.?1.:lum<=uGlowThr?0.:\n"+
 "  min(1.,(lum-uGlowThr)/max(.05,1.-uGlowThr));\n"+
-" c*=f*uGlowTint;c*=uGlowBoostB;\n"+
-" float avg=(c.r+c.g+c.b)/3.;c=vec3(avg)+(c-vec3(avg))*uGlowBoostS;\n"+
+" c*=f*uGlowTint;\n"+
+" vec3 b=toSrgb(c)*uGlowBoostB;\n"+
+" float avg=(b.r+b.g+b.b)/3.;b=vec3(avg)+(b-vec3(avg))*uGlowBoostS;\n"+
+" outColor=vec4(toLin(b),src.a);return;}\n"+
+/* mode 2: Kawase downsample (centre + 4 diagonal taps, linear) */
+"if(uMode==2){vec3 s=c*4.;\n"+
+" s+=texture(uSrc,vUv+vec2(uDir.x,uDir.y)).rgb;\n"+
+" s+=texture(uSrc,vUv+vec2(-uDir.x,uDir.y)).rgb;\n"+
+" s+=texture(uSrc,vUv+vec2(uDir.x,-uDir.y)).rgb;\n"+
+" s+=texture(uSrc,vUv+vec2(-uDir.x,-uDir.y)).rgb;\n"+
+" outColor=vec4(s/8.,src.a);return;}\n"+
+/* mode 3: Kawase upsample (tent: centre + cross + diagonal, linear);
+   uBlur1 holds the finer level this is added back onto */
+"if(uMode==3){vec3 s=c*4.;\n"+
+" s+=texture(uSrc,vUv+vec2(uDir.x,0.)).rgb*2.;\n"+
+" s+=texture(uSrc,vUv+vec2(-uDir.x,0.)).rgb*2.;\n"+
+" s+=texture(uSrc,vUv+vec2(0.,uDir.y)).rgb*2.;\n"+
+" s+=texture(uSrc,vUv+vec2(0.,-uDir.y)).rgb*2.;\n"+
+" s+=texture(uSrc,vUv+vec2(uDir.x,uDir.y)).rgb;\n"+
+" s+=texture(uSrc,vUv+vec2(-uDir.x,uDir.y)).rgb;\n"+
+" s+=texture(uSrc,vUv+vec2(uDir.x,-uDir.y)).rgb;\n"+
+" s+=texture(uSrc,vUv+vec2(-uDir.x,-uDir.y)).rgb;\n"+
+" outColor=vec4(s/16.+texture(uBlur1,vUv).rgb,src.a);return;}\n"+
+/* mode 4: glow screen composite in linear light */
+"if(uMode==4){vec3 b1=texture(uBlur1,vUv).rgb;\n"+
+" c=1.-(1.-c)*(1.-uGlowA1*b1);\n"+
+" if(uGlowA2>0.){vec3 b2=texture(uBlur2,vUv).rgb;\n"+
+"  c=1.-(1.-c)*(1.-uGlowA2*b2);}\n"+
 " outColor=vec4(c,src.a);return;}\n"+
-"if(uMode==3){vec3 s=vec3(0.);float wsum=0.;\n"+
-" for(int i=-4;i<=4;i++){float w=exp(-float(i*i)/8.);\n"+
-"  s+=texture(uSrc,vUv+uDir*float(i)).rgb*w;wsum+=w;}\n"+
-" outColor=vec4(s/wsum,src.a);return;}\n"+
-"vec3 b1=texture(uBlur1,vUv).rgb;\n"+
-"c=1.-(1.-c)*(1.-uGlowA1*b1);\n"+
-"if(uGlowA2>0.){vec3 b2=texture(uBlur2,vUv).rgb;\n"+
-" c=1.-(1.-c)*(1.-uGlowA2*b2);}\n"+
-"outColor=vec4(c,src.a);}";
+/* mode 5: CAS sharpen in linear light (mirrors casWeight) */
+"if(uMode==5){vec3 b=texture(uSrc,vUv+vec2(0.,uTexel.y)).rgb;\n"+
+" vec3 d=texture(uSrc,vUv+vec2(-uTexel.x,0.)).rgb;\n"+
+" vec3 f=texture(uSrc,vUv+vec2(uTexel.x,0.)).rgb;\n"+
+" vec3 h=texture(uSrc,vUv+vec2(0.,-uTexel.y)).rgb;\n"+
+" vec3 mn=min(c,min(min(b,h),min(d,f)));\n"+
+" vec3 mx=max(c,max(max(b,h),max(d,f)));\n"+
+" vec3 amp=sqrt(clamp(min(mn,2.-mx)/max(mx,vec3(1e-4)),0.,1.));\n"+
+" vec3 w=-amp*uCasPeak;\n"+
+" outColor=vec4((c+(b+d+f+h)*w)/(1.+4.*w),src.a);return;}\n"+
+/* mode 6: denoise = small gaussian mix in linear (uDir = tap offset) */
+"if(uMode==6){vec3 s=c*4.;\n"+
+" s+=(texture(uSrc,vUv+vec2(uDir.x,0.)).rgb+texture(uSrc,vUv-vec2(uDir.x,0.)).rgb\n"+
+"    +texture(uSrc,vUv+vec2(0.,uDir.y)).rgb+texture(uSrc,vUv-vec2(0.,uDir.y)).rgb)*2.;\n"+
+" s+=texture(uSrc,vUv+uDir).rgb+texture(uSrc,vUv-uDir).rgb\n"+
+"   +texture(uSrc,vUv+vec2(uDir.x,-uDir.y)).rgb+texture(uSrc,vUv+vec2(-uDir.x,uDir.y)).rgb;\n"+
+" outColor=vec4(mix(c,s/16.,uMix),src.a);return;}\n"+
+/* mode 7: face ellipse lift (same ellipse/params as the CPU path) */
+"if(uMode==7){vec2 p=(vUv-vec2(.5,.62))/vec2(.34,.30);\n"+
+" float m=1.-smoothstep(.85,1.,dot(p,p));\n"+
+" vec3 blur=(texture(uSrc,vUv+uDir).rgb+texture(uSrc,vUv-uDir).rgb\n"+
+"  +texture(uSrc,vUv+vec2(uDir.x,-uDir.y)).rgb\n"+
+"  +texture(uSrc,vUv+vec2(-uDir.x,uDir.y)).rgb)*.25;\n"+
+" vec3 s=toSrgb(mix(c,blur,.5));\n"+
+" s*=1.+uFaceAmt*.07;s=(s-.5)*(1.+uFaceAmt*.10)+.5;\n"+
+" s=satMat(s,1.+uFaceAmt*.08);\n"+
+" outColor=vec4(mix(c,toLin(s),uMix*m),src.a);return;}\n"+
+/* mode 8: final soft-shoulder tonemap + sRGB encode (mirrors
+   tonemapSoft); drawn to the default framebuffer, blitted once */
+"if(uMode==8){vec3 t=mix(c,.9+.15*(1.-exp(-(c-.9)/.15)),step(.9,c));\n"+
+" outColor=vec4(toSrgb(t),src.a);return;}\n"+
+/* mode 9: decode copy sRGB upload -> linear FBO */
+"outColor=vec4(toLin(c),src.a);}";
 let _gpu=null,_gpuTried=false,_gpuFail="";
 function gpuInit(){if(_gpuTried)return _gpu;_gpuTried=true;
  try{
@@ -2667,6 +2995,8 @@ function gpuInit(){if(_gpuTried)return _gpu;_gpuTried=true;
   const gl=cv.getContext("webgl2",{alpha:true,premultipliedAlpha:false,
    preserveDrawingBuffer:false,antialias:false,depth:false,stencil:false});
   if(gpuPickPath(!!gl,false)!=="gpu"){_gpuFail="no WebGL2";return null}
+  const extF=gl.getExtension("EXT_color_buffer_float");
+  const extH=gl.getExtension("EXT_color_buffer_half_float");
   const sh=(type,src)=>{const s=gl.createShader(type);
    gl.shaderSource(s,src);gl.compileShader(s);
    if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))
@@ -2691,22 +3021,25 @@ function gpuInit(){if(_gpuTried)return _gpu;_gpuTried=true;
     gl.texParameteri(target,gl.TEXTURE_WRAP_R,gl.CLAMP_TO_EDGE);
    gl.texParameteri(target,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
    gl.texParameteri(target,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
-   return{tex:t,w:0,h:0}};
-  const U={};["uSrc","uCurve","uCube","uBlur1","uBlur2","uMode","uRes","uDir",
-   "uBright","uContrast","uSat","uHue","uSepia","uVig","uHsl","uWheel",
-   "uLutK","uLutCon","uLutSat","uLutBright","uLutFade","uCubeK",
-   "uLutTint","uLutSh","uLutHi","uGlowThr","uGlowA1","uGlowA2",
-   "uGlowBoostB","uGlowBoostS","uGlowTint"].forEach(n=>
+   return{tex:t,w:0,h:0,fmt:""}};
+  const U={};["uSrc","uCurve","uCube","uBlur1","uBlur2","uMode","uStages",
+   "uInputSrgb","uRes","uDir","uTexel","uBright","uContrast","uSat",
+   "uHue","uSepia","uVig","uHsl","uWheel","uLutK","uLutCon","uLutSat",
+   "uLutBright","uLutFade","uCubeK","uLutTint","uLutSh","uLutHi",
+   "uGlowThr","uGlowA1","uGlowA2","uGlowBoostB","uGlowBoostS","uGlowTint",
+   "uCasSharp","uCasPeak","uMix","uFaceAmt"].forEach(n=>
    U[n]=gl.getUniformLocation(prog,n));
   U.uHsl=gl.getUniformLocation(prog,"uHsl[0]");
   U.uWheel=gl.getUniformLocation(prog,"uWheel[0]");
   _gpu={cv,gl,prog,U,maxTex:gl.getParameter(gl.MAX_TEXTURE_SIZE),
+   fmt:gpuFloatFormat(!!extF,!!extH),
    src:mkTex(gl.TEXTURE_2D),curve:mkTex(gl.TEXTURE_2D),
-   cube:mkTex(gl.TEXTURE_3D),thr:mkTex(gl.TEXTURE_2D),
-   blurA:mkTex(gl.TEXTURE_2D),blurB:mkTex(gl.TEXTURE_2D),
+   cube:mkTex(gl.TEXTURE_3D),ping:[mkTex(gl.TEXTURE_2D),mkTex(gl.TEXTURE_2D)],
+   pyrA:[0,1,2,3].map(()=>mkTex(gl.TEXTURE_2D)),
+   pyrB:[0,1,2,3].map(()=>mkTex(gl.TEXTURE_2D)),
    blur2:mkTex(gl.TEXTURE_2D),fbo:gl.createFramebuffer(),
-   curveKey:"",cubeRef:null};
-  [_gpu.curve,_gpu.thr,_gpu.blurA,_gpu.blurB,_gpu.blur2].forEach(slot=>{
+   curveKey:"",cubeRef:null,uploads:0,readbacks:0};
+  [_gpu.curve].forEach(slot=>{
    gl.bindTexture(gl.TEXTURE_2D,slot.tex);
    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,
     new Uint8Array([0,0,0,255]));slot.w=1;slot.h=1});
@@ -2718,23 +3051,56 @@ function gpuInit(){if(_gpuTried)return _gpu;_gpuTried=true;
   return _gpu;
  }catch(e){_gpuFail=String(e&&e.message||e);_gpu=null;return null}}
 function gpuAvailable(){return !!gpuInit()}
-function gpuStatusText(){return gpuAvailable()?T("gpuColorOn"):T("gpuColorCpu")}
+function gpuStatusText(){const G=gpuInit();
+ if(!G)return T("gpuColorCpu");
+ return T("gpuColorOn")+" · "+(G.fmt==="RGBA16F"?T("gpuFloat16"):T("gpuFloat8"))}
+/* The one upload per chain run — the only flipY in the GPU path. */
 function _gpuTexImage(slot,unit,source,w,h){
  const G=_gpu,gl=G.gl;gl.activeTexture(gl.TEXTURE0+unit);
  gl.bindTexture(gl.TEXTURE_2D,slot.tex);
  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source);
  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
- slot.w=w;slot.h=h}
-function _gpuAlloc(slot,unit,w,h){
- const G=_gpu,gl=G.gl;gl.activeTexture(gl.TEXTURE0+unit);
- gl.bindTexture(gl.TEXTURE_2D,slot.tex);
- if(slot.w!==w||slot.h!==h){gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,
-  gl.RGBA,gl.UNSIGNED_BYTE,null);slot.w=w;slot.h=h}}
-function _gpuDraw(mode,u,W,H,dir){
- const G=_gpu,gl=G.gl,U=G.U;
- gl.uniform1i(U.uMode,mode);gl.uniform2f(U.uRes,W,H);
- gl.uniform2f(U.uDir,dir?dir[0]:0,dir?dir[1]:0);
+ slot.w=w;slot.h=h;slot.fmt="RGBA8";G.uploads++}
+/* Persistent FBO texture alloc: realloc only on size/format change.
+   RGBA16F completeness is verified on (re)alloc; if the driver refuses
+   it, the whole chain honestly drops to RGBA8 (status text follows). */
+function _gpuAlloc(slot,w,h){
+ const G=_gpu,gl=G.gl;
+ if(slot.w===w&&slot.h===h&&slot.fmt===G.fmt)return true;
+ const alloc=()=>{gl.bindTexture(gl.TEXTURE_2D,slot.tex);
+  if(G.fmt==="RGBA16F")gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA16F,w,h,0,
+   gl.RGBA,gl.HALF_FLOAT,null);
+  else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,
+   gl.UNSIGNED_BYTE,null);
+  slot.w=w;slot.h=h;slot.fmt=G.fmt;
+  gl.bindFramebuffer(gl.FRAMEBUFFER,G.fbo);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,
+   gl.TEXTURE_2D,slot.tex,0);
+  return gl.checkFramebufferStatus(gl.FRAMEBUFFER)===
+   gl.FRAMEBUFFER_COMPLETE};
+ if(alloc())return true;
+ if(G.fmt!=="RGBA16F")return false;
+ G.fmt="RGBA8";return alloc()}
+function _gpuTo(slot,w,h){
+ const G=_gpu,gl=G.gl;
+ if(!_gpuAlloc(slot,w,h))return false;
+ gl.bindFramebuffer(gl.FRAMEBUFFER,G.fbo);
+ gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,
+  gl.TEXTURE_2D,slot.tex,0);
+ gl.viewport(0,0,w,h);return true}
+function _gpuBind(slot,unit,loc){
+ const G=_gpu,gl=G.gl;
+ gl.activeTexture(gl.TEXTURE0+unit);
+ gl.bindTexture(gl.TEXTURE_2D,slot.tex);gl.uniform1i(loc,unit)}
+function _gpuDraw(mode,u,W,H,opt){
+ const G=_gpu,gl=G.gl,U=G.U;opt=opt||{};
+ gl.uniform1i(U.uMode,mode);
+ gl.uniform1i(U.uStages,opt.stages||0);
+ gl.uniform1i(U.uInputSrgb,opt.inputSrgb?1:0);
+ gl.uniform2f(U.uRes,W,H);
+ gl.uniform2f(U.uDir,opt.dir?opt.dir[0]:0,opt.dir?opt.dir[1]:0);
+ gl.uniform2f(U.uTexel,1/W,1/H);
  gl.uniform1f(U.uBright,u.bright);gl.uniform1f(U.uContrast,u.contrast);
  gl.uniform1f(U.uSat,u.sat);gl.uniform1f(U.uHue,u.hue);
  gl.uniform1f(U.uSepia,u.sepia);gl.uniform1f(U.uVig,u.vig);
@@ -2750,97 +3116,134 @@ function _gpuDraw(mode,u,W,H,dir){
  gl.uniform1f(U.uGlowBoostB,u.glowBoostBright);
  gl.uniform1f(U.uGlowBoostS,u.glowBoostSat);
  gl.uniform3fv(U.uGlowTint,u.glowTint);
+ gl.uniform1f(U.uCasSharp,opt.casSharp||0);
+ gl.uniform1f(U.uCasPeak,opt.casPeak||0);
+ gl.uniform1f(U.uMix,opt.mix||0);
+ gl.uniform1f(U.uFaceAmt,opt.faceAmt||0);
  gl.viewport(0,0,W,H);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
-function _gpuBindUnits(){
+function _gpuBindStatics(){
  const G=_gpu,gl=G.gl,U=G.U;
- const bind=(unit,target,slot,loc)=>{gl.activeTexture(gl.TEXTURE0+unit);
-  gl.bindTexture(target,slot.tex);gl.uniform1i(loc,unit)};
- bind(0,gl.TEXTURE_2D,G.src,U.uSrc);
- bind(1,gl.TEXTURE_2D,G.curve,U.uCurve);
- bind(2,gl.TEXTURE_3D,G.cube,U.uCube);
- bind(3,gl.TEXTURE_2D,G.blurA,U.uBlur1);
- bind(4,gl.TEXTURE_2D,G.blur2,U.uBlur2);
+ _gpuBind(G.curve,1,U.uCurve);
+ gl.activeTexture(gl.TEXTURE0+2);
+ gl.bindTexture(gl.TEXTURE_3D,G.cube.tex);gl.uniform1i(U.uCube,2);
  gl.activeTexture(gl.TEXTURE0)}
 function _gpuBlitBack(cv){
  const G=_gpu,o=cv.getContext("2d");
  o.save();o.globalCompositeOperation="copy";
  o.drawImage(G.cv,0,0,cv.width,cv.height);o.restore()}
-/* Run one shader mode over cv in place. Returns false -> CPU fallback. */
-function gpuPass(cv,mode,u,grade){
+/* Curve/.cube texture uploads (cached; data textures, flipY=false). */
+function _gpuGradeTextures(grade){
+ const G=_gpu,gl=G.gl;
+ const key=JSON.stringify(grade.curve||{});
+ if(G.curveKey!==key){const p=packCurveTex(grade.curve,curveLUT);
+  gl.activeTexture(gl.TEXTURE0+1);gl.bindTexture(gl.TEXTURE_2D,G.curve.tex);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,1,0,gl.RGBA,
+   gl.UNSIGNED_BYTE,p.data);G.curveKey=key}
+ if(grade.lutCube&&G.cubeRef!==grade.lutCube){
+  const p=packCubeTex(grade.lutCube);if(!p)return false;
+  gl.activeTexture(gl.TEXTURE0+2);gl.bindTexture(gl.TEXTURE_3D,G.cube.tex);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+  gl.texImage3D(gl.TEXTURE_3D,0,gl.RGBA,p.size,p.size,p.size,0,gl.RGBA,
+   gl.UNSIGNED_BYTE,p.data);G.cubeRef=grade.lutCube}
+ return true}
+/* 4-level Kawase glow pyramid from the current linear texture.
+   Leaves the wide blur in pyrB[0] (half res) and, when alpha2 is on,
+   the tight blur in G.blur2 (half res). Current texture is untouched. */
+function _gpuGlowPyramid(curSlot,W,H,glow,u){
+ const G=_gpu,levels=kawaseLevels(W,H,glow.radius1);
+ if(!_gpuTo(G.pyrA[0],levels[0].w,levels[0].h))return false;
+ _gpuBind(curSlot,0,G.U.uSrc);_gpuBindStatics();
+ _gpuDraw(1,u,levels[0].w,levels[0].h,null);
+ for(let i=1;i<4;i++){
+  if(!_gpuTo(G.pyrA[i],levels[i].w,levels[i].h))return false;
+  _gpuBind(G.pyrA[i-1],0,G.U.uSrc);_gpuBindStatics();
+  _gpuDraw(2,u,levels[i].w,levels[i].h,{dir:levels[i].uv})}
+ let upSlot=G.pyrA[3];
+ for(let i=2;i>=0;i--){
+  if(!_gpuTo(G.pyrB[i],levels[i].w,levels[i].h))return false;
+  _gpuBind(upSlot,0,G.U.uSrc);_gpuBind(G.pyrA[i],3,G.U.uBlur1);
+  _gpuBindStatics();
+  _gpuDraw(3,u,levels[i].w,levels[i].h,{dir:levels[i].uv});
+  upSlot=G.pyrB[i]}
+ if(glow.alpha2>0){
+  const tight=kawaseLevels(W,H,glow.radius2)[0];
+  if(!_gpuTo(G.blur2,tight.w,tight.h))return false;
+  _gpuBind(G.pyrA[0],0,G.U.uSrc);_gpuBindStatics();
+  _gpuDraw(2,u,tight.w,tight.h,{dir:tight.uv})}
+ return true}
+/* Run a whole stage plan over cv in place: ONE upload, ping-pong FBOs,
+   zero 2D readback between passes, ONE blit back at the end.
+   Returns false (cv untouched) -> caller runs the CPU path. */
+function gpuChainRun(cv,spec){
+ const plan=gpuStagePlan(spec);
+ if(!plan.ok)return false;
+ if(!plan.stages.length)return true;
+ if(typeof _transparentExport!=="undefined"&&_transparentExport)return false;
  const G=gpuInit();if(!G)return false;
  const W=cv.width,H=cv.height;
  if(!W||!H||W>G.maxTex||H>G.maxTex)return false;
  try{
   const gl=G.gl;
   if(G.cv.width!==W||G.cv.height!==H){G.cv.width=W;G.cv.height=H}
-  gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+  const grade=spec.grade||null;
+  if(grade&&!_gpuGradeTextures(grade))return false;
   _gpuTexImage(G.src,0,cv,W,H);
-  if(mode===1&&grade){
-   const key=JSON.stringify(grade.curve||{});
-   if(G.curveKey!==key){const p=packCurveTex(grade.curve,curveLUT);
-    gl.activeTexture(gl.TEXTURE0+1);gl.bindTexture(gl.TEXTURE_2D,G.curve.tex);
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,1,0,gl.RGBA,
-     gl.UNSIGNED_BYTE,p.data);G.curveKey=key}
-   if(grade.lutCube&&G.cubeRef!==grade.lutCube){
-    const p=packCubeTex(grade.lutCube);if(!p)return false;
-    gl.activeTexture(gl.TEXTURE0+2);gl.bindTexture(gl.TEXTURE_3D,G.cube.tex);
-    gl.texImage3D(gl.TEXTURE_3D,0,gl.RGBA,p.size,p.size,p.size,0,gl.RGBA,
-     gl.UNSIGNED_BYTE,p.data);G.cubeRef=grade.lutCube}
-  }
-  _gpuBindUnits();
-  _gpuDraw(mode,u,W,H,null);
-  _gpuBlitBack(cv);
-  return true;
+  let cur=G.src,curIsSrgb=true,pingIdx=0;
+  const adjU=spec.adj?(spec.includeVig?spec.adj:{...spec.adj,vig:0}):null;
+  for(const st of plan.stages){
+   if(st.kind==="final"){
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+    _gpuBind(cur,0,G.U.uSrc);_gpuBindStatics();
+    _gpuDraw(8,gpuBuildUniforms({}),W,H,null);
+    _gpuBlitBack(cv);return true}
+   const next=G.ping[pingIdx];pingIdx^=1;
+   if(st.kind==="glow"){
+    const u=gpuBuildUniforms({glow:st.glow});
+    if(!_gpuGlowPyramid(cur,W,H,st.glow,u))return false;
+    if(!_gpuTo(next,W,H))return false;
+    _gpuBind(cur,0,G.U.uSrc);_gpuBind(G.pyrB[0],3,G.U.uBlur1);
+    _gpuBind(G.blur2,4,G.U.uBlur2);_gpuBindStatics();
+    _gpuDraw(4,u,W,H,null)}
+   else{
+    if(!_gpuTo(next,W,H))return false;
+    _gpuBind(cur,0,G.U.uSrc);_gpuBindStatics();
+    if(st.kind==="uber"){
+     const u=gpuBuildUniforms({adj:st.adj?adjU:null,
+      grade:st.grade?grade:null,
+      lutEntry:st.grade&&grade?lutById(grade.lut&&grade.lut.id):null});
+     _gpuDraw(0,u,W,H,{stages:st.bits,inputSrgb:curIsSrgb})}
+    else if(st.kind==="decode")
+     _gpuDraw(9,gpuBuildUniforms({}),W,H,null);
+    else if(st.kind==="cas"){const cp=casParams(st.amount);
+     _gpuDraw(5,gpuBuildUniforms({}),W,H,
+      {casSharp:cp.sharpness,casPeak:cp.peak})}
+    else if(st.kind==="denoise"){
+     const s=1+st.amt*2;
+     _gpuDraw(6,gpuBuildUniforms({}),W,H,
+      {dir:[s/W,s/H],mix:st.amt*.55})}
+    else if(st.kind==="face"){
+     const s=Math.max(.5,st.amt*.7);
+     _gpuDraw(7,gpuBuildUniforms({}),W,H,
+      {dir:[s/W,s/H],mix:st.amt*.55,faceAmt:st.amt})}
+    else return false}
+   cur=next;curIsSrgb=false}
+  return false;
  }catch(e){return false}}
 function gpuAdjPass(cv,adj){
  if(adjIsNeutral(adj))return true;
  if(adj&&adj.blur)return false;
- return gpuPass(cv,0,gpuBuildUniforms({adj}))}
+ return gpuChainRun(cv,{adj,includeVig:true})}
 function gpuGradePass(cv,g){
  if(!gradeActive(g))return true;
- if(typeof _transparentExport!=="undefined"&&_transparentExport)return false;
- return gpuPass(cv,1,gpuBuildUniforms({grade:g,
-  lutEntry:lutById(g.lut&&g.lut.id)}),g)}
-/* Glow: threshold at half res, separable blur ping-pong, screen
-   composite at full res. Same params as CPU, kernel approximated. */
+ return gpuChainRun(cv,{grade:g})}
 function gpuGlowPass(cv,glow){
- const u=gpuBuildUniforms({glow});
- if(u.glowAlpha1<=0&&u.glowAlpha2<=0)return true;
- const G=gpuInit();if(!G)return false;
- const W=cv.width,H=cv.height;
- if(!W||!H||W>G.maxTex||H>G.maxTex)return false;
- try{
-  const gl=G.gl,bw=Math.max(2,W>>1),bh=Math.max(2,H>>1);
-  if(G.cv.width!==W||G.cv.height!==H){G.cv.width=W;G.cv.height=H}
-  _gpuTexImage(G.src,0,cv,W,H);
-  gl.bindTexture(gl.TEXTURE_2D,G.src.tex);
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,
-   gl.LINEAR_MIPMAP_LINEAR);gl.generateMipmap(gl.TEXTURE_2D);
-  const toFbo=(slot,w,h)=>{gl.bindFramebuffer(gl.FRAMEBUFFER,G.fbo);
-   gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,
-    gl.TEXTURE_2D,slot.tex,0);gl.viewport(0,0,w,h)};
-  const blurInto=(fromSlot,toSlot,radiusPx)=>{
-   /* sigma ~ radius/2 at half res; 9 taps step sigma/2 */
-   const step=Math.max(.5,radiusPx/4);
-   _gpuAlloc(G.blurB,5,bw,bh);_gpuAlloc(toSlot,6,bw,bh);
-   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,fromSlot.tex);
-   toFbo(G.blurB,bw,bh);_gpuDraw(3,u,bw,bh,[step/bw,0]);
-   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,G.blurB.tex);
-   toFbo(toSlot,bw,bh);_gpuDraw(3,u,bw,bh,[0,step/bh])};
-  _gpuAlloc(G.thr,5,bw,bh);
-  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,G.src.tex);
-  toFbo(G.thr,bw,bh);_gpuDraw(2,u,bw,bh,null);
-  blurInto(G.thr,G.blurA,u.glowRadius1);
-  if(u.glowAlpha2>0)blurInto(G.thr,G.blur2,u.glowRadius2);
-  gl.bindFramebuffer(gl.FRAMEBUFFER,null);
-  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,G.src.tex);
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
-  _gpuBindUnits();
-  _gpuDraw(4,u,W,H,null);
-  _gpuBlitBack(cv);
-  return true;
- }catch(e){return false}}
-/* Draw media with adj: GPU shader when possible, else the exact old
+ if(!glow||(glow.alpha1<=0&&glow.alpha2<=0))return true;
+ return gpuChainRun(cv,{glow})}
+function gpuCasPass(cv,amount){
+ if(!(amount>0))return true;
+ return gpuChainRun(cv,{cas:[amount]})}
+/* Draw media with adj: GPU chain when possible, else the exact old
    ctx.filter chain (+ vignette gradient when includeVig). drawFn draws
    the unfiltered source into cv's context. */
 function drawWithAdj(cv,g,adj,drawFn,totalBlur,includeVig){
@@ -2974,9 +3377,115 @@ function effectiveAdj(c){const a={...c.adj},e=c.enhance,r=c.retouch;
  if(e&&e.on){if(e.hdr){a.bright+=4;a.contrast+=18;a.sat+=22}if(e.deblur)a.blur=Math.max(0,a.blur-1)}return a}
 function effectiveQuality(c){const q={...clipQuality(c)},e=c.enhance;if(_expEnhancePreview){q.sharpen=Math.max(q.sharpen,62);q.detail=Math.max(q.detail,58);q.denoise=Math.max(q.denoise,18)}if(e&&e.on){q.sharpen=Math.max(q.sharpen,55);q.detail=Math.max(q.detail,50);q.denoise=Math.max(q.denoise,20);if(e.deblur){q.sharpen=Math.min(100,q.sharpen+25);q.detail=Math.min(100,q.detail+20)}}return q}
 function makeClip(type,src,name,dur){return{id:uid++,type,src,name,dur:dur||4,inPoint:0,speed:1,adj:defaultAdj(),quality:defaultQuality(),enhance:defaultEnhance(),retouch:defaultRetouch(),animIn:"none",animOut:"none",animDur:0.6,shake:0,mask:"none",maskSize:84,maskInvert:false,maskFeather:0,blend:"source-over",speedCurve:"none",trans:"none",transDir:"auto",grade:defaultGrade(),fx:[],vol:1,muted:false,kf:{pos:[],scale:[],opacity:[],rot:[]},kfBase:{x:0,y:0,scale:1,opacity:1,rot:0},kfEase:"easeInOut",kfBezier:{x1:.42,y1:0,x2:.58,y2:1},media:null,mediaReady:false}}
-function loadMedia(c){if(!c.src){c.media=null;c.mediaReady=false;return}if(c.type==="image"){const im=new Image();im.crossOrigin="anonymous";im.onload=()=>{c.media=im;c.mediaReady=true;render()};im.src=c.src}
+function loadMedia(c){if(c&&c._proxySrc!==c.src){clearClipProxy(c);c._proxySrc=c.src}
+ if(!c.src){c.media=null;c.mediaReady=false;return}if(c.type==="image"){const im=new Image();im.crossOrigin="anonymous";im.onload=()=>{c.media=im;c.mediaReady=true;render()};im.src=c.src}
  else{if(c.media&&c.media.pause)try{c.media.pause()}catch(e){} detachClipAudioNode(c);
  const v=document.createElement("video");v.src=c.src;v.muted=true;v.playsInline=true;v.preload="auto";v.onloadeddata=()=>{c.media=v;c.mediaReady=true;render()};v.onseeked=()=>render();c.media=v}}
+
+/* ===== v27 batch3: proxy-first runtime =====
+   Import (addMediaFile / replace / relink) generates a 540/720 proxy in
+   the background: offscreen video -> canvas -> captureStream ->
+   MediaRecorder, real-time. Any failure is honest: proxyState records
+   why and preview keeps the original. Proxy is preview-only; export
+   draws c.media (full-res original) through the same render graph.
+   Clip audio always stays on c.media (proxy has no audio track). */
+function proxyMode(){return window._proxyMode||
+ (typeof SETTINGS!=="undefined"&&SETTINGS.proxyMode)||"auto"}
+let _scrubbing=false,_proxyBadgeText="",_scrubPrevScale=null;
+function clipDrawMedia(c){
+ if(!c)return null;
+ const use=proxyUseForPreview({mode:proxyMode(),exporting:!!exporting,
+  hasProxy:!!(c.proxyMedia&&c.proxyReady)});
+ return use?c.proxyMedia:c.media}
+function proxyBadgeFor(c){
+ if(!c||c.type!=="video")return "";
+ if(c.proxyState==="generating")return T("proxyGen");
+ if(c.proxyReady&&c.proxyDims)
+  return proxyUseForPreview({mode:proxyMode(),exporting:!!exporting,hasProxy:true})
+   ?T("proxyReady")+" "+c.proxyDims.cap+"p · "+T("proxyPreviewOnly")
+   :T("proxyReady")+" "+c.proxyDims.cap+"p · Full";
+ if(c.proxyState==="unavailable")return T("proxyUnavailable");
+ if(c.proxyState==="too-long")return T("proxyTooLong");
+ if(c.proxyState==="not-needed")return T("proxyNotNeeded");
+ return ""}
+function updateProxyBadge(){
+ const el=document.getElementById("proxyBadge");if(!el)return;
+ const cur=(typeof clipAt==="function"&&typeof S!=="undefined")?clipAt(S.time):null;
+ const txt=cur?proxyBadgeFor(cur.clip):"";
+ if(txt!==_proxyBadgeText){_proxyBadgeText=txt;
+  el.textContent=txt;el.hidden=!txt}}
+function clearClipProxy(c){
+ if(!c)return;c._proxyToken=(c._proxyToken||0)+1;
+ if(c.proxyMedia){try{c.proxyMedia.pause()}catch(e){}
+  c.proxyMedia.removeAttribute("src");try{c.proxyMedia.load()}catch(e){}}
+ if(c.proxyUrl)try{URL.revokeObjectURL(c.proxyUrl)}catch(e){}
+ c.proxyMedia=null;c.proxyUrl=null;c.proxyReady=false;
+ c.proxyDims=null;c.proxyState=null}
+async function generateProxyForClip(c){
+ if(!c||c.type!=="video"||!c.src)return;
+ clearClipProxy(c);
+ const token=c._proxyToken,srcAtStart=c.src;
+ c.proxyState="generating";updateProxyBadge();
+ const fail=reason=>{if(c._proxyToken!==token)return;
+  c.proxyState=reason;c.proxyReady=false;updateProxyBadge();
+  if(typeof refreshTimeline==="function")refreshTimeline()};
+ try{
+  const v=document.createElement("video");
+  v.muted=true;v.playsInline=true;v.preload="auto";v.src=c.src;
+  await new Promise((res,rej)=>{const to=setTimeout(()=>rej(new Error("meta timeout")),15000);
+   v.onloadedmetadata=()=>{clearTimeout(to);res()};
+   v.onerror=()=>{clearTimeout(to);rej(new Error("media error"))}});
+  if(c._proxyToken!==token||c.src!==srcAtStart)return;
+  const plan=proxyPlan({srcW:v.videoWidth,srcH:v.videoHeight,
+   dur:v.duration,hasRecorder:!!window.MediaRecorder,
+   hasCapture:!!(document.createElement("canvas").captureStream)});
+  if(!plan.ok)return fail(plan.reason);
+  const dims=plan.dims,cv=document.createElement("canvas");
+  cv.width=dims.W;cv.height=dims.H;
+  const g=cv.getContext("2d");if(!g)return fail("unavailable");
+  const stream=cv.captureStream(30);
+  const mime=["video/mp4;codecs=avc1","video/mp4",
+   "video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"]
+   .find(m=>{try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}});
+  if(!mime)return fail("unavailable");
+  const rec=new MediaRecorder(stream,{mimeType:mime,
+   videoBitsPerSecond:dims.cap>=720?3500000:2000000});
+  const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  const stopped=new Promise(r=>rec.onstop=r);
+  let drawing=true;
+  const draw=()=>{if(!drawing)return;
+   try{g.drawImage(v,0,0,dims.W,dims.H)}catch(e){}
+   if(v.requestVideoFrameCallback)v.requestVideoFrameCallback(draw);
+   else requestAnimationFrame(draw)};
+  rec.start(250);draw();
+  await v.play();
+  await Promise.race([
+   new Promise(r=>{v.onended=r}),
+   new Promise(r=>setTimeout(r,(v.duration+8)*1000))]);
+  drawing=false;try{v.pause()}catch(e){}
+  if(rec.state!=="inactive")rec.stop();
+  await stopped;
+  try{stream.getTracks().forEach(t=>t.stop())}catch(e){}
+  if(c._proxyToken!==token||c.src!==srcAtStart)return;
+  const blob=new Blob(chunks,{type:mime.split(";")[0]});
+  if(!blob.size)return fail("unavailable");
+  const url=URL.createObjectURL(blob);
+  const pv=document.createElement("video");
+  pv.muted=true;pv.playsInline=true;pv.preload="auto";pv.src=url;
+  await new Promise((res,rej)=>{const to=setTimeout(()=>rej(new Error("proxy load timeout")),10000);
+   pv.onloadeddata=()=>{clearTimeout(to);res()};
+   pv.onerror=()=>{clearTimeout(to);rej(new Error("proxy decode error"))}});
+  if(c._proxyToken!==token||c.src!==srcAtStart){
+   URL.revokeObjectURL(url);return}
+  if(!pv.videoWidth)return fail("unavailable");
+  c.proxyUrl=url;c.proxyMedia=pv;c.proxyDims=dims;
+  c.proxyReady=true;c.proxyState="ready";
+  pv.onseeked=()=>render();
+  updateProxyBadge();
+  if(typeof refreshTimeline==="function")refreshTimeline();
+  if(typeof syncVideo==="function")syncVideo();
+  render();
+ }catch(e){fail("unavailable")}}
 let _pendingFresh=false,_pendingProject=null;
 /*v26b7-pure*/
 /* v26 batch7: project settings validation (pure, unit-tested).
@@ -4190,8 +4699,10 @@ function applyFxOne(cv,fx,t,local){
  switch(fx.type){
  case"sharpen":case"upscale":{const pr=fx.params;
   const a=fx.type==="upscale"?k*.9:pr&&pr.amp!=null?Math.min(1.7,pr.amp*.85)*k:k*1.5;
+  if(gpuCasPass(cv,a))break;
   fxConvolve(cv,[0,-a,0,-a,1+4*a,-a,0,-a,0],1);break}
  case"unsharp":{const pr=fx.params,amt=pr&&pr.amt!=null?pr.amt*k:k;
+  if(gpuCasPass(cv,amt*.9))break;
   fxCopyTo(cv,_fxTmp);o.save();o.filter=`blur(${2+Math.min(14,(pr&&pr.radius)||0)*.3+amt*3}px)`;
   o.globalCompositeOperation="overlay";o.globalAlpha=.18+amt*.32;o.drawImage(_fxTmp,0,0);o.restore();
   const a=amt*.45;fxConvolve(cv,[0,-a,0,-a,1+4*a,-a,0,-a,0],1);break}
@@ -4375,7 +4886,7 @@ function applyFxOne(cv,fx,t,local){
  case"transform":{fxCopyTo(cv,_fxTmp);o.save();o.clearRect(0,0,W,H);
   const s=1+k*.22;o.translate(W/2,H/2);o.scale(s,s);o.drawImage(_fxTmp,-W/2,-H/2);o.restore();break}
  default:break}}
-const _fxCache=[{key:"",cv:document.createElement("canvas")},{key:"",cv:document.createElement("canvas")}];
+const _fxCache=[]; /* v27 b4: bounded LRU, frameCacheMax(W,H) entries */
 function gradeSignature(g){if(!g)return"";
  if(!g.lutCube)return JSON.stringify(g);
  const d=g.lutCube.data||[];
@@ -4387,7 +4898,12 @@ function fxStackSignature(c){return c.id+"|"+JSON.stringify(c.adj)+"|"+JSON.stri
 /* Instant 4K quality: own canvas shader-equivalents, same path in
    preview and export. Neural upscale/face models = Android Phase. */
 function applyQuality(cv,q){
- if(!q)return;const W=cv.width,H=cv.height,o=cv.getContext("2d");
+ if(!q)return;
+ /* v27: denoise+face+detail/sharpen(CAS)+glow(Kawase) as ONE GPU
+    chain (one upload, no getImageData convolve); CPU body below is
+    the unchanged fallback when WebGL2 is unavailable. */
+ if(gpuChainRun(cv,{quality:q}))return;
+ const W=cv.width,H=cv.height,o=cv.getContext("2d");
  const den=Math.min(100,q.denoise||0)/100,face=Math.min(100,q.face||0)/100,
   det=Math.min(100,q.detail||0)/100,sharp=Math.min(100,q.sharpen||0)/100,
   glow=Math.min(100,q.glow||0)/100;
@@ -4411,26 +4927,50 @@ function renderClipWithFx(c,W,H,tr,tBlur,local){
     transition blur and the source-frame/time bucket — a hit is pixel-equal
     to recomputing, so preview and export values cannot diverge. */
  const _timeFx=stack.some(f=>FX_TIME_TYPES.has(f.type));
- const _settled=c.type==="image"||(c.media&&c.media.readyState>=2&&!c.media.seeking);
+  const _dm=clipDrawMedia(c);
+  const _settled=c.type==="image"||(_dm&&_dm.readyState>=2&&!_dm.seeking);
  const cacheable=_settled&&(!_timeFx||c.type==="image")&&
   !(exporting&&(c.type!=="image"||_timeFx)); /* export frames are unique: no store-copy */
  const key=cacheable?fxStackSignature(c)+"|"+W+"x"+H+"|"+tr.scale.toFixed(3)+"|"+
   (tr.dx||0).toFixed(3)+","+(tr.dy||0).toFixed(3)+"|"+(tBlur||0).toFixed(2)+"|"+
   (c.focusY==null?"":c.focusY)+"|"+
   (c.type==="image"?(_timeFx?"t"+Math.round(S.time*60):"img")
-   :"v"+Math.round((c.media.currentTime||0)*1000)):"";
- if(cacheable){for(const e of _fxCache)if(e.key===key&&e.cv.width===W&&e.cv.height===H)return e.cv}
+   :"v"+Math.round((_dm.currentTime||0)*1000)+(_dm===c.media?"F":"P")):"";
+ if(cacheable){const _hi=_fxCache.findIndex(e=>e.key===key&&e.cv.width===W&&e.cv.height===H);
+  if(_hi>=0){const e=_fxCache.splice(_hi,1)[0];_fxCache.unshift(e);return e.cv}}
  const src=poolCanvas("clipFx",W,H),g=src.getContext("2d");
  g.clearRect(0,0,W,H);
  const _ea=effectiveAdj(c);
- drawWithAdj(src,g,_ea,()=>drawCover(c.media,W,H,
+ /* v27 batches 1-2: adj+fx+quality+grade as ONE GPU chain (one
+    upload, ping-pong FBOs, one blit) when every stage is GPU-eligible;
+    any CPU-only stage/blur/failure falls through to the exact old
+    sequence below, which redraws from the raw media. */
+ const _drawRaw=()=>drawCover(_dm,W,H,
+  tr.scale*((c.enhance&&c.enhance.on&&c.enhance.stabilize)?1.05:1),
+  tr.dx,tr.dy,c.focusY,g);
+ const _q=(qualityActive(c)||enhanceActive(c)||_expEnhancePreview)
+  ?effectiveQuality(c):null;
+ const _stack=stack.map(fx=>(c.enhance&&c.enhance.on&&c.enhance.stabilize&&
+  (fx.type==="proshake"||fx.type==="shake"))
+  ?{...fx,intensity:Math.round(fx.intensity*.35)}:fx);
+ _drawRaw();
+ const _chained=gpuChainRun(src,{adj:{..._ea,blur:(_ea.blur||0)+(tBlur||0)},
+  includeVig:false,fx:_stack,quality:_q,
+  grade:gradeActive(clipGrade(c))?clipGrade(c):null});
+ if(!_chained){g.clearRect(0,0,W,H);
+ drawWithAdj(src,g,_ea,()=>drawCover(_dm,W,H,
   tr.scale*((c.enhance&&c.enhance.on&&c.enhance.stabilize)?1.05:1),
   tr.dx,tr.dy,c.focusY,g),_ea.blur+(tBlur||0),false);
- for(const fx of stack){const _fx=(c.enhance&&c.enhance.on&&c.enhance.stabilize&&(fx.type==="proshake"||fx.type==="shake"))?{...fx,intensity:Math.round(fx.intensity*.35)}:fx;applyFxOne(src,_fx,S.time,local==null?S.time:local)}
- if(qualityActive(c)||enhanceActive(c)||_expEnhancePreview)applyQuality(src,effectiveQuality(c));
- if(gradeActive(clipGrade(c)))applyGradePixels(src,clipGrade(c));
- if(cacheable){const e=_fxCache[0].key===key?_fxCache[0]:_fxCache[1];
-  _fxCache.splice(_fxCache.indexOf(e),1);_fxCache.unshift(e);e.key=key;
+ for(const fx of _stack)applyFxOne(src,fx,S.time,local==null?S.time:local);
+ if(_q)applyQuality(src,_q);
+ if(gradeActive(clipGrade(c)))applyGradePixels(src,clipGrade(c))}
+ if(cacheable){const _max=frameCacheMax(W,H);
+  let e=_fxCache.find(x=>x.key===key);
+  if(!e)e=_fxCache.length>=_max?_fxCache.pop()
+   :{key:"",cv:document.createElement("canvas")};
+  const _ix=_fxCache.indexOf(e);if(_ix>=0)_fxCache.splice(_ix,1);
+  _fxCache.unshift(e);e.key=key;
+  while(_fxCache.length>_max)_fxCache.pop();
   if(e.cv.width!==W||e.cv.height!==H){e.cv.width=W;e.cv.height=H}
   const eg=e.cv.getContext("2d");eg.clearRect(0,0,W,H);eg.drawImage(src,0,0);return e.cv}
  return src}
@@ -4499,6 +5039,40 @@ function bezierEase(bz){bz=bz||{x1:.42,y1:0,x2:.58,y2:1};
  return t=>{let lo=0,hi=1,u=t;for(let i=0;i<24;i++){u=(lo+hi)/2;
   const x=3*(1-u)*(1-u)*u*bz.x1+3*(1-u)*u*u*bz.x2+u*u*u;if(x<t)lo=u;else hi=u}
   return 3*(1-u)*(1-u)*u*bz.y1+3*(1-u)*u*u*bz.y2+u*u*u}}
+/*V27B8-PURE-START*/
+/* v27 batch8 pure: bezier graph math, pinch zoom, waveform peaks */
+function bezierPoint(bz,u){const v=1-u;
+ return{x:3*v*v*u*bz.x1+3*v*u*u*bz.x2+u*u*u,
+  y:3*v*v*u*bz.y1+3*v*u*u*bz.y2+u*u*u}}
+function clampBezier(bz){bz=bz||{};
+ const cl=(v,lo,hi,d)=>isFinite(v)?Math.max(lo,Math.min(hi,v)):d;
+ return{x1:cl(+bz.x1,0,1,.42),y1:cl(+bz.y1,-.5,1.5,0),
+  x2:cl(+bz.x2,0,1,.58),y2:cl(+bz.y2,-.5,1.5,1)}}
+/* graph coords: x 0..1 left->right, y -.5..1.5 bottom->top (pad px) */
+function graphToXY(pt,W,H,pad){pad=pad==null?14:pad;
+ return{x:pad+pt.x*(W-2*pad),y:H-pad-(pt.y+.5)/2*(H-2*pad)}}
+function xyToGraph(x,y,W,H,pad){pad=pad==null?14:pad;
+ return{x:(x-pad)/Math.max(1,W-2*pad),
+  y:(H-pad-y)/Math.max(1,H-2*pad)*2-.5}}
+function bezierHandleHit(bz,x,y,W,H){const c=clampBezier(bz);
+ const h1=graphToXY({x:c.x1,y:c.y1},W,H),h2=graphToXY({x:c.x2,y:c.y2},W,H);
+ const d1=Math.hypot(x-h1.x,y-h1.y),d2=Math.hypot(x-h2.x,y-h2.y);
+ if(Math.min(d1,d2)>26)return null;return d1<=d2?"h1":"h2"}
+function pinchZoom(zoom0,dist0,dist1){
+ if(!(dist0>0)||!(dist1>0))return zoom0||1;
+ return Math.max(.25,Math.min(8,(zoom0||1)*dist1/dist0))}
+/* peaks from decoded channel data (array of Float32Array-like) */
+function peaksFromChannels(chans,N){N=N||180;
+ const list=(chans||[]).filter(c=>c&&c.length);
+ if(!list.length)return null;
+ const len=Math.max(...list.map(c=>c.length)),seg=len/N,out=[];
+ for(let i=0;i<N;i++){let m=0;const a=Math.floor(i*seg),b=Math.max(a+1,Math.floor((i+1)*seg));
+  const step=Math.max(1,Math.floor((b-a)/256));
+  for(const c of list)for(let j=a;j<b&&j<c.length;j+=step)
+   m=Math.max(m,Math.abs(c[j]||0));
+  out.push(Math.min(1,m))}
+ return out}
+/*V27B8-PURE-END*/
 function hexLerp(a,b,e){const pa=parseInt(String(a).slice(1),16),pb=parseInt(String(b).slice(1),16);
  const r=Math.round(((pa>>16)&255)+(((pb>>16)&255)-((pa>>16)&255))*e),
  g=Math.round(((pa>>8)&255)+(((pb>>8)&255)-((pa>>8)&255))*e),
@@ -4595,6 +5169,15 @@ function worldToLocal(l,wx,wy,t){let x=wx,y=wy;const chain=[],seen=new Set();
   x=.5+dx*cos-dy*sin;y=.5+dx*sin+dy*cos}
  return{x,y}}
 function nullLayers(){return S.layers.filter(l=>l.type==="null")}
+function groupLayers(ids){const plan=groupPlan(S.layers,ids);
+ if(!plan.ok)return toast(T("groupNeed2"),1);
+ pushHistory();const n=makeDrawLayer("null",{text:"Group "+(nullLayers().length+1),animIn:"none",size:90});
+ n.x=plan.nullTr.x;n.y=plan.nullTr.y;n.scale=1;n.rot=0;
+ n.start=Math.min(S.time,Math.max(0,totalDur()-.5));
+ S.layers.push(n);
+ plan.kidIds.forEach(id=>{const k=S.layers.find(x=>x.id===id);if(k)k.parentId=n.id});
+ S.selLayer=n.id;refreshAll();
+ toast(T("groupDone")+" ("+plan.kidIds.length+")");return n}
 function setLayerParent(l,parentId){if(!l)return;
  if(parentId===l.id)return toast("A layer cannot parent itself",1);
  let par=parentId?S.layers.find(q=>q.id===parentId):null;const seen=new Set();
@@ -4608,35 +5191,91 @@ function drawCover(media,W,H,scale,dx,dy,focusY,g){g=g||ctx;const mw=media.video
  let y=(H-dh)/2+dy*H;
  if(focusY!=null&&dh>H)y=clampN(H*.42-dh*focusY+dy*H,H-dh,0);
  g.drawImage(media,(W-dw)/2+dx*W,y,dw,dh)}
-function chromaKeyCanvas(src,c){const k=c.chroma||0;if(k<=0)return src;
+/*V27B9-PURE-START*/
+/* v27 batch9 pure: chroma key pixel (tolerance/softness/spill).
+   tol/soft/spill are 0..100 slider values; key = [r,g,b]. */
+function chromaPixel(r,g,b,a,key,tol,soft,spill){
+ const dist=Math.hypot(r-key[0],g-key[1],b-key[2]);
+ const t=(tol||0)*2.2,so=40+(soft==null?30:soft);
+ let alpha=a;
+ if(dist<t)alpha=0;
+ else if(dist<t+so)alpha=Math.round(a*(dist-t)/so);
+ let out=[r,g,b,alpha];
+ const sp=(spill||0)/100;
+ if(sp>0&&alpha>0&&dist<t+so+90){
+  const k=key.indexOf(Math.max(key[0],key[1],key[2]));
+  const others=[0,1,2].filter(i=>i!==k);
+  const excess=out[k]-Math.max(out[others[0]],out[others[1]]);
+  if(excess>0)out[k]=Math.round(out[k]-excess*sp)}
+ return out}
+function rgbToHex(r,g,b){return"#"+[r,g,b].map(v=>
+ Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0")).join("")}
+/*V27B9-PURE-END*/
+/* same function feeds preview + export (renderNow graph) */
+function chromaKeyCanvas(src,c){const k=c.chroma||0;
+ if(k<=0||window._chromaSampling)return src;
  const out=poolCanvas("chroma",src.width,src.height);
  const g=out.getContext("2d");g.clearRect(0,0,out.width,out.height);g.drawImage(src,0,0);
  try{const img=g.getImageData(0,0,out.width,out.height),d=img.data;
-  const col=c.chromaColor||"#00ff00",tr=parseInt(col.slice(1,3),16),tg=parseInt(col.slice(3,5),16),tb=parseInt(col.slice(5,7),16);
-  const tol=k*2.2,soft=40+(c.chromaSoft||30);
-  for(let i=0;i<d.length;i+=4){const dist=Math.hypot(d[i]-tr,d[i+1]-tg,d[i+2]-tb);
-   if(dist<tol)d[i+3]=0;else if(dist<tol+soft)d[i+3]=Math.round(d[i+3]*(dist-tol)/soft)}
+  const col=c.chromaColor||"#00ff00";
+  const key=[parseInt(col.slice(1,3),16),parseInt(col.slice(3,5),16),parseInt(col.slice(5,7),16)];
+  for(let i=0;i<d.length;i+=4){
+   const px=chromaPixel(d[i],d[i+1],d[i+2],d[i+3],key,k,
+    c.chromaSoft==null?30:c.chromaSoft,c.chromaSpill||0);
+   d[i]=px[0];d[i+1]=px[1];d[i+2]=px[2];d[i+3]=px[3]}
   g.putImageData(img,0,0)}catch(e){}
  return out}
 
-/* v5.7 mask shapes: circle/rect/heart/diamond/triangle/hexagon/star/split + size + invert */
-function maskPath(W,H,c){const s=(c.maskSize||84)/100,m=c.mask;
- if(m==="circle"){ctx.arc(W/2,H/2,Math.min(W,H)*s/2,0,7)}
- else if(m==="rect"){const mw=W*s,mh=H*s;ctx.roundRect((W-mw)/2,(H-mh)/2,mw,mh,36)}
- else if(m==="split"){ctx.rect(0,H*(1-s)/2,W,H*s)}
- else if(m==="heart"){const w=Math.min(W,H)*s,h=w;ctx.moveTo(W/2,H/2+h*.42);
-  ctx.bezierCurveTo(W/2-w*.62,H/2+h*.05,W/2-w*.38,H/2-h*.48,W/2,H/2-h*.18);
-  ctx.bezierCurveTo(W/2+w*.38,H/2-h*.48,W/2+w*.62,H/2+h*.05,W/2,H/2+h*.42);ctx.closePath()}
+/*V27B7-PURE-START*/
+/* v27 batch7 pure: mask local-space transform + ripple/group logic.
+   tr = {x,y (frame fractions), scale, rot (rad)} of the layer/clip at
+   time t (keyframes included by callers via layerWorld/clipKfAt). */
+function maskLocalTr(W,H,tr){tr=tr||{};
+ return{cx:(tr.x==null?.5:tr.x)*W,cy:(tr.y==null?.5:tr.y)*H,
+  scale:tr.scale==null?1:tr.scale,rot:tr.rot||0}}
+/* frame point -> mask-local point (inverse of the draw transform) */
+function maskPointLocal(px,py,W,H,tr){const m=maskLocalTr(W,H,tr);
+ const dx=(px-m.cx)/Math.max(.0001,m.scale),dy=(py-m.cy)/Math.max(.0001,m.scale);
+ const cos=Math.cos(-m.rot),sin=Math.sin(-m.rot);
+ return{x:W/2+dx*cos-dy*sin,y:H/2+dx*sin+dy*cos}}
+/* ripple delete: times after a removed span shift left by its dur */
+function rippleShift(t,removed){let out=t;
+ [...(removed||[])].sort((a,b)=>b.start-a.start).forEach(r=>{
+  if(out>r.start)out=Math.max(0,out-r.dur)});return out}
+/* group = identity Null at frame centre: parenting to it cannot move
+   children (layerWorld with pos .5/.5 scale 1 rot 0 is identity),
+   then moving/keyframing the Null moves the whole group. */
+function groupPlan(layers,ids){const want=new Set(ids||[]);
+ const kids=(layers||[]).filter(l=>want.has(l.id)&&l.type!=="null");
+ return{ok:kids.length>=2,kidIds:kids.map(l=>l.id),
+  nullTr:{x:.5,y:.5,scale:1,rot:0},
+  reason:kids.length>=2?"":"need-2-layers"}}
+/*V27B7-PURE-END*/
+/* v5.7 mask shapes + v27 b7 local-space: shape is built in frame
+   coords, then the layer/clip transform maps it, so the mask follows
+   position/scale/rotation incl. keyframes. Same path preview+export. */
+function maskPath(W,H,c,g){g=g||ctx;const s=(c.maskSize||84)/100,m=c.mask;
+ if(m==="circle"){g.arc(W/2,H/2,Math.min(W,H)*s/2,0,7)}
+ else if(m==="rect"){const mw=W*s,mh=H*s;g.roundRect((W-mw)/2,(H-mh)/2,mw,mh,36)}
+ else if(m==="split"){g.rect(0,H*(1-s)/2,W,H*s)}
+ else if(m==="heart"){const w=Math.min(W,H)*s,h=w;g.moveTo(W/2,H/2+h*.42);
+  g.bezierCurveTo(W/2-w*.62,H/2+h*.05,W/2-w*.38,H/2-h*.48,W/2,H/2-h*.18);
+  g.bezierCurveTo(W/2+w*.38,H/2-h*.48,W/2+w*.62,H/2+h*.05,W/2,H/2+h*.42);g.closePath()}
  else{const n={diamond:4,triangle:3,hexagon:6,star:10}[m]||0;if(!n)return false;
   const r=Math.min(W,H)*s/2;
   for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n,rr=(m==="star"&&i%2)?r*.48:r;
-   const x=W/2+rr*Math.cos(a),y=H/2+rr*Math.sin(a);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
-  ctx.closePath()}
+   const x=W/2+rr*Math.cos(a),y=H/2+rr*Math.sin(a);i?g.lineTo(x,y):g.moveTo(x,y)}
+  g.closePath()}
  return true}
-function applyMask(W,H,c){if(!c.mask||c.mask==="none")return;
+function maskPathTransformed(g,W,H,c,tr){const m=maskLocalTr(W,H,tr);
+ g.save();g.translate(m.cx,m.cy);g.rotate(m.rot);g.scale(m.scale,m.scale);
+ g.translate(-W/2,-H/2);const ok=maskPath(W,H,c,g);g.restore();return ok}
+function applyMask(W,H,c,tr){if(!c.mask||c.mask==="none")return;
  if((c.maskFeather||0)>0)return; /* feathered: frame-blend after draw */
- ctx.beginPath();if(c.maskInvert)ctx.rect(0,0,W,H);
- if(maskPath(W,H,c))ctx.clip(c.maskInvert?"evenodd":"nonzero")}
+ ctx.beginPath();
+ if(maskPathTransformed(ctx,W,H,c,tr)){
+  if(c.maskInvert)ctx.rect(0,0,W,H);
+  ctx.clip(c.maskInvert?"evenodd":"nonzero")}}
 /*v26b6-pure*/
 /* v26 batch6: shared mask/blend lists + span test. Adjustment/effect
    layers are timeline bars: they apply to everything below them only
@@ -4661,30 +5300,15 @@ function normalizeMaskBlend(o){if(!o||typeof o!=="object")return o;
 /* Feathered mask: result = before-frame blended with after-frame by a
    blurred mask alpha. Correct over any blend mode, identical in
    preview + export (same renderNow graph). */
-function featherMaskBlend(before,W,H,o){
+function featherMaskBlend(before,W,H,o,tr){
  const after=poolCanvas("maskAfter",W,H),ag=after.getContext("2d");
  ag.clearRect(0,0,W,H);ag.drawImage(canvas,0,0,W,H);
  const alpha=poolCanvas("maskAlpha",W,H),xg=alpha.getContext("2d");
  xg.clearRect(0,0,W,H);xg.save();
  xg.filter="blur("+Math.max(1,o.maskFeather||0)+"px)";xg.fillStyle="#fff";
- /* shape path on xg, same geometry as maskPath */
- const _mp=(g)=>{const sc=(o.maskSize||84)/100,m=o.mask;
-  if(m==="circle"){g.arc(W/2,H/2,Math.min(W,H)*sc/2,0,7)}
-  else if(m==="rect"){const mw=W*sc,mh=H*sc;g.roundRect((W-mw)/2,(H-mh)/2,mw,mh,36)}
-  else if(m==="split"){g.rect(0,H*(1-sc)/2,W,H*sc)}
-  else if(m==="heart"){const w=Math.min(W,H)*sc,h=w;
-   g.moveTo(W/2,H/2+h*.42);
-   g.bezierCurveTo(W/2-w*.62,H/2+h*.05,W/2-w*.38,H/2-h*.48,W/2,H/2-h*.18);
-   g.bezierCurveTo(W/2+w*.38,H/2-h*.48,W/2+w*.62,H/2+h*.05,W/2,H/2+h*.42);
-   g.closePath()}
-  else{const n={diamond:4,triangle:3,hexagon:6,star:10}[m]||0;if(!n)return;
-   const r=Math.min(W,H)*sc/2;
-   for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n,
-    rr=(m==="star"&&i%2)?r*.48:r,x=W/2+rr*Math.cos(a),y=H/2+rr*Math.sin(a);
-    i?g.lineTo(x,y):g.moveTo(x,y)}g.closePath()}};
  if(o.maskInvert){xg.fillRect(0,0,W,H);xg.globalCompositeOperation="destination-out";
-  xg.beginPath();_mp(xg);xg.fill()}
- else{xg.beginPath();_mp(xg);xg.fill()}
+  xg.beginPath();maskPathTransformed(xg,W,H,o,tr);xg.fill()}
+ else{xg.beginPath();maskPathTransformed(xg,W,H,o,tr);xg.fill()}
  xg.restore();xg.globalCompositeOperation="source-over";xg.filter="none";
  ag.save();ag.globalCompositeOperation="destination-in";
  ag.drawImage(alpha,0,0);ag.restore();
@@ -4712,7 +5336,7 @@ function drawGlitchSlices(g,W,H){
   if(g.mode==="red"&&i%3===0){ctx.fillStyle=`rgba(255,0,32,${.16*g.q})`;ctx.fillRect(0,y,W,Math.max(2,h*.22))}}
  ctx.restore()}
 var _transparentExport=false;
-function renderNow(){const W=S.W,H=S.H,t=S.time,_pt0=(!exporting&&_proxyModeCache==="auto")?performance.now():0;ctx.save();if(!exporting&&_proxyScale!==1)ctx.scale(_proxyScale,_proxyScale);ctx.clearRect(0,0,W,H);
+function renderNow(){const W=S.W,H=S.H,t=S.time,_pt0=!exporting?performance.now():0;ctx.save();if(!exporting&&_proxyScale!==1)ctx.scale(_proxyScale,_proxyScale);ctx.clearRect(0,0,W,H);
  // background (skipped for transparent export so alpha survives)
  if(_transparentExport){/* alpha */}
  else if(S.bg.mode==="blur"){ctx.fillStyle="#111";ctx.fillRect(0,0,W,H)}
@@ -4720,7 +5344,7 @@ function renderNow(){const W=S.W,H=S.H,t=S.time,_pt0=(!exporting&&_proxyModeCach
  const cur=clipAt(t);
  if(cur&&cur.clip.mediaReady&&cur.clip.media&&trackVisible('video')&&!_transparentExport){
  const c=cur.clip,local=cur.local;
- if(S.bg.mode==="blur"){ctx.save();ctx.filter="blur(28px) brightness(70%)";drawCover(c.media,W,H,1.15,0,0,c.focusY);ctx.restore()}
+ if(S.bg.mode==="blur"){ctx.save();ctx.filter="blur(28px) brightness(70%)";drawCover(clipDrawMedia(c),W,H,1.15,0,0,c.focusY);ctx.restore()}
  // animation in/out
  let tr={alpha:1,scale:1,dx:0,dy:0,rot:0};
  if(c.animIn!=="none"&&local<c.animDur){const ap=Math.min(1,local/c.animDur);
@@ -4832,7 +5456,7 @@ case"redGlitch":transGlitch={mode:"red",q,st,local};tr.dx+=(Math.sin(local*180)*
    ctx.globalAlpha=Math.max(0,Math.min(1,transPrev.alpha));
    const _pa=effectiveAdj(_pv);
    ctx.filter=adjFilter({..._pa,blur:(_pa.blur||0)+(transPrev.blur||0)});
-   drawCover(_pv.media,W,H,transPrev.scale,transPrev.dx,transPrev.dy,_pv.focusY);
+   drawCover(clipDrawMedia(_pv),W,H,transPrev.scale,transPrev.dx,transPrev.dy,_pv.focusY);
    ctx.filter="none";ctx.restore()}}
  // shake preset
  let shkTr=null;if(c.shake>0)shkTr=shakeTransform("hardTwitch",local,Math.min(100,c.shake/30*100)*((c.enhance&&c.enhance.on&&c.enhance.stabilize)?.35:1),1,c.id);
@@ -4842,17 +5466,19 @@ case"redGlitch":transGlitch={mode:"red",q,st,local};tr.dx+=(Math.sin(local*180)*
  ctx.rotate(tr.rot+(shkTr?shkTr.rot:0));ctx.scale(tr.scaleX||1,tr.scaleY||1);
  if(shkTr)ctx.scale(shkTr.scaleX,shkTr.scaleY);
  ctx.translate(-W/2,-H/2);
- applyMask(W,H,c);
+ const _maskTr={x:.5+tr.dx+(shkTr?shkTr.dx*_unit/W:0),
+  y:.5+tr.dy+(shkTr?shkTr.dy*_unit/H:0),scale:tr.scale,rot:0};
+ applyMask(W,H,c,_maskTr);
  if(transClip){ctx.beginPath();transClip();ctx.clip()}
  ctx.globalCompositeOperation=c.blend||"source-over";
  if((c.fx&&c.fx.some(f=>f.on))||qualityActive(c)||enhanceActive(c)||_expEnhancePreview||(c.chroma>0)||gradeActive(clipGrade(c))||clipAdjNeedsGpu(c,c._tBlur||0)){let processed=renderClipWithFx(c,W,H,tr,c._tBlur||0,local);c._tBlur=0;
  processed=chromaKeyCanvas(processed,c);ctx.drawImage(processed,0,0,W,H)}
  else{const _ea2=effectiveAdj(c);ctx.filter=adjFilter({..._ea2,blur:_ea2.blur+(c._tBlur||0)});c._tBlur=0;
- drawCover(c.media,W,H,tr.scale,tr.dx,tr.dy,c.focusY);
+ drawCover(clipDrawMedia(c),W,H,tr.scale,tr.dx,tr.dy,c.focusY);
  ctx.filter="none"}
  ctx.globalCompositeOperation="source-over";
  ctx.restore();
- if(_clipFeather&&_clipBefore)featherMaskBlend(_clipBefore,W,H,c);
+ if(_clipFeather&&_clipBefore)featherMaskBlend(_clipBefore,W,H,c,{..._maskTr,rot:tr.rot+(shkTr?shkTr.rot:0)});
  if(transGlitch)drawGlitchSlices(transGlitch,W,H);
  if(transOverlay){ctx.fillStyle=transOverlay;ctx.fillRect(0,0,W,H)}
  if(transPaint)transPaint();
@@ -4861,8 +5487,8 @@ case"redGlitch":transGlitch={mode:"red",q,st,local};tr.dx+=(Math.sin(local*180)*
  g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,`rgba(0,0,0,${c.adj.vig/100*.85})`);ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
  const _ba=clipGrade(c).beforeAfter;
  if(_ba&&_ba.on&&!exporting){const bx=W*Math.max(5,Math.min(95,_ba.pos))/100;
-  ctx.save();ctx.beginPath();ctx.rect(0,0,bx,H);ctx.clip();applyMask(W,H,c);
-  ctx.filter=adjFilter(effectiveAdj(c));drawCover(c.media,W,H,Math.max(1,tr.scale),tr.dx,tr.dy,c.focusY);
+  ctx.save();ctx.beginPath();ctx.rect(0,0,bx,H);ctx.clip();applyMask(W,H,c,{x:.5+tr.dx,y:.5+tr.dy,scale:tr.scale,rot:tr.rot});
+  ctx.filter=adjFilter(effectiveAdj(c));drawCover(clipDrawMedia(c),W,H,Math.max(1,tr.scale),tr.dx,tr.dy,c.focusY);
   ctx.filter="none";ctx.restore();
   ctx.save();ctx.fillStyle="#fff";ctx.fillRect(bx-1.5,0,3,H);
   ctx.beginPath();ctx.arc(bx,H/2,17,0,7);ctx.fillStyle="#6366f1";ctx.fill();
@@ -4879,11 +5505,17 @@ case"redGlitch":transGlitch={mode:"red",q,st,local};tr.dx+=(Math.sin(local*180)*
   const out=poolCanvas("fxLayerOut",W,H);
   out.getContext("2d").clearRect(0,0,W,H);
   const og=out.getContext("2d");
-  if(l.adj)drawWithAdj(out,og,l.adj,()=>og.drawImage(src,0,0),l.adj.blur||0,true);
-  else og.drawImage(src,0,0);
-  for(const fx of (l.fx||[]).filter(f=>f.on))applyFxOne(out,fx,t,t-l.start);
-  if(l.quality&&(l.quality.sharpen||l.quality.denoise||l.quality.detail||l.quality.glow||l.quality.face))applyQuality(out,l.quality);
-  if(l.grade&&gradeActive(l.grade))applyGradePixels(out,l.grade);
+  og.drawImage(src,0,0);
+  /* v27: adj+fx+quality+grade one GPU chain; fallback = old sequence */
+  if(!gpuChainRun(out,{adj:l.adj||null,includeVig:true,
+    fx:(l.fx||[]).filter(f=>f.on),quality:l.quality||null,
+    grade:l.grade&&gradeActive(l.grade)?l.grade:null})){
+   og.clearRect(0,0,W,H);
+   if(l.adj)drawWithAdj(out,og,l.adj,()=>og.drawImage(src,0,0),l.adj.blur||0,true);
+   else og.drawImage(src,0,0);
+   for(const fx of (l.fx||[]).filter(f=>f.on))applyFxOne(out,fx,t,t-l.start);
+   if(l.quality&&(l.quality.sharpen||l.quality.denoise||l.quality.detail||l.quality.glow||l.quality.face))applyQuality(out,l.quality);
+   if(l.grade&&gradeActive(l.grade))applyGradePixels(out,l.grade)}
   {const _fb=(l.mask&&l.mask!=="none"&&(l.maskFeather||0)>0)?
     (()=>{const b=poolCanvas("fxMaskBefore",W,H);
      b.getContext("2d").clearRect(0,0,W,H);
@@ -4903,11 +5535,15 @@ case"redGlitch":transGlitch={mode:"red",q,st,local};tr.dx+=(Math.sin(local*180)*
   if(gradeActive(g)||!adjIsNeutral(l.adj)){const srcA=poolCanvas("adjLayerSrc",W,H);
    const _sg2=srcA.getContext("2d");_sg2.clearRect(0,0,W,H);_sg2.drawImage(canvas,0,0,W,H);
    const tmp=poolCanvas("adjLayer",W,H),_tg=tmp.getContext("2d");
-   _tg.clearRect(0,0,W,H);
-   if(l.adj&&!adjIsNeutral(l.adj))
-    drawWithAdj(tmp,_tg,l.adj,()=>_tg.drawImage(srcA,0,0),l.adj.blur||0,true);
-   else _tg.drawImage(srcA,0,0);
-   if(gradeActive(g))applyGradePixels(tmp,g);
+   _tg.clearRect(0,0,W,H);_tg.drawImage(srcA,0,0);
+   /* v27: adj+grade fuse into one uber draw, one upload */
+   if(!gpuChainRun(tmp,{adj:l.adj||null,includeVig:true,
+     grade:gradeActive(g)?g:null})){
+    _tg.clearRect(0,0,W,H);
+    if(l.adj&&!adjIsNeutral(l.adj))
+     drawWithAdj(tmp,_tg,l.adj,()=>_tg.drawImage(srcA,0,0),l.adj.blur||0,true);
+    else _tg.drawImage(srcA,0,0);
+    if(gradeActive(g))applyGradePixels(tmp,g)}
    const _fb2=(l.mask&&l.mask!=="none"&&(l.maskFeather||0)>0)?srcA:null;
    const ba=g.beforeAfter;ctx.save();applyMask(W,H,l);
    ctx.globalCompositeOperation=l.blend||"source-over";
@@ -4935,7 +5571,9 @@ case"redGlitch":transGlitch={mode:"red",q,st,local};tr.dx+=(Math.sin(local*180)*
  let _before=null;if(_matte||_featherL){_before=poolCanvas("matteBefore",W,H);const _bg=_before.getContext("2d");_bg.clearRect(0,0,W,H);_bg.drawImage(canvas,0,0,W,H)}
  const _rep=repeaterTransforms(l.repeater),_repUnit=Math.min(W,H)/540;
  for(const _rc of _rep){
- ctx.save();applyMask(W,H,l);ctx.globalCompositeOperation=l.blend||"source-over";ctx.globalAlpha=Math.max(0,Math.min(1,op*tr.alpha));
+ const _lMaskTr={x:pos.x+tr.dx+_rc.dx*_repUnit/W,y:pos.y+tr.dy+_rc.dy*_repUnit/H,
+  scale:sc*tr.scale*_rc.scale,rot:rotK+tr.rot+_rc.rot};
+ ctx.save();applyMask(W,H,l,_lMaskTr);ctx.globalCompositeOperation=l.blend||"source-over";ctx.globalAlpha=Math.max(0,Math.min(1,op*tr.alpha));
  ctx.translate(pos.x*W+tr.dx*W+_rc.dx*_repUnit,pos.y*H+tr.dy*H+_rc.dy*_repUnit);ctx.rotate(rotK+tr.rot+_rc.rot);ctx.translate(-((_wt.anchor?_wt.anchor.x:0))*W,-((_wt.anchor?_wt.anchor.y:0))*H);ctx.scale(sc*tr.scale*_rc.scale*(tr.scaleX||1),sc*tr.scale*_rc.scale*(tr.scaleY||1));const _sk=skewMatrix(_wt.skew?_wt.skew.x:0,_wt.skew?_wt.skew.y:0);if(_sk[1]||_sk[2])ctx.transform(1,_sk[1],_sk[2],1,0,0);
  let _mb=0;if(l.motionBlur){const _pv=layerWorld(l,Math.max(l.start,t-1/24));_mb=Math.min(18,Math.hypot(pos.x-_pv.x,pos.y-_pv.y)*W*(l.shutter==null?.5:l.shutter)*1.6)}
  const _blurTot=(tr.blur||0)+(_wt.blur||0)+_mb;if(_blurTot>.1)ctx.filter=`blur(${_blurTot.toFixed(1)}px)`;
@@ -5089,8 +5727,8 @@ case"redGlitch":transGlitch={mode:"red",q,st,local};tr.dx+=(Math.sin(local*180)*
   if(l.matte.mode==="luma"){const _c=parseInt(String(_matte.color||"#ffffff").slice(1),16)||0xffffff;
    ctx.globalAlpha=Math.max(.08,(((_c>>16)&255)*.3+((_c>>8)&255)*.59+(_c&255)*.11)/255)}
   ctx.drawImage(_res,0,0);ctx.restore();
-  if(_featherL)featherMaskBlend(_before,W,H,l)}
- if(_featherL&&_before&&!_matte)featherMaskBlend(_before,W,H,l);
+  if(_featherL)featherMaskBlend(_before,W,H,l,{x:pos.x+tr.dx,y:pos.y+tr.dy,scale:sc*tr.scale,rot:rotK+tr.rot})}
+ if(_featherL&&_before&&!_matte)featherMaskBlend(_before,W,H,l,{x:pos.x+tr.dx,y:pos.y+tr.dy,scale:sc*tr.scale,rot:rotK+tr.rot});
  if(l.id===S.selLayer&&!exporting){ctx.save();ctx.strokeStyle="#818cf8";ctx.setLineDash([8,6]);ctx.lineWidth=3;
  const bw=l.type==="overlay"?W*.55*sc:(l._bw||140)*sc,bh=l.type==="overlay"?l.size*1.5*sc:(l._bh||l.size*1.4)*sc;
  ctx.strokeRect(pos.x*W-bw/2,pos.y*H-bh/2,bw,bh);ctx.restore()}
@@ -5102,22 +5740,51 @@ case"redGlitch":transGlitch={mode:"red",q,st,local};tr.dx+=(Math.sin(local*180)*
  $("#timeLabel").textContent=t.toFixed(1)+"s / "+totalDur().toFixed(1)+"s";
  const sc=$("#scrub");if(document.activeElement!==sc)sc.value=totalDur()?Math.round(t/totalDur()*1000):0;
  positionPlayhead();
- if(_pt0)proxyFrameTick(performance.now()-_pt0);
+ updateProxyBadge();
+ if(_pt0){const _ms=performance.now()-_pt0;recordFrameSample(_ms);
+  if(_proxyModeCache==="auto")proxyFrameTick(_ms)}
 }
 /* playback */
 let lastTs=0,exporting=false,_renderQueued=false;
+/* v27 batch4: measured frame samples (ring, bounded) + rVFC scheduling.
+   Readout shows only real measured render durations. */
+const _frameSamples=[];
+function recordFrameSample(ms){if(!(ms>0)||ms>1000)return;
+ _frameSamples.push(ms);if(_frameSamples.length>240)_frameSamples.shift()}
+function benchText(){const s=fpsStats(_frameSamples);
+ if(!s.ready)return T("benchMeasured")+": "+T("benchWait");
+ return T("benchMeasured")+": "+s.fps.toFixed(0)+" fps · avg "+
+  s.avgMs.toFixed(1)+"ms · p95 "+s.p95Ms.toFixed(1)+"ms · n="+s.n}
+function updateBenchReadout(){const el=document.getElementById("benchFps");
+ if(el)el.textContent=benchText()}
+function armVideoFrameCallback(v){
+ if(!v||typeof v.requestVideoFrameCallback!=="function")return false;
+ if(v._rvfcArmed)return true;v._rvfcArmed=true;
+ v.requestVideoFrameCallback((now,meta)=>{v._rvfcArmed=false;
+  window._lastVideoFrame={mediaTime:meta&&meta.mediaTime,
+   presentedFrames:meta&&meta.presentedFrames,at:now};
+  if(S.playing&&!exporting){render();armVideoFrameCallback(v)}});
+ return true}
+function applyDrift(v,want,baseRate,force,playing){
+ const d=driftDecision({drift:v.currentTime-want,playing:!!playing,
+  seeking:!!v.seeking,nowMs:performance.now(),
+  lastSeekMs:v._lastSeekMs||0,baseRate,force:!!force});
+ if(d.action==="seek"){v._lastSeekMs=performance.now();
+  try{v.currentTime=want}catch(e){}}
+ v.playbackRate=Math.max(.05,Math.min(8,d.rate));
+ return d}
 function render(){if(exporting){renderNow();return}
  if(_renderQueued)return;_renderQueued=true;
  requestAnimationFrame(()=>{_renderQueued=false;renderNow()})}
 function renderSync(){_renderQueued=false;renderNow()}
 var pcFps=0,_fpsN=0,_fpsT=0;
 function loop(ts){requestAnimationFrame(loop);const dt=Math.min(.05,(ts-lastTs)/1000||0);lastTs=ts;
- _fpsN++;if(ts-_fpsT>=1000){pcFps=_fpsN;_fpsN=0;_fpsT=ts;if(document.body.classList.contains("pc")&&typeof updatePcStatus==="function")updatePcStatus()}
+ _fpsN++;if(ts-_fpsT>=1000){pcFps=_fpsN;_fpsN=0;_fpsT=ts;updateBenchReadout();if(document.body.classList.contains("pc")&&typeof updatePcStatus==="function")updatePcStatus()}
  if(S.playing){S.time+=dt;if(S.time>=totalDur()){if(typeof pcLoop!=="undefined"&&pcLoop){S.time=0}else{S.time=totalDur();pause()}}
  syncVideo();render();
  if(exporting&&window._expReqFrame)window._expReqFrame()}}
 requestAnimationFrame(loop);
-function seekTo(t){S.time=Math.max(0,Math.min(Math.max(0,totalDur()-.001),t));const cur=clipAt(S.time);if(cur)S.selClip=cur.clip.id;syncVideo();render()}
+function seekTo(t){S.time=Math.max(0,Math.min(Math.max(0,totalDur()-.001),t));const cur=clipAt(S.time);if(cur)S.selClip=cur.clip.id;syncVideo(true);render()}
 /* ===== Clip audio (Must1/2): per-clip MediaElementSource -> GainNode ->
    destination (preview) AND _audDest (export capture). Bound only on
    play/export (user gesture), never at load. Cross-origin media is NOT
@@ -5153,32 +5820,49 @@ function applyClipAudio(c,active){
  const eff=active&&!globalMute?clipEffVol(c):0;
  if(c._audGain&&c._audEl===c.media){c.media.muted=false;c.media.volume=1;c._audGain.gain.value=eff}
  else{c.media.muted=!!(globalMute||c.muted||!active||eff===0);c.media.volume=Math.min(1,eff)}}
-function syncVideo(){const cur=clipAt(S.time);
+function syncVideo(force){const cur=clipAt(S.time);
  S.layers.forEach(l=>{if(l.type!=="pip"||!l.media||!l.media.play)return;
   const v=l.media,active=S.time>=l.start&&S.time<=l.end&&!l.hidden;
   if(!active){if(!v.paused)v.pause();return}
   const dur=v.duration||0,want=dur?((S.time-(l.start||0))%dur):0;
-  if(dur&&Math.abs(v.currentTime-want)>.35)v.currentTime=want;
+  if(dur)applyDrift(v,want,1,force,S.playing);
   v.muted=true;
   if(S.playing&&v.paused)v.play().catch(()=>{});
   if(!S.playing&&!v.paused)v.pause()});
  if(!cur)return;const c=cur.clip;
- S.clips.forEach(o=>{if(o.type==="video"&&o.media&&o!==c){if(!o.media.paused)o.media.pause();applyClipAudio(o,false)}});
+ S.clips.forEach(o=>{if(o.type==="video"&&o.media&&o!==c){if(!o.media.paused)o.media.pause();applyClipAudio(o,false)}
+   if(o!==c&&o.proxyMedia&&!o.proxyMedia.paused)o.proxyMedia.pause()});
  if(c.type==="video"&&c.media){const want=c.inPoint+clipSourceOffset(c,cur.local);
- if(Math.abs(c.media.currentTime-want)>.28)c.media.currentTime=want;
- c.media.playbackRate=Math.max(.05,Math.min(8,c.speed*speedCurveMult(c,cur.local/Math.max(.01,c.dur))));
+ const baseRate=Math.max(.05,Math.min(8,c.speed*speedCurveMult(c,cur.local/Math.max(.01,c.dur))));
+ const playingNow=S.playing&&!c.freeze&&!c.reverse;
+ applyDrift(c.media,want,baseRate,force,playingNow);
  if(S.playing)ensureClipAudioNode(c,true);applyClipAudio(c,true);
- if(c.freeze||c.reverse){if(!c.media.paused)c.media.pause();if(Math.abs(c.media.currentTime-want)>.04)c.media.currentTime=want}
- else if(S.playing&&c.media.paused)c.media.play().catch(()=>{})}}
+ if(c.freeze||c.reverse){if(!c.media.paused)c.media.pause()}
+ else if(S.playing&&c.media.paused)c.media.play().catch(()=>{});
+ if(playingNow)armVideoFrameCallback(c.media);
+  if(c.proxyMedia&&c.proxyReady){const pv=c.proxyMedia;pv.muted=true;
+   applyDrift(pv,want,baseRate,force,playingNow);
+   if(c.freeze||c.reverse||!S.playing){if(!pv.paused)pv.pause()}
+   else if(pv.paused)pv.play().catch(()=>{});
+   if(playingNow)armVideoFrameCallback(pv)}}}
 function play(){if(S.time>=totalDur()-.01)S.time=0;S.playing=true;$("#btnPlay").textContent="⏸";
  try{audioCtx();S.clips.forEach(c=>ensureClipAudioNode(c,true))}catch(e){}
- syncVideo();startAudio()}
-function pause(){S.playing=false;stopAudio();$("#btnPlay").textContent="▶";S.clips.forEach(c=>{if(c.type==="video"&&c.media)c.media.pause()});S.layers.forEach(l=>{if(l.type==="pip"&&l.media&&l.media.pause)l.media.pause()})}
+ syncVideo(true);startAudio()}
+function pause(){S.playing=false;stopAudio();$("#btnPlay").textContent="▶";S.clips.forEach(c=>{if(c.type==="video"&&c.media)c.media.pause();if(c.proxyMedia)c.proxyMedia.pause()});S.layers.forEach(l=>{if(l.type==="pip"&&l.media&&l.media.pause)l.media.pause()})}
 $("#btnPlay").onclick=()=>S.playing?pause():play();
 $("#btnStart").onclick=()=>{pause();seekTo(0);refreshTimeline();refreshPanel()};
 $("#btnEnd").onclick=()=>{pause();seekTo(totalDur()-.05);refreshTimeline();refreshPanel()};
-$("#scrub").addEventListener("input",e=>{seekTo(e.target.value/1000*totalDur())});
-$("#scrub").addEventListener("change",()=>{refreshTimeline();refreshPanel()});
+$("#scrub").addEventListener("input",e=>{
+ if(!_scrubbing){_scrubbing=true;
+  const s=proxyScrubScale(proxyMode(),true,_proxyScale);
+  if(s!==_proxyScale){_scrubPrevScale=_proxyScale;_proxyScale=s;
+   window._proxyOn=s<1;resizeStageToProxy()}}
+ seekTo(e.target.value/1000*totalDur())});
+$("#scrub").addEventListener("change",()=>{_scrubbing=false;
+ if(typeof _scrubPrevScale!=="undefined"&&_scrubPrevScale!=null){
+  _proxyScale=_scrubPrevScale;_scrubPrevScale=null;
+  window._proxyOn=_proxyScale<1;resizeStageToProxy();render()}
+ refreshTimeline();refreshPanel()});
 
 /* ================= TIMELINE UI ================= */
 function pxPS(){const avail=Math.max(120,($("#timeline").clientWidth||360)-28);return Math.max(4,Math.min(180,avail/Math.max(totalDur(),.1)*(S.tlZoom||1)))}
@@ -5309,6 +5993,8 @@ function refreshTimeline(){const inner=$("#tlInner"),w=tlWidth(),PX=pxPS();inner
  d.innerHTML=(c._mediaMissing||!c.src?`<div class="mediaMissing" title="Media missing — tap to relink">Media missing — tap to relink</div>`:(poster?`<div class="thumbStrip" style="background-image:url('${poster}')"></div>`:(c.type==="video"?`<video src="${c.src}" muted preload="metadata"></video>`:`<img src="${c.src}" alt="">`)))+
  `<canvas class="wave" width="220" height="32"></canvas>`+
  ((c.freeze||c.reverse)?`<span class="badge69">${c.freeze?"FREEZE":"REVERSE"}</span>`:"")+
+  (c.proxyReady&&c.proxyDims?`<span class="proxyClipBadge">PROXY ${c.proxyDims.cap}p</span>`:
+   c.proxyState==="generating"?`<span class="proxyClipBadge">PROXY…</span>`:"")+
  `<div class="trim l"></div><div class="trim r"></div>`+
  clipKfTimes(c).map(([kt,props])=>`<span class="kfMark clipKfMark" data-kflocal="${kt}" title="◆ ${kt.toFixed(2)}s — ${props.join(", ")}" style="left:${Math.max(0,Math.min(100,kt/Math.max(.1,c.dur)*100))}%"></span>`).join("")+
  `<div class="cl">${i+1}. ${c.name} • ${c.dur.toFixed(1)}s${c.speed!==1?" • "+c.speed+"x":""}${c.speedCurve&&c.speedCurve!=="none"?" • ramp":""}${c._mediaMissing?" • media missing":""}</div>`;
@@ -5443,11 +6129,16 @@ async function loadClipWave(c){if(_waveCache[c.src]!==undefined)return _waveCach
  _waveCache[c.src]=null;if(c.type!=="video")return null;
  try{const buf=await (await fetch(c.src)).arrayBuffer();
   const ac=audioCtx();const ab=await ac.decodeAudioData(buf.slice(0));
-  const data=ab.getChannelData(0),peaks=[],N=72,seg=Math.floor(data.length/N);
-  for(let i=0;i<N;i++){let m=0;for(let j=0;j<seg;j+=Math.max(1,seg>>7))m=Math.max(m,Math.abs(data[i*seg+j]||0));peaks.push(m)}
+  const chans=[];for(let ch=0;ch<Math.min(2,ab.numberOfChannels);ch++)
+   chans.push(ab.getChannelData(ch));
+  const peaks=peaksFromChannels(chans,180);
   _waveCache[c.src]=peaks;refreshTimeline();return peaks}catch(e){return null}}
 function drawClipWave(cv,c){if(!cv)return;const peaks=_waveCache[c.src];
- if(peaks===undefined){loadClipWave(c);return}if(!peaks)return;
+ if(peaks===undefined){loadClipWave(c);return}
+ if(!peaks){/* honest flat line: no decoded audio peaks for this clip */
+  const g0=cv.getContext("2d");g0.clearRect(0,0,cv.width,cv.height);
+  g0.fillStyle="rgba(125,211,252,.45)";
+  g0.fillRect(0,cv.height/2-1,cv.width,2);return}
  const g=cv.getContext("2d");g.clearRect(0,0,cv.width,cv.height);g.fillStyle="#7dd3fc";
  peaks.forEach((p,i)=>{const h=Math.max(2,p*cv.height*.92);
   g.fillRect(i*(cv.width/peaks.length)+.5,(cv.height-h)/2,Math.max(1,cv.width/peaks.length-1),h)})}
@@ -5457,10 +6148,9 @@ function rippleDelete(){if(S.tracks.video.lock)return toast("Video track locked"
  pushHistory();let acc=0;const removed=[];
  S.clips.forEach(c=>{if(ids.includes(c.id))removed.push({start:acc,dur:c.dur});acc+=c.dur});
  S.clips=S.clips.filter(c=>!ids.includes(c.id));
- removed.sort((a,b)=>b.start-a.start).forEach(r=>{
-  S.beats=S.beats.map(b=>b>r.start?Math.max(0,b-r.dur):b);
-  S.layers.forEach(l=>{if(l.start>r.start)l.start=Math.max(0,l.start-r.dur);
-   if(l.end<900&&l.end>r.start)l.end=Math.max(l.start+.1,l.end-r.dur)})});
+ S.beats=S.beats.map(b=>rippleShift(b,removed));
+ S.layers.forEach(l=>{l.start=rippleShift(l.start,removed);
+  if(l.end<900)l.end=Math.max(l.start+.1,rippleShift(l.end,removed))});
  S.multi=[];S.selClip=S.clips[0].id;S.time=Math.min(S.time,Math.max(0,totalDur()-.05));
  refreshAll();toast("Ripple deleted — gap closed")}
 function copySelected(){const ids=(S.multi&&S.multi.length)?S.multi:[S.selClip];
@@ -5537,7 +6227,7 @@ function initTimeline69(){const z=$("#tlZoom");if(z)z.oninput=()=>{S.tlZoom=+z.v
   pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(pts.size===2&&pinch0>0){const a=[...pts.values()];
    const dist=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
-   S.tlZoom=Math.max(.5,Math.min(4,zoom0*dist/pinch0));
+   S.tlZoom=pinchZoom(zoom0,pinch0,dist);
    if(z)z.value=S.tlZoom;refreshTimeline()}});
  const end=e=>pts.delete(e.pointerId);
  tl.addEventListener("pointerup",end);tl.addEventListener("pointercancel",end)}
@@ -5568,7 +6258,18 @@ function eraseDrawAt(pt){const l=selLayerObj();if(!l||l.type!=="draw")return;
  l.strokes=l.strokes.filter(st=>st.points.length>1);render()}
 function endDrawStroke(){if(!drawStroke)return;const wasErase=drawStroke.erase;drawStroke=null;
  refreshAll();toast(wasErase?"Erased":"Stroke added — draw more or pick another tool")}
-canvas.addEventListener("pointerdown",e=>{if(activeTool==="draw"){startDrawStroke(e);return}if(document.body.classList.contains("pc")&&typeof pcTool!=="undefined"&&pcTool&&pcTool!=="selection"){pcCanvasDown(e);return}
+canvas.addEventListener("pointerdown",e=>{
+ if(window._chromaPick){const c=window._chromaPick;window._chromaPick=null;
+  try{window._chromaSampling=true;render();
+   const r0=canvas.getBoundingClientRect();
+   const px=Math.max(0,Math.min(canvas.width-1,Math.floor((e.clientX-r0.left)/r0.width*canvas.width)));
+   const py=Math.max(0,Math.min(canvas.height-1,Math.floor((e.clientY-r0.top)/r0.height*canvas.height)));
+   const d=ctx.getImageData(px,py,1,1).data;
+   pushHistory();c.chromaColor=rgbToHex(d[0],d[1],d[2]);
+   if(!c.chroma)c.chroma=40;
+   toast(T('chromaPicked')+" "+c.chromaColor)}catch(err){toast(T('chromaPickFail'),1)}
+  window._chromaSampling=false;refreshAll();return}
+ if(activeTool==="draw"){startDrawStroke(e);return}if(document.body.classList.contains("pc")&&typeof pcTool!=="undefined"&&pcTool&&pcTool!=="selection"){pcCanvasDown(e);return}
  const r=canvas.getBoundingClientRect();
  const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
  // pick nearest layer
@@ -5605,7 +6306,7 @@ const REPLACE_KEEP=["id","dur","inPoint","speed","speedCurve","vol","muted",
  "kfBezier","trans","transDir","transDur","transStrength","transColor",
  "mask","maskSize","maskInvert","maskFeather","blend","animIn","animOut",
  "animDur","animEasing","animScale","shake","chroma","chromaColor",
- "chromaSoft","focusY","freeze","freezeAt","reverse"];
+ "chromaSoft","chromaSpill","focusY","freeze","freezeAt","reverse"];
 function replaceClipPreserve(c,media){if(!c||!media)return c;
  c.type=media.type;c.src=media.src;c.name=media.name;
  c.mid=media.mid||null;c.media=null;c.mediaReady=false;
@@ -5624,7 +6325,7 @@ function replaceClipFile(c,file){if(!c||!file)return;
    const need=c.inPoint+c.dur*Math.max(.1,c.speed||1);
    if(need>srcDur+.05){c.inPoint=Math.max(0,srcDur-c.dur*Math.max(.1,c.speed||1));
     clamped=true}}
-  S.selClip=c.id;loadMedia(c);refreshAll();
+  S.selClip=c.id;loadMedia(c);if(c.type==="video")generateProxyForClip(c);refreshAll();
   toast(clamped?T('replaceClamp'):T('replacedWord'))};
  if(isVideo){const v=document.createElement("video");v.preload="metadata";
   v.onloadedmetadata=()=>finish(v.duration||0);v.onerror=()=>finish(0);v.src=url}
@@ -5635,6 +6336,7 @@ function addMediaFile(file){const url=URL.createObjectURL(file);const isVideo=fi
  const c=makeClip(isVideo?"video":"image",url,file.name,Math.min(dur||4,60));
  attachMid(c,file,url);
  S.clips.push(c);loadMedia(c);S.selClip=c.id;S.selLayer=null;S.time=clipStart(S.clips.length-1);openEditor();refreshAll();
+  if(isVideo)generateProxyForClip(c);
  toast((isVideo?"Video":"Photo")+" added to timeline ")};
  if(isVideo){const v=document.createElement("video");v.preload="metadata";v.onloadedmetadata=()=>finish(v.duration||4);v.onerror=()=>finish(4);v.src=url}
  else finish(4)}
@@ -5645,7 +6347,7 @@ $("#fileMedia").addEventListener("change",e=>{const f=e.target.files[0];e.target
  if(_relinkTarget&&S.clips.includes(_relinkTarget)){const c=_relinkTarget;_relinkTarget=null;
   pushHistory();c.src=URL.createObjectURL(f);c.type=f.type.startsWith("video")?"video":"image";
   c.name=f.name;c.media=null;c.mediaReady=false;c._mediaMissing=false;
-  attachMid(c,f,c.src);loadMedia(c);refreshAll();toast("Media relinked: "+f.name);return}
+  attachMid(c,f,c.src);loadMedia(c);if(c.type==="video")generateProxyForClip(c);refreshAll();toast("Media relinked: "+f.name);return}
  _relinkTarget=null;addMediaFile(f)});
 $("#fileOverlay").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;pushHistory();
  const l={id:uid++,type:"overlay",name:f.name,src:URL.createObjectURL(f),text:"",x:.5,y:.4,size:64,color:"#fff",stroke:"#000",strokeW:0,scale:1,opacity:1,rot:0,start:0,end:999,animIn:"fade",animOut:"none",animDur:.5,curve:"ease",kf:{pos:[],scale:[],opacity:[],rot:[]},media:null};
@@ -5814,6 +6516,9 @@ function clipKfPanelHTML(c){normalizeClipKf(c);const b=c.kfBase,local=clipLocalN
  ${slider("x2",0,100,1,Math.round(bz.x2*100),"{v}","ckBzX2")}
  ${slider("y2",-50,150,1,Math.round(bz.y2*100),"{v}","ckBzY2")}
  </div>
+ <label>${T('kfGraphW')}</label>
+ <canvas id="kfGraph" width="300" height="170" style="width:100%;max-width:340px;background:#0b0f18;border:1px solid var(--line);border-radius:12px;touch-action:none"></canvas>
+ <p class="mut">${T('kfGraphHint')}</p>
  <p class="mut">◆ ${clipKfTimes(c).map(([kt,pr])=>kt.toFixed(2)+"s ("+pr.join("+")+")").join(" · ")||"—"}</p><hr>`}
 function bindClipKfPanel(p,c){normalizeClipKf(c);const b=c.kfBase;
  const _upd=(prop,val)=>{const local=clipLocalNow(c);if(local==null)return;
@@ -5848,7 +6553,47 @@ function bindClipKfPanel(p,c){normalizeClipKf(c);const b=c.kfBase;
      if(c.kfEase==="bezier")q2.bezier={...c.kfBezier};else delete q2.bezier;
      touched=true}}));
    if(touched)render()}
-  refreshPanel()})}
+  refreshPanel()});
+ bindKfGraph(p,c)}
+function drawKfGraph(cv,c){if(!cv)return;const g=cv.getContext("2d");
+ const W=cv.width,H=cv.height;g.clearRect(0,0,W,H);
+ g.strokeStyle="#26304a";g.lineWidth=1;
+ [0,.5,1].forEach(v=>{const a=graphToXY({x:0,y:v},W,H),b=graphToXY({x:1,y:v},W,H);
+  g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()});
+ const bz=clampBezier(c.kfBezier);
+ const ease=c.kfEase==="bezier"?bezierEase(bz):
+  (EASE[c.kfEase]||EASE.easeInOut||(t=>t));
+ g.strokeStyle="#818cf8";g.lineWidth=2.5;g.beginPath();
+ for(let i=0;i<=48;i++){const t=i/48,pt=graphToXY({x:t,y:ease(t)},W,H);
+  i?g.lineTo(pt.x,pt.y):g.moveTo(pt.x,pt.y)}
+ g.stroke();
+ if(c.kfEase==="bezier"){
+  const p0=graphToXY({x:0,y:0},W,H),p3=graphToXY({x:1,y:1},W,H);
+  const h1=graphToXY({x:bz.x1,y:bz.y1},W,H),h2=graphToXY({x:bz.x2,y:bz.y2},W,H);
+  g.strokeStyle="#64748b";g.lineWidth=1.5;
+  g.beginPath();g.moveTo(p0.x,p0.y);g.lineTo(h1.x,h1.y);
+  g.moveTo(p3.x,p3.y);g.lineTo(h2.x,h2.y);g.stroke();
+  [h1,h2].forEach(h=>{g.beginPath();g.arc(h.x,h.y,9,0,7);
+   g.fillStyle="#e11d48";g.fill();g.strokeStyle="#fff";g.stroke()})}}
+function bindKfGraph(p,c){const cv=p.querySelector("#kfGraph");if(!cv)return;
+ drawKfGraph(cv,c);let dragH=null;
+ const ptOf=e=>{const r=cv.getBoundingClientRect();
+  return{x:(e.clientX-r.left)*cv.width/r.width,
+   y:(e.clientY-r.top)*cv.height/r.height}};
+ cv.addEventListener("pointerdown",e=>{const pt=ptOf(e);
+  dragH=bezierHandleHit(c.kfBezier,pt.x,pt.y,cv.width,cv.height);
+  if(dragH){cv.setPointerCapture(e.pointerId);e.preventDefault()}});
+ cv.addEventListener("pointermove",e=>{if(!dragH)return;
+  const pt=ptOf(e),gp=xyToGraph(pt.x,pt.y,cv.width,cv.height);
+  const bz=clampBezier(c.kfBezier);
+  if(dragH==="h1"){bz.x1=gp.x;bz.y1=gp.y}else{bz.x2=gp.x;bz.y2=gp.y}
+  c.kfBezier=clampBezier(bz);c.kfEase="bezier";
+  const local=clipLocalNow(c);
+  if(local!=null)CLIP_KF_PROPS.forEach(k=>c.kf[k].forEach(q2=>{
+   if(Math.abs(q2.t-local)<.05){q2.interp="bezier";q2.bezier={...c.kfBezier}}}));
+  drawKfGraph(cv,c);render()});
+ const end=()=>{if(dragH){dragH=null;refreshPanel()}};
+ cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end)}
 function renderKeyframePanel(p,l){if(l){if(!l.kf)l.kf={};["pos","scale","opacity","rot","anchor","blur","color","skew"].forEach(k=>{if(!Array.isArray(l.kf[k]))l.kf[k]=[]})}
 if(!l){p.innerHTML='<h3 style="margin-top:0">◆ Keyframe</h3><p class="mut">No layer yet — keyframes animate a text, sticker or overlay layer.</p><button class="primary" id="kfAddText" style="padding:11px 16px">＋ Add text layer &amp; open keyframes</button>'}
  else{normalizeLayerV9(l);l.scale=l.scale==null?1:l.scale;l.opacity=l.opacity==null?1:l.opacity;l.rot=l.rot||0;l.color=l.color||"#ffffff";l.stroke=l.stroke||"#000000";l.curve=l.curve||"ease";if(!l.expr)l.expr={};if(!l.matte)l.matte={mode:"none"};if(!l.textAnim)l.textAnim={mode:"none",style:"fade",stagger:.06};p.innerHTML=`<h3 data-kfsec="top" style="margin-top:0">◆ Keyframes — ${esc(String(l.text||l.name||l.type||"Layer").slice(0,22))}</h3>
@@ -6297,6 +7042,8 @@ let _lastTool=null;function refreshPanel(){const p=$("#panel"),c=selClipObj();le
  p.innerHTML=`<h3 style="margin-top:0">Null object — parent controller</h3>
  <p class="mut">A Null is invisible in export. Parent layers to it, then move / scale / rotate / keyframe the Null and every child follows.</p>
  <button class="primary" id="nullAdd" style="width:100%">＋ Add Null Object</button>
+ <button id="groupAll" style="width:100%;margin-top:8px">${T('groupAll')}</button>
+ <p class="mut">${T('groupHint')}</p>
  ${ns.length?`<label>Nulls in project</label><div class="pills">${ns.map(n=>`<button data-null="${n.id}" class="${nl&&nl.id===n.id?"on":""}">${esc(n.text)} (${S.layers.filter(x=>x.parentId===n.id).length} children)</button>`).join("")}</div>`:""}
  ${nl?`<div class="sliders">${slider("Position X",0,1,.01,nl.x,"{v}","nX")}${slider("Position Y",0,1,.01,nl.y,"{v}","nY")}
  ${slider("Scale",.2,3,.05,nl.scale,"{v}x","nScale")}${slider("Rotation",-3.14,3.14,.05,nl.rot||0,"{v}","nRot")}
@@ -6306,6 +7053,7 @@ let _lastTool=null;function refreshPanel(){const p=$("#panel"),c=selClipObj();le
  ${parentSelectHTML(nl)}
  <div class="row" style="flex-wrap:wrap;margin-top:8px"><button id="nullUnparent">Unparent all children</button><button id="nullDel">Delete Null</button></div>`
  :'<p class="mut">Add a Null, select it, then tick layers to parent them.</p>'}`;
+ $("#groupAll").onclick=()=>groupLayers(S.layers.filter(x=>x.type!=="null"&&!x.parentId).map(x=>x.id));
  $("#nullAdd").onclick=()=>{pushHistory();const n=makeDrawLayer("null",{text:"Null "+(ns.length+1),animIn:"none",size:90});
   n.start=Math.min(S.time,Math.max(0,totalDur()-.5));S.layers.push(n);S.selLayer=n.id;refreshAll();
   toast(n.text+" added — tick children below, drag the yellow guide")};
@@ -6774,11 +7522,15 @@ let _lastTool=null;function refreshPanel(){const p=$("#panel"),c=selClipObj();le
  ${slider("Vignette",0,100,1,a.vig,"{v}%","aV")}${slider("Hue",-60,60,1,a.hue,"{v}°","aH")}
  </div>
  <label>Blend mode (clip layer)</label><div class="pills" id="blendPills">${BLEND_MODES.map(m=>`<button data-b="${m}" class="${(c.blend||"source-over")===m?"on":""}">${m==="source-over"?"Normal":m}</button>`).join("")}</div>
- <div class="sliders">${slider("Chroma key strength",0,100,1,c.chroma||0,"{v}%","chrK")}${slider("Chroma softness",0,100,1,c.chromaSoft==null?30:c.chromaSoft,"{v}%","chrS")}</div>
- <label>Key color</label><input type="color" id="chrColor" value="${c.chromaColor||"#00ff00"}">
- <p class="mut">Chroma removes the key color for real in preview + export (green/blue screen). Blend composites the clip over the background.</p>
+ <h3>${T('chromaW')}</h3>
+ <div class="sliders">${slider(T('chromaTol'),0,100,1,c.chroma||0,"{v}%","chrK")}${slider(T('chromaSoftW'),0,100,1,c.chromaSoft==null?30:c.chromaSoft,"{v}%","chrS")}${slider(T('chromaSpillW'),0,100,1,c.chromaSpill||0,"{v}%","chrSp")}</div>
+ <label>${T('chromaKeyColor')}</label><div class="row" style="gap:8px;align-items:center"><input type="color" id="chrColor" value="${c.chromaColor||"#00ff00"}">
+ <button id="chrPick">${T('chromaPick')}</button></div>
+ <p class="mut">${T('chromaHint')}</p>
  <button id="adjReset">Reset adjustments</button>`;
  panelHandlers.chrK=v=>c.chroma=v;panelHandlers.chrS=v=>c.chromaSoft=v;
+ panelHandlers.chrSp=v=>c.chromaSpill=v;
+ $("#chrPick").onclick=()=>{window._chromaPick=c;toast(T('chromaPickHint'))};
  p.querySelectorAll("#blendPills button").forEach(b=>b.onclick=()=>{pushHistory();c.blend=b.dataset.b;refreshPanel();render();toast("Blend: "+b.textContent)});
  $("#chrColor").addEventListener("input",e=>{c.chromaColor=e.target.value;render()});
  panelHandlers.aB=v=>a.bright=v;panelHandlers.aC=v=>a.contrast=v;panelHandlers.aS=v=>a.sat=v;
@@ -6997,8 +7749,9 @@ let _lastTool=null;function refreshPanel(){const p=$("#panel"),c=selClipObj();le
  <p class="mut" id="expEstimate"></p>
  <label><input type="checkbox" id="expTransparent" ${SETTINGS.transparent?"checked":""} style="width:auto"> ${T('transparentBg')}</label>
  <label>${T('proxyPreview')}</label><div class="pills" id="expProxyPills">${[["full",T('proxyFull')], ["half",T('proxyHalf')], ["quarter",T('proxyQuarter')], ["auto",T('proxyAuto')]].map(([v,l])=>`<button data-proxy="${v}" class="${proxyMode()===v?"on":""}">${l}</button>`).join("")}</div>
- <p class="mut" id="gpuStatus">${gpuStatusText()} · ${T('proxyHint')}${proxyMode()==="auto"?" ("+Math.round(_proxyScale*100)+"%)":""}</p>
+ <p class="mut" id="gpuStatus">${gpuStatusText()} · ${T('proxyHint')}${proxyMode()==="auto"?" ("+Math.round(_proxyScale*100)+"%)":""}<br>${esc(benchText())}</p>
  <button class="primary" id="expGo" style="width:100%;padding:14px;margin-top:10px">${T('export')}</button>
+ <button id="expSheetBtn" style="width:100%;padding:11px;margin-top:8px">${T('expSheetOpen')}</button>
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
  <button id="expThumb">${T('thumbCover')}</button><button id="expFrame">${T('pngFramePlayhead')}</button>
  <button id="expNalox">${T('naloxProject')}</button><label style="margin:0;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;font-weight:700">${T('importNalox')}<input type="file" id="impNalox" accept=".nalox,.json" style="display:none"></label></div>
@@ -7007,7 +7760,7 @@ let _lastTool=null;function refreshPanel(){const p=$("#panel"),c=selClipObj();le
  p.querySelectorAll("#expModePills button").forEach(b=>b.onclick=()=>{SETTINGS.expMode=b.dataset.mode;saveSettings();refreshPanel();
   toast(b.dataset.mode==="precise"?(preciseSupported()?"Precise export — exact duration, MP4":"Precise not supported here — Quick will run"):"Quick export — real time")});
  const _est=()=>{const el=$("#expEstimate");if(!el)return;const r=+($("#expRes")||{}).value||SETTINGS.expRes||1080,f=SETTINGS.expFps||60,b=SETTINGS.bitrate||exportBitrateMbps(r,f),d=exportDims(r,S.W,S.H);
- el.textContent=T("outputWord")+": "+d.W+"×"+d.H+" · "+f+"fps · "+b+" Mbps · ~"+exportEstimateMB(b,totalDur()).toFixed(0)+" MB "+T("forWord")+" "+totalDur().toFixed(1)+"s · Export enhance "+(SETTINGS.expEnhance===true?T("enhPreviewSame"):"OFF")+(r>=4320?" · "+T("ram8k"):"")};
+ el.textContent=T("outputWord")+": "+d.W+"×"+d.H+" · "+f+"fps · "+b+" Mbps · ~"+exportSizeEstimate({mbps:b,durSec:totalDur()}).toFixed(0)+" MB "+T("forWord")+" "+totalDur().toFixed(1)+"s · Export enhance "+(SETTINGS.expEnhance===true?T("enhPreviewSame"):"OFF")+(r>=4320?" · "+T("ram8k"):"")};
  p.querySelectorAll("#expFpsPills button").forEach(b=>b.onclick=()=>{SETTINGS.expFps=+b.dataset.fps;saveSettings();refreshPanel();toast("Export "+SETTINGS.expFps+" fps")});
  const _er=$("#expRes");if(_er)_er.onchange=()=>{SETTINGS.expRes=+_er.value;saveSettings();_est();toast("Export "+exportTierLabel(SETTINGS.expRes))};
  const _eb=$("#expBitrate");if(_eb)_eb.onchange=()=>{SETTINGS.bitrate=+_eb.value;saveSettings();_est();toast(SETTINGS.bitrate?"Bitrate "+SETTINGS.bitrate+" Mbps":"Bitrate Auto MAX")};
@@ -7020,6 +7773,7 @@ let _lastTool=null;function refreshPanel(){const p=$("#panel"),c=selClipObj();le
   saveSettings();applyProxy();refreshPanel();
   toast(T('proxySet')+b.textContent)});
  $("#expGo").onclick=()=>{const f=SETTINGS.expFormat||"mp4";if(f==="gif")exportGif();else if(f==="png")exportPngFrame();else if(f==="seq")exportPngSeq();else exportVideo()};
+ const _esb=$("#expSheetBtn");if(_esb)_esb.onclick=openExportSheet;
  $("#expThumb").onclick=exportThumbnail;$("#expFrame").onclick=exportPngFrame;$("#expNalox").onclick=exportNalox;
  $("#impNalox").onchange=e=>{if(e.target.files[0])importNalox(e.target.files[0])};
  }
@@ -7386,7 +8140,7 @@ function probeExportCanvas(W,H){try{const c=document.createElement("canvas");
  const g=c.getContext("2d");if(!g)return false;
  g.fillStyle="#000";g.fillRect(0,0,2,2);g.getImageData(0,0,1,1);
  c.width=2;c.height=2;return true}catch(e){return false}}
-function saveDestText(){return window.NaloxNative&&NaloxNative.saveBase64?"Saving to Gallery · Nalox Motion folder":"Saved to Downloads"}
+function saveDestText(){return window.NaloxNative&&NaloxNative.saveBase64?T("expDestGallery"):T("expDestDownloads")}
 /* ================= EXPORT =================
    Two honest paths (Batch E, Must4 / Antigravity Part2#1):
    - Precise (frame-by-frame): seek media to t=k/fps, render, VideoEncoder
@@ -7404,20 +8158,35 @@ function expFrameSchedule(dur,fps){
  return{frames,fps,dur:frames/fps,
   tsUs:k=>Math.round(k*1e6/fps),frameDurUs:Math.round(1e6/fps)}}
 function expProbeVerdict(p,a){
- if(!a||!a.W)return{ok:false,warn:true,
-  text:"could not read the exported file back to verify size/duration"};
+ if(!a||!a.W)return{ok:false,warn:true,dimOk:false,durOk:false,
+  fpsOk:false,audioOk:false,
+  text:"could not read the exported file back to verify size/duration/fps/audio"};
  const dimOk=a.W===p.W&&a.H===p.H,durKnown=isFinite(a.dur);
  const drift=durKnown?a.dur-p.dur:null;
  const durOk=durKnown&&Math.abs(drift)<=0.4;
+ const fpsKnown=isFinite(a.fps)&&a.fps>0;
+ const fpsOk=!p.fps?true:fpsKnown&&
+  Math.abs(a.fps-p.fps)<=Math.max(2,p.fps*.12);
+ const audioOk=!p.expectAudio?true:a.audio===true;
  let text=a.W+"×"+a.H+" · "+(durKnown?a.dur.toFixed(1)+"s"
-  :"duration not stored in file (seeking may fail in some players)");
- if(dimOk&&durOk)return{ok:true,warn:false,text};
+  :"duration not stored in file (seeking may fail in some players)")
+  +" · "+(fpsKnown?a.fps.toFixed(0)+"fps":"fps not verified")
+  +" · audio "+(a.audio===true?"yes":a.audio===false?"no":"not verified");
+ if(dimOk&&durOk&&fpsOk&&audioOk)
+  return{ok:true,warn:false,dimOk,durOk,fpsOk,audioOk,text};
  const why=[];
  if(!dimOk)why.push("size differs from promised "+p.W+"×"+p.H);
  if(durKnown&&!durOk)why.push("duration drift "+(drift>0?"+":"")+drift.toFixed(1)+
   "s vs timeline "+p.dur.toFixed(1)+"s — Precise export gives exact duration");
  if(!durKnown)why.push("container carries no duration metadata");
- return{ok:false,warn:true,text:text+" — ⚠ "+why.join("; ")}}
+ if(p.fps&&!fpsKnown)why.push("fps could not be verified from the file");
+ else if(p.fps&&!fpsOk)why.push("fps "+a.fps.toFixed(0)+
+  " differs from promised "+p.fps);
+ if(p.expectAudio&&a.audio===false)why.push("audio track missing in file");
+ else if(p.expectAudio&&a.audio!==true)
+  why.push("audio track could not be verified");
+ return{ok:false,warn:true,dimOk,durOk,fpsOk,audioOk,
+  text:text+" — ⚠ "+why.join("; ")}}
 function aacAsc(sampleRate,channels){
  const idx=[96000,88200,64000,48000,44100,32000,24000,22050,16000,12000,11025,8000,7350]
   .indexOf(sampleRate);
@@ -7571,9 +8340,9 @@ function expProgressUI(X,title){
  <div class="liveDlPct" id="expPct" style="font-size:44px;margin:8px 0">0%</div>
  <div class="liveDlTrack"><div class="liveDlFill" id="expFill"></div></div>
  <div class="liveDlMeta" style="justify-content:center"><span id="expSize"></span><span id="expEta"></span></div>
- <p class="mut">Keep the screen on and don't switch app while exporting.</p>
+ <p class="mut">${T("keepScreenOn")}</p>
  <div id="expWarn"></div>
- <button id="expCancel" style="margin-top:12px">Cancel</button></div>`;
+ <button id="expCancel" style="margin-top:12px">${T("expCancelWord")}</button></div>`;
  const b=$("#expCancel");if(b)b.onclick=()=>{X.cancelled=true;pause();
   if(X.rec&&X.rec.state!=="inactive"){try{X.rec.stop()}catch(e){}}}};
 function expProgressSet(X,pct,sizeText,etaText){
@@ -7594,10 +8363,10 @@ function expChoice(X,html,buttons){
 async function probeExportedBlob(blob){
  return new Promise(res=>{
   const v=document.createElement("video");
-  v.muted=true;v.playsInline=true;v.preload="metadata";
+  v.muted=true;v.playsInline=true;v.preload="auto";
   const url=URL.createObjectURL(blob);let done=false;
   const fin=out=>{if(done)return;done=true;
-   try{v.removeAttribute("src");v.load()}catch(e){}
+   try{v.pause();v.removeAttribute("src");v.load()}catch(e){}
    URL.revokeObjectURL(url);res(out)};
   v.onloadedmetadata=async()=>{let d=v.duration;
    if(!isFinite(d)){ /* fragmented container: seek far to discover duration */
@@ -7605,20 +8374,53 @@ async function probeExportedBlob(blob){
      v.ondurationchange=()=>{if(isFinite(v.duration)){clearTimeout(to);r()}};
      try{v.currentTime=Number.MAX_SAFE_INTEGER}catch(e){clearTimeout(to);r()}});
     d=v.duration}
-   fin({W:v.videoWidth,H:v.videoHeight,dur:d})};
+   /* read-back fps + audio: brief muted playback, count presented
+      frames over media time (rVFC). No rVFC / no audio API = null,
+      reported as not verified — never invented. */
+   let fps=null,audio=null;
+   try{
+    if(v.audioTracks)audio=v.audioTracks.length>0;
+    else if(typeof v.mozHasAudio==="boolean")audio=v.mozHasAudio;
+    try{v.currentTime=0}catch(e){}
+    await Promise.race([v.play(),new Promise((_,rej)=>
+     setTimeout(()=>rej(new Error("play timeout")),1200))]);
+    if(typeof v.requestVideoFrameCallback==="function"){
+     fps=await new Promise(r=>{
+      let first=null,last=null;const to=setTimeout(()=>r(
+       first&&last?probeFps(last.presentedFrames-first.presentedFrames,
+        last.mediaTime-first.mediaTime):null),1800);
+      const cb=(now,meta)=>{if(!first)first=meta;last=meta;
+       if(meta.mediaTime-first.mediaTime>=1||v.ended){
+        clearTimeout(to);r(probeFps(
+         meta.presentedFrames-first.presentedFrames,
+         meta.mediaTime-first.mediaTime))}
+       else v.requestVideoFrameCallback(cb)};
+      v.requestVideoFrameCallback(cb)})}
+    if(audio===null&&typeof v.webkitAudioDecodedByteCount==="number")
+     audio=v.webkitAudioDecodedByteCount>0;
+   }catch(e){}
+   fin({W:v.videoWidth,H:v.videoHeight,dur:d,fps,audio})};
   v.onerror=()=>fin(null);
-  v.src=url;setTimeout(()=>fin(null),4000)})}
+  v.src=url;setTimeout(()=>fin(null),7000)})}
 async function finishExport(X,blob,ext,extraNote){
+ if(X.prog)X.prog.innerHTML='<p class="mut">'+esc(T("expVerifying"))+"</p>";
  const probe=await probeExportedBlob(blob);
- const verdict=expProbeVerdict({W:X.dims.W,H:X.dims.H,dur:X.dur},probe);
+ const verdict=expProbeVerdict({W:X.dims.W,H:X.dims.H,dur:X.dur,
+  fps:X.fps,expectAudio:!!X.expectAudio},probe);
+ X.verdict=verdict;
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
- a.download="nalox-motion-"+Date.now()+"."+ext;a.click();
- X.prog.innerHTML=`<div class="liveDl done" style="text-align:center;padding:22px 16px">
- <div style="font-size:17px;font-weight:800">✓ Export done</div>
- <div class="liveDlPct" style="font-size:34px;margin:6px 0">100%</div>
- <div class="mut">${(blob.size/1048576).toFixed(2)} MB · ${ext.toUpperCase()} · ${esc(X.pathLabel||"")} · ${saveDestText()}${X.wantMp4&&ext!=="mp4"?" · MP4 not supported here, saved as WebM":""}${X.enhanceOn?" · Export enhance ON":" · Export enhance OFF"}${extraNote?" · "+esc(extraNote):""}</div>
- <div class="mut" style="margin-top:6px${verdict.warn?";color:var(--warn)":""}">Verified file: ${esc(verdict.text)}</div>
- <div style="display:flex;gap:10px;margin-top:14px"><button id="expAgain" class="primary" style="flex:1">Save</button><button id="expShare" style="flex:1">Share</button></div></div>`;
+ a.download="nalox-motion-"+Date.now()+"."+ext;
+ /* success ONLY after read-back matches; a failed/unverified probe
+    does not auto-download or claim done — Save anyway stays manual */
+ if(verdict.ok)a.click();
+ const stepNote=X.stepped?" · "+exportTierLabel(X.wantShort)+" → "+
+  exportTierLabel(X.short)+" "+X.dims.W+"×"+X.dims.H:"";
+ X.prog.innerHTML=`<div class="liveDl ${verdict.ok?"done":""}" style="text-align:center;padding:22px 16px">
+ <div style="font-size:17px;font-weight:800">${verdict.ok?"✓ "+esc(T("expDoneWord")):"⚠ "+esc(T("expSavedWarn"))}</div>
+ <div class="liveDlPct" style="font-size:34px;margin:6px 0">${verdict.ok?"100%":""}</div>
+ <div class="mut">${(blob.size/1048576).toFixed(2)} MB · ${ext.toUpperCase()} · ${esc(X.pathLabel||"")} · ${esc(saveDestText())}${stepNote}${X.wantMp4&&ext!=="mp4"?" · MP4 not supported here, saved as WebM":""}${X.enhanceOn?" · Export enhance ON":" · Export enhance OFF"}${extraNote?" · "+esc(extraNote):""}</div>
+ <div class="mut" style="margin-top:6px${verdict.warn?";color:var(--warn)":""}">${esc(T("expVerified"))}: ${esc(verdict.text)}</div>
+ <div style="display:flex;gap:10px;margin-top:14px"><button id="expAgain" class="primary" style="flex:1">${verdict.ok?"Save":esc(T("expSaveAnyway"))}</button><button id="expShare" style="flex:1">Share</button></div></div>`;
  const again=$("#expAgain");if(again)again.onclick=()=>{
   const a2=document.createElement("a");a2.href=a.href;a2.download=a.download;
   a2.click();toast(saveDestText())};
@@ -7628,12 +8430,13 @@ async function finishExport(X,blob,ext,extraNote){
    await navigator.share({files:[file],title:"Nalox Motion"});
   else if(navigator.share)await navigator.share({title:"Nalox Motion",text:"Made with Nalox Motion"});
   else toast("Share not available here — video is saved",1)}catch(e){}};
- if(typeof rqSet==="function")rqSet("Render done — "+
-  (blob.size/1048576).toFixed(2)+" MB "+ext.toUpperCase()+" saved. "+verdict.text);
- toast(verdict.warn?"Export saved — check the duration warning":"Export done · "+verdict.text,
-  verdict.warn?1:0)}
+ if(typeof rqSet==="function")rqSet((verdict.ok?"Render done — ":"Render check — ")+
+  (blob.size/1048576).toFixed(2)+" MB "+ext.toUpperCase()+
+  (verdict.ok?" saved. ":" not verified. ")+verdict.text);
+ toast(verdict.ok?T("expDoneWord")+" · "+verdict.text
+  :T("expSavedWarn")+" · "+verdict.text,verdict.ok?0:1)}
 function expCancelledUI(X){
- X.prog.innerHTML='<p class="mut">Export cancelled. No file made.</p>';
+ X.prog.innerHTML='<p class="mut">'+esc(T("expCancelledWord"))+"</p>";
  if(typeof rqSet==="function")rqSet("Render cancelled. No file made.")}
 
 /* ---- Precise audio: OfflineAudioContext mix, same gains/fades/ducking/
@@ -7882,7 +8685,7 @@ async function exportPrecise(X){
     const done=k+1,elapsed=(now-t0)/1000;
     const eta=done>0?elapsed/done*(sched.frames-done):0;
     expProgressSet(X,done/sched.frames*100,
-     "Frame "+done+" / "+sched.frames,
+     T("expFrameWord")+" "+done+" / "+sched.frames,
      t.toFixed(1)+"s / "+X.dur.toFixed(1)+"s · ~"+eta.toFixed(0)+"s left")}
    if(k%4===3)await new Promise(r=>setTimeout(r,0)) /* keep Cancel alive */}
   if(!X.cancelled&&!encErr)await enc.flush();
@@ -7895,6 +8698,7 @@ async function exportPrecise(X){
    '). No file was made — switch to Quick export and try again.</p>';
   if(typeof rqSet==="function")rqSet("Precise export failed. No file made.");
   return}
+ X.expectAudio=!!(audio&&audio.samples.length);
  const bytes=muxMp4({width:X.dims.W,height:X.dims.H,fps:X.fps,
   videoSamples:samples,avcC,
   audioSamples:audio?audio.samples:null,asc:audio?audio.asc:null,
@@ -7949,8 +8753,10 @@ async function exportQuick(X){
  const done=new Promise(r=>rec.onstop=r);
  expProgressUI(X,"Quick export — real time");
  const vTrackLive=liveStream.getVideoTracks()[0];
+ X.framesPresented=0;X.framesTotal=Math.max(1,Math.round(X.dur*X.fps));
  if(stepped&&vTrackLive)
-  window._expReqFrame=()=>{try{vTrackLive.requestFrame()}catch(e){}};
+  window._expReqFrame=()=>{try{vTrackLive.requestFrame();
+   X.framesPresented++}catch(e){}};
  S.time=0;syncVideo();render();
  if(window._expReqFrame)window._expReqFrame();
  rec.start(200);play();
@@ -7963,7 +8769,8 @@ async function exportQuick(X){
   const wall=(performance.now()-rateT0)/1000;
   const rate=wall>.5?(S.time-rateTime0)/wall:1; /* timeline sec per wall sec */
   const eta=rate>0.05?(dur-S.time)/rate:Math.max(0,dur-S.time);
-  expProgressSet(X,pct,(liveBytes/1048576).toFixed(2)+" MB recorded",
+  expProgressSet(X,pct,T("expFrameWord")+" "+Math.min(X.framesPresented||0,X.framesTotal||0)+
+   " / "+(X.framesTotal||0)+" · "+(liveBytes/1048576).toFixed(2)+" MB",
    S.time.toFixed(1)+"s / "+dur.toFixed(1)+"s · ~"+eta.toFixed(1)+"s left"+
    (rate<0.9?" (device rendering slower than real time — duration may drift; Precise fixes this)":""));
   const wallTotal=(performance.now()-t0)/1000;
@@ -7979,6 +8786,7 @@ async function exportQuick(X){
  try{liveStream.getVideoTracks().forEach(t=>t.stop())}catch(e){}
  /* audio tracks belong to the shared _audDest — never stop those */
  if(X.cancelled){expCancelledUI(X);return}
+ X.expectAudio=!!hasAud;
  const isMp4=!!(mime&&mime.indexOf("mp4")>=0),ext=isMp4?"mp4":"webm";
  const blob=new Blob(chunks,{type:isMp4?"video/mp4":"video/webm"});
  if(!blob.size){prog.innerHTML='<p style="color:var(--warn)">Export produced an empty file at '+
@@ -7986,7 +8794,7 @@ async function exportQuick(X){
  await finishExport(X,blob,ext,
   stepped?"exact frames presented, real-time container":"")}
 
-async function exportVideo(){const prog=$("#expProg");
+async function exportVideo(){const prog=window._expProgEl||$("#expProg");
  const mode=exportMode();
  if(mode==="quick"&&(!window.MediaRecorder||!canvas.captureStream)){
   if(prog)prog.innerHTML='<p style="color:var(--warn)">This browser cannot record canvas video. Try Chrome. No file was made.</p>';return}
@@ -7997,15 +8805,28 @@ async function exportVideo(){const prog=$("#expProg");
   :(enh.interp?Math.min(60,enh.fps||30):60);
  let short=EXPORT_TIERS.includes(+($("#expRes")||{}).value)
   ?+$("#expRes").value:(EXPORT_TIERS.includes(SETTINGS.expRes)?SETTINGS.expRes:1080);
- const wantShort=short;let dims=exportDims(short,oldW,oldH);
- pause();exporting=true;
+ const wantShort=short;
+ /* v27 batch3: explicit step-down preflight BEFORE render. Probe the
+    wanted tier down; if this device cannot hold it, say so in
+    EN/HI/BN and let the user confirm the real tier. Render dims and
+    container metadata both use the stepped tier — never the wanted. */
  if(prog)prog.innerHTML='<p class="mut">Preparing '+exportTierLabel(short)+
-  ' canvas '+dims.W+'×'+dims.H+' @ '+fps+'fps — checking this device can hold it…</p>';
+  ' @ '+fps+'fps — checking this device can hold it…</p>';
  await new Promise(r=>setTimeout(r,30));
- while(short>540&&!probeExportCanvas(dims.W,dims.H)){
-  short=EXPORT_TIERS[EXPORT_TIERS.indexOf(short)-1];dims=exportDims(short,oldW,oldH)}
- if(short<wantShort)toast("Device cannot hold "+exportTierLabel(wantShort)+
-  " — exporting real "+exportTierLabel(short)+" "+dims.W+"×"+dims.H,1);
+ const plan=exportStepDownPlan(wantShort,EXPORT_TIERS,
+  s=>{const d=exportDims(s,oldW,oldH);return probeExportCanvas(d.W,d.H)});
+ short=plan.short;let dims=exportDims(short,oldW,oldH);
+ if(plan.stepped){
+  const msg=T("expStepDown").replaceAll("{want}",exportTierLabel(wantShort))
+   .replaceAll("{actual}",exportTierLabel(short))
+   .replaceAll("{dims}",dims.W+"×"+dims.H);
+  toast(msg,1);
+  if(prog){
+   const ch=await expChoice({prog},esc(msg),
+    [{id:"go",label:T("expStepDownGo").replaceAll("{actual}",exportTierLabel(short)),primary:true},
+     {id:"cancel",label:T("expCancelWord")}]);
+   if(ch!=="go"){expCancelledUI({prog});return}}}
+ pause();exporting=true;
  const enhanceOn=SETTINGS.expEnhance===true,prevEnh=_expEnhancePreview;
  _expEnhancePreview=enhanceOn; /* same pass preview shows when toggle is on */
  window._restoreExportQuality=()=>{_expEnhancePreview=prevEnh};
@@ -8013,7 +8834,8 @@ async function exportVideo(){const prog=$("#expProg");
  try{ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high"}catch(e){}
  fitStage();render();
  _transparentExport=!!SETTINGS.transparent;
- const X={prog,mode,dims,fps,short,mbps:SETTINGS.bitrate||exportBitrateMbps(short,fps),
+ const X={prog,mode,dims,fps,short,wantShort,stepped:plan.stepped,
+  mbps:SETTINGS.bitrate||exportBitrateMbps(short,fps),
   wantMp4:(SETTINGS.expFormat||"mp4")==="mp4",enhanceOn,dur:totalDur(),
   cancelled:false,rec:null,hiddenPaused:false,pathLabel:""};
  _expState=X;
@@ -8036,7 +8858,57 @@ async function exportVideo(){const prog=$("#expProg");
   fitStage();S.time=Math.min(oldTime,Math.max(0,totalDur()-.001));
   syncVideo();render();
   if(wakeLock)try{wakeLock.release()}catch(e){}
-  if(_expState===X)_expState=null}}
+  if(_expState===X)_expState=null;
+  if(window._expProgEl===prog)window._expProgEl=null}}
+
+/* v27 batch5: full-height export sheet — Res/FPS/size estimate/
+   destination before render, real frame progress + cancel in-sheet,
+   success only after finishExport read-back verdict. Reuses the same
+   SETTINGS + exportVideo graph as the panel (no second engine). */
+function openExportSheet(){
+ const modal=$("#expSheetModal"),sheet=$("#expSheet");
+ if(!modal||!sheet)return;
+ const res=EXPORT_TIERS.includes(SETTINGS.expRes)?SETTINGS.expRes:1080;
+ const fps=[24,30,60].includes(SETTINGS.expFps)?SETTINGS.expFps:60;
+ sheet.innerHTML=`
+ <div class="row sheetHead"><b class="grow" style="font-size:19px">${T("export")}</b>
+ <button id="expSheetClose">${T("expClose")}</button></div>
+ <label>${T("resolution")}</label><select id="expSheetRes" style="width:100%">
+ ${EXPORT_TIERS.map(r=>{const d=exportDims(r,S.W,S.H);
+  return `<option value="${r}" ${r===res?"selected":""}>${exportTierLabel(r)} — ${d.W}×${d.H}</option>`}).join("")}</select>
+ <label>${T("frameRate")}</label><div class="pills" id="expSheetFps">
+ ${[24,30,60].map(f=>`<button data-fps="${f}" class="${f===fps?"on":""}">${f} fps</button>`).join("")}</div>
+ <p class="mut" id="expSheetEst"></p>
+ <p class="mut">${T("expDestination")}: <b>${esc(saveDestText())}</b></p>
+ <p class="mut">${esc(benchText())} · ${T("proxyHint")}</p>
+ <button class="primary" id="expSheetGo" style="width:100%;padding:15px;margin-top:10px">${T("expStart")}</button>
+ <div id="expSheetProg" style="margin-top:12px"></div>`;
+ modal.classList.add("on");
+ const est=()=>{const r=+sheet.querySelector("#expSheetRes").value;
+  const f=SETTINGS.expFps||60,b=SETTINGS.bitrate||exportBitrateMbps(r,f);
+  const d=exportDims(r,S.W,S.H);
+  sheet.querySelector("#expSheetEst").textContent=
+   T("outputWord")+": "+d.W+"×"+d.H+" · "+f+"fps · "+b+" Mbps · "+
+   T("expSizeEst")+" ~"+exportSizeEstimate({mbps:b,durSec:totalDur()}).toFixed(1)+
+   " MB "+T("forWord")+" "+totalDur().toFixed(1)+"s"};
+ est();
+ sheet.querySelector("#expSheetRes").onchange=e=>{
+  SETTINGS.expRes=+e.target.value;saveSettings();
+  const er=$("#expRes");if(er)er.value=e.target.value;est()};
+ sheet.querySelectorAll("#expSheetFps button").forEach(b=>b.onclick=()=>{
+  SETTINGS.expFps=+b.dataset.fps;saveSettings();
+  sheet.querySelectorAll("#expSheetFps button").forEach(x=>
+   x.classList.toggle("on",x===b));est()});
+ sheet.querySelector("#expSheetClose").onclick=()=>{
+  if(!exporting)modal.classList.remove("on")};
+ sheet.querySelector("#expSheetGo").onclick=async()=>{
+  const go=sheet.querySelector("#expSheetGo"),
+   close=sheet.querySelector("#expSheetClose"),
+   prog=sheet.querySelector("#expSheetProg");
+  go.disabled=true;close.disabled=true;
+  window._expProgEl=prog;
+  try{await exportVideo()}
+  finally{window._expProgEl=null;go.disabled=false;close.disabled=false}}}
 /* Hidden tab during export: Quick pauses recorder+playback and offers
    Resume (audio/video would otherwise desync); Precise keeps going but
    timers throttle, so warn honestly. */
@@ -8048,7 +8920,7 @@ document.addEventListener("visibilitychange",()=>{
   const w=$("#expWarn");
   if(w&&!$("#expResume")){w.innerHTML=
    '<p style="color:var(--warn)">Tab hidden — Quick export paused so sound and picture stay in sync.</p>'+
-   '<button id="expResume" class="primary" style="margin:6px 0">Resume export</button>';
+   '<button id="expResume" class="primary" style="margin:6px 0">'+T('expResume')+'</button>';
    const b=$("#expResume");if(b)b.onclick=()=>{
     X.hiddenPaused=false;w.innerHTML="";
     if(X.onResumeAdjust)X.onResumeAdjust();
@@ -8585,7 +9457,7 @@ function closeEditor(){pause();autosave();if(document.body.classList.contains("p
  $("#bottomnav").style.display="";renderProjects();requestAnimationFrame(()=>moveLiquidPill())}
 $("#btnBack").onclick=closeEditor;
 $("#btnUndo").onclick=undo;$("#btnRedo").onclick=redo;
-$("#btnExportTop").onclick=()=>{openToolPanel("export");if(document.body.classList.contains("pc"))setPcBottom("render");toast("Export panel open")};
+$("#btnExportTop").onclick=()=>{openExportSheet()};
 function showTab(tab){$$("#bottomnav button[data-tab]").forEach(x=>x.classList.toggle("on",x.dataset.tab===tab));moveLiquidPill(tab);
  $$(".tabpage").forEach(p=>p.classList.toggle("on",p.id==="tab-"+tab));
  if(tab==="projects")renderProjects();if(tab==="me")renderAccount();
@@ -8628,7 +9500,7 @@ function npOpen(){try{newFps=PROJECT_FPS.includes(SETTINGS.expFps)?SETTINGS.expF
  if(!$("#npName").value)$("#npName").value="";
  $("#npBg").value=(S.bg&&/^#[0-9a-f]{6}$/i.test(S.bg.color))?S.bg.color:"#10131c";
  npPaint();openModal("#newModal");const _ns=$("#newModal .sheet");if(_ns)_ns.scrollTop=0}
-$("#btnNewFab").onclick=npOpen;
+{const _fab=$("#btnNewFab");if(_fab)_fab.onclick=npOpen}
 $("#newClose").onclick=()=>$("#newModal").classList.remove("on");
 $("#newModal").addEventListener("click",e=>{if(e.target.id==="newModal")e.currentTarget.classList.remove("on")});
 $$("#newRatios button").forEach(b=>b.onclick=()=>{newRatio=b.dataset.nratio;
@@ -8718,12 +9590,9 @@ $("#loginEmail").addEventListener("keydown",e=>{if(e.key==="Enter")$("#loginGo")
 $("#setSafe").addEventListener("change",e=>{SETTINGS.safe=e.target.checked;saveSettings();applySettings();render()});
 $("#setSnap").addEventListener("change",e=>{SETTINGS.snap=e.target.checked;saveSettings();applySettings();toast("Snap "+(S.snap?"ON":"OFF"))});
 
-/* AI Lab cards (honest Phase 2) */
-$("#aiGrid").innerHTML=[["msg","Captions — All World Languages","Voice-to-text EN/HI/BN + 30+ languages, Hinglish + Banglish"],
-["person","AI Background Remove","Subject cutout"],["zoom","AI Upscale 2x/4x","Low-light enhance"],
-["mic","AI Voice HI/BN","Hindi + Bengali TTS"],["bot","Nalox Copilot","Chat to edit"],
-["turtle","Optical Flow Slow-Mo","Smooth 120fps"]].map(([i,n,d])=>
- `<button class="card phase" disabled><span class="ic">${ICONS_JS[i]||""}</span><b>${n}</b><span>${d}</span><span class="phaseTag">PHASE 2</span></button>`).join("");
+/* v27 b6: disabled PHASE cards removed; honest Phase-2 note stays
+   in the Captions panel below instead of dead cards. */
+$("#aiGrid").innerHTML='<p class="mut">'+T("aiPhaseNote")+"</p>";
 
 /* Home preset rows — live cards from catalog (re-rendered when the
    3,000-preset pack finishes loading) */
@@ -8957,7 +9826,7 @@ function presetCard(p){const shI=Number.isFinite(+p.intensity)?Math.round(+p.int
  p.kind==="lut"?"LUT "+(p.lut?p.lut.size+"³":"")+" • live preview":p.transLabel+" • "+p.transDur+"s");
  const _fav=(typeof readPresetStore==="function"?readPresetStore("naloxFavPresets",[]):[]).includes(p.name);
  return `<button class="pcard" data-preset="${p.id}"><span class="favStar ${_fav?"on":""}" data-fav="${p.id}" role="button" aria-label="${_fav?T("pfFavRemove"):T("pfFavAdd")}" aria-pressed="${_fav}">${_fav?"\u2605":"\u2606"}</span>${presetView(p)}
- <div class="cap">${esc(p.name)}<span>${esc(sub)} • tap to see</span></div></button>`}
+ <div class="cap">${esc(p.name)}<span>${esc(sub)} • tap to see</span></div><span class="applyChip" data-apply="${p.id}" role="button" aria-label="Apply ${esc(p.name)}">${T("applyWord")}</span></button>`}
 function readPresetStore(key,fallback){
  try{const value=JSON.parse(localStorage.getItem(key)||"null");
   return value==null?fallback:value}catch(e){return fallback}}
@@ -9420,7 +10289,7 @@ function catalogSublabel(cat){
  const n=new Set(PRESETS.filter(p=>cat==="Viral"?p.viral:p.cat===cat).map(p=>p[spec[0]]).filter(v=>v!=null&&v!=="")).size;
  return n?n+" "+spec[1]:""}
 function presetChrome(){
- const hd=$("#presetHeading");if(hd)hd.textContent=PRESET_COUNTS.All.toLocaleString()+" preset variants — tap to see.";
+ const hd=$("#presetHeading");if(hd)hd.textContent=T("presetVariants").replace("{n}",PRESET_COUNTS.All.toLocaleString());
  $("#presetCats").innerHTML=PRESET_CATS.map(c=>
   `<button data-pc="${c}" class="${c===presetCat?"on":""}">${c} ${PRESET_COUNTS[c]}</button>`).join("");
  const _base=presetCat==="All"?PRESETS:presetCat==="Viral"?PRESETS.filter(p=>p.viral)
@@ -9506,6 +10375,10 @@ $("#presetFilters").addEventListener("click",e=>{const b=e.target.closest&&e.tar
  if(!b)return;
  if(b.dataset.pfilter==="fav")presetFavOnly=!presetFavOnly;else presetMineOnly=!presetMineOnly;
  renderPresets()});
+document.addEventListener("click",e=>{
+ const ap=e.target.closest&&e.target.closest("[data-apply]");
+ if(ap&&PRESET_BY_ID[+ap.dataset.apply]){e.stopPropagation();e.preventDefault();
+  applyPreset(PRESET_BY_ID[+ap.dataset.apply])}},true);
 $("#presetGrid").addEventListener("click",e=>{
  const star=e.target.closest&&e.target.closest("[data-fav]");
  if(star){e.stopPropagation();togglePresetFav(PRESET_BY_ID[+star.dataset.fav],star);
@@ -9859,7 +10732,7 @@ function showImportReport(title,lines,applyLabel,applyFn){
  $("#impLib").onclick=()=>{$("#importModal").classList.remove("on");openLibrary()};
  const ap=$("#impApply");if(ap)ap.onclick=()=>{$("#importModal").classList.remove("on");applyFn&&applyFn()}}
 function addToLibrary(item){IMPORT_LIB.unshift(item);renderImportHome()}
-function renderImportHome(){const el=$("#libCount");if(el)el.textContent=IMPORT_LIB.length+" imported";
+function renderImportHome(){const el=$("#libCount");if(el)el.textContent=T("libImported").replace("{n}",IMPORT_LIB.length);
  const box=$("#importLibHome");if(!box)return;
  box.innerHTML=IMPORT_LIB.slice(0,3).map((it,i)=>`<div class="libItem"><div class="grow"><b>${esc(it.name)}</b><div class="mut">${esc(it.kind)} • ${esc(it.note||"")}</div></div>${it.apply?`<button data-libapply="${i}" class="primary">Apply</button>`:""}</div>`).join("");
  $$("#importLibHome [data-libapply]").forEach(b=>b.onclick=()=>IMPORT_LIB[+b.dataset.libapply].apply())}
@@ -10071,7 +10944,7 @@ function currentCreditName(sourceLabel){
 function recountPresets(){if(typeof buildPresetIndex==="function")buildPresetIndex();PRESET_COUNTS.All=PRESETS.length;
  PRESET_BY_CAT.Viral=PRESETS.filter(p=>p.viral);
  ["Viral","Shake","CC","Quality","Zoom","Text","Transition"].forEach(c=>PRESET_COUNTS[c]=PRESET_BY_CAT[c].length);
- const hd=$("#presetHeading");if(hd)hd.textContent=PRESET_COUNTS.All.toLocaleString()+" preset variants — tap to see."}
+ const hd=$("#presetHeading");if(hd)hd.textContent=T("presetVariants").replace("{n}",PRESET_COUNTS.All.toLocaleString())}
 function uniquePresetName(name){let n=(name||"My Preset").trim().slice(0,60)||"My Preset";
  if(!PRESETS.some(p=>p.name===n))return n;let i=2;while(PRESETS.some(p=>p.name===n+" ("+i+")"))i++;return n+" ("+i+")"}
 function addCustomPreset(p,skipSave){
@@ -10954,7 +11827,7 @@ body:not(.pc) #timeline{max-height:168px;padding:4px 0 6px}
 body:not(.pc) .transport{padding:2px 12px}
 #nxBar{display:none!important}
 </style>
-<script>document.title="Nalox Motion — v26";</script>
+<script>document.title="Nalox Motion — v27";</script>
 
 <style id="v12css">
 /* v12 clean-room interface pass: own design */
@@ -11025,7 +11898,7 @@ body:not(.pc) #v10Rows button{min-height:44px}
   new MutationObserver(()=>{if(add.parentNode!==clipRow||clipRow.lastChild!==add)clipRow.appendChild(add)})
    .observe(clipRow,{childList:true});
   clipRow.appendChild(add)}
- document.title="Nalox Motion — v26";
+ document.title="Nalox Motion — v27";
 })();
 </script>
 <style id="v15css">
@@ -11067,7 +11940,7 @@ button{transition:background-color .12s ease,color .12s ease}
 </style>
 <script id="v15js">
 (function(){
- document.title="Nalox Motion — v26";
+ document.title="Nalox Motion — v27";
  const panel=document.getElementById("panel"),bar=document.getElementById("v10Bar");
  const titles={edit:"Edit",audio:"Audio",text:"Text",effects:"Effects",overlay:"Overlay",
   captions:"Captions",filter:"Filter / CC",sticker:"Stickers",transitions:"Transitions",
@@ -11201,7 +12074,7 @@ body.pc .toast{top:calc(env(safe-area-inset-top,0px) + 52px)!important;bottom:au
 /* ===== v17 Chrome fixes ===== */
 (function(){
 "use strict";
-document.title="Nalox Motion — v26";
+document.title="Nalox Motion — v27";
 const $q=s=>document.querySelector(s),$$q=s=>[...document.querySelectorAll(s)];
 const TITLES={edit:"Edit",audio:"Audio",text:"Text",effects:"Effects",overlay:"Overlay",
  captions:"Captions",filter:"Filter / CC",sticker:"Stickers",transitions:"Transitions",
@@ -11251,7 +12124,7 @@ function syncPresetCounts(){
  const n=catalogCount();if(!n)return;
  const s=n.toLocaleString("en-IN");
  const hd=$q("#presetHeading");
- if(hd)hd.textContent=s+" preset variants — tap to see.";
+ if(hd)hd.textContent=T("presetVariants").replace("{n}",s);
  const about=$q("#aboutStats");
  if(about)about.textContent=about.textContent.replace(/^[\d,]+/,s);
  const pc=$q("#pcStatusPresets");if(pc)pc.textContent=s;
@@ -11259,7 +12132,6 @@ function syncPresetCounts(){
   b.textContent=/^All\b/.test(b.textContent.trim())?"All "+s+" variants":"Preset Catalog ("+s+" variants)"});
  const note=$$q("#pcSecFx .mut").find(el=>/full catalog/.test(el.textContent));
  if(note)note.textContent="Quick buttons apply a preset from that category. All "+s+" variants opens the full catalog inside the editor.";
- try{if(typeof I18N!=="undefined"&&I18N.en)I18N.en.presets=s+" preset variants — tap to see."}catch(e){}
  const ov=$q("#v17PresetTitle");if(ov&&ov.dataset.open)ov.textContent="Preset variants ("+s+") — tap to apply";
 }
 if(typeof recountPresets==="function"&&!window.__v17rc){window.__v17rc=1;const _rc=recountPresets;
@@ -11445,11 +12317,11 @@ setTimeout(()=>{dedupeSheet();syncPresetCounts();try{fitStage()}catch(e){}},80);
 })();
 </script><script id="v20js">
 (function(){
- document.title="Nalox Motion — v26";
+ document.title="Nalox Motion — v27";
  function walk(fn){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())fn(n)}
  function fix(){
   walk(n=>{let t=n.nodeValue,o=t;
-   t=t.replace(/Nalox Motion v(1[89]|2[0-5])/g,"Nalox Motion v26");
+   t=t.replace(/Nalox Motion v(1[89]|2[0-6])/g,"Nalox Motion v27");
    t=t.replace(/\d+\.\d{3,}/g,m=>parseFloat(m).toFixed(2));
    if(t!==o)n.nodeValue=t});
   // export estimate format-aware + sync render queue resolution
@@ -11467,7 +12339,7 @@ setTimeout(()=>{dedupeSheet();syncPresetCounts();try{fitStage()}catch(e){}},80);
 })();
 </script><script id="v21js">
 (function(){
- document.title="Nalox Motion — v26";
+ document.title="Nalox Motion — v27";
  /* Preset count unify: one total everywhere. Built-in pack = rows loaded;
     catalog total includes user's own uploads, and pack line says both. */
  function unify(){
@@ -11532,9 +12404,19 @@ body:not(.pc) #editor.on #v26Sub{display:flex}
 .v26Grid button{flex:1 1 30%;min-height:44px;border-radius:12px;background:#1b2030;color:#eef1f7;border:0;font-size:12.5px;padding:9px 6px}
 .v26Grid button.on{background:#e11d2e;color:#fff;font-weight:700}
 body.light .v26Grid button,body.light #v26Sub button{background:#e8ecf5;color:#141824}
-/* Home: 4 tabs */
-#bottomnav [data-tab="projects"],#bottomnav [data-tab="library"],#bottomnav #btnNewFab{display:none!important}
-#bottomnav button{flex:1}
+/* v27 b6: static 4-tab nav (Home/Editor/Presets/Profile) in HTML,
+   fixed height so tab switches never jump layout */
+#bottomnav{height:calc(var(--nav-h) + 12px)}
+#bottomnav>button{flex:1 1 0;min-width:0}
+#homeMore{margin-top:14px}
+#homeMore>summary{cursor:pointer;font-weight:800;font-size:15px;padding:12px 4px;list-style:none}
+#homeMore>summary::-webkit-details-marker{display:none}
+#homeMore>summary::after{content:" ▾";color:var(--mut)}
+#homeMore[open]>summary::after{content:" ▴"}
+/* preset search sticks while the 3-col grid scrolls under it */
+#tab-presets #presetSearch{position:sticky;top:0;z-index:6;background:var(--card);box-shadow:0 6px 14px rgba(0,0,0,.25)}
+#presetGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pcard .applyChip{position:absolute;right:6px;bottom:6px;z-index:3;background:var(--acc);color:#fff;font-size:10px;font-weight:800;padding:5px 10px;border-radius:99px;box-shadow:0 4px 10px rgba(0,0,0,.4)}
 .hero .row #btnSample,.hero p{display:none}
 #btnNewVideo{width:100%;padding:16px;font-size:16px;border-radius:14px}
 #v26Continue{margin-bottom:16px}
@@ -11547,6 +12429,18 @@ body.light .v26Grid button,body.light #v26Sub button{background:#e8ecf5;color:#1
 .v26ProfileGrid button{min-height:52px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--txt);font-weight:600;text-align:left;padding:13px 14px}
 #newModal .importSecToggle{display:none!important}
 #newModal #importStudioSec{margin-top:14px}
+/* v27 b10 width guards: 320/360/375/412 no overlap */
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card,.pcard{min-width:0;overflow-wrap:anywhere}
+#bottomnav button span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#presetSearch{width:100%;box-sizing:border-box}
+.edtop button{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modalWrap .sheet{max-width:100vw;box-sizing:border-box}
+@media(max-width:412px){.sliders{grid-template-columns:1fr 1fr;gap:4px 10px}}
+@media(max-width:375px){#home{padding-left:12px;padding-right:12px}.hero .row{flex-wrap:wrap}}
+@media(max-width:360px){.cards{gap:8px}.grid3{gap:6px}#bottomnav button[data-tab]{font-size:10px}}
+@media(max-width:320px){.sliders{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .edtop{gap:4px;padding-left:8px;padding-right:8px}#btnEnhance{display:none}}
 </style>
 <script id="v26js">
 /* v26 batch1+2: phone declutter + Home. Clean-room, reuses existing
@@ -11758,14 +12652,8 @@ paintDock();
 
 /* ============ Batch 2: Home ============ */
 /* bottom nav: Home / Editor / Presets / Profile */
-const nav=$q("#bottomnav");
-if(nav&&!$q("#v26NavEditor")){
- const presetsBtn=nav.querySelector('[data-tab="presets"]');
- const b=document.createElement("button");b.id="v26NavEditor";b.type="button";
- b.innerHTML='<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20l4-1L20 7l-3-3L5 16z"/><path d="M13.5 6.5l3 3"/></svg></span><span data-v26i18n="navEditor">'+tr("navEditor")+"</span>";
- if(presetsBtn)presetsBtn.before(b);else nav.appendChild(b);
- b.onclick=()=>{try{openEditor()}catch(e){}};
-}
+const navEd=$q("#v26NavEditor"); /* static in HTML (v27 b6) */
+if(navEd)navEd.onclick=()=>{try{openEditor()}catch(e){}};
 /* big New Project opens the existing New Project sheet (ratio/sample/element + Import Studio) */
 const newBtn=$q("#btnNewVideo");
 function paintNewBtn(){if(newBtn)newBtn.textContent=tr("newProject")}
@@ -11792,7 +12680,7 @@ function paintContinue(){
  cont.innerHTML="<h2>"+tr("continueWord")+'</h2><button type="button"><b>'+
   String(p.name||tr("continueWord")).replace(/</g,"&lt;")+"</b><span>"+
   String(p.date||"").replace(/</g,"&lt;")+"</span></button>";
- cont.querySelector("button").onclick=()=>{try{showTab("projects")}catch(e){}};
+ cont.querySelector("button").onclick=()=>{try{restore(p.data);openEditor();toast(tr("continueWord")+" — "+String(p.name||""))}catch(e){try{showTab("projects")}catch(e2){}}};
 }
 paintContinue();
 document.addEventListener("click",e=>{
@@ -11828,11 +12716,7 @@ if(me&&!$q("#v26ProfileMore")){
    return}
   try{showTab(k)}catch(err){}
  });
- /* move the two home card grids under Profile (handlers preserved) */
- const grids=$$q("#tab-edit .cards");
- grids.forEach(g=>wrap.appendChild(g));
- const coming=$$q("#tab-edit h2").find(h=>h.dataset.i18n==="coming");
- if(coming)coming.style.display="none";
+ /* v27 b6: home card grids stay on Home (4 primary + More) */
 }
 /* repaint v26 strings + Continue on tab/lang change */
 if(typeof showTab==="function"&&!window.__v26st){window.__v26st=1;const _st=showTab;
