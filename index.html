@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="icon-512.png">
 <meta name="theme-color" content="#0b0d12">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Nalox Motion — v31</title>
+<title>Nalox Motion — v32</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#0b0d12;--card:#141824;--card2:#1b2030;--line:#262c3d;--txt:#eef1f7;--mut:#98a2b3;--acc:#6366f1;--acc2:#6366f1;--ok:#10b981;--warn:#f59e0b}
@@ -1333,7 +1333,7 @@ body.pc #toolbarWrap:after{display:none!important}
  <p class="mut" data-i18n="aiNote">AI tools for captions, enhance and auto cut.</p>
  <div class="cards" id="aiGrid"></div>
  <h3>Captions</h3>
- <p class="mut">Pick a language and a caption style, preview it live, then generate timed caption layers from your transcript or import an .srt file. Tap-to-time is in the editor's Captions panel. Voice-to-text coming soon.</p>
+ <p class="mut">Pick a language and a caption style, preview it live, then generate timed caption layers from your transcript or import an .srt file. Tap-to-time is in the editor's Captions panel. Voice-to-text (auto transcribe) is Phase 2 — not available yet; captions today come from your typed/pasted transcript or an .srt file.</p>
  <label>Caption language</label>
  <select id="captionLang"></select>
  <label>Transcript (type or paste what is spoken)</label>
@@ -1346,7 +1346,7 @@ body.pc #toolbarWrap:after{display:none!important}
  <button class="primary grow" id="captionGenerate">Generate timed captions</button>
  <button class="grow" id="captionAddOne">Add one caption layer</button>
  </div>
- <p class="mut"><span class="phaseTag">PHASE 2</span> Voice-to-text engine is Phase 2 (not available yet). The 34 caption-language labels below are for typed or imported (.srt) captions today.</p>
+ <p class="mut"><span class="phaseTag">PHASE 2</span> Voice-to-text (auto transcribe) is Phase 2 — not available yet. Captions today come from your typed/pasted transcript or an imported .srt file (34 caption languages).</p>
  <h3 data-i18n="aiReal">Works right now</h3>
  <div class="cards">
  <button class="card" id="aiBeat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8.5 20 20M8.5 15.5 20 4"/></svg></span><b data-i18n="beatMark">Beat Markers</b><span data-i18n="beatMarkD">Add beats, auto-cut on them</span></button>
@@ -1435,7 +1435,7 @@ body.pc #toolbarWrap:after{display:none!important}
  </div>
  <div class="freeNote">Almost everything is FREE — editor, presets, stickers, keyframes, PC Mode and export. Only a few Pro features are marked ◆.</div>
  <div class="plan"><b>Nalox Pro ◆</b><div class="price">₹79<span class="mut">/month</span></div>
- <ul><li>◆ Pro presets pack (marked presets)</li><li>◆ 4K export</li><li>PC .ffx import — free for everyone</li><li>◆ AI captions HI/BN</li><li>No watermark • Priority support</li></ul>
+ <ul><li>◆ Pro presets pack (marked presets)</li><li>◆ 4K export</li><li>PC .ffx import — free for everyone</li><li>◆ AI captions HI/BN (Phase 2 — coming soon)</li><li>No watermark • Priority support</li></ul>
  <button class="primary planBtn" data-plan="Pro" style="width:100%">See Pro — ₹79/month</button></div>
  <div class="plan"><b>Nalox Ultra ◆</b><div class="price">₹179<span class="mut">/month</span></div>
  <ul><li>Everything in Pro</li><li>◆ Cloud render</li><li>◆ AI upscale 4x</li><li>◆ Community Rooms</li><li>Priority everything</li></ul>
@@ -1446,7 +1446,7 @@ body.pc #toolbarWrap:after{display:none!important}
  <label><input type="checkbox" id="setSnap" checked style="width:auto"> <span data-i18n="snap">Snap layers to center</span></label>
  <label data-i18n="language">Language</label>
  <div class="langs"><button data-lang="en" class="on">English</button><button data-lang="hi">हिन्दी</button><button data-lang="bn">বাংলা</button></div>
- <p class="mut" style="margin-top:16px">Made by Nalox • Nalox Motion v31</p>
+ <p class="mut" style="margin-top:16px">Made by Nalox • Nalox Motion v32</p>
  </section>
 
  <!-- SETTINGS TAB (v6.6) -->
@@ -1483,7 +1483,7 @@ body.pc #toolbarWrap:after{display:none!important}
  <details class="help"><summary data-i18n="helpQ3">Where do exported videos go?</summary><p data-i18n="helpA3">In the Android app, exports save to Gallery (Nalox Motion folder). In a browser, they save to Downloads.</p></details>
  <details class="help"><summary data-i18n="helpQ4">Do I need an account or payment to edit?</summary><p data-i18n="helpA4">No. Editing works as guest and almost everything is free. A few Pro features are marked ◆; payment is coming soon.</p></details>
  <h3 data-i18n="about">About</h3>
- <div class="plan"><b>Nalox Motion</b> <span class="badge">v31</span>
+ <div class="plan"><b>Nalox Motion</b> <span class="badge">v32</span>
  <p class="mut" data-i18n="aboutD">Pro phone editor — presets, PC .ffx import, PC Mode, Library, captions, voiceover. English + Hindi + Bengali. Made by Nalox.</p>
  <p class="mut" id="aboutStats">3,220 preset variants · 61 templates · 54 transitions · 30 animations · Color Grade / Adjustment / PiP / Beat Detect · Skew / Trim Paths / Repeater / Text on Path / Scopes / History</p></div>
  </section>
@@ -1781,7 +1781,7 @@ function plateFile(n,ext){const i=((Math.round(n)%PLATE_COUNT)+PLATE_COUNT)%PLAT
  return assetUrl("plates/plate-"+String(i).padStart(2,"0")+"."+ext)}
 const PHOTOS=Array.from({length:15},(_,i)=>plateFile(i,"jpg"));
 const I18N={
-en:{tagline:"Pro editing, presets and PC Mode — one editor",heroT:"Pro editing, on your phone.",heroP:"Load your video or photo, cut, add text, stickers, CC, keyframes — then export a real file. Tap a tool — panels open below the timeline.",newVideo:"＋ New Video",sample:"▶ Sample Project",autoCut:"Auto Cut",autoCutD:"Split clip on every beat marker",retouch:"Retouch",retouchD:"Brightness, glow, smooth look",photoTools:"Photo Tools",photoToolsD:"Filters, CC, background, mask",pcMode:"PC Mode",pcModeD:"Desktop-style interface",trendingCC:"Trending CC — tap to apply",coming:"More tools",templates:"Templates — tap, it opens ready to edit",aiNote:"AI tools for captions, enhance and auto cut.",aiReal:"Works right now",beatMark:"Beat Markers",beatMarkD:"Add beats, auto-cut on them",captionStyle:"Caption Style Text",captionStyleD:"Viral caption text layer",presets:"3,220 preset variants — tap to see.",searchPreset:"Search presets…",projects:"My Projects",saveProject:"Save Current Project",me:"Me",guest:"Guest — editing works without account",googleNote:"Account is saved on this device for now — Google sign-in coming soon.",google:"Continue with Google",settings:"Settings (really work)",safeZone:"Safe-zone guides on preview",snap:"Snap layers to center",language:"Language",navEdit:"Home",navTpl:"Templates",navAI:"AI Lab",navPreset:"Presets",navProj:"Projects",navMe:"Profile",export:"Export",applyWord:"Apply",libImported:"{n} imported",importStudioT:"Import Studio — PC files on phone",importStudioD:"Bring PC preset, project, photo-look and motion XML files. We read what we can and give you a clear Import Report.",impPreset:"PC Preset",impProject:"PC Project",impVideoProject:"Video Project",impPhotoLook:"Photo Look",impLayered:"Layered Image",impMotionXml:"Motion XML",impFont:"Font",impStickerPack:"Sticker Pack",impMedia:"Video / Photo",impAny:"Any File",impMyLibrary:"My Library",impAnyMedia:"any media",impAutoDetect:"auto-detect",impFileLabel:"Import a PC file (.ffx / .aep / .cube / .xmp / media)",todaysPickH:"Today's Pick — live, tap to see",viralH:"Viral Now — trending shake, CC, text",templatesD:"Ready edits, tap to open",aiLabD:"Captions, cutout, upscale",boardsT:"Inspiration Boards",boardsD:"Save edit ideas into your boards",libraryT:"Nalox Library",libraryD:"Search stickers, photos, fonts, templates — tap to import",ffxImportT:"PC .ffx Import",ffxImportD:"PC presets on phone — try it",worksTag:"WORKS",newTag:"NEW",packChecking:"Preset pack: checking online…",checkUpdates:"Check updates",communityUpload:"Community Upload — add your preset (.ffx / .json / .cube)",communityFileLabel:"Community preset file (.ffx / .json / .cube)",showMorePresets:"Show more presets",presetVariants:"{n} preset variants — tap to see.",tlZoomWord:"Zoom",tlMulti:"Multi-select",tlCopy:"Copy sel.",tlRipple:"Ripple delete",tlFreeze:"Freeze frame",tlReverse:"Reverse",tlHint:"Drag clip to reorder • trim edges (snaps) • drag layer bar ←→ to move in time • ◆ = keyframe",expResume:"Resume export",backWord:"Back",undoWord:"Undo",redoWord:"Redo",playWord:"Play / Pause",kfGraphW:"Graph editor — drag the red handles",kfGraphHint:"Handles set the cubic-bezier easing for keyframes at the playhead. Curve = speed of change.",chromaW:"Chroma key (green/blue screen)",chromaTol:"Tolerance",chromaSoftW:"Softness",chromaSpillW:"Spill removal",chromaKeyColor:"Key color",chromaPick:"Pick from preview",chromaHint:"Chroma removes the key color for real in preview + export. Blend composites the clip over the background.",chromaPickHint:"Tap the green/blue area in the preview",chromaPicked:"Key color picked",chromaPickFail:"Could not pick that colour — try the colour box",groupAll:"Group all layers",groupHint:"Groups unparented layers under one Null controller — move/scale/rotate/keyframe the Null and the group follows. Ungroup: select the Null, Unparent all.",groupNeed2:"Need at least 2 unparented layers to group",groupDone:"Grouped under Null",moreTools:"More tools",aiPhaseNote:"Voice-to-text captions, AI background remove, AI upscale, Hindi/Bengali AI voice and slow-mo are coming with the Android app (Phase 2). Everything below works now."},
+en:{tagline:"Pro editing, presets and PC Mode — one editor",heroT:"Pro editing, on your phone.",heroP:"Load your video or photo, cut, add text, stickers, CC, keyframes — then export a real file. Tap a tool — panels open below the timeline.",newVideo:"＋ New Video",sample:"▶ Sample Project",autoCut:"Auto Cut",autoCutD:"Split clip on every beat marker",retouch:"Retouch",retouchD:"Brightness, glow, smooth look",photoTools:"Photo Tools",photoToolsD:"Filters, CC, background, mask",pcMode:"PC Mode",pcModeD:"Desktop-style interface",trendingCC:"Trending CC — tap to apply",coming:"More tools",templates:"Templates — tap, it opens ready to edit",aiNote:"AI tools for captions, enhance and auto cut.",aiReal:"Works right now",beatMark:"Beat Markers",beatMarkD:"Add beats, auto-cut on them",captionStyle:"Caption Style Text",captionStyleD:"Viral caption text layer",presets:"3,220 preset variants — tap to see.",searchPreset:"Search presets…",projects:"My Projects",saveProject:"Save Current Project",me:"Me",guest:"Guest — editing works without account",googleNote:"Account is saved on this device for now — Google sign-in coming soon.",google:"Continue with Google",settings:"Settings (really work)",safeZone:"Safe-zone guides on preview",snap:"Snap layers to center",language:"Language",navEdit:"Home",navTpl:"Templates",navAI:"AI Lab",navPreset:"Presets",navProj:"Projects",navMe:"Profile",export:"Export",applyWord:"Apply",libImported:"{n} imported",importStudioT:"Import Studio — PC files on phone",importStudioD:"Bring PC preset, project, photo-look and motion XML files. We read what we can and give you a clear Import Report.",impPreset:"PC Preset",impProject:"PC Project",impVideoProject:"Video Project",impPhotoLook:"Photo Look",impLayered:"Layered Image",impMotionXml:"Motion XML",impFont:"Font",impStickerPack:"Sticker Pack",impMedia:"Video / Photo",impAny:"Any File",impMyLibrary:"My Library",impAnyMedia:"any media",impAutoDetect:"auto-detect",impFileLabel:"Import a PC file (.ffx / .aep / .cube / .xmp / media)",todaysPickH:"Today's Pick — live, tap to see",viralH:"Viral Now — trending shake, CC, text",templatesD:"Ready edits, tap to open",aiLabD:"Captions, cutout, upscale",boardsT:"Inspiration Boards",boardsD:"Save edit ideas into your boards",libraryT:"Nalox Library",libraryD:"Search stickers, photos, fonts, templates — tap to import",ffxImportT:"PC .ffx Import",ffxImportD:"PC presets on phone — try it",worksTag:"WORKS",newTag:"NEW",packChecking:"Preset pack: checking online…",checkUpdates:"Check updates",communityUpload:"Community Upload — add your preset (.ffx / .json / .cube)",communityFileLabel:"Community preset file (.ffx / .json / .cube)",showMorePresets:"Show more presets",presetVariants:"{n} preset variants — tap to see.",tlZoomWord:"Zoom",tlMulti:"Multi-select",tlCopy:"Copy sel.",tlRipple:"Ripple delete",tlFreeze:"Freeze frame",tlReverse:"Reverse",tlHint:"Drag clip to reorder • trim edges (snaps) • drag layer bar ←→ to move in time • ◆ = keyframe",expResume:"Resume export",backWord:"Back",undoWord:"Undo",redoWord:"Redo",playWord:"Play / Pause",kfGraphW:"Graph editor — drag the red handles",kfGraphHint:"Handles set the cubic-bezier easing for keyframes at the playhead. Curve = speed of change.",chromaW:"Chroma key (green/blue screen)",chromaTol:"Tolerance",chromaSoftW:"Softness",chromaSpillW:"Spill removal",chromaKeyColor:"Key color",chromaPick:"Pick from preview",chromaHint:"Chroma removes the key color for real in preview + export. Blend composites the clip over the background.",chromaPickHint:"Tap the green/blue area in the preview",chromaPicked:"Key color picked",chromaPickFail:"Could not pick that colour — try the colour box",groupAll:"Group all layers",groupHint:"Groups unparented layers under one Null controller — move/scale/rotate/keyframe the Null and the group follows. Ungroup: select the Null, Unparent all.",groupNeed2:"Need at least 2 unparented layers to group",groupDone:"Grouped under Null",moreTools:"More tools",aiPhaseNote:"Voice-to-text (auto transcribe), AI background remove, AI upscale, Hindi/Bengali AI voice and slow-mo are Phase 2 — not available yet. Captions below work now from your typed/pasted transcript or .srt file."},
 hi:{tagline:"Pro editing, presets और PC Mode — एक ही editor",heroT:"Pro editing, आपके phone पर।",heroP:"अपना video या photo लो, cut करो, text, sticker, CC, keyframe लगाओ — फिर असली file export करो। Tool tap करो — panel timeline के नीचे खुलेगा।",newVideo:"＋ नया Video",sample:"▶ Sample Project",autoCut:"ऑटो कट",autoCutD:"हर beat पर clip काटो",retouch:"रिटच",retouchD:"चमक, glow, smooth look",photoTools:"फोटो टूल्स",photoToolsD:"फ़िल्टर, CC, background, mask",pcMode:"PC मोड",pcModeD:"Desktop जैसा interface",trendingCC:"Trending CC — tap करके लगाओ",coming:"और tools जल्द आ रहे हैं",templates:"Templates — tap करो, edit के लिए ready खुलेगा",aiNote:"Captions, enhance और auto cut के लिए AI tools।",aiReal:"अभी काम करता है",beatMark:"Beat Markers",beatMarkD:"Beats लगाओ, उन पर auto-cut करो",captionStyle:"Caption Style Text",captionStyleD:"Viral caption text layer",presets:"Preset variants — tap करते ही apply",searchPreset:"Presets खोजो…",projects:"मेरे Projects",saveProject:"Current Project Save करो",me:"मैं",guest:"Guest — बिना account editing चलती है",googleNote:"Account अभी इसी device पर save होता है — Google sign-in जल्द आ रहा है।",google:"Google से जारी रखें",settings:"Settings (सच में काम करते हैं)",safeZone:"Preview पर safe-zone guides",snap:"Layers center पर snap करो",language:"भाषा",navEdit:"होम",navTpl:"टेम्पलेट",navAI:"AI लैब",navPreset:"प्रीसेट",navProj:"प्रोजेक्ट",navMe:"प्रोफ़ाइल",export:"Export",applyWord:"लगाओ",libImported:"{n} imported",importStudioT:"Import Studio — PC files phone पर",importStudioD:"PC preset, project, photo-look और motion XML files लाओ। जो पढ़ सकते हैं पढ़कर साफ़ Import Report देंगे।",impPreset:"PC Preset",impProject:"PC Project",impVideoProject:"Video Project",impPhotoLook:"Photo Look",impLayered:"Layered Image",impMotionXml:"Motion XML",impFont:"Font",impStickerPack:"Sticker Pack",impMedia:"Video / Photo",impAny:"कोई भी File",impMyLibrary:"मेरी Library",impAnyMedia:"कोई media",impAutoDetect:"auto-detect",impFileLabel:"PC file Import करो (.ffx / .aep / .cube / .xmp / media)",todaysPickH:"Today's Pick — live, tap करके देखो",viralH:"Viral Now — trending shake, CC, text",templatesD:"Ready edits, tap करके खोलो",aiLabD:"Captions, cutout, upscale",boardsT:"Inspiration Boards",boardsD:"Edit ideas अपने boards में save करो",libraryT:"Nalox Library",libraryD:"Stickers, photos, fonts, templates खोजो — tap करके import करो",ffxImportT:"PC .ffx Import",ffxImportD:"PC presets phone पर — try करो",worksTag:"WORKS",newTag:"NEW",packChecking:"Preset pack: online check हो रहा है…",checkUpdates:"Updates check करो",communityUpload:"Community Upload — अपना preset जोड़ो (.ffx / .json / .cube)",communityFileLabel:"Community preset file (.ffx / .json / .cube)",showMorePresets:"और presets दिखाओ",presetVariants:"{n} preset variants — tap करके देखो।",tlZoomWord:"Zoom",tlMulti:"Multi-select",tlCopy:"Copy sel.",tlRipple:"Ripple delete",tlFreeze:"Freeze frame",tlReverse:"Reverse",tlHint:"Clip drag करके reorder • किनारे trim (snap) • layer bar ←→ drag करके time बदलो • ◆ = keyframe",expResume:"Export फिर से शुरू करो",backWord:"वापस",undoWord:"Undo",redoWord:"Redo",playWord:"Play / Pause",kfGraphW:"Graph editor — लाल handles drag करो",kfGraphHint:"Handles playhead वाले keyframes की cubic-bezier easing तय करते हैं। Curve = बदलाव की रफ़्तार।",chromaW:"Chroma key (green/blue screen)",chromaTol:"Tolerance",chromaSoftW:"Softness",chromaSpillW:"Spill हटाना",chromaKeyColor:"Key color",chromaPick:"Preview से चुनो",chromaHint:"Chroma key color को preview + export दोनों में सच में हटाता है। Blend clip को background के ऊपर रखता है।",chromaPickHint:"Preview में green/blue जगह tap करो",chromaPicked:"Key color चुना गया",chromaPickFail:"वह color नहीं चुना गया — colour box try करो",groupAll:"सभी layers Group करो",groupHint:"बिना parent वाली layers एक Null controller के नीचे group होती हैं — Null को move/scale/rotate/keyframe करो, group साथ चलेगा। Ungroup: Null चुनकर Unparent all।",groupNeed2:"Group के लिए कम से कम 2 बिना-parent layers चाहिए",groupDone:"Null के नीचे group हुआ",moreTools:"और tools",aiPhaseNote:"Voice-to-text captions, AI background remove, AI upscale, Hindi/Bengali AI voice और slow-mo Android app के साथ आएंगे (Phase 2)। नीचे वाला सब अभी काम करता है।"},
 bn:{tagline:"Pro editing, preset আর PC Mode — একটাই editor",heroT:"Pro editing, তোমার phone-এ।",heroP:"তোমার video বা photo নাও, cut করো, text, sticker, CC, keyframe লাগাও — তারপর আসল file export করো। Tool tap করো — panel timeline-এর নিচে খুলবে।",newVideo:"＋ নতুন Video",sample:"▶ Sample Project",autoCut:"অটো কাট",autoCutD:"প্রতিটা beat-এ clip কাটো",retouch:"রিটাচ",retouchD:"উজ্জ্বলতা, glow, smooth look",photoTools:"ফটো টুলস",photoToolsD:"ফিল্টার, CC, background, mask",pcMode:"PC মোড",pcModeD:"Desktop-এর মতো interface",trendingCC:"Trending CC — tap করে লাগাও",coming:"আরও tools শীঘ্রই আসছে",templates:"Templates — tap করো, edit-এর জন্য ready খুলবে",aiNote:"Captions, enhance আর auto cut-এর জন্য AI tools।",aiReal:"এখনই কাজ করে",beatMark:"Beat Markers",beatMarkD:"Beat লাগাও, তাতে auto-cut করো",captionStyle:"Caption Style Text",captionStyleD:"Viral caption text layer",presets:"Preset variants — tap করলেই apply",searchPreset:"Preset variants খোঁজো…",projects:"আমার Projects",saveProject:"Current Project Save করো",me:"আমি",guest:"Guest — account ছাড়াই editing চলে",googleNote:"Account এখন এই device-এই save হয় — Google sign-in শীঘ্রই আসছে।",google:"Google দিয়ে চালিয়ে যাও",settings:"Settings (সত্যিই কাজ করে)",safeZone:"Preview-তে safe-zone guides",snap:"Layers center-এ snap করো",language:"ভাষা",navEdit:"হোম",navTpl:"টেমপ্লেট",navAI:"AI ল্যাব",navPreset:"প্রিসেট",navProj:"প্রজেক্ট",navMe:"প্রোফাইল",export:"Export করো",applyWord:"লাগাও",libImported:"{n} imported",importStudioT:"Import Studio — PC file phone-এ",importStudioD:"PC preset, project, photo-look আর motion XML file আনো। যা পড়া যায় পড়ে পরিষ্কার Import Report দেব।",impPreset:"PC Preset",impProject:"PC Project",impVideoProject:"Video Project",impPhotoLook:"Photo Look",impLayered:"Layered Image",impMotionXml:"Motion XML",impFont:"Font",impStickerPack:"Sticker Pack",impMedia:"Video / Photo",impAny:"যেকোনো File",impMyLibrary:"আমার Library",impAnyMedia:"যেকোনো media",impAutoDetect:"auto-detect",impFileLabel:"PC file Import করো (.ffx / .aep / .cube / .xmp / media)",todaysPickH:"Today's Pick — live, tap করে দেখো",viralH:"Viral Now — trending shake, CC, text",templatesD:"Ready edit, tap করে খোলো",aiLabD:"Captions, cutout, upscale",boardsT:"Inspiration Boards",boardsD:"Edit idea নিজের board-এ save করো",libraryT:"Nalox Library",libraryD:"Sticker, photo, font, template খোঁজো — tap করে import করো",ffxImportT:"PC .ffx Import",ffxImportD:"PC preset phone-এ — try করো",worksTag:"WORKS",newTag:"NEW",packChecking:"Preset pack: online check হচ্ছে…",checkUpdates:"Update check করো",communityUpload:"Community Upload — নিজের preset যোগ করো (.ffx / .json / .cube)",communityFileLabel:"Community preset file (.ffx / .json / .cube)",showMorePresets:"আরও preset দেখাও",presetVariants:"{n} preset variants — tap করে দেখো।",tlZoomWord:"Zoom",tlMulti:"Multi-select",tlCopy:"Copy sel.",tlRipple:"Ripple delete",tlFreeze:"Freeze frame",tlReverse:"Reverse",tlHint:"Clip drag করে reorder • ধার trim (snap) • layer bar ←→ drag করে time বদলাও • ◆ = keyframe",expResume:"Export আবার শুরু করো",backWord:"ফিরে যাও",undoWord:"Undo",redoWord:"Redo",playWord:"Play / Pause",kfGraphW:"Graph editor — লাল handle drag করো",kfGraphHint:"Handle playhead-এর keyframe-এর cubic-bezier easing ঠিক করে। Curve = বদলের গতি।",chromaW:"Chroma key (green/blue screen)",chromaTol:"Tolerance",chromaSoftW:"Softness",chromaSpillW:"Spill সরানো",chromaKeyColor:"Key color",chromaPick:"Preview থেকে বাছো",chromaHint:"Chroma key color preview + export দুটোতেই সত্যি সরায়। Blend clip-কে background-এর উপরে রাখে।",chromaPickHint:"Preview-তে green/blue জায়গা tap করো",chromaPicked:"Key color বাছা হলো",chromaPickFail:"ওই color বাছা যায়নি — colour box try করো",groupAll:"সব layer Group করো",groupHint:"Parent-ছাড়া layer-গুলো এক Null controller-এর নিচে group হয় — Null move/scale/rotate/keyframe করলে group সঙ্গে চলবে। Ungroup: Null বেছে Unparent all।",groupNeed2:"Group-এর জন্য অন্তত 2টি parent-ছাড়া layer চাই",groupDone:"Null-এর নিচে group হলো",moreTools:"আরও tools",aiPhaseNote:"Voice-to-text captions, AI background remove, AI upscale, Hindi/Bengali AI voice আর slow-mo Android app-এর সঙ্গে আসবে (Phase 2)। নিচের সব এখনই কাজ করে।"}};
 let lang="en";
@@ -4371,7 +4371,9 @@ function restore(json){const _pd=parseProjectData(json);
  (S.audioTracks||[]).forEach(t=>{t._mediaMissing=false;
   if(!t.loopId&&(t.mid||t.src))reviveAudio(t)});
  pruneMidUrls();
- S.selClip=S.clips[0]?.id;S.selLayer=S.layers[0]?.id;applyRatio();refreshAll()}
+ if(!S.clips.some(c=>c.id===S.selClip))S.selClip=S.clips[0]?.id;
+ if(!S.layers.some(l=>l.id===S.selLayer))S.selLayer=S.layers[0]?.id;
+ S.time=Math.max(0,Math.min(Math.max(0,totalDur()-.001),S.time||0));applyRatio();refreshAll()}
 function undo(){if(!S.history.length)return toast("Nothing to undo");S.future.push(snapshot());restore(S.history.pop());toast("Undo")}
 function redo(){if(!S.future.length)return toast("Nothing to redo");S.history.push(snapshot());restore(S.future.pop());toast("Redo")}
 function loadLayerMedia(l){
@@ -5816,11 +5818,18 @@ function drawGlitchSlices(g,W,H){
  ctx.restore()}
 var _transparentExport=false;
 function renderNow(){const W=S.W,H=S.H,t=S.time,_u=parityUnit(W,H),_pt0=!exporting?performance.now():0;ctx.save();if(!exporting&&_proxyScale!==1)ctx.scale(_proxyScale,_proxyScale);ctx.clearRect(0,0,W,H);
+ const cur=clipAt(t);
+ /* v32: while a mask is active the preview corners stay truly
+    transparent (checker behind the canvas) so the mask shape is
+    visible; export still composites over the chosen background. */
+ const _maskActive=!exporting&&((cur&&cur.clip&&cur.clip.mask&&cur.clip.mask!=="none")||
+  S.layers.some(l=>l.mask&&l.mask!=="none"&&!l.hidden&&layerSpanActive(l,t)));
+ if(typeof document!=="undefined"){const _sw=document.querySelector("#stageWrap");
+  if(_sw)_sw.classList.toggle("maskTransparent",!!_maskActive)}
  // background (skipped for transparent export so alpha survives)
- if(_transparentExport){/* alpha */}
+ if(_transparentExport||_maskActive){/* alpha */}
  else if(S.bg.mode==="blur"){ctx.fillStyle="#111";ctx.fillRect(0,0,W,H)}
  else{ctx.fillStyle=S.bg.color;ctx.fillRect(0,0,W,H)}
- const cur=clipAt(t);
  if(cur&&cur.clip.mediaReady&&cur.clip.media&&trackVisible('video')&&!_transparentExport){
  const c=cur.clip,local=cur.local;
  if(S.bg.mode==="blur"){ctx.save();ctx.filter="blur("+(28*_u).toFixed(1)+"px) brightness(70%)";drawCover(clipDrawMedia(c),W,H,1.15,0,0,c.focusY);ctx.restore()}
@@ -5975,7 +5984,19 @@ case"redGlitch":transGlitch={mode:"red",q,st,local};tr.dx+=(Math.sin(local*180)*
   ctx.fillText("‹›",bx,H/2);ctx.font="800 15px system-ui";ctx.textAlign="left";
   ctx.shadowColor="#000";ctx.shadowBlur=6;ctx.fillText("BEFORE",12,24);
   ctx.textAlign="right";ctx.fillText("AFTER",W-12,24);ctx.restore()}
- }else{ctx.fillStyle="#8b96ad";ctx.font="600 "+Math.round(26*_u)+"px system-ui";ctx.textAlign="center";ctx.fillText("Loading media…",W/2,H/2)}
+ }else{/* v32 first frame: poster image until the video frame is
+   decodable, so the preview is never a black box on open/scrub */
+  const _pc=cur?cur.clip:null;
+  const _poster=_pc?(_pc.thumbPoster||(_pc.src&&/plate-\d+\.mp4/.test(_pc.src)?_pc.src.replace(".mp4",".jpg"):(_pc.type==="image"?_pc.src:null))):null;
+  let _drew=false;
+  if(_poster){window.__posterCache=window.__posterCache||{};
+   let _im=window.__posterCache[_poster];
+   if(!_im){_im=new Image();_im.onload=()=>{try{render()}catch(e){}};_im.src=_poster;
+    window.__posterCache[_poster]=_im}
+   if(_im.complete&&_im.naturalWidth){ctx.save();
+    if(_pc&&_pc.mask&&_pc.mask!=="none")applyMask(W,H,_pc);
+    drawCover(_im,W,H,1,0,0,_pc?_pc.focusY:null);ctx.restore();_drew=true}}
+  if(!_drew){ctx.fillStyle="#8b96ad";ctx.font="600 "+Math.round(26*_u)+"px system-ui";ctx.textAlign="center";ctx.fillText("Loading media…",W/2,H/2)}}
  // layers
  for(const l of S.layers){if(!trackVisible('layer'))break;if(!layerSpanActive(l,t)||l.hidden)continue;
  if(l.type==="effect"){
@@ -7309,8 +7330,11 @@ let _lastTool=null;function refreshPanel(){const p=$("#panel"),c=selClipObj();le
  <p class="mut">${T('editHint')}</p>
  <h3>${T('attrTitle')}</h3><p class="mut">${T('attrHint')}</p>
  <div class="pills" id="attrGroups">${Object.keys(ATTR_GROUPS).map(g=>
-  '<button data-attrg="'+g+'" class="'+((window._attrGroups||Object.keys(ATTR_GROUPS)).includes(g)?"on":"")+'">'+
-  T("attr"+g[0].toUpperCase()+g.slice(1))+"</button>").join("")}</div>
+  '<span class="attrChip"><button data-attrg="'+g+'" title="Open '+T("attr"+g[0].toUpperCase()+g.slice(1))+' panel">'+
+  T("attr"+g[0].toUpperCase()+g.slice(1))+' ›</button>'+
+  '<button data-attrtoggle="'+g+'" class="attrTog'+((window._attrGroups||Object.keys(ATTR_GROUPS)).includes(g)?" on":"")+
+  '" aria-pressed="'+((window._attrGroups||Object.keys(ATTR_GROUPS)).includes(g))+
+  '" title="Include in Copy / Paste attributes">✓</button></span>').join("")}</div>
  <div class="row" style="flex-wrap:wrap;gap:8px">
  <button id="attrCopyBtn">${T('attrCopy')}</button>
  <button id="attrPasteBtn" class="primary">${T('attrPaste')}</button>
@@ -7333,10 +7357,17 @@ let _lastTool=null;function refreshPanel(){const p=$("#panel"),c=selClipObj();le
  $("#pAdd").onclick=()=>$("#fileMedia").click();
  const _pr=$("#pReplace");if(_pr)_pr.onclick=()=>startReplaceClip(c);
  if(!window._attrGroups)window._attrGroups=Object.keys(ATTR_GROUPS);
+ const ATTR_TOOL={adj:"adjust",grade:"color",fx:"effects",anim:"anim",trans:"transitions",speed:"speed",audio:"audio",mask:"mask",kf:"keyframe"};
  p.querySelectorAll("[data-attrg]").forEach(b=>b.onclick=()=>{
-  const g=b.dataset.attrg,i=window._attrGroups.indexOf(g);
+  const tool=ATTR_TOOL[b.dataset.attrg]||"edit";
+  openToolPanel(tool);
+  if(!document.body.classList.contains("pc"))document.body.classList.add("v10sheet")});
+ p.querySelectorAll("[data-attrtoggle]").forEach(b=>b.onclick=()=>{
+  const g=b.dataset.attrtoggle,i=window._attrGroups.indexOf(g);
   if(i>=0)window._attrGroups.splice(i,1);else window._attrGroups.push(g);
-  b.classList.toggle("on",window._attrGroups.includes(g))});
+  const on=window._attrGroups.includes(g);
+  b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));
+  toast(T("attr"+g[0].toUpperCase()+g.slice(1))+(on?" included in copy/paste":" excluded from copy/paste"))});
  $("#attrCopyBtn").onclick=()=>{if(!c)return;
   window._attrCopy=copyClipAttrs(c,window._attrGroups);
   $("#attrFrom").textContent=c.name;toast(T("attrCopied")+c.name)};
@@ -8056,7 +8087,7 @@ let _lastTool=null;function refreshPanel(){const p=$("#panel"),c=selClipObj();le
  }
  else if(activeTool==="captions"){const st=window._capStyle||"bold";
  p.innerHTML=`<h3 style="margin-top:0">Captions</h3>
- <p class="mut">Type or paste text, generate equal-time captions, tap-to-time while playing, or import an .srt file. Voice-to-text is coming soon.</p>
+ <p class="mut">Type or paste text, generate equal-time captions, tap-to-time while playing, or import an .srt file. Voice-to-text (auto transcribe) is Phase 2 — not available yet.</p>
  <label>Caption language</label><select id="capLangEd">${$("#captionLang").innerHTML}</select>
  <label>Transcript (one phrase per line for tap-to-time, or plain text)</label><textarea id="capTextEd" rows="3" placeholder="Type the spoken words…">${esc(window._capText||"")}</textarea>
  <label>Caption style</label><div class="pills" id="capStylesEd">${Object.entries(CAPTION_STYLES).map(([id,v])=>`<button data-capstyle="${id}" class="${id===st?"on":""}">${v.label}</button>`).join("")}</div>
@@ -10162,7 +10193,7 @@ $("#newElement").onclick=()=>{const v=npPaint();if(!v.ok)return;
  activeTool="sticker";buildToolbar();refreshPanel();toast("Element — pick a sticker to place on top")};
 $("#newTemplates").onclick=()=>{$("#newModal").classList.remove("on");showTab("templates")};
 document.addEventListener("click",e=>{if(e.target&&e.target.closest&&e.target.closest("[data-lang]")&&$("#newModal").classList.contains("on"))setTimeout(npPaint,60)});
-const PLAN_FEATURES={Pro:["◆ Pro presets pack (marked presets)","◆ 4K export","PC .ffx import — free for everyone","◆ AI captions HI/BN","No watermark","Priority support"],
+const PLAN_FEATURES={Pro:["◆ Pro presets pack (marked presets)","◆ 4K export","PC .ffx import — free for everyone","◆ AI captions HI/BN (Phase 2 — coming soon)","No watermark","Priority support"],
 Ultra:["Everything in Pro","◆ Cloud render","◆ AI upscale 4x","◆ Community Rooms","Priority everything"]};
 function openPaywall(plan){plan=plan||"Pro";
  $("#planTitle").textContent="Nalox "+plan+" ◆ — ₹"+(plan==="Ultra"?"179":"79")+"/month";
@@ -10433,14 +10464,16 @@ function plateLoadError(el){
   const base=(el.dataset.src||el.getAttribute("src")||"").split("&r=")[0];
   setTimeout(()=>{if(el.tagName==="VIDEO"){el.src=base+"&r="+el.dataset.tries;el.load();el.play().catch(()=>{})}
    else el.src=base+"&r="+el.dataset.tries},400*tries+300);return}
- if(el.tagName==="VIDEO")el.style.display="none"; /* poster img stays visible */
+ if(el.tagName==="VIDEO"){el.dataset.v32dead="1";el.removeAttribute("src");
+  el.style.display="none"} /* poster img stays visible, no error UI */
  const now=Date.now();
  if(now-plateErrToastAt>8000){plateErrToastAt=now;
   toast("Preview plate failed to load — poster shown, check connection",1)}}
 document.addEventListener("error",e=>{const el=e.target;
  if(el&&(el.matches&&el.matches("video[data-plate],img.platePoster,img[data-plate-img]")))plateLoadError(el)},true);
 const MAX_PLATE_VIDEOS=6;
-function playPlate(v){const playing=document.querySelectorAll("video[data-plate]:not([paused])").length;
+function playPlate(v){if(v.dataset.v32dead)return;
+ const playing=[...document.querySelectorAll("video[data-plate]")].filter(x=>!x.paused).length;
  if(document.hidden||playing>=MAX_PLATE_VIDEOS&&v.paused)return;
  if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}
 const plateIO=("IntersectionObserver" in window)?new IntersectionObserver(es=>{es.forEach(e=>{const v=e.target;if(e.isIntersecting)playPlate(v);else v.pause()})},{rootMargin:"80px"}):null;
@@ -10466,7 +10499,7 @@ function presetView(p,detail){
  const graded=hasGrade&&!detail; /* v28 #6: real GPU-rendered thumb */
  const cached=graded?gpuThumbCache.get(gpuThumbKey(p)):null;
  const imgSrc=cached||presetImg(p),imgFilter=cached?"":f;
- const vid=graded?"":`<video class="main" data-plate data-src="${plateVideo(p)}" poster="${presetImg(p)}" muted loop playsinline preload="none" style="filter:${f}"></video>`;
+ const vid=graded?"":`<video class="main v32Plate" data-plate data-src="${plateVideo(p)}" poster="${presetImg(p)}" muted loop playsinline preload="none" disablepictureinpicture style="filter:${f}"></video>`;
  const badges=(cust||viral||pro)?`<span class="badgeStack">${cust}${viral}${pro}</span>`:"";
  return `<div class="pview ${presetAnimClass(p)}"${sliderAttrs} style="--pos:${p.pos||"50% 50%"};--adur:${p.adur||"1.6s"};--zoom:${zoom.toFixed(2)};--shk:${p.kind==="shake"?Math.max(5,(p.amp||16)*.5).toFixed(1):8}px"><img class="main platePoster" loading="lazy" alt="" src="${imgSrc}" style="filter:${imgFilter}"${graded&&!cached?` data-gputhumb="${p.id}"`:""}>${vid}${overlays}${transOv}${split}${txt}${badges}${chip}</div>`}
 /* v28 #6 GPU thumbnail parity: CC/Quality/fxstack card thumbs are
@@ -11286,12 +11319,22 @@ function applyCaptionCues(cues,lang,styleId,prefix,mode,seek0){
  openEditor();activeTool="captions";buildToolbar();refreshAll();
  toast(cues.length+" caption layer(s) added — press Play")}
 function addCaptionLayer(text,lang,styleId){window._capText=text||"";window._capLang=lang;window._capStyle=styleId;
- const line=(text||"").trim()||captionSample(lang);
+ const line=(text||"").trim();
+ if(!line){toast("Type your caption words first — voice-to-text (auto transcribe) is Phase 2, not available yet.",1);
+  const ta=document.querySelector("#captionText")||document.querySelector("#capTextEd");
+  if(ta){ta.setAttribute("aria-invalid","true");ta.classList.add("capInvalid");ta.focus();
+   ta.addEventListener("input",()=>{ta.removeAttribute("aria-invalid");ta.classList.remove("capInvalid")},{once:true})}
+  return false}
  pushHistory();const l=makeCaptionLayer(line,Math.min(S.time,Math.max(0,totalDur()-.5)),999,lang,styleId);
  S.layers.push(l);S.selLayer=l.id;openEditor();activeTool="captions";buildToolbar();refreshAll();
  toast("Caption layer added — drag it on preview")}
 function generateCaptions(text,lang,styleId,prefix){window._capText=text||"";window._capLang=lang;window._capStyle=styleId;
- const src=(text||"").trim()||captionSample(lang);
+ const src=(text||"").trim();
+ if(!src){toast("Type or paste your transcript first — captions are made from your words. Voice-to-text (auto transcribe) is Phase 2, not available yet.",1);
+  const ta=document.querySelector(prefix==="capLab"?"#captionText":"#capTextEd");
+  if(ta){ta.setAttribute("aria-invalid","true");ta.classList.add("capInvalid");ta.focus();
+   ta.addEventListener("input",()=>{ta.removeAttribute("aria-invalid");ta.classList.remove("capInvalid")},{once:true})}
+  return false}
  const phrases=capPhrases(src,window._capWords);
  if(!phrases.length)return toast("Type a transcript first",1);
  const dur=Math.max(totalDur(),phrases.length*1.2),step=dur/phrases.length;
@@ -12624,7 +12667,7 @@ body:not(.pc) #timeline{max-height:168px;padding:4px 0 6px}
 body:not(.pc) .transport{padding:2px 12px}
 #nxBar{display:none!important}
 </style>
-<script>document.title="Nalox Motion — v31";</script>
+<script>document.title="Nalox Motion — v32";</script>
 
 <style id="v12css">
 /* v12 clean-room interface pass: own design */
@@ -12696,7 +12739,7 @@ body:not(.pc) #v10Rows button{min-height:44px}
   new MutationObserver(()=>{if(add.parentNode!==clipRow||clipRow.lastChild!==add)clipRow.appendChild(add)})
    .observe(clipRow,{childList:true});
   clipRow.appendChild(add)}
- document.title="Nalox Motion — v31";
+ document.title="Nalox Motion — v32";
 })();
 </script>
 <style id="v15css">
@@ -12738,7 +12781,7 @@ button{transition:background-color .12s ease,color .12s ease}
 </style>
 <script id="v15js">
 (function(){
- document.title="Nalox Motion — v31";
+ document.title="Nalox Motion — v32";
  const panel=document.getElementById("panel"),bar=document.getElementById("v10Bar");
  const titles={edit:"Edit",audio:"Audio",text:"Text",effects:"Effects",overlay:"Overlay",
   captions:"Captions",filter:"Filter / CC",sticker:"Stickers",transitions:"Transitions",
@@ -12874,7 +12917,7 @@ body.pc .toast{top:calc(env(safe-area-inset-top,0px) + 52px)!important;bottom:au
 /* ===== v17 Chrome fixes ===== */
 (function(){
 "use strict";
-document.title="Nalox Motion — v31";
+document.title="Nalox Motion — v32";
 const $q=s=>document.querySelector(s),$$q=s=>[...document.querySelectorAll(s)];
 const TITLES={edit:"Edit",audio:"Audio",text:"Text",effects:"Effects",overlay:"Overlay",
  captions:"Captions",filter:"Filter / CC",sticker:"Stickers",transitions:"Transitions",
@@ -13115,15 +13158,15 @@ setTimeout(()=>{dedupeSheet();syncPresetCounts();try{fitStage()}catch(e){}},80);
  new MutationObserver(()=>setTimeout(run,300)).observe(document.body,{childList:true,subtree:true});
  run();
  // captions empty guard + speed duration note via title
- document.addEventListener('click',e=>{let t=e.target.textContent||'';if(/Generate captions/i.test(t)){let ta=document.querySelector('textarea');if(ta&&!ta.value.trim()){ta.value='NALOX MOTION';ta.dispatchEvent(new Event('input',{bubbles:true}))}}},true);
+ /* v32: empty transcript is NEVER auto-filled; generateCaptions validates and blocks. */
 })();
 </script><script id="v20js">
 (function(){
- document.title="Nalox Motion — v31";
+ document.title="Nalox Motion — v32";
  function walk(fn){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())fn(n)}
  function fix(){
   walk(n=>{let t=n.nodeValue,o=t;
-   t=t.replace(/Nalox Motion v(1[89]|2[0-9]|30)/g,"Nalox Motion v31");
+   t=t.replace(/Nalox Motion v(1[89]|2[0-9]|3[01])/g,"Nalox Motion v32");
    t=t.replace(/\d+\.\d{3,}/g,m=>parseFloat(m).toFixed(2));
    if(t!==o)n.nodeValue=t});
   // export estimate format-aware + sync render queue resolution
@@ -13141,7 +13184,7 @@ setTimeout(()=>{dedupeSheet();syncPresetCounts();try{fitStage()}catch(e){}},80);
 })();
 </script><script id="v21js">
 (function(){
- document.title="Nalox Motion — v31";
+ document.title="Nalox Motion — v32";
  /* Preset count unify: one total everywhere. Built-in pack = rows loaded;
     catalog total includes user's own uploads, and pack line says both. */
  function unify(){
@@ -13874,8 +13917,8 @@ insLayer:"Layer:",insClip:"Clip:",insPosX:"Position X:",insPosY:"Position Y:",in
 profProjects:"Projects",profCredits:"Credits",profPlan:"Plan",profUsername:"Username",profUsernamePh:"e.g. your.name",profCreate:"Create account",profEmail:"Email (Gmail)",profDisplay:"Display name",profDisplayPh:"Your name",profSavedNote:"Account is saved on this device for now — Google sign-in coming soon.",profGuestBtn:"Continue as Guest — editing free",profBio:"Profile bio",profBioPh:"Video editor",profSaveProfile:"Save profile",profSignOut:"Sign out",
 profGuest:"Guest",profGuestSub:"Guest — editing works without account",profFree:"Free",profAdmin:"Admin",profSavedDevice:"saved on this device",profAccountW:"Account",
 freeNote:"Almost everything is FREE — editor, presets, stickers, keyframes, PC Mode and export. Only a few Pro features are marked ◆.",
-perMonth:"/month",proLi1:"◆ Pro presets pack (marked presets)",proLi2:"◆ 4K export",proLi3:"PC .ffx import — free for everyone",proLi4:"◆ AI captions HI/BN",proLi5:"No watermark • Priority support",seePro:"See Pro — ₹79/month",
-ultraLi1:"Everything in Pro",ultraLi2:"◆ Cloud render",ultraLi3:"◆ AI upscale 4x",ultraLi4:"◆ Community Rooms",ultraLi5:"Priority everything",seeUltra:"See Ultra — ₹179/month",madeBy:"Made by Nalox • Nalox Motion v31",
+perMonth:"/month",proLi1:"◆ Pro presets pack (marked presets)",proLi2:"◆ 4K export",proLi3:"PC .ffx import — free for everyone",proLi4:"◆ AI captions HI/BN (Phase 2 — coming soon)",proLi5:"No watermark • Priority support",seePro:"See Pro — ₹79/month",
+ultraLi1:"Everything in Pro",ultraLi2:"◆ Cloud render",ultraLi3:"◆ AI upscale 4x",ultraLi4:"◆ Community Rooms",ultraLi5:"Priority everything",seeUltra:"See Ultra — ₹179/month",madeBy:"Made by Nalox • Nalox Motion v32",
 planClose:"Close",planComing:"Membership coming soon",planComingD:"No payment is taken now. Everything stays free until membership opens.",loginTitle:"Continue with email",loginCancel:"Cancel",loginNote:"Account is saved on this device for now — Google sign-in coming soon.",loginEmail:"Email (Gmail)",loginGo:"Continue",
 admTitle:"Admin Uploads",admTag:"YOUR FILES",admNote:"Upload your own presets, logo, intro/outro, stickers and fonts. They appear in the app immediately and stay saved on this device. Only upload files you own or have rights to use.",
 admPresetName:"Preset name (optional, single file)",admPresetNamePh:"e.g. My 4K Quality CC",admCredit:"Credit name (shown as preset author)",admCreditPh:"e.g. @yourname",admCreditNote:"Your credit stays with the preset in its detail page and exported pack. Leave blank to use your account username.",admCat:"Preset category",admCatAuto:"Auto detect",
@@ -13917,8 +13960,8 @@ insLayer:"Layer: (परत)",insClip:"Clip: (क्लिप)",insPosX:"Positio
 profProjects:"Projects (प्रोजेक्ट)",profCredits:"Credits (क्रेडिट)",profPlan:"Plan (प्लान)",profUsername:"Username (उपयोगकर्ता नाम)",profUsernamePh:"जैसे your.name",profCreate:"Account बनाओ",profEmail:"Email (Gmail) (ईमेल)",profDisplay:"Display name (दिखने वाला नाम)",profDisplayPh:"तुम्हारा नाम",profSavedNote:"Account अभी इसी device पर save होता है — Google sign-in जल्द आ रहा है।",profGuestBtn:"Guest में जारी रखो — editing free",profBio:"Profile bio (परिचय)",profBioPh:"Video editor (एडिटर)",profSaveProfile:"Profile save करो",profSignOut:"Sign out करो",
 profGuest:"Guest (मेहमान)",profGuestSub:"Guest — बिना account editing चलती है",profFree:"Free (मुफ़्त)",profAdmin:"Admin (एडमिन)",profSavedDevice:"इसी device पर save है",profAccountW:"Account (हिन्दी)",
 freeNote:"लगभग सब FREE है — editor, presets, stickers, keyframes, PC Mode और export। सिर्फ़ कुछ Pro features ◆ marked हैं।",
-perMonth:"/महीना",proLi1:"◆ Pro presets pack (marked presets) (हिन्दी)",proLi2:"◆ 4K export (एक्सपोर्ट)",proLi3:"PC .ffx import — सबके लिए free",proLi4:"◆ AI captions HI/BN (कैप्शन)",proLi5:"No watermark • Priority support (वॉटरमार्क)",seePro:"Pro देखो — ₹79/महीना",
-ultraLi1:"Pro का सब कुछ",ultraLi2:"◆ Cloud render (क्लाउड)",ultraLi3:"◆ AI upscale 4x (बड़ा करो)",ultraLi4:"◆ Community Rooms (समुदाय)",ultraLi5:"सबमें Priority",seeUltra:"Ultra देखो — ₹179/महीना",madeBy:"Made by Nalox • Nalox Motion v31 (बनाया)",
+perMonth:"/महीना",proLi1:"◆ Pro presets pack (marked presets) (हिन्दी)",proLi2:"◆ 4K export (एक्सपोर्ट)",proLi3:"PC .ffx import — सबके लिए free",proLi4:"◆ AI captions HI/BN (Phase 2 — coming soon) (कैप्शन)",proLi5:"No watermark • Priority support (वॉटरमार्क)",seePro:"Pro देखो — ₹79/महीना",
+ultraLi1:"Pro का सब कुछ",ultraLi2:"◆ Cloud render (क्लाउड)",ultraLi3:"◆ AI upscale 4x (बड़ा करो)",ultraLi4:"◆ Community Rooms (समुदाय)",ultraLi5:"सबमें Priority",seeUltra:"Ultra देखो — ₹179/महीना",madeBy:"Made by Nalox • Nalox Motion v32 (बनाया)",
 planClose:"बंद करो",planComing:"Membership जल्द आ रही है",planComingD:"अभी कोई payment नहीं लिया जाता। Membership खुलने तक सब free रहेगा।",loginTitle:"Email से जारी रखो",loginCancel:"रद्द करो",loginNote:"Account अभी इसी device पर save होता है — Google sign-in जल्द आ रहा है।",loginEmail:"Email (Gmail) (ईमेल)",loginGo:"जारी रखो",
 admTitle:"Admin Uploads (अपलोड)",admTag:"तुम्हारी FILES",admNote:"अपने presets, logo, intro/outro, stickers और fonts upload करो। App में तुरंत दिखेंगे और इसी device पर save रहेंगे। सिर्फ़ वही files upload करो जिनके अधिकार तुम्हारे पास हैं।",
 admPresetName:"Preset नाम (optional, single file)",admPresetNamePh:"जैसे My 4K Quality CC",admCredit:"Credit नाम (preset author दिखेगा)",admCreditPh:"जैसे @yourname",admCreditNote:"तुम्हारा credit preset की detail page और exported pack में रहेगा। खाली छोड़ो तो account username लगेगा।",admCat:"Preset category (प्रीसेट)",admCatAuto:"Auto detect (अपने आप)",
@@ -13960,8 +14003,8 @@ insLayer:"Layer: (স্তর)",insClip:"Clip: (ক্লিপ)",insPosX:"Posi
 profProjects:"Projects (প্রজেক্ট)",profCredits:"Credits (ক্রেডিট)",profPlan:"Plan (প্ল্যান)",profUsername:"Username (ব্যবহারকারীর নাম)",profUsernamePh:"যেমন your.name",profCreate:"Account বানাও",profEmail:"Email (Gmail) (ইমেল)",profDisplay:"Display name (দেখানো নাম)",profDisplayPh:"তোমার নাম",profSavedNote:"Account এখন এই device-এই save হয় — Google sign-in শীঘ্রই আসছে।",profGuestBtn:"Guest হিসেবে চালিয়ে যাও — editing free",profBio:"Profile bio (পরিচিতি)",profBioPh:"Video editor (এডিটর)",profSaveProfile:"Profile save করো",profSignOut:"Sign out করো",
 profGuest:"Guest (অতিথি)",profGuestSub:"Guest — account ছাড়াই editing চলে",profFree:"Free (ফ্রি)",profAdmin:"Admin (অ্যাডমিন)",profSavedDevice:"এই device-এ save আছে",profAccountW:"Account (বাংলা)",
 freeNote:"প্রায় সবই FREE — editor, presets, stickers, keyframes, PC Mode আর export। শুধু কিছু Pro feature ◆ marked।",
-perMonth:"/মাস",proLi1:"◆ Pro presets pack (marked presets) (বাংলা)",proLi2:"◆ 4K export (এক্সপোর্ট)",proLi3:"PC .ffx import — সবার জন্য free",proLi4:"◆ AI captions HI/BN (ক্যাপশন)",proLi5:"No watermark • Priority support (ওয়াটারমার্ক)",seePro:"Pro দেখো — ₹79/মাস",
-ultraLi1:"Pro-র সবকিছু",ultraLi2:"◆ Cloud render (ক্লাউড)",ultraLi3:"◆ AI upscale 4x (বড় করো)",ultraLi4:"◆ Community Rooms (সম্প্রদায়)",ultraLi5:"সবকিছুতে Priority",seeUltra:"Ultra দেখো — ₹179/মাস",madeBy:"Made by Nalox • Nalox Motion v31 (বানিয়েছে)",
+perMonth:"/মাস",proLi1:"◆ Pro presets pack (marked presets) (বাংলা)",proLi2:"◆ 4K export (এক্সপোর্ট)",proLi3:"PC .ffx import — সবার জন্য free",proLi4:"◆ AI captions HI/BN (Phase 2 — coming soon) (ক্যাপশন)",proLi5:"No watermark • Priority support (ওয়াটারমার্ক)",seePro:"Pro দেখো — ₹79/মাস",
+ultraLi1:"Pro-র সবকিছু",ultraLi2:"◆ Cloud render (ক্লাউড)",ultraLi3:"◆ AI upscale 4x (বড় করো)",ultraLi4:"◆ Community Rooms (সম্প্রদায়)",ultraLi5:"সবকিছুতে Priority",seeUltra:"Ultra দেখো — ₹179/মাস",madeBy:"Made by Nalox • Nalox Motion v32 (বানিয়েছে)",
 planClose:"বন্ধ করো",planComing:"Membership শীঘ্রই আসছে",planComingD:"এখন কোনো payment নেওয়া হয় না। Membership খোলার আগে সব free থাকবে।",loginTitle:"Email দিয়ে চালিয়ে যাও",loginCancel:"বাতিল করো",loginNote:"Account এখন এই device-এই save হয় — Google sign-in শীঘ্রই আসছে।",loginEmail:"Email (Gmail) (ইমেল)",loginGo:"চালিয়ে যাও",
 admTitle:"Admin Uploads (আপলোড)",admTag:"তোমার FILES",admNote:"নিজের presets, logo, intro/outro, stickers আর fonts upload করো। App-এ সঙ্গে সঙ্গে দেখা যাবে আর এই device-এ save থাকবে। শুধু সেই file upload করো যার অধিকার তোমার আছে।",
 admPresetName:"Preset নাম (optional, single file)",admPresetNamePh:"যেমন My 4K Quality CC",admCredit:"Credit নাম (preset author দেখাবে)",admCreditPh:"যেমন @yourname",admCreditNote:"তোমার credit preset-এর detail page আর exported pack-এ থাকবে। ফাঁকা রাখলে account username লাগবে।",admCat:"Preset category (প্রিসেট)",admCatAuto:"Auto detect (নিজে বুঝবে)",
@@ -15726,12 +15769,15 @@ function paintMaskOverlay(){
  var s=Math.max(.1,Math.min(1,(m.obj.maskSize||84)/100));
  var shape=m.obj.mask,cx=50,cy=50;
  var geo='';
+ /* v32: overlay geometry matches render maskPath aspect exactly */
+ var _W=(typeof S!=='undefined'&&S.W)||540,_H=(typeof S!=='undefined'&&S.H)||960;
+ var _fx=Math.min(1,_H/_W),_fy=Math.min(1,_W/_H);
  var pts=function(n,r,inner){var p=[];for(var i=0;i<n;i++){
    var a=-Math.PI/2+i*2*Math.PI/n,rr=(inner&&i%2)?r*.48:r;
-   p.push((cx+rr*Math.cos(a)*.72)+','+(cy+rr*Math.sin(a)))}
+   p.push((cx+rr*Math.cos(a)*_fx)+','+(cy+rr*Math.sin(a)*_fy))}
   return p.join(' ')};
  if(shape==='circle')
-  geo='<ellipse cx="50" cy="50" rx="'+(36*s)+'" ry="'+(50*s)+'"/>';
+  geo='<ellipse cx="50" cy="50" rx="'+(50*s*_fx)+'" ry="'+(50*s*_fy)+'"/>';
  else if(shape==='rect')
   geo='<rect x="'+(50-50*s)+'" y="'+(50-50*s)+'" width="'+(100*s)+
    '" height="'+(100*s)+'" rx="6"/>';
@@ -16214,6 +16260,970 @@ window.__v31w2={applySpeedDur:applySpeedDur,speedReadout:speedReadout,
  syncCounts31:syncCounts31,enhancePresetCards:enhancePresetCards,
  paintMaskOverlay:paintMaskOverlay,paintAutosaveTime:paintAutosaveTime,
  enhancePanel:enhancePanel};
+})();
+</script>
+<!-- v32: critical fixes + icon-first editor/home. Own clean-room SVG
+     icon set (24 grid, 1.8 stroke, round caps/joins, 22px) drawn for
+     Nalox; reference pattern only, no copied assets/icons. No feature
+     removed: hidden top-bar actions live in More/clip bar. -->
+<style id="v32-css">
+/* ---- preset media: video invisible until it can really play, so the
+   browser's native "unable to play" UI can never show; poster img
+   underneath is always the fallback ---- */
+.pview video.main{opacity:0;transition:opacity .25s}
+.pview video.main.v32Ready{opacity:1}
+.pview img.main{background:#141824}
+.capInvalid{outline:2px solid #f87171!important;outline-offset:1px}
+/* ---- mask transparency checker behind canvas ---- */
+#stageWrap.maskTransparent #stage{background:transparent!important}
+#stageWrap.maskTransparent{background:
+ repeating-conic-gradient(#2a3042 0% 25%,#171c29 0% 50%) 0 0/22px 22px!important}
+/* ---- attribute chips: open panel + copy/paste toggle ---- */
+#attrGroups{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}
+.attrChip{display:flex;align-items:stretch;min-width:0;border:1px solid var(--line,#2a3042);
+ border-radius:99px;overflow:hidden}
+.attrChip button:first-child{flex:1;min-width:0;white-space:normal;text-align:left}
+.attrChip button{border:0!important;border-radius:0!important;background:transparent}
+.attrChip .attrTog{width:30px;padding:6px 0!important;color:var(--mut,#98a2b3);
+ border-left:1px solid var(--line,#2a3042)!important}
+.attrChip .attrTog.on{background:var(--acc,#6366f1);color:#fff}
+/* ================= icon-first editor (phone) ================= */
+body:not(.pc) .edtop{order:1;display:flex;align-items:center;gap:8px;
+ padding:8px 12px;background:#0b0d12}
+body:not(.pc) .edtop #projTitle,body:not(.pc) .edtop #v26Ratio,
+body:not(.pc) .edtop #btnUndo,body:not(.pc) .edtop #btnRedo,
+body:not(.pc) .edtop #btnImportEd,body:not(.pc) .edtop #btnEnhance,
+body:not(.pc) .edtop #btnPC,body:not(.pc) .edtop #btnPCIcon,
+body:not(.pc) .edtop .v26Spacer{display:none!important}
+.v32TopBtn{width:40px;height:40px;flex:none;display:grid;place-items:center;
+ border-radius:12px;background:#161a24;border:1px solid #232a3d;color:#eef1f7;padding:0}
+body:not(.pc) .edtop #btnBack{width:40px;height:40px;flex:none;display:grid;
+ place-items:center;border-radius:12px;background:#161a24;
+ border:1px solid #232a3d;color:#eef1f7;padding:0}
+body:not(.pc) .edtop #btnExportTop{margin-left:auto;height:40px;
+ padding:0 18px;border-radius:12px;font-weight:800}
+.v32Ico{display:block;flex:none}
+body:not(.pc) #pcGrid{order:2;flex:1 1 auto;min-height:0;display:flex}
+body:not(.pc) #pcCenter{flex:1;display:flex;flex-direction:column;min-height:0}
+body:not(.pc) #pcCompHead,body:not(.pc) #pcCompFoot{display:none!important}
+body:not(.pc) #stageWrap{flex:1 1 auto;min-height:0;display:grid;
+ place-items:center;padding:6px 10px;background:#05070b;overflow:hidden}
+body:not(.pc) #stage{max-width:100%;max-height:100%;border-radius:10px}
+body:not(.pc) .transport{order:3;display:flex;align-items:center;gap:10px;
+ padding:6px 14px;background:#0b0d12;position:relative;z-index:30}
+body:not(.pc) .transport #btnStart,body:not(.pc) .transport #btnEnd,
+body:not(.pc) .transport #benchFps,body:not(.pc) .transport #v31Autosave,
+body:not(.pc) .transport #scrub{display:none!important}
+body:not(.pc) #btnPlay{width:42px;height:42px;flex:none;border-radius:50%;
+ display:grid;place-items:center;padding:0}
+body:not(.pc) #btnKfToggle,body:not(.pc) #v15Sound{width:38px;height:38px;
+ flex:none;border-radius:50%;display:grid;place-items:center;padding:0;
+ background:#161a24;border:1px solid #232a3d;color:#eef1f7}
+body:not(.pc) #timeLabel{font-size:13px;font-variant-numeric:tabular-nums;
+ color:#cbd5e1;white-space:nowrap}
+/* thin timeline */
+body:not(.pc) #timeline{order:4;flex:none;height:auto!important;
+ max-height:122px!important;overflow-x:auto;overflow-y:auto;padding:2px 0 4px}
+body:not(.pc) #tlAddBtn{height:26px;padding:2px 12px;font-size:12px;margin:2px 10px}
+#liquidPill{display:none!important}
+#bottomnav button.on{background:rgba(99,102,241,.18);border-radius:20px}
+body:not(.pc) #ruler{height:22px}
+body:not(.pc) #ruler span{top:4px;font-size:9px}
+body:not(.pc) .clip{height:38px!important}
+body:not(.pc) .clip .thumbStrip{height:38px!important}
+body:not(.pc) .layerBar{height:26px!important}
+body:not(.pc) #tlBar{display:none!important}
+/* Add audio / Add text rows */
+body:not(.pc) #v10Rows{order:5;display:flex!important;flex-direction:column;
+ gap:6px;padding:6px 12px;background:#0b0d12}
+body:not(.pc).v10sheet #v10Rows{display:none!important}
+body:not(.pc) #v10Rows button{display:flex;align-items:center;gap:10px;
+ height:34px;padding:0 14px;border-radius:10px;background:#161a24;
+ border:1px solid #232a3d;color:#e5e7eb;font-size:13px;font-weight:600;text-align:left}
+/* clip-selected toolbar: scrolls in place, never a big panel */
+#v32ClipBar{display:none}
+body:not(.pc) #editor.on #v32ClipBar{order:6;display:flex;flex:none;
+ overflow-x:auto;scrollbar-width:none;gap:2px;padding:4px 6px;
+ background:#0e1119;border-top:1px solid #1c2233}
+body:not(.pc).v10sheet #v32ClipBar{display:none!important}
+#v32ClipBar::-webkit-scrollbar,#v32Bar::-webkit-scrollbar{display:none}
+.v32ToolBtn{flex:0 0 58px;display:flex;flex-direction:column;align-items:center;
+ gap:3px;padding:6px 2px;border:0;border-radius:12px;background:none;
+ color:#e5e7eb;font-size:10px;line-height:1.1;font-weight:600;min-height:48px}
+.v32ToolBtn.on{color:#a5b4fc;background:rgba(99,102,241,.16)}
+.v32ToolBtn.danger{color:#fda4af}
+/* bottom sheet panel: only when needed, preview stays large */
+body:not(.pc) #panel{order:7}
+body:not(.pc).v10sheet #panel{max-height:36dvh!important;min-height:0!important;
+ border-radius:18px 18px 0 0;padding-top:8px}
+body:not(.pc).v10sheet #timeline{max-height:104px!important;height:auto!important}
+body:not(.pc) #panel p.mut{display:none!important}
+body:not(.pc) #panel p.mut.v32Keep{display:block!important}
+body:not(.pc) #panel h3{font-size:14px;margin:10px 0 6px}
+/* main bottom icon toolbar */
+#v32Bar{display:none}
+body:not(.pc) #editor.on #v32Bar{order:8;display:flex;flex:none;
+ overflow-x:auto;scrollbar-width:none;gap:2px;
+ padding:4px 6px calc(6px + env(safe-area-inset-bottom,0px));
+ background:#0b0d12;border-top:1px solid #1c2233}
+body:not(.pc) #v10Bar,body:not(.pc) #v26Sub,body:not(.pc) #toolbarWrap,
+body:not(.pc) #v10Sel{display:none!important}
+/* ================= home icon grid ================= */
+#v32HomeGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+#v32HomeGrid button{display:flex;flex-direction:column;align-items:center;
+ gap:7px;padding:16px 4px 12px;border-radius:16px;background:var(--card,#141824);
+ border:1px solid var(--line,#232a3d);color:var(--txt,#eef1f7);
+ font-size:11.5px;font-weight:700;line-height:1.15}
+#v32HomeGrid button .v32Ico{color:#a5b4fc}
+body:not(.pc) .hero p,body:not(.pc) .hero .row,body:not(.pc) .tagline,
+body:not(.pc) .importBox>p.mut{display:none!important}
+body:not(.pc) .hero{padding:14px 16px}
+body:not(.pc) .cards .card>span:not(.ic){display:none!important}
+body:not(.pc) .cards .card{display:flex;flex-direction:column;align-items:center;
+ gap:7px;padding:16px 4px 12px;border-radius:16px;text-align:center}
+body:not(.pc) .cards .card b{font-size:11.5px;line-height:1.15}
+body:not(.pc) .cards .card .ic svg{width:24px;height:24px}
+/* bottom nav icon+label, same icon system */
+#bottomnav button .ic svg{width:24px;height:24px}
+#bottomnav button{font-size:10.5px;font-weight:600}
+/* stickers: one consistent tile + glyph size */
+.stickers button{border-radius:14px;min-height:76px}
+.stickers button svg,.stickers button img{width:44px!important;height:44px!important;
+ object-fit:contain}
+.stickers button span{font-size:10px;line-height:1.1}
+@media(max-width:360px){#v32HomeGrid{grid-template-columns:repeat(4,1fr);gap:7px}
+ .v32ToolBtn{flex-basis:54px}}
+</style>
+<script id="v32-js">
+(function(){'use strict';
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function guard(n,f){try{f()}catch(e){try{console.warn('v32 '+n,e)}catch(_){}}}
+
+/* ---- own icon set: 24 grid, stroke 1.8, round caps/joins ---- */
+var P={
+ close:'<path d="M6 6l12 12M18 6L6 18"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/>',
+ quality:'<path d="M12 3l1.7 4.6L18 9l-4.3 1.4L12 15l-1.7-4.6L6 9l4.3-1.4z"/><path d="M18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/>',
+ export:'<path d="M12 15V4"/><path d="M7.5 8L12 3.5 16.5 8"/><path d="M5 13v6a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6"/>',
+ edit:'<path d="M5 19l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L9 18z"/><path d="M14.5 6.5l3 3"/>',
+ audio:'<path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/>',
+ text:'<path d="M5 6V4.5A.5.5 0 0 1 5.5 4h13a.5.5 0 0 1 .5.5V6"/><path d="M12 4v16"/><path d="M9 20h6"/>',
+ effects:'<path d="M12 3l1.7 4.6L18 9l-4.3 1.4L12 15l-1.7-4.6L6 9l4.3-1.4z"/><circle cx="18.5" cy="17.5" r="1.6"/><circle cx="5.5" cy="17.5" r="1.6"/>',
+ overlay:'<rect x="4" y="8" width="13" height="12" rx="2"/><path d="M8 8V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/>',
+ captions:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10.5 10.2a2.4 2.4 0 1 0 0 3.6"/><path d="M17.5 10.2a2.4 2.4 0 1 0 0 3.6"/>',
+ filter:'<path d="M5 7h8M17 7h2M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="15" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/>',
+ adjust:'<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/>',
+ stickers:'<circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="10" r="1" fill="currentColor" stroke="none"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/>',
+ more:'<circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/>',
+ split:'<circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8 8.5L20 19M8 15.5L20 5"/>',
+ volume:'<path d="M11 5L6.5 9H3.5v6h3L11 19z"/><path d="M15 9.5a3.8 3.8 0 0 1 0 5"/><path d="M17.8 7a7.5 7.5 0 0 1 0 10"/>',
+ anim:'<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M10.5 9.5l4.5 2.5-4.5 2.5z" fill="currentColor" stroke="none"/>',
+ trash:'<path d="M4.5 6.5h15"/><path d="M9.5 6V4.5A.5.5 0 0 1 10 4h4a.5.5 0 0 1 .5.5V6"/><path d="M6.5 6.5l1 13A1.5 1.5 0 0 0 9 21h6a1.5 1.5 0 0 0 1.5-1.5l1-13"/><path d="M10 11v6M14 11v6"/>',
+ speed:'<path d="M4.5 19a9 9 0 1 1 15 0"/><path d="M12 15l4-5"/><circle cx="12" cy="15" r="1.4" fill="currentColor" stroke="none"/>',
+ undo:'<path d="M8.5 5.5L4.5 9.5l4 4"/><path d="M4.5 9.5H14a5.5 5.5 0 0 1 0 11h-3"/>',
+ redo:'<path d="M15.5 5.5l4 4-4 4"/><path d="M19.5 9.5H10a5.5 5.5 0 0 0 0 11h3"/>',
+ duplicate:'<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-3a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 5.5v8A1.5 1.5 0 0 0 6 15h2.5"/>',
+ home:'<path d="M4.5 11L12 4l7.5 7"/><path d="M6.5 9.5V20h11V9.5"/>',
+ presets:'<path d="M5 7h8M17 7h2M5 12h3M12 12h7M5 17h11M20 17h-1"/><circle cx="15" cy="7" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="17" r="2"/>',
+ profile:'<circle cx="12" cy="8" r="3.8"/><path d="M5.5 20c.7-3.2 3.4-4.8 6.5-4.8s5.8 1.6 6.5 4.8"/>',
+ newVideo:'<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M12 9v6M9 12h6"/>',
+ photo:'<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="8.8" cy="10" r="1.6"/><path d="M4 17.5l4.5-4 3.5 3 3-2.5 5 4"/>',
+ autocut:'<circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8 8.5L20 19M8 15.5L13 10.5"/><path d="M17.5 4L15 8h3l-2.5 4"/>',
+ retouch:'<path d="M15.5 4.5l4 4L9 19H5v-4z"/><path d="M13.5 6.5l4 4"/><path d="M18.5 15.5l.6 1.7 1.7.6-1.7.6-.6 1.7-.6-1.7-1.7-.6 1.7-.6z"/>',
+ templates:'<rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M4 9.5h16M9.5 9.5V20"/>',
+ ai:'<path d="M12 4l1.5 4L17.5 9.5 13.5 11 12 15l-1.5-4L6.5 9.5 10.5 8z"/><path d="M5 16.5h14M7 20h10"/>',
+ library:'<path d="M6 4.5A1.5 1.5 0 0 1 7.5 3H19v15H7.5A1.5 1.5 0 0 0 6 19.5z"/><path d="M6 19.5V4.5"/><path d="M19 18v3H7.5"/>',
+ pc:'<rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M9.5 20.5h5M12 16.5v4"/>',
+ play:'<path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/>',
+ pause:'<rect x="6.5" y="5" width="3.6" height="14" rx="1.2" fill="currentColor" stroke="none"/><rect x="13.9" y="5" width="3.6" height="14" rx="1.2" fill="currentColor" stroke="none"/>',
+ keyframe:'<path d="M12 4l6 8-6 8-6-8z"/>',
+ mask:'<circle cx="12" cy="12" r="5"/><path d="M4 4h4M4 4v4M20 4h-4M20 4v4M4 20h4M4 20v-4M20 20h-4M20 20v-4"/>',
+ transitions:'<rect x="3.5" y="6" width="11" height="12" rx="2"/><rect x="9.5" y="6" width="11" height="12" rx="2"/>',
+ add:'<path d="M12 5v14M5 12h14"/>',
+ sample:'<circle cx="12" cy="12" r="8.5"/><path d="M10 8.8v6.4L15.2 12z" fill="currentColor" stroke="none"/>'
+};
+function icon(name,size){
+ size=size||22;
+ return '<svg class="v32Ico" data-v32icon="'+name+'" viewBox="0 0 24 24" width="'+size+
+  '" height="'+size+'" fill="none" stroke="currentColor" stroke-width="1.8" '+
+  'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(P[name]||'')+'</svg>';
+}
+function openSheet(tool){
+ try{
+  if(tool==='keyframe'){openKeyframePanel()}
+  else if(typeof openToolPanel==='function'){openToolPanel(tool)}
+  else{activeTool=tool;buildToolbar();refreshPanel()}
+ }catch(e){}
+ if(!document.body.classList.contains('pc'))
+  document.body.classList.add('v10sheet');
+ paintBars();setTimeout(fit32,60);
+}
+function closeSheet(){
+ document.body.classList.remove('v10sheet');paintBars();setTimeout(fit32,60);
+}
+function sheetOpen(){return document.body.classList.contains('v10sheet')}
+
+/* ---- 1. pause/play mouse: one capture handler, hard pause ---- */
+function paintPlay(){
+ var playing=typeof S!=='undefined'&&S.playing;
+ ['#btnPlay','#pcPlayBtn'].forEach(function(sel){
+  var b=$(sel);if(!b)return;
+  var want=playing?'pause':'play';
+  if(b.dataset.v32icon!==want){b.dataset.v32icon=want;b.innerHTML=icon(want,22)}
+  b.setAttribute('aria-label',playing?'Pause':'Play');
+  b.setAttribute('aria-pressed',String(!!playing));
+ });
+}
+function hardPause(){
+ if(typeof pause==='function')pause();
+ if(typeof S!=='undefined'){S.playing=false;
+  (S.clips||[]).forEach(function(c){
+   if(c.media&&c.media.pause)c.media.pause();
+   if(c.proxyMedia&&c.proxyMedia.pause)c.proxyMedia.pause()});
+  (S.layers||[]).forEach(function(l){
+   if(l.media&&l.media.pause)l.media.pause()});
+  (S.audioTracks||[]).forEach(function(t){
+   if(t._el&&t._el.pause)t._el.pause()});
+ }
+ $$('#editor video').forEach(function(v){try{v.pause()}catch(e){}});
+ paintPlay();
+}
+guard('pause-mouse',function(){
+ document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('#btnPlay,#pcPlayBtn');
+  if(!b)return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  if(typeof S!=='undefined'&&S.playing)hardPause();
+  else if(typeof play==='function'){play();paintPlay()}
+ },true);
+ setInterval(paintPlay,700);
+});
+
+/* ---- 2. undo text edit: the pre-edit snapshot is the undo step.
+   Clicking Update first fires focusout (which cleared the old
+   dataset flag), so the mark lives here, keyed by layer id. ---- */
+guard('text-undo-v32',function(){
+ var editMark=null,suppressNext=0;
+ if(typeof pushHistory==='function'&&!window.__v32hist){
+  window.__v32hist=1;var origPush=pushHistory;
+  pushHistory=function(){
+   if(suppressNext>0){suppressNext--;return}
+   return origPush.apply(this,arguments)};
+ }
+ document.addEventListener('input',function(e){
+  var el=e.target;
+  if(!el||el.id!=='txtInput')return;
+  var l=(typeof selLayerObj==='function')?selLayerObj():null;
+  if(l&&l.type==='text'&&(!editMark||editMark.id!==l.id))
+   editMark={id:l.id,at:Date.now()};
+ },true);
+ document.addEventListener('click',function(e){
+  var hit=e.target.closest&&e.target.closest('#txtAdd');
+  if(!hit)return;
+  var l=(typeof selLayerObj==='function')?selLayerObj():null;
+  var input=$('#txtInput');
+  if(editMark&&l&&editMark.id===l.id&&input&&input.value===l.text)
+   suppressNext=1;
+  editMark=null;
+ },true);
+});
+
+/* ---- 3. preset media: load only near viewport, reveal on canplay,
+   remove on error/timeout so native error UI never shows ---- */
+guard('preset-media',function(){
+ var loading=0;
+ function kill(v){
+  v.dataset.v32dead='1';v.dataset.tries='99';v.classList.remove('v32Ready');
+  try{v.pause()}catch(e){}
+  v.removeAttribute('src');v.style.display='none';
+  var host=v.closest('.pview');
+  if(host){var img=host.querySelector('img.main');
+   if(img){img.style.display='';
+    if(img.complete&&!img.naturalWidth&&typeof FALLBACK_POSTER!=='undefined')
+     img.src=FALLBACK_POSTER}}
+ }
+ function arm(v){
+  if(v.dataset.v32arm)return;v.dataset.v32arm='1';
+  v.addEventListener('canplay',function(){
+   if(v.dataset.v32dead)return;
+   v.classList.add('v32Ready');
+   if(v.dataset.v32want)v.play().catch(function(){});
+  });
+  v.addEventListener('error',function(){kill(v)},true);
+  ['loadstart','emptied','waiting'].forEach(function(ev){
+   v.addEventListener(ev,function(){
+    if(v.readyState<2)v.classList.remove('v32Ready')})});
+  v.addEventListener('stalled',function(){
+   setTimeout(function(){
+    if(!v.dataset.v32dead&&v.readyState<2&&v.dataset.v32want)kill(v);
+   },5000)});
+ }
+ var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
+  es.forEach(function(en){
+   var v=en.target;arm(v);
+   if(en.isIntersecting){
+    v.dataset.v32want='1';
+    if(v.dataset.v32dead)return;
+    if(!v.src&&v.dataset.src&&loading<6){
+     loading++;v.src=v.dataset.src;
+     var done=function(){loading=Math.max(0,loading-1)};
+     v.addEventListener('canplay',done,{once:true});
+     v.addEventListener('error',done,{once:true});
+     setTimeout(function(){done();
+      if(!v.dataset.v32dead&&v.readyState<2&&v.dataset.v32want)kill(v)},6000);
+    }
+    if(v.readyState>=2)v.play().catch(function(){});
+   }else{
+    delete v.dataset.v32want;
+    if(!v.paused)v.pause();
+   }
+  });
+ },{rootMargin:'120px'}):null;
+ function scan(){
+  $$('video[data-plate]').forEach(function(v){
+   arm(v);if(io&&!v.dataset.v32obs){v.dataset.v32obs='1';io.observe(v)}
+  });
+ }
+ scan();
+ var t=null;
+ new MutationObserver(function(){clearTimeout(t);t=setTimeout(scan,150)})
+  .observe(document.body,{childList:true,subtree:true});
+ window.__v32killPlate=kill;
+});
+
+/* ---- 7. first frame + scrub sync ---- */
+function syncScrub(){
+ try{
+  if(typeof S==='undefined')return;
+  var dur=(typeof totalDur==='function')?totalDur():0;
+  var sc=$('#scrub');
+  if(sc&&document.activeElement!==sc)
+   sc.value=dur?String(Math.round(S.time/dur*1000)):'0';
+  var tl=$('#timeLabel');
+  if(tl)tl.textContent=S.time.toFixed(1)+'s / '+dur.toFixed(1)+'s';
+  var ruler=$('#ruler');
+  if(ruler){ruler.setAttribute('aria-valuemax',dur.toFixed(2));
+   ruler.setAttribute('aria-valuenow',S.time.toFixed(2));
+   ruler.setAttribute('aria-valuetext',S.time.toFixed(1)+'s')}
+  if(typeof positionPlayhead==='function')positionPlayhead();
+ }catch(e){}
+}
+guard('scrub-sync',function(){
+ var lastW=0,timer=null;
+ setInterval(function(){
+  var ed=$('#editor');
+  if(!ed||!ed.classList.contains('on'))return;
+  syncScrub();paintPlay();
+  var tl=$('#timeline');
+  if(tl&&Math.abs(tl.clientWidth-lastW)>8){
+   lastW=tl.clientWidth;
+   clearTimeout(timer);
+   timer=setTimeout(function(){
+    try{refreshTimeline();syncScrub()}catch(e){}
+   },120);
+  }
+ },600);
+});
+
+/* ---- icon-first top bar: X / search / quality / Export only ---- */
+guard('topbar',function(){
+ var top=$('.edtop');if(!top)return;
+ var back=$('#btnBack');
+ if(back){back.innerHTML=icon('close',22);
+  back.setAttribute('aria-label','Close editor');back.title='Close'}
+ if(!$('#v32SearchBtn')){
+  var s=document.createElement('button');
+  s.id='v32SearchBtn';s.type='button';s.className='v32TopBtn';
+  s.innerHTML=icon('search',22);s.setAttribute('aria-label','Search tools');
+  s.title='Search tools';
+  s.onclick=function(){
+   openMore32();
+   setTimeout(function(){
+    var inp=$('#v26ToolSearch');if(inp)inp.focus();
+   },120);
+  };
+  var q=document.createElement('button');
+  q.id='v32QualityBtn';q.type='button';q.className='v32TopBtn';
+  q.innerHTML=icon('quality',22);q.setAttribute('aria-label','Quality');
+  q.title='Quality';
+  q.onclick=function(){openSheet('quality')};
+  var exp=$('#btnExportTop');
+  if(exp){top.insertBefore(s,exp);top.insertBefore(q,exp)}
+  else{top.appendChild(s);top.appendChild(q)}
+ }
+ var kf=$('#btnKfToggle');
+ if(kf)kf.innerHTML=icon('keyframe',20);
+});
+
+/* ---- More sheet (reuses v26 More via its dock button if present,
+   else builds tool list from TOOL_GROUPS) + top-bar extras ---- */
+function openMore32(){
+ var moreBtn=$('[data-v26dock="more"]');
+ if(moreBtn&&!sheetOpen()){moreBtn.click()}
+ else if(moreBtn&&sheetOpen()&&!$('#v26ToolSearch')){moreBtn.click()}
+ else if(!moreBtn){openSheet('edit')}
+ if(!document.body.classList.contains('pc'))
+  document.body.classList.add('v10sheet');
+ setTimeout(injectMoreExtras,80);
+ paintBars();
+}
+function injectMoreExtras(){
+ var panel=$('#panel');
+ if(!panel||!$('#v26MoreBody')||$('#v32MoreExtras'))return;
+ var box=document.createElement('div');
+ box.id='v32MoreExtras';box.className='v26Grid';box.style.marginTop='14px';
+ [['undo','Undo','#btnUndo'],['redo','Redo','#btnRedo'],
+  ['add','Import','#btnImportEd'],['templates','Canvas ratio','#v26Ratio'],
+  ['quality','Enhance 4K','#btnEnhance'],['pc','PC Mode','#btnPC']]
+ .forEach(function(x){
+  var b=document.createElement('button');
+  b.type='button';b.dataset.v32extra=x[2];
+  b.innerHTML=icon(x[0],20)+' '+x[1];
+  b.onclick=function(){var t=$(x[2]);if(t)t.click();paintBars()};
+  box.appendChild(b);
+ });
+ panel.appendChild(box);
+}
+
+/* ---- main bottom toolbar + clip toolbar ---- */
+var MAIN=[['edit','Edit','edit'],['audio','Audio','audio'],
+ ['text','Text','text'],['effects','Effects','effects'],
+ ['overlay','Overlay','overlay'],['captions','Captions','captions'],
+ ['filter','Filters','filter'],['adjust','Adjust','adjust'],
+ ['sticker','Stickers','stickers'],['more','More','more']];
+var CLIP=[['split','Split','split'],['volume','Volume','volume'],
+ ['anim','Animations','anim'],['effects','Effects','effects'],
+ ['delete','Delete','trash'],['speed','Speed','speed'],
+ ['undo','Undo','undo'],['duplicate','Duplicate','duplicate'],
+ ['mask','Mask','mask'],['transitions','Transitions','transitions']];
+function toolBtn(id,label,ic,attr){
+ return '<button type="button" class="v32ToolBtn'+(id==='delete'?' danger':'')+
+  '" data-'+attr+'="'+id+'" aria-label="'+label+'">'+icon(ic,22)+
+  '<span>'+label+'</span></button>';
+}
+function paintBars(){
+ $$('#v32Bar [data-v32tool]').forEach(function(b){
+  var id=b.dataset.v32tool;
+  var on=id==='more'?!!$('#v26ToolSearch')&&sheetOpen()
+   :(sheetOpen()&&typeof activeTool!=='undefined'&&activeTool===id);
+  b.classList.toggle('on',!!on);
+  b.setAttribute('aria-pressed',String(!!on));
+ });
+}
+guard('bars',function(){
+ var ed=$('#editor');if(!ed)return;
+ if(!$('#v32ClipBar')){
+  var clip=document.createElement('div');
+  clip.id='v32ClipBar';clip.setAttribute('role','toolbar');
+  clip.setAttribute('aria-label','Selected clip tools');
+  clip.innerHTML=CLIP.map(function(x){return toolBtn(x[0],x[1],x[2],'v32clip')}).join('');
+  ed.appendChild(clip);
+  clip.addEventListener('click',function(e){
+   var b=e.target.closest('[data-v32clip]');if(!b)return;
+   var id=b.dataset.v32clip;
+   guard('clip-'+id,function(){
+    if(id==='split'){
+     if(typeof splitAt==='function'&&splitAt(S.time)){refreshAll();toast('Split done')}
+     else toast('Move playhead inside a clip',1);
+    }else if(id==='volume'){
+     openSheet('edit');
+     setTimeout(function(){
+      var v=$('#panel [data-oninput="clipVol"]');
+      if(v){v.scrollIntoView({block:'center'});v.focus()}
+     },150);
+    }else if(id==='delete'){
+     pushHistory();
+     if(S.selLayer&&S.layers.some(function(l){return l.id===S.selLayer})){
+      S.layers=S.layers.filter(function(l){return l.id!==S.selLayer});
+      S.selLayer=(S.layers[0]||{}).id;
+     }else if(S.clips.length>1){
+      S.clips=S.clips.filter(function(c){return c.id!==S.selClip});
+      S.selClip=S.clips[0].id;
+     }else{toast('Keep at least 1 clip',1);return}
+     refreshAll();toast('Deleted');
+    }else if(id==='undo'){
+     if(typeof undo==='function')undo();
+    }else if(id==='duplicate'){
+     if(typeof copySelected==='function')copySelected();
+    }else{
+     openSheet(id);
+    }
+   });
+   paintBars();
+  });
+ }
+ if(!$('#v32Bar')){
+  var bar=document.createElement('div');
+  bar.id='v32Bar';bar.setAttribute('role','toolbar');
+  bar.setAttribute('aria-label','Editor tools');
+  bar.innerHTML=MAIN.map(function(x){return toolBtn(x[0],x[1],x[2],'v32tool')}).join('');
+  ed.appendChild(bar);
+  bar.addEventListener('click',function(e){
+   var b=e.target.closest('[data-v32tool]');if(!b)return;
+   var id=b.dataset.v32tool;
+   if(id==='more'){
+    if(sheetOpen()&&$('#v26ToolSearch'))closeSheet();else openMore32();
+    return;
+   }
+   if(sheetOpen()&&typeof activeTool!=='undefined'&&activeTool===id){
+    closeSheet();return;
+   }
+   openSheet(id);
+  });
+ }
+ /* Add audio/text rows get icons, handlers stay the v10 ones */
+ var aa=$('#v10AddAudio'),at=$('#v10AddText');
+ if(aa)aa.innerHTML=icon('audio',20)+'<span>Add audio</span>';
+ if(at)at.innerHTML=icon('text',20)+'<span>Add text</span>';
+ var t=null;
+ new MutationObserver(function(){
+  clearTimeout(t);t=setTimeout(function(){
+   paintBars();injectMoreExtras();tagKeepers();fit32();
+  },120);
+ }).observe(document.body,{attributes:true,attributeFilter:['class']});
+ paintBars();
+});
+
+/* ---- less text: keep only honest/validation/status paragraphs ---- */
+function tagKeepers(){
+ $$('#panel p.mut').forEach(function(p){
+  var t=p.textContent||'';
+  var keep=p.id==='v31MaskHint'||p.id==='expEstimate'||
+   /Phase 2|not available yet|voice-to-text|auto transcribe/i.test(t)||
+   /MB|Output:/.test(t)||p.style.color==='rgb(253, 164, 175)';
+  p.classList.toggle('v32Keep',!!keep);
+ });
+}
+guard('less-text',function(){
+ var panel=$('#panel');if(!panel)return;
+ var t=null;
+ new MutationObserver(function(){
+  clearTimeout(t);t=setTimeout(tagKeepers,80);
+ }).observe(panel,{childList:true,subtree:true});
+ tagKeepers();
+});
+
+/* ---- preview large: fit canvas to the real stage box ---- */
+var _fitOrig=(typeof fitStage==='function')?fitStage:null;
+function fit32(){
+ guard('fit',function(){
+  if(document.body.classList.contains('pc')){
+   if(_fitOrig)_fitOrig();return;
+  }
+  var wrap=$('#stageWrap'),cv=$('#stage');
+  if(!wrap||!cv||typeof S==='undefined')return;
+  var aw=wrap.clientWidth-20,ah=wrap.clientHeight-12;
+  if(aw<60||ah<60)return;
+  var w=Math.min(aw,ah*S.W/S.H),h=w*S.H/S.W;
+  cv.style.width=Math.round(w)+'px';
+  cv.style.height=Math.round(h)+'px';
+ });
+}
+guard('fit-wrap',function(){
+ if(_fitOrig){
+  fitStage=function(){
+   if(document.body.classList.contains('pc'))return _fitOrig.apply(this,arguments);
+   fit32();
+  };
+ }
+ window.addEventListener('resize',function(){setTimeout(fit32,60)});
+ setTimeout(fit32,200);
+});
+
+/* ---- home icon grid + nav/card icons (same set) ---- */
+guard('home',function(){
+ var hero=$('#tab-edit .hero');
+ if(hero&&!$('#v32HomeGrid')){
+  var grid=document.createElement('div');
+  grid.id='v32HomeGrid';
+  var items=[['new','New video','newVideo'],['photo','Edit photo','photo'],
+   ['autocut','AutoCut','autocut'],['retouch','Retouch','retouch'],
+   ['photoTools','Photo tools','filter'],['sample','Sample','sample'],
+   ['templates','Templates','templates'],['presets','Presets','presets']];
+  grid.innerHTML=items.map(function(x){
+   return '<button type="button" data-v32home="'+x[0]+'">'+icon(x[2],24)+
+    '<span>'+x[1]+'</span></button>';
+  }).join('');
+  hero.after(grid);
+  grid.addEventListener('click',function(e){
+   var b=e.target.closest('[data-v32home]');if(!b)return;
+   var id=b.dataset.v32home;
+   guard('home-'+id,function(){
+    if(id==='new'){var t=$('#btnNewVideo');if(t)t.click()}
+    else if(id==='photo'){
+     var f=$('#fileMedia');
+     if(f){f.setAttribute('accept','image/*');
+      f.addEventListener('change',function(){
+       f.removeAttribute('accept')},{once:true});
+      f.click()}
+    }
+    else if(id==='autocut'){var t2=$('#cardAutoCut');if(t2)t2.click()}
+    else if(id==='retouch'){var t3=$('#cardRetouch');if(t3)t3.click()}
+    else if(id==='photoTools'){var t4=$('#cardPhoto');if(t4)t4.click()}
+    else if(id==='sample'){var t5=$('#btnSample');if(t5)t5.click()}
+    else if(id==='templates'){showTab('templates')}
+    else if(id==='presets'){showTab('presets')}
+   });
+  });
+ }
+ var cardIcons={cardAutoCut:'autocut',cardRetouch:'retouch',cardPhoto:'photo',
+  cardTemplates:'templates',cardAILab:'ai',cardInspire:'overlay',
+  cardLibrary:'library',cardPC:'pc',cardImportPC:'export'};
+ Object.keys(cardIcons).forEach(function(id){
+  var c=document.getElementById(id);
+  if(c){var ic=c.querySelector('.ic');
+   if(ic)ic.innerHTML=icon(cardIcons[id],24)}
+ });
+ var navIcons={edit:'home',presets:'presets',me:'profile'};
+ $$('#bottomnav button[data-tab]').forEach(function(b){
+  var ic=b.querySelector('.ic');
+  if(ic&&navIcons[b.dataset.tab])ic.innerHTML=icon(navIcons[b.dataset.tab],24);
+ });
+ var navEd=$('#v26NavEditor .ic');
+ if(navEd)navEd.innerHTML=icon('edit',24);
+});
+
+/* ---- icon consistency audit (evidence) ---- */
+function auditIcons(){
+ var els=$$('#v32Bar svg,#v32ClipBar svg,#v32HomeGrid svg,#bottomnav svg,.edtop svg')
+  .filter(function(s){var r=s.getBoundingClientRect();return r.width>0&&s.getAttribute('width')});
+ var strokes={},sizes={},views={};
+ els.forEach(function(s){
+  strokes[s.getAttribute('stroke-width')]=1;
+  sizes[s.getAttribute('width')+'x'+s.getAttribute('height')]=1;
+  views[s.getAttribute('viewBox')]=1;
+ });
+ return{count:els.length,strokes:Object.keys(strokes),
+  sizes:Object.keys(sizes),viewBoxes:Object.keys(views),
+  names:els.map(function(s){return s.dataset.v32icon})};
+}
+window.__v32={icon:icon,openSheet:openSheet,closeSheet:closeSheet,
+ hardPause:hardPause,paintPlay:paintPlay,syncScrub:syncScrub,
+ auditIcons:auditIcons,fit32:fit32,tagKeepers:tagKeepers};
+guard('init',function(){paintPlay();paintBars();tagKeepers();fit32()});
+})();
+</script>
+<!-- v32 medium batch: modal/notif/settings/HI-BN/panel-stack/back/PC/
+     counts/search-empty/typos/profile. Icon-first, less text, no
+     feature removed (back buttons + empty states are additions). -->
+<style id="v32-medium-css">
+/* New project sheet: capped, sticky head, no overlap at phone width */
+#newModal .sheet{max-height:92dvh!important;height:auto!important;overflow-y:auto!important;overscroll-behavior:contain}
+#newModal .sheetHead{position:sticky;top:-14px;z-index:3;padding:10px 0 8px;
+ background:var(--card,#141824)}
+#newModal #npHint{display:none}
+#newModal .importGrid,#newModal .tiles{display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+#newModal button{min-width:0;overflow-wrap:anywhere}
+/* notifications: readable unread dot + badge */
+.ntItem .ntDot{width:10px!important;height:10px!important;flex:none}
+.ntItem.unread .ntDot{background:#f43f5e!important;box-shadow:0 0 0 3px rgba(244,63,94,.18)}
+.ntItem.read .ntDot{background:#334155!important;box-shadow:none}
+#bellBadge{min-width:18px}
+/* settings: one heading only, current-default line */
+#tab-settings h3[data-i18n="expQuality"]{display:none}
+#v32SetDefault{font-size:12px;color:var(--mut,#98a2b3);margin-top:4px}
+/* back header on secondary tabs (AI/Library/Templates/Boards/Projects) */
+.v32BackRow{display:flex;align-items:center;gap:8px;margin:2px 0 10px}
+.v32BackBtn{display:flex;align-items:center;gap:6px;height:38px;padding:0 14px 0 10px;
+ border-radius:12px;background:var(--card,#141824);border:1px solid var(--line,#232a3d);
+ color:var(--txt,#eef1f7);font-size:13px;font-weight:700}
+.v32BackBtn svg{width:22px;height:22px}
+/* panel never crushes preview; modal stack topmost wins */
+body:not(.pc).v10sheet #panel{max-height:min(36dvh,340px)!important}
+body:not(.pc) #stageWrap{min-height:180px}
+.modalWrap.on{z-index:var(--v32z,200)}
+/* PC fit: columns shrink, no horizontal overflow, time readable */
+body.pc #pcGrid{grid-template-columns:minmax(0,260px) minmax(0,1fr) minmax(0,320px)!important;
+ max-width:100vw;overflow:hidden}
+body.pc #pcLeft,body.pc #pcCenter,body.pc #pcRight{min-width:0;overflow-x:hidden}
+body.pc #pcPreviewTime{font-variant-numeric:tabular-nums;font-weight:700}
+/* search empty state + count note */
+.v32Empty{display:flex;flex-direction:column;align-items:center;gap:8px;
+ padding:28px 16px;text-align:center;color:var(--mut,#98a2b3);font-size:13px}
+.v32Empty b{color:var(--txt,#eef1f7);font-size:15px}
+.v32Empty button{height:38px;padding:0 18px;border-radius:12px;font-weight:700}
+#v32CountNote{font-size:12px;color:var(--mut,#98a2b3);margin-top:4px}
+/* profile: honest, no repeated notes */
+#tab-me .v32DupNote{display:none!important}
+</style>
+<script id="v32-medium-js">
+(function(){'use strict';
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+function guard(n,f){try{f()}catch(e){try{console.warn('v32m '+n,e)}catch(_){}}}
+var LANG={en:{home:'Home',editor:'Editor',presets:'Presets',profile:'Profile',
+ trending:'Trending',back:'Home',noRes:'No results',clear:'Clear search',
+ tryOther:'Try another word, or clear the search.',
+ grid:['New video','Edit photo','AutoCut','Retouch','Photo tools','Sample','Templates','Presets'],
+ viralNote:'Viral is a cross-category collection — its variants are already counted in Shake / CC / Text etc., so it is not added again to the 3,220 total.',
+ curDef:'Current default: ',settings:'Settings',language:'Language',theme:'Theme',
+ dark:'Dark',light:'Light',expQ:'Default export quality',editorS:'Editor',storage:'Storage',
+ imported:' imported',unread:'unread notifications',me:'Profile'},
+hi:{home:'होम',editor:'एडिटर',presets:'प्रीसेट',profile:'प्रोफ़ाइल',
+ trending:'ट्रेंडिंग',back:'होम',noRes:'कोई नतीजा नहीं',clear:'Search साफ़ करो',
+ tryOther:'दूसरा शब्द try करो, या search साफ़ करो।',
+ grid:['नया वीडियो','फ़ोटो एडिट','ऑटोकट','रिटच','फ़ोटो टूल्स','सैंपल','टेम्पलेट','प्रीसेट'],
+ viralNote:'Viral एक cross-category collection है — इसके variants Shake / CC / Text आदि में पहले से गिने हैं, इसलिए 3,220 total में दोबारा नहीं जुड़ते।',
+ curDef:'अभी का default: ',settings:'सेटिंग्स',language:'भाषा',theme:'थीम',
+ dark:'डार्क',light:'लाइट',expQ:'Default export quality',editorS:'एडिटर',storage:'स्टोरेज',
+ imported:' imported',unread:'बिना पढ़े notifications',me:'प्रोफ़ाइल'},
+bn:{home:'হোম',editor:'এডিটর',presets:'প্রিসেট',profile:'প্রোফাইল',
+ trending:'ট্রেন্ডিং',back:'হোম',noRes:'কোনো ফলাফল নেই',clear:'Search পরিষ্কার করো',
+ tryOther:'অন্য শব্দ try করো, বা search পরিষ্কার করো।',
+ grid:['নতুন ভিডিও','ছবি এডিট','অটোকাট','রিটাচ','ছবির টুলস','স্যাম্পল','টেমপ্লেট','প্রিসেট'],
+ viralNote:'Viral একটি cross-category collection — এর variant Shake / CC / Text ইত্যাদিতে আগেই গোনা, তাই 3,220 total-এ আবার যোগ হয় না।',
+ curDef:'বর্তমান default: ',settings:'সেটিংস',language:'ভাষা',theme:'থিম',
+ dark:'ডার্ক',light:'লাইট',expQ:'Default export quality',editorS:'এডিটর',storage:'স্টোরেজ',
+ imported:' imported',unread:'না-পড়া notification',me:'প্রোফাইল'}};
+var cur='en';
+function L(){return LANG[cur]||LANG.en}
+/* ---- dates: 15 Dec 2026, 8:42 AM everywhere (not 12/15/2026) ---- */
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fmtDate(d){var h=d.getHours(),ap=h>=12?'PM':'AM';h=h%12||12;
+ var m=('0'+d.getMinutes()).slice(-2);
+ return d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()+', '+h+':'+m+' '+ap}
+function fixDates(root){guard('dates',function(){
+ var re=/\b(\d{1,2})\/(\d{1,2})\/(\d{4}),\s*(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM)\b/g;
+ var walk=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT);
+ var nodes=[];while(walk.nextNode())nodes.push(walk.currentNode);
+ nodes.forEach(function(n){if(re.test(n.nodeValue)){re.lastIndex=0;
+  n.nodeValue=n.nodeValue.replace(re,function(_,mo,da,y,h,mi,ap){
+   var hh=(+h)%12+(ap==='PM'?12:0);
+   return fmtDate(new Date(+y,+mo-1,+da,hh,+mi))})}})})}
+/* ---- 1 New modal: real {n}, short hint gone, close aria ---- */
+function fixNew(){guard('new',function(){
+ if(typeof renderImportHome==='function')renderImportHome();
+ var lc=$('#libCount');
+ if(lc&&/\{n\}/.test(lc.textContent)){
+  var n=(typeof IMPORT_LIB!=='undefined'&&IMPORT_LIB.length)||0;
+  lc.textContent=n+L().imported}
+ if(lc)lc.removeAttribute('data-i18n');
+ var c=$('#newClose');if(c)c.setAttribute('aria-label','Close new project');
+})}
+/* ---- 2 notifications dots/badge/dates ---- */
+function fixNotif(){guard('notif',function(){
+ var unread=$$('#notifModal .ntItem.unread').length;
+ $$('#notifModal .ntItem').forEach(function(it){
+  var d=it.querySelector('.ntDot');
+  if(!d){d=document.createElement('span');d.className='ntDot';it.prepend(d)}
+  d.setAttribute('aria-hidden','true');
+  it.setAttribute('aria-label',(it.classList.contains('unread')?'Unread: ':'')+
+   (it.querySelector('b')?it.querySelector('b').textContent:''))});
+ var badge=$('#bellBadge');
+ if(badge){var bell=$('#btnBell');
+  if(bell)bell.setAttribute('aria-label','Notifications'+
+   (unread?', '+unread+' '+L().unread:''));
+  if(!unread&&badge.textContent.trim()==='0')badge.hidden=true}
+ fixDates($('#notifModal')||document.body);
+})}
+/* ---- 3 settings default label + HI/BN headings ---- */
+function fixSettings(){guard('settings',function(){
+ var sel=$('#setExpQuality');if(!sel)return;
+ $$('#setExpQuality option').forEach(function(o){
+  o.textContent=o.textContent.replace(/\s*\(ultra — default\)/,' (ultra)')});
+ var row=sel.closest('.setRow')||sel.parentElement;
+ var note=$('#v32SetDefault');
+ if(!note){note=document.createElement('div');note.id='v32SetDefault';
+  row.appendChild(note)}
+ var txt=sel.selectedOptions&&sel.selectedOptions[0]?
+  sel.selectedOptions[0].textContent:sel.value;
+ note.textContent=L().curDef+txt;
+ if(!sel.dataset.v32m){sel.dataset.v32m='1';
+  sel.addEventListener('change',function(){setTimeout(fixSettings,50)})}
+})}
+/* ---- 4 language: nav / home grid / trending / settings / profile ---- */
+function applyLang(l){guard('lang',function(){
+ if(LANG[l])cur=l;var t=L();
+ var navMap={edit:t.home,presets:t.presets,me:t.profile};
+ $$('#bottomnav button[data-tab]').forEach(function(b){
+  var lab=b.querySelector('span:not(.ic)')||b.lastChild;
+  if(navMap[b.dataset.tab]&&lab&&lab.nodeType===1)lab.textContent=navMap[b.dataset.tab];
+  else if(navMap[b.dataset.tab])b.setAttribute('aria-label',navMap[b.dataset.tab])});
+ var ed=$('#v26NavEditor');
+ if(ed){var s=ed.querySelector('span:not(.ic)');if(s)s.textContent=t.editor}
+ $$('#v32HomeGrid button').forEach(function(b,i){
+  var s=b.querySelector('span');if(s&&t.grid[i])s.textContent=t.grid[i]});
+ var viral=$('#viralNow');
+ var vh=viral&&(viral.previousElementSibling||
+  (viral.parentElement&&viral.parentElement.previousElementSibling));
+ if(vh)vh.textContent=t.trending;
+ $$('#tab-edit h2').forEach(function(h){
+  if(/^(Trending|Viral Now.*|.*Viral — trending.*|ट्रेंडिंग|ট্রেন্ডিং)$/.test(h.textContent.trim()))
+   h.textContent=t.trending});
+ /* settings headings that stayed English */
+ $$('#tab-settings h2,#tab-settings h3').forEach(function(h){
+  var x=h.textContent.trim();
+  if(x==='Settings')h.textContent=t.settings;
+  else if(x==='Language')h.textContent=t.language;
+  else if(x==='Theme')h.textContent=t.theme;
+  else if(x==='Editor')h.textContent=t.editorS;
+  else if(x==='Storage')h.textContent=t.storage});
+ $$('#segTheme button').forEach(function(b){
+  if(b.dataset.theme==='dark')b.textContent=t.dark;
+  if(b.dataset.theme==='light')b.textContent=t.light});
+ var meH=$('#tab-me h2');if(meH)meH.textContent=t.me;
+ $$('.v32BackBtn span').forEach(function(s){s.textContent=t.back});
+ fixSettings();fixNew();fixCountNote();fixNotif();
+})}
+guard('wrapSetLang',function(){
+ if(typeof window.setLang==='function'&&!window.setLang.__v32m){
+  var orig=window.setLang;
+  window.setLang=function(l){var r=orig.apply(this,arguments);
+   setTimeout(function(){applyLang(l)},30);setTimeout(function(){applyLang(l)},500);return r};
+  window.setLang.__v32m=true}
+ $$('[data-lang]').forEach(function(b){
+  b.addEventListener('click',function(){
+   setTimeout(function(){applyLang(b.dataset.lang)},80);setTimeout(function(){applyLang(b.dataset.lang)},600)})});
+});
+/* ---- 6 back buttons on secondary tabs ---- */
+var BACK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '+
+ 'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" '+
+ 'data-v32icon="back" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+function addBacks(){guard('backs',function(){
+ ['tab-ailab','tab-library','tab-templates','tab-inspire','tab-projects']
+ .forEach(function(id){var tab=document.getElementById(id);
+  if(!tab||tab.querySelector('.v32BackRow'))return;
+  var row=document.createElement('div');row.className='v32BackRow';
+  row.innerHTML='<button type="button" class="v32BackBtn" data-v32back="'+id+
+   '" aria-label="Back to Home">'+BACK+'<span>'+L().back+'</span></button>';
+  tab.insertBefore(row,tab.firstChild);
+  row.querySelector('button').addEventListener('click',function(){
+   if(typeof showTab==='function')showTab('edit')})});
+})}
+/* ---- 5 modal stack: newest on top, Esc closes top only ---- */
+var zTop=200;
+function stackModals(){guard('stack',function(){
+ $$('.modalWrap').forEach(function(m){
+  if(m.dataset.v32m)return;m.dataset.v32m='1';
+  new MutationObserver(function(){
+   if(m.classList.contains('on')){zTop+=2;
+    m.style.setProperty('--v32z',zTop);m.style.zIndex=zTop;
+    fixNew();fixNotif();fixDates(m)}
+  }).observe(m,{attributes:true,attributeFilter:['class']})});
+ document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape')return;
+  var open=$$('.modalWrap.on');if(!open.length)return;
+  open.sort(function(a,b){return (+a.style.zIndex||0)-(+b.style.zIndex||0)});
+  open[open.length-1].classList.remove('on')});
+})}
+/* ---- 7 PC time sync + fit ---- */
+function pcSync(){guard('pc',function(){
+ var tl=$('#timeLabel'),pc=$('#pcPreviewTime');
+ if(tl&&pc&&pc.textContent!==tl.textContent)pc.textContent=tl.textContent;
+ var pb=$('#pcPlayBtn');
+ if(pb&&typeof S!=='undefined'&&S){
+  var want=S.playing?'⏸ Pause':'▶ Play';
+  if(pb.textContent!==want)pb.textContent=want}
+})}
+setInterval(pcSync,100);
+/* ---- 8 preset count: explain Viral double-count ---- */
+function fixCountNote(){guard('count',function(){
+ var c=$('#presetCount');if(!c)return;
+ var note=$('#v32CountNote');
+ if(!note){note=document.createElement('p');note.id='v32CountNote';
+  c.after(note)}
+ note.textContent=L().viralNote;
+})}
+/* ---- 9 search empty states (presets / library / templates) ---- */
+function emptyState(grid,input){guard('empty',function(){
+ if(!grid||!input)return;
+ var q=(input.value||'').trim();
+ var cards=grid.querySelectorAll('.pcard,.card,button').length;
+ var box=grid.parentElement.querySelector('.v32Empty');
+ if(q&&cards===0){
+  if(!box){box=document.createElement('div');box.className='v32Empty';
+   box.innerHTML='<b></b><span></span>'+
+    '<button type="button" class="primary"></button>';
+   grid.after(box);
+   box.querySelector('button').addEventListener('click',function(){
+    input.value='';input.dispatchEvent(new Event('input',{bubbles:true}));
+    input.focus()})}
+  box.querySelector('b').textContent=L().noRes+' — “'+q+'”';
+  box.querySelector('span').textContent=L().tryOther;
+  box.querySelector('button').textContent=L().clear;
+  box.style.display='flex';
+ }else if(box)box.style.display='none';
+})}
+function watchSearch(){guard('search',function(){
+ [['#presetGrid','#presetSearch'],['#libResults','#libSearch'],
+  ['#tplGrid','#tplSearch'],['#templateGrid','#tplSearch']]
+ .forEach(function(pair){var g=$(pair[0]),i=$(pair[1]);if(!g||!i)return;
+  new MutationObserver(function(){emptyState(g,i)})
+   .observe(g,{childList:true});
+  i.addEventListener('input',function(){
+   setTimeout(function(){emptyState(g,i)},350)})});
+})}
+/* ---- 10 typos / copy / header name ---- */
+function fixCopy(){guard('copy',function(){
+ var wm=document.querySelector('.wordmark,h1');
+ if(wm)wm.setAttribute('aria-label','Nalox Motion');
+ document.title='Nalox Motion — v32';
+ /* speed + mask copy, panel re-renders: observe panel text */
+ var panel=$('#panel');
+ if(panel&&!panel.dataset.v32m){panel.dataset.v32m='1';
+  new MutationObserver(function(){
+   $$('#panel button,#panel h3,#panel p').forEach(function(el){
+    if(el.children.length)return;
+    var x=el.textContent;
+    var y=x.replace('Hero Slow-Mo','Hero Slow Motion')
+     .replace('Mask + blend apply for real in preview and export, same settings.',
+      'Mask + blend: same in preview and export.')
+     .replace(/\bseperate\b/gi,'separate').replace(/\boccured\b/gi,'occurred')
+     .replace(/\blibary\b/gi,'library').replace(/\beffets\b/gi,'effects')
+     .replace(/Naloxx/g,'Nalox');
+    if(y!==x)el.textContent=y});
+  }).observe(panel,{childList:true,subtree:true})}
+})}
+/* ---- 11 profile honest placeholder, dedupe ---- */
+function fixProfile(){guard('profile',function(){
+ var me=$('#tab-me');if(!me)return;
+ var seen={};
+ $$('#tab-me p.mut,#tab-me .mut').forEach(function(p){
+  var x=p.textContent.trim();if(x.length<25)return;
+  if(seen[x])p.classList.add('v32DupNote');else seen[x]=1});
+ /* duplicate Admin Uploads heading (card + box): keep the box heading */
+ var heads=$$('#tab-me b,#tab-me h3').filter(function(h){
+  return h.textContent.trim()==='Admin Uploads'});
+ if(heads.length>1)heads[0].closest('.card,button,div')&&
+  heads[0].classList.add('v32DupNote');
+ /* placeholder stat: Templates — -> real preset variants */
+ $$('#tab-me .statRow>div').forEach(function(d){
+  var b=d.querySelector('b'),s=d.querySelector('span');
+  if(b&&s&&b.textContent.trim()==='—'){
+   b.textContent='3,220';s.textContent='Preset variants'}});
+ var u=$('#usernameInput');
+ if(u)u.placeholder='Choose a username (saved on this device)';
+ var em=$('#emailInput');
+ if(em)em.placeholder='you@example.com (saved on this device)';
+ var dn=$('#displayInput');
+ if(dn)dn.placeholder='Your display name';
+ fixDates(me);
+})}
+/* observers for re-rendered areas */
+guard('obs',function(){
+ var pc=$('#presetCount');
+ if(pc)new MutationObserver(function(){fixCountNote()})
+  .observe(pc,{childList:true,characterData:true,subtree:true});
+ var me=$('#tab-me');
+ if(me)new MutationObserver(function(){
+  var need=$$('#tab-me .statRow b').some(function(x){return x.textContent.trim()==='—'})||
+   ($('#usernameInput')&&/your\.name/.test($('#usernameInput').placeholder));
+  if(need)fixProfile()}).observe(me,{childList:true,subtree:true});
+ var nm=$('#notifModal');
+ if(nm)new MutationObserver(function(){fixNotif()})
+  .observe(nm,{childList:true,subtree:true});
+});
+function init(){fixNew();fixNotif();fixSettings();addBacks();stackModals();
+ fixCountNote();watchSearch();fixCopy();fixProfile();fixDates(document.body);
+ applyLang(cur)}
+if(document.readyState==='loading')
+ document.addEventListener('DOMContentLoaded',function(){setTimeout(init,60)});
+else setTimeout(init,60);
+window.__v32m={applyLang:applyLang,fixNew:fixNew,fixNotif:fixNotif,
+ fixSettings:fixSettings,fixProfile:fixProfile,fmtDate:fmtDate,
+ emptyState:emptyState,pcSync:pcSync};
 })();
 </script>
 </body>
