@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="apple-touch-icon" href="icon-512.png">
 <meta name="theme-color" content="#0b0d12">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Nalox Motion — v28</title>
+<title>Nalox Motion — v29</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#0b0d12;--card:#141824;--card2:#1b2030;--line:#262c3d;--txt:#eef1f7;--mut:#98a2b3;--acc:#6366f1;--acc2:#6366f1;--ok:#10b981;--warn:#f59e0b}
@@ -1346,7 +1346,7 @@ body.pc #toolbarWrap:after{display:none!important}
  <button class="primary grow" id="captionGenerate">Generate timed captions</button>
  <button class="grow" id="captionAddOne">Add one caption layer</button>
  </div>
- <p class="mut"><span class="phaseTag">PHASE 2</span> Voice-to-text engine comes with the Android app. Languages: EN/HI/BN + Hinglish/Banglish + 30 world languages.</p>
+ <p class="mut"><span class="phaseTag">PHASE 2</span> Voice-to-text engine is Phase 2 (not available yet). The 34 caption-language labels below are for typed or imported (.srt) captions today.</p>
  <h3 data-i18n="aiReal">Works right now</h3>
  <div class="cards">
  <button class="card" id="aiBeat"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 8.5 20 20M8.5 15.5 20 4"/></svg></span><b data-i18n="beatMark">Beat Markers</b><span data-i18n="beatMarkD">Add beats, auto-cut on them</span></button>
@@ -1390,7 +1390,7 @@ body.pc #toolbarWrap:after{display:none!important}
  </div>
  <div id="signupBox">
  <label>Username</label>
- <div class="row"><input id="usernameInput" class="grow" placeholder="e.g. arjun.edits" maxlength="24" autocomplete="username">
+ <div class="row"><input id="usernameInput" class="grow" placeholder="e.g. your.name" maxlength="24" autocomplete="username">
  <button class="primary" id="btnSignup">Create account</button></div>
  <label>Email (Gmail)</label><input id="emailInput" type="email" placeholder="you@gmail.com" autocomplete="email" style="width:100%"><label>Display name</label><input id="displayInput" placeholder="Your name" maxlength="40" style="width:100%"><p class="mut">Account is saved on this device for now — Google sign-in coming soon.</p><button id="btnGuest" style="width:100%;padding:12px">Continue as Guest — editing free</button>
  </div>
@@ -1405,7 +1405,7 @@ body.pc #toolbarWrap:after{display:none!important}
  <label>Preset name (optional, single file)</label>
  <input id="adminPresetName" placeholder="e.g. My 4K Quality CC" maxlength="60">
  <label>Credit name (shown as preset author)</label>
- <input id="adminCreditName" placeholder="e.g. @arjun.edits or Arjun" maxlength="40" autocomplete="name">
+ <input id="adminCreditName" placeholder="e.g. @yourname" maxlength="40" autocomplete="name">
  <p class="mut">Your credit stays with the preset in its detail page and exported pack. Leave blank to use your account username.</p>
  <label>Preset category</label>
  <select id="adminPresetCat"><option value="Auto">Auto detect</option><option>Shake</option><option>CC</option><option>Zoom</option><option>Text</option><option>Transition</option><option>Quality</option></select>
@@ -1446,7 +1446,7 @@ body.pc #toolbarWrap:after{display:none!important}
  <label><input type="checkbox" id="setSnap" checked style="width:auto"> <span data-i18n="snap">Snap layers to center</span></label>
  <label data-i18n="language">Language</label>
  <div class="langs"><button data-lang="en" class="on">English</button><button data-lang="hi">हिन्दी</button><button data-lang="bn">বাংলা</button></div>
- <p class="mut" style="margin-top:16px">Made by Nalox • Nalox Motion v28</p>
+ <p class="mut" style="margin-top:16px">Made by Nalox • Nalox Motion v29</p>
  </section>
 
  <!-- SETTINGS TAB (v6.6) -->
@@ -1483,7 +1483,7 @@ body.pc #toolbarWrap:after{display:none!important}
  <details class="help"><summary data-i18n="helpQ3">Where do exported videos go?</summary><p data-i18n="helpA3">In the Android app, exports save to Gallery (Nalox Motion folder). In a browser, they save to Downloads.</p></details>
  <details class="help"><summary data-i18n="helpQ4">Do I need an account or payment to edit?</summary><p data-i18n="helpA4">No. Editing works as guest and almost everything is free. A few Pro features are marked ◆; payment is coming soon.</p></details>
  <h3 data-i18n="about">About</h3>
- <div class="plan"><b>Nalox Motion</b> <span class="badge">v28</span>
+ <div class="plan"><b>Nalox Motion</b> <span class="badge">v29</span>
  <p class="mut" data-i18n="aboutD">Pro phone editor — presets, PC .ffx import, PC Mode, Library, captions, voiceover. English + Hindi + Bengali. Made by Nalox.</p>
  <p class="mut" id="aboutStats">3,220 preset variants · 61 templates · 54 transitions · 30 animations · Color Grade / Adjustment / PiP / Beat Detect · Skew / Trim Paths / Repeater / Text on Path / Scopes / History</p></div>
  </section>
@@ -2041,7 +2041,13 @@ const CC=[
 {name:"Cold Blue",adj:{bright:98,contrast:115,sat:95,blur:0,vig:30,hue:18,sepia:0}},
 {name:"Neon Night",adj:{bright:92,contrast:132,sat:175,blur:0,vig:50,hue:24,sepia:0}},
 {name:"Fade Vintage",adj:{bright:112,contrast:82,sat:70,blur:0,vig:40,hue:0,sepia:48}}];
-function adjFilter(a){return `brightness(${a.bright}%) contrast(${a.contrast}%) saturate(${a.sat}%) blur(${a.blur}px) hue-rotate(${a.hue}deg) sepia(${a.sepia}%)`}
+/* v29w2 #3: authored sizes live in 540-short-side space. Preview
+   (540x960) unit=1; 1080 export unit=2; 4K unit=4. Every absolute-px
+   render value must multiply by parityUnit(W,H) or it shrinks in
+   export vs preview (text/sticker did exactly that). Pure. */
+function parityUnit(W,H){return Math.min(W||540,H||960)/540}
+function adjFilter(a,unit){const u=unit==null?1:unit;
+ return `brightness(${a.bright}%) contrast(${a.contrast}%) saturate(${a.sat}%) blur(${((a.blur||0)*u).toFixed(2)}px) hue-rotate(${a.hue}deg) sepia(${a.sepia}%)`}
 const clampN=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
 /* CC card/detail previews are capped so AFTER never blows out to white */
 function previewAdj(a){return{bright:clampN(a.bright,88,112),contrast:clampN(a.contrast,92,128),
@@ -2455,19 +2461,57 @@ const SPEED_CURVES={
  rampUp:{label:"Ramp Up",desc:"Starts slow, ends fast",pts:[[0,.35],[1,2.6]]},
  rampDown:{label:"Ramp Down",desc:"Starts fast, ends slow",pts:[[0,2.6],[1,.35]]},
  bullet:{label:"Bullet Time",desc:"Near-freeze in the middle",pts:[[0,1.6],[.42,.12],[.58,.12],[1,1.6]]},
- pulse:{label:"Pulse",desc:"Beat pulse speed waves",pts:[[0,.5],[.25,2],[.5,.5],[.75,2],[1,.5]]}};
+ pulse:{label:"Pulse",desc:"Beat pulse speed waves",pts:[[0,.5],[.25,2],[.5,.5],[.75,2],[1,.5]]},
+ custom:{label:"Custom Ramp",desc:"Your start / middle / end speeds",pts:[[0,1],[.5,1],[1,1]]}};
+/* v29w2 #4: custom ramp points on the clip (start/mid/end sliders).
+   Sanitized, average-normalized like presets so total clip length
+   and total source length stay the same. Pure helpers. */
+function sanitizeSpeedPts(pts){
+ const src=Array.isArray(pts)&&pts.length?pts:[[0,1],[.5,1],[1,1]];
+ const out=src.map(pt=>{const y=+pt[1];
+  return[Math.max(0,Math.min(1,+pt[0]||0)),
+   Math.max(.05,Math.min(4,isFinite(y)?y:1))]}).sort((a,b)=>a[0]-b[0]);
+ if(out[0][0]>0)out.unshift([0,out[0][1]]);
+ if(out[out.length-1][0]<1)out.push([1,out[out.length-1][1]]);
+ return out}
+function speedCurvePts(c){
+ if(c&&c.speedCurve==="custom")return sanitizeSpeedPts(c.speedPts);
+ return (SPEED_CURVES[c&&c.speedCurve]||SPEED_CURVES.none).pts}
 function speedCurveRaw(cv,p){const pts=cv.pts;let m=pts[pts.length-1][1];
  for(let i=1;i<pts.length;i++){if(p<=pts[i][0]){const a=pts[i-1],b=pts[i];
   m=a[1]+(b[1]-a[1])*((p-a[0])/Math.max(.0001,b[0]-a[0]));break}}return m}
 function speedCurveMult(c,p){const id=c.speedCurve||"none";if(id==="none")return 1;
- const cv=SPEED_CURVES[id]||SPEED_CURVES.none;
- if(!cv._avg){let s=0;for(let i=0;i<100;i++)s+=speedCurveRaw(cv,(i+.5)/100);cv._avg=s/100}
- return speedCurveRaw(cv,Math.max(0,Math.min(1,p)))/cv._avg}
+ const pts=speedCurvePts(c),cv={pts};
+ const key=pts.map(pt=>pt[0]+":"+pt[1]).join(",");
+ if(c._spAvgKey!==key){let s=0;
+  for(let i=0;i<200;i++)s+=speedCurveRaw(cv,(i+.5)/200);
+  c._spAvg=s/200;c._spAvgKey=key}
+ return speedCurveRaw(cv,Math.max(0,Math.min(1,p)))/Math.max(.01,c._spAvg)}
+/* v29w2 #4 pure: ghost offsets/weights for directional motion blur.
+   vx,vy = frame-fraction velocity over 1/24s; shutter 0..1. */
+function motionGhosts(vx,vy,shutter,W){
+ const distPx=Math.hypot(vx,vy)*(W||540);
+ if(!(distPx>2)||!(shutter>0))return[{dx:0,dy:0,a:1}];
+ const n=Math.max(3,Math.min(7,Math.round(distPx/6)));
+ const out=[];let wsum=0;
+ for(let i=0;i<n;i++){const f=n===1?0:i/(n-1);
+  const w=1-Math.abs(f-.5)*.6;wsum+=w;
+  out.push({dx:-vx*shutter*f,dy:-vy*shutter*f,a:w})}
+ out.forEach(g=>g.a/=wsum);return out}
+/* v29w2 #4 pure: text animator units across ALL lines. */
+function textAnimUnits(text,mode){
+ const lines=String(text==null?"":text).split("\n"),out=[];
+ lines.forEach((line,li)=>{
+  if(mode==="line"){if(line)out.push({unit:line,line:li})}
+  else if(mode==="word")line.split(/(\s+)/).forEach(u=>{
+   if(u)out.push({unit:u,line:li})});
+  else[...line].forEach(u=>out.push({unit:u,line:li}))});
+ return out}
 function clipSourceOffset(c,local){if(c.freeze)return c.freezeAt||0;
  if(c.reverse)return clipSourceOffsetFwd(c,Math.max(0,c.dur-local));
  return clipSourceOffsetFwd(c,local)}
 function clipSourceOffsetFwd(c,local){if(!c.speedCurve||c.speedCurve==="none")return local*c.speed;
- const n=24,step=local/n;let s=0;
+ const n=60,step=local/n;let s=0; /* v29w2 #4 finer ramp integral */
  for(let i=0;i<n;i++)s+=speedCurveMult(c,((i+.5)*step)/Math.max(.01,c.dur));
  return s*step*c.speed}
 
@@ -2483,7 +2527,7 @@ const S={
  clips:[], layers:[], beats:[1,2,3,4,5,6,7],
  time:0, playing:false, selClip:null, selLayer:null,
  bg:{mode:"color",color:"#10131c"}, safe:false, snap:true, volume:.9, muted:false, audioTracks:[],
- history:[], future:[], tlZoom:1, multi:[], multiMode:false, ducking:{on:true,amount:.65},
+ history:[], future:[], tlZoom:1, multi:[], multiLayer:[], multiMode:false, ducking:{on:true,amount:.65},
  tracks:{video:{lock:false,mute:false,solo:false,hide:false},layer:{lock:false,mute:false,solo:false,hide:false},audio:{lock:false,mute:false,solo:false,hide:false}}
 };
 function clipDur(c){return c.dur}
@@ -3130,7 +3174,22 @@ const _GPU_FS="#version 300 es\nprecision highp float;precision highp sampler3D;
 " outColor=vec4(toLin(s),src.a);return;}\n"+
 /* mode 9: decode copy sRGB upload -> linear FBO */
 "outColor=vec4(toLin(c),src.a);}";
-let _gpu=null,_gpuTried=false,_gpuFail="";
+let _gpu=null,_gpuTried=false,_gpuFail="",_gpuLossCount=0;
+/* v29w2 #2: context-loss recovery plan — bounded retries with backoff,
+   then honest CPU path (no per-frame retry storm). Pure, unit-tested. */
+function gpuRecoveryPlan(lossCount){
+ const delays=[600,1500,3000];
+ return lossCount>=1&&lossCount<=delays.length
+  ?{retry:true,delayMs:delays[lossCount-1]}
+  :{retry:false,delayMs:0}}
+function gpuRecoveryText(recovered){
+ const D={en:recovered?"GPU colour recovered — preview + export back on GPU"
+   :"GPU colour paused (graphics reset) — CPU colour is on, same settings",
+  hi:recovered?"GPU रंग वापस आया — preview + export फिर GPU पर"
+   :"GPU रंग रुका (graphics reset) — CPU रंग चालू है, settings वही",
+  bn:recovered?"GPU রঙ ফিরে এসেছে — preview + export আবার GPU-তে"
+   :"GPU রঙ থেমেছে (graphics reset) — CPU রঙ চালু, settings একই"};
+ return D[(typeof lang!=="undefined"&&D[lang])?lang:"en"]}
 function gpuInit(){if(_gpuTried)return _gpu;_gpuTried=true;
  try{
   const cv=document.createElement("canvas");
@@ -3191,7 +3250,22 @@ function gpuInit(){if(_gpuTried)return _gpu;_gpuTried=true;
   gl.texImage3D(gl.TEXTURE_3D,0,gl.RGBA,1,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,
    new Uint8Array([0,0,0,255]));
   cv.addEventListener("webglcontextlost",e=>{e.preventDefault();
-   _gpu=null;_gpuFail="context lost"});
+   /* v29w2 #2: was _gpuTried stuck true -> GPU dead for the session.
+      Now: CPU path immediately, bounded re-init on a FRESH canvas. */
+   _gpu=null;_gpuFail="context lost";_gpuLossCount++;
+   const plan=gpuRecoveryPlan(_gpuLossCount);
+   try{toast(gpuRecoveryText(false),1)}catch(_){}
+   try{render()}catch(_){}
+   if(plan.retry){_gpuTried=true; /* CPU until the retry fires */
+    setTimeout(()=>{_gpuTried=false;
+     const g2=gpuInit();
+     if(g2){_gpuLossCount=0;try{toast(gpuRecoveryText(true))}catch(_){}}
+     try{render()}catch(_){}},plan.delayMs)}
+   else _gpuTried=true});
+  cv.addEventListener("webglcontextrestored",()=>{
+   _gpu=null;_gpuTried=false;_gpuLossCount=0;
+   if(gpuInit()){try{toast(gpuRecoveryText(true))}catch(_){}}
+   try{render()}catch(_){}});
   return _gpu;
  }catch(e){_gpuFail=String(e&&e.message||e);_gpu=null;return null}}
 function gpuAvailable(){return !!gpuInit()}
@@ -3345,6 +3419,7 @@ function gpuChainRun(cv,spec){
  if(!W||!H||W>G.maxTex||H>G.maxTex)return false;
  try{
   const gl=G.gl;
+  if(gl.isContextLost&&gl.isContextLost())return false; /* v29w2 #2 CPU fallback, cv untouched */
   if(G.cv.width!==W||G.cv.height!==H){G.cv.width=W;G.cv.height=H}
   const grade=spec.grade||null;
   if(grade&&!_gpuGradeTextures(grade))return false;
@@ -3356,6 +3431,7 @@ function gpuChainRun(cv,spec){
     gl.bindFramebuffer(gl.FRAMEBUFFER,null);
     _gpuBind(cur,0,G.U.uSrc);_gpuBindStatics();
     _gpuDraw(8,gpuBuildUniforms({}),W,H,null);
+    if(gl.isContextLost&&gl.isContextLost())return false;
     _gpuBlitBack(cv);return true}
    const next=G.ping[pingIdx];pingIdx^=1;
    if(st.kind==="glow"){
@@ -3451,7 +3527,7 @@ function drawWithAdj(cv,g,adj,drawFn,totalBlur,includeVig){
   if(gpuAdjPass(cv,gpuAdj))return;
   g.clearRect(0,0,cv.width,cv.height);
  }
- g.save();g.filter=adjFilter(a);drawFn();g.filter="none";g.restore();
+ g.save();g.filter=adjFilter(a,parityUnit(cv.width,cv.height));drawFn();g.filter="none";g.restore();
  if(includeVig&&a.vig>0){const W=cv.width,H=cv.height;
   const vg=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.32,W/2,H/2,
    Math.max(W,H)*.72);
@@ -3587,11 +3663,23 @@ function captureClipThumb(c,v){try{
  c.thumbPoster=cv.toDataURL("image/jpeg",.72);c._thumbFor=c.src;
  if(typeof refreshTimeline==="function")refreshTimeline();return true
 }catch(e){return false}}
+/* v29w2 #2: corrupt/unreadable media is named, marked missing for
+   relink, and never silently blank. Toast once per src. */
+function mediaCorruptText(name){
+ const D={en:'"'+name+'" could not be read (damaged or unsupported file) — kept in the project, tap Media missing to relink a good copy.',
+  hi:'"'+name+'" पढ़ा नहीं गया (खराब या unsupported file) — project में रखा है, Media missing tap करके सही copy relink करो।',
+  bn:'"'+name+'" পড়া যায়নি (নষ্ট বা unsupported file) — project-এ রাখা হলো, Media missing tap করে ভালো copy relink করো।'};
+ return D[(typeof lang!=="undefined"&&D[lang])?lang:"en"]}
+function markMediaCorrupt(o){
+ if(!o)return;o._corrupt=true;o._mediaMissing=true;o.mediaReady=false;
+ if(o._corruptToastFor!==o.src){o._corruptToastFor=o.src;
+  try{toast(mediaCorruptText(o.name||"Media"),1)}catch(e){}}
+ try{refreshTimeline()}catch(e){}try{render()}catch(e){}}
 function loadMedia(c){if(c&&c._proxySrc!==c.src){clearClipProxy(c);c._proxySrc=c.src}
  if(c&&c._thumbFor&&c._thumbFor!==c.src){c.thumbPoster=null;c._thumbFor=null}
- if(!c.src){c.media=null;c.mediaReady=false;return}if(c.type==="image"){const im=new Image();im.crossOrigin="anonymous";im.onload=()=>{c.media=im;c.mediaReady=true;render()};im.src=c.src}
+ if(!c.src){c.media=null;c.mediaReady=false;return}if(c.type==="image"){const im=new Image();im.crossOrigin="anonymous";im.onload=()=>{c.media=im;c.mediaReady=true;c._corrupt=false;c._mediaMissing=false;render()};im.onerror=()=>{if(im.crossOrigin){const im2=new Image();im2.onload=()=>{c.media=im2;c.mediaReady=true;c._corrupt=false;c._mediaMissing=false;render()};im2.onerror=()=>markMediaCorrupt(c);im2.src=c.src}else markMediaCorrupt(c)};im.src=c.src}
  else{if(c.media&&c.media.pause)try{c.media.pause()}catch(e){} detachClipAudioNode(c);
- const v=document.createElement("video");v.src=c.src;v.muted=true;v.playsInline=true;v.preload="auto";v.onloadeddata=()=>{c.media=v;c.mediaReady=true;if(!/plate-\d+\.mp4/.test(c.src||""))captureClipThumb(c,v);render()};v.onseeked=()=>render();c.media=v}}
+ const v=document.createElement("video");v.src=c.src;v.muted=true;v.playsInline=true;v.preload="auto";v.onerror=()=>markMediaCorrupt(c);v.onloadeddata=()=>{c.media=v;c.mediaReady=true;c._corrupt=false;c._mediaMissing=false;if(!/plate-\d+\.mp4/.test(c.src||""))captureClipThumb(c,v);render()};v.onseeked=()=>render();c.media=v}}
 
 /* ===== v27 batch3: proxy-first runtime =====
    Import (addMediaFile / replace / relink) generates a 540/720 proxy in
@@ -4249,7 +4337,25 @@ function referencedMids(){const keep=new Set();
 /* undo */
 function snapshot(){return JSON.stringify({clips:S.clips.map(c=>({...c,src:persistSrc(c.src),mid:c.mid||null,_mediaMissing:false,media:null,mediaReady:false,thumbPoster:null,_thumbFor:null,_audSrcNode:null,_audGain:null,_audEl:null,_audFailed:false,_audRemote:false,vol:c.vol==null?1:c.vol,muted:!!c.muted})),layers:S.layers.map(l=>({...normalizeLayerV9(l),src:persistSrc(l.src),mid:l.mid||null,_mediaMissing:false,media:null})),beats:S.beats,title:S.title,ratio:S.ratio,bg:S.bg,proj:{customW:S.customW,customH:S.customH,ratioLabel:S.ratioLabel,fps:(()=>{try{return SETTINGS.expFps}catch(e){return 30}})(),res:(()=>{try{return SETTINGS.expRes}catch(e){return 1080}})()},audioTracks:(S.audioTracks||[]).map(t=>({id:t.id,name:t.name,start:t.start||0,kind:t.kind||"loop",fx:t.fx||"normal",rate:t.rate||1,inPoint:t.inPoint||0,dur:t.dur==null?null:t.dur,volume:t.volume,muted:!!t.muted,fadeIn:t.fadeIn||0,fadeOut:t.fadeOut||0,isVoice:!!t.isVoice,duck:t.duck!==false,loopId:t.loopId||null,mid:t.mid||null,src:persistSrc(t.src)}))})}
 function pushHistory(){S.history.push(snapshot());if(S.history.length>60)S.history.shift();S.future=[]}
-function restore(json){const o=JSON.parse(json);S.clips=o.clips||[];S.layers=o.layers||[];S.beats=o.beats||[];S.title=o.title||"Project";S.ratio=o.ratio||"9:16";S.bg=o.bg||S.bg;if(o.proj){S.customW=o.proj.customW;S.customH=o.proj.customH;S.ratioLabel=o.proj.ratioLabel||S.ratio;try{if(o.proj.fps)SETTINGS.expFps=o.proj.fps;if(o.proj.res)SETTINGS.expRes=o.proj.res;saveSettings()}catch(e){}}else S.ratioLabel=S.ratio;if(o.audioTracks)S.audioTracks=o.audioTracks.filter(t=>t.loopId||t.src||t.mid).map(t=>({...t,buffer:null,_buf:null,_src:null,_gain:null}));
+/* v29w2 #2: corrupt saved-project JSON must not crash or wipe the
+   current project. Pure validator, unit-tested. */
+function parseProjectData(json){
+ let o;try{o=typeof json==="string"?JSON.parse(json):json}catch(e){
+  return{ok:false,reason:"bad-json"}}
+ if(!o||typeof o!=="object"||Array.isArray(o))return{ok:false,reason:"not-object"};
+ if(o.clips!=null&&!Array.isArray(o.clips))return{ok:false,reason:"clips-not-array"};
+ if(o.layers!=null&&!Array.isArray(o.layers))return{ok:false,reason:"layers-not-array"};
+ o.clips=(o.clips||[]).filter(c=>c&&typeof c==="object");
+ o.layers=(o.layers||[]).filter(l=>l&&typeof l==="object");
+ return{ok:true,data:o}}
+function corruptProjectText(){
+ const D={en:"That saved project is damaged — your current project was kept. Pick another project or re-import the media.",
+  hi:"वह saved project खराब है — तुम्हारा current project सुरक्षित रखा। दूसरा project चुनो या media फिर import करो।",
+  bn:"ওই saved project নষ্ট — তোমার current project রাখা হলো। অন্য project বাছো বা media আবার import করো।"};
+ return D[(typeof lang!=="undefined"&&D[lang])?lang:"en"]}
+function restore(json){const _pd=parseProjectData(json);
+ if(!_pd.ok){try{toast(corruptProjectText(),1)}catch(e){}return false}
+ const o=_pd.data;S.clips=o.clips||[];S.layers=o.layers||[];S.beats=o.beats||[];S.title=o.title||"Project";S.ratio=o.ratio||"9:16";S.bg=o.bg||S.bg;if(o.proj){S.customW=o.proj.customW;S.customH=o.proj.customH;S.ratioLabel=o.proj.ratioLabel||S.ratio;try{if(o.proj.fps)SETTINGS.expFps=o.proj.fps;if(o.proj.res)SETTINGS.expRes=o.proj.res;saveSettings()}catch(e){}}else S.ratioLabel=S.ratio;if(o.audioTracks)S.audioTracks=o.audioTracks.filter(t=>t.loopId||t.src||t.mid).map(t=>({...t,buffer:null,_buf:null,_src:null,_gain:null}));
  S.clips.forEach(c=>{normalizeClipKf(c);if(c.vol==null)c.vol=1;if(c.muted==null)c.muted=false;c._mediaMissing=false;
   if(c.src){loadMedia(c);if(c.type==="overlay")loadLayerMedia(c)}
   else if(c.mid)reviveClip(c);else c._mediaMissing=true});
@@ -4268,14 +4374,15 @@ function loadLayerMedia(l){
  if(l.type==="pip"&&l.src&&!l.media){
   if(l.mediaKind==="video"||/\.(mp4|webm|mov)(\?|$)/i.test(l.src)){
    const v=document.createElement("video");v.src=l.src;v.muted=true;v.playsInline=true;
-   v.loop=true;v.preload="auto";v.onloadeddata=()=>{l.media=v;render()};
+   v.loop=true;v.preload="auto";v.onerror=()=>markMediaCorrupt(l);v.onloadeddata=()=>{l.media=v;l._corrupt=false;l._mediaMissing=false;render()};
    v.onseeked=()=>render();l.media=v;return}
   const im=new Image();if(/^https?:/.test(l.src))im.crossOrigin="anonymous";
-  im.onload=()=>{l.media=im;render()};im.src=l.src;return}
+  im.onload=()=>{l.media=im;l._corrupt=false;l._mediaMissing=false;render()};
+  im.onerror=()=>markMediaCorrupt(l);im.src=l.src;return}
  if(l.type==="overlay"&&l.src&&!(l.media&&l.media.naturalWidth)){
  const im=new Image();if(/^https?:/.test(l.src))im.crossOrigin="anonymous";
  im.onload=()=>{l.media=im;render()};
- im.onerror=()=>{if(im.crossOrigin){const im2=new Image();im2.onload=()=>{l.media=im2;l.corsFallback=true;render()};im2.src=l.src}};
+ im.onerror=()=>{if(im.crossOrigin){const im2=new Image();im2.onload=()=>{l.media=im2;l.corsFallback=true;l._corrupt=false;l._mediaMissing=false;render()};im2.onerror=()=>markMediaCorrupt(l);im2.src=l.src}else markMediaCorrupt(l)};
  im.src=l.src}}
 
 function toast(msg,err,_n){/* never cover the tutorial: queue while it is open (or about to open on first visit) */
@@ -5704,7 +5811,7 @@ function drawGlitchSlices(g,W,H){
   if(g.mode==="red"&&i%3===0){ctx.fillStyle=`rgba(255,0,32,${.16*g.q})`;ctx.fillRect(0,y,W,Math.max(2,h*.22))}}
  ctx.restore()}
 var _transparentExport=false;
-function renderNow(){const W=S.W,H=S.H,t=S.time,_pt0=!exporting?performance.now():0;ctx.save();if(!exporting&&_proxyScale!==1)ctx.scale(_proxyScale,_proxyScale);ctx.clearRect(0,0,W,H);
+function renderNow(){const W=S.W,H=S.H,t=S.time,_u=parityUnit(W,H),_pt0=!exporting?performance.now():0;ctx.save();if(!exporting&&_proxyScale!==1)ctx.scale(_proxyScale,_proxyScale);ctx.clearRect(0,0,W,H);
  // background (skipped for transparent export so alpha survives)
  if(_transparentExport){/* alpha */}
  else if(S.bg.mode==="blur"){ctx.fillStyle="#111";ctx.fillRect(0,0,W,H)}
@@ -5712,7 +5819,7 @@ function renderNow(){const W=S.W,H=S.H,t=S.time,_pt0=!exporting?performance.now(
  const cur=clipAt(t);
  if(cur&&cur.clip.mediaReady&&cur.clip.media&&trackVisible('video')&&!_transparentExport){
  const c=cur.clip,local=cur.local;
- if(S.bg.mode==="blur"){ctx.save();ctx.filter="blur(28px) brightness(70%)";drawCover(clipDrawMedia(c),W,H,1.15,0,0,c.focusY);ctx.restore()}
+ if(S.bg.mode==="blur"){ctx.save();ctx.filter="blur("+(28*_u).toFixed(1)+"px) brightness(70%)";drawCover(clipDrawMedia(c),W,H,1.15,0,0,c.focusY);ctx.restore()}
  // animation in/out
  let tr={alpha:1,scale:1,dx:0,dy:0,rot:0};
  if(c.animIn!=="none"&&local<c.animDur){const ap=Math.min(1,local/c.animDur);
@@ -5823,7 +5930,7 @@ case"redGlitch":transGlitch={mode:"red",q,st,local};tr.dx+=(Math.sin(local*180)*
   if(_pv&&_pv.mediaReady&&_pv.media){ctx.save();
    ctx.globalAlpha=Math.max(0,Math.min(1,transPrev.alpha));
    const _pa=effectiveAdj(_pv);
-   ctx.filter=adjFilter({..._pa,blur:(_pa.blur||0)+(transPrev.blur||0)});
+   ctx.filter=adjFilter({..._pa,blur:(_pa.blur||0)+(transPrev.blur||0)},_u);
    drawCover(clipDrawMedia(_pv),W,H,transPrev.scale,transPrev.dx,transPrev.dy,_pv.focusY);
    ctx.filter="none";ctx.restore()}}
  // shake preset
@@ -5841,7 +5948,7 @@ case"redGlitch":transGlitch={mode:"red",q,st,local};tr.dx+=(Math.sin(local*180)*
  ctx.globalCompositeOperation=c.blend||"source-over";
  if((c.fx&&c.fx.some(f=>f.on))||qualityActive(c)||enhanceActive(c)||_expEnhancePreview||(c.chroma>0)||gradeActive(clipGrade(c))||clipAdjNeedsGpu(c,c._tBlur||0)){let processed=renderClipWithFx(c,W,H,tr,c._tBlur||0,local);c._tBlur=0;
  processed=chromaKeyCanvas(processed,c);ctx.drawImage(processed,0,0,W,H)}
- else{const _ea2=effectiveAdj(c);ctx.filter=adjFilter({..._ea2,blur:_ea2.blur+(c._tBlur||0)});c._tBlur=0;
+ else{const _ea2=effectiveAdj(c);ctx.filter=adjFilter({..._ea2,blur:_ea2.blur+(c._tBlur||0)},_u);c._tBlur=0;
  drawCover(clipDrawMedia(c),W,H,tr.scale,tr.dx,tr.dy,c.focusY);
  ctx.filter="none"}
  ctx.globalCompositeOperation="source-over";
@@ -5856,7 +5963,7 @@ case"redGlitch":transGlitch={mode:"red",q,st,local};tr.dx+=(Math.sin(local*180)*
  const _ba=clipGrade(c).beforeAfter;
  if(_ba&&_ba.on&&!exporting){const bx=W*Math.max(5,Math.min(95,_ba.pos))/100;
   ctx.save();ctx.beginPath();ctx.rect(0,0,bx,H);ctx.clip();applyMask(W,H,c,{x:.5+tr.dx,y:.5+tr.dy,scale:tr.scale,rot:tr.rot});
-  ctx.filter=adjFilter(effectiveAdj(c));drawCover(clipDrawMedia(c),W,H,Math.max(1,tr.scale),tr.dx,tr.dy,c.focusY);
+  ctx.filter=adjFilter(effectiveAdj(c),_u);drawCover(clipDrawMedia(c),W,H,Math.max(1,tr.scale),tr.dx,tr.dy,c.focusY);
   ctx.filter="none";ctx.restore();
   ctx.save();ctx.fillStyle="#fff";ctx.fillRect(bx-1.5,0,3,H);
   ctx.beginPath();ctx.arc(bx,H/2,17,0,7);ctx.fillStyle="#6366f1";ctx.fill();
@@ -5864,7 +5971,7 @@ case"redGlitch":transGlitch={mode:"red",q,st,local};tr.dx+=(Math.sin(local*180)*
   ctx.fillText("‹›",bx,H/2);ctx.font="800 15px system-ui";ctx.textAlign="left";
   ctx.shadowColor="#000";ctx.shadowBlur=6;ctx.fillText("BEFORE",12,24);
   ctx.textAlign="right";ctx.fillText("AFTER",W-12,24);ctx.restore()}
- }else{ctx.fillStyle="#8b96ad";ctx.font="600 26px system-ui";ctx.textAlign="center";ctx.fillText("Loading media…",W/2,H/2)}
+ }else{ctx.fillStyle="#8b96ad";ctx.font="600 "+Math.round(26*_u)+"px system-ui";ctx.textAlign="center";ctx.fillText("Loading media…",W/2,H/2)}
  // layers
  for(const l of S.layers){if(!trackVisible('layer'))break;if(!layerSpanActive(l,t)||l.hidden)continue;
  if(l.type==="effect"){
@@ -5943,13 +6050,21 @@ case"redGlitch":transGlitch={mode:"red",q,st,local};tr.dx+=(Math.sin(local*180)*
  const _featherL=l.mask&&l.mask!=="none"&&(l.maskFeather||0)>0;
  let _before=null;if(_matte||_featherL){_before=poolCanvas("matteBefore",W,H);const _bg=_before.getContext("2d");_bg.clearRect(0,0,W,H);_bg.drawImage(canvas,0,0,W,H)}
  const _rep=repeaterTransforms(l.repeater),_repUnit=Math.min(W,H)/540;
+ /* v29w2 #4: directional motion blur — ghost samples along the
+    velocity vector (shutter fraction of one frame), alpha-weighted,
+    instead of only isotropic blur. Same path preview + export. */
+ const _ghosts=(l.motionBlur?motionGhosts(
+   pos.x-layerWorld(l,Math.max(l.start,t-1/24)).x,
+   pos.y-layerWorld(l,Math.max(l.start,t-1/24)).y,
+   l.shutter==null?.5:l.shutter,W):[{dx:0,dy:0,a:1}]);
  for(const _rc of _rep){
+ for(const _ghost of _ghosts){
  const _lMaskTr={x:pos.x+tr.dx+_rc.dx*_repUnit/W,y:pos.y+tr.dy+_rc.dy*_repUnit/H,
   scale:sc*tr.scale*_rc.scale,rot:rotK+tr.rot+_rc.rot};
- ctx.save();applyMask(W,H,l,_lMaskTr);ctx.globalCompositeOperation=l.blend||"source-over";ctx.globalAlpha=Math.max(0,Math.min(1,op*tr.alpha));
- ctx.translate(pos.x*W+tr.dx*W+_rc.dx*_repUnit,pos.y*H+tr.dy*H+_rc.dy*_repUnit);ctx.rotate(rotK+tr.rot+_rc.rot);ctx.translate(-((_wt.anchor?_wt.anchor.x:0))*W,-((_wt.anchor?_wt.anchor.y:0))*H);ctx.scale(sc*tr.scale*_rc.scale*(tr.scaleX||1),sc*tr.scale*_rc.scale*(tr.scaleY||1));const _sk=skewMatrix(_wt.skew?_wt.skew.x:0,_wt.skew?_wt.skew.y:0);if(_sk[1]||_sk[2])ctx.transform(1,_sk[1],_sk[2],1,0,0);
- let _mb=0;if(l.motionBlur){const _pv=layerWorld(l,Math.max(l.start,t-1/24));_mb=Math.min(18,Math.hypot(pos.x-_pv.x,pos.y-_pv.y)*W*(l.shutter==null?.5:l.shutter)*1.6)}
- const _blurTot=(tr.blur||0)+(_wt.blur||0)+_mb;if(_blurTot>.1)ctx.filter=`blur(${_blurTot.toFixed(1)}px)`;
+ ctx.save();applyMask(W,H,l,_lMaskTr);ctx.globalCompositeOperation=l.blend||"source-over";ctx.globalAlpha=Math.max(0,Math.min(1,op*tr.alpha*_ghost.a));
+ ctx.translate((pos.x+_ghost.dx)*W+tr.dx*W+_rc.dx*_repUnit,(pos.y+_ghost.dy)*H+tr.dy*H+_rc.dy*_repUnit);ctx.rotate(rotK+tr.rot+_rc.rot);ctx.translate(-((_wt.anchor?_wt.anchor.x:0))*W,-((_wt.anchor?_wt.anchor.y:0))*H);ctx.scale(sc*tr.scale*_rc.scale*(tr.scaleX||1),sc*tr.scale*_rc.scale*(tr.scaleY||1));const _sk=skewMatrix(_wt.skew?_wt.skew.x:0,_wt.skew?_wt.skew.y:0);if(_sk[1]||_sk[2])ctx.transform(1,_sk[1],_sk[2],1,0,0);
+ let _mb=0;if(l.motionBlur&&_ghosts.length<2){const _pv=layerWorld(l,Math.max(l.start,t-1/24));_mb=Math.min(18*_u,Math.hypot(pos.x-_pv.x,pos.y-_pv.y)*W*(l.shutter==null?.5:l.shutter)*1.6)*.35}
+ const _blurTot=((tr.blur||0)+(_wt.blur||0))*_u+_mb;if(_blurTot>.1)ctx.filter=`blur(${_blurTot.toFixed(1)}px)`;
  if(l.type==="shape"){const w=Math.max(8,(l.w||.3)*W),h=Math.max(8,(l.h||.2)*H);l._bw=w;l._bh=h;
  const _fill=((l.kf&&l.kf.color&&l.kf.color.length)?_wt.color:(l.fill||l.color))||"#22d3ee",_stroke=l.strokeColor||l.color||"#22d3ee";
  const _doFill=l.fillOn!==false,_doStroke=!!l.strokeOn;
@@ -5988,7 +6103,7 @@ case"redGlitch":transGlitch={mode:"red",q,st,local};tr.dx+=(Math.sin(local*180)*
   ctx.moveTo(-w/2,0);ctx.lineTo(w/2,0);ctx.stroke();
   P([[0,-.5],[.06,0],[0,.5],[-.06,0]])}
  else if(sh==="banner")P([[-.5,-.5],[.5,-.5],[.36,0],[.5,.5],[-.5,.5],[-.36,0]]);
- else{ctx.beginPath();ctx.roundRect(-w/2,-h/2,w,h,Math.min(l.radius==null?28:l.radius,w/2,h/2));FS()}ctx.setLineDash([]);ctx.lineDashOffset=0}
+ else{ctx.beginPath();ctx.roundRect(-w/2,-h/2,w,h,Math.min((l.radius==null?28:l.radius)*_u,w/2,h/2));FS()}ctx.setLineDash([]);ctx.lineDashOffset=0}
  else if(l.type==="null"){l._bw=90;l._bh=90;
   if(!exporting){ctx.strokeStyle="#facc15";ctx.lineWidth=2.5;ctx.setLineDash([7,5]);
    ctx.strokeRect(-45,-45,90,90);ctx.setLineDash([]);ctx.beginPath();
@@ -6009,40 +6124,43 @@ case"redGlitch":transGlitch={mode:"red",q,st,local};tr.dx+=(Math.sin(local*180)*
  else if(l.type==="path"&&l.points&&l.points.length){ctx.strokeStyle=l.color||"#22d3ee";ctx.lineWidth=Math.max(2,(l.strokeW||6)*Math.min(W,H)/540);ctx.lineCap="round";ctx.lineJoin="round";ctx.beginPath();
  l.points.forEach((pt,i)=>{const x=(pt.x-l.x)*W,y=(pt.y-l.y)*H;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();
  const xs=l.points.map(pt=>pt.x),ys=l.points.map(pt=>pt.y);l._bw=Math.max(30,(Math.max(...xs)-Math.min(...xs))*W);l._bh=Math.max(30,(Math.max(...ys)-Math.min(...ys))*H)}
- else if(l.type==="sticker"&&STICKER_IMG[l.svgId]&&STICKER_IMG[l.svgId].complete){const st=stickerById(l.svgId),w=l.size*2.4,h=w*st.ratio;l._bw=w;l._bh=h;ctx.drawImage(STICKER_IMG[l.svgId],-w/2,-h/2,w,h)}
+ else if(l.type==="sticker"&&STICKER_IMG[l.svgId]&&STICKER_IMG[l.svgId].complete){const st=stickerById(l.svgId),w=l.size*2.4*_u,h=w*st.ratio;l._bw=w;l._bh=h;ctx.drawImage(STICKER_IMG[l.svgId],-w/2,-h/2,w,h)}
  else if(l.type==="pip"&&l.media){const mw=l.media.videoWidth||l.media.naturalWidth||16,
   mh=l.media.videoHeight||l.media.naturalHeight||9;
   const w=W*(l.wFrac||.38),h=l.hFrac?H*l.hFrac:Math.min(H*.8,w*mh/Math.max(1,mw));
-  l._bw=w;l._bh=h;const rad=l.shape==="circle"?Math.min(w,h)/2:Math.min(l.radius==null?18:l.radius,w/2,h/2);
+  l._bw=w;l._bh=h;const rad=l.shape==="circle"?Math.min(w,h)/2:Math.min((l.radius==null?18:l.radius)*_u,w/2,h/2);
   const path=()=>{ctx.beginPath();
    if(l.shape==="circle")ctx.ellipse(0,0,w/2,h/2,0,0,7);
    else if(l.shape==="rect")ctx.rect(-w/2,-h/2,w,h);
    else ctx.roundRect(-w/2,-h/2,w,h,rad)};
-  if(l.shadow!==false){ctx.save();ctx.shadowColor="rgba(0,0,0,.55)";ctx.shadowBlur=26;
-   ctx.shadowOffsetY=10;ctx.fillStyle="#000";path();ctx.fill();ctx.restore()}
+  if(l.shadow!==false){ctx.save();ctx.shadowColor="rgba(0,0,0,.55)";ctx.shadowBlur=26*_u;
+   ctx.shadowOffsetY=10*_u;ctx.fillStyle="#000";path();ctx.fill();ctx.restore()}
   ctx.save();path();ctx.clip();if(l.flip)ctx.scale(-1,1);
   if(l.fit==="contain"){ctx.fillStyle="#000";ctx.fillRect(-w/2,-h/2,w,h);
    const sc2=Math.min(w/mw,h/mh);ctx.drawImage(l.media,-mw*sc2/2,-mh*sc2/2,mw*sc2,mh*sc2)}
   else{const sc2=Math.max(w/mw,h/mh);ctx.drawImage(l.media,-mw*sc2/2,-mh*sc2/2,mw*sc2,mh*sc2)}
   ctx.restore();
   if((l.borderW==null?4:l.borderW)>0){ctx.save();path();
-   ctx.strokeStyle=l.borderColor||"#ffffff";ctx.lineWidth=l.borderW==null?4:l.borderW;
+   ctx.strokeStyle=l.borderColor||"#ffffff";ctx.lineWidth=(l.borderW==null?4:l.borderW)*_u;
    ctx.stroke();ctx.restore()}}
  else if(l.type==="overlay"&&l.media){const w=W*.55,h=w*(l.media.naturalHeight/l.media.naturalWidth||.75);ctx.drawImage(l.media,-w/2,-h/2,w,h)}
- else{const ts=tsOf(l);let fs=l.size;const _font=()=>`900 ${fs}px ${l.fontStack||(l.font?("'"+l.font+"',"):"")}system-ui,"Segoe UI",sans-serif`;ctx.font=_font();
+ else{const _ts0=tsOf(l),ts={..._ts0};
+  ["letterSpacing","bgPad","bgRadius","glow","shadowBlur","shadowX","shadowY","extrude","pathAmt"]
+   .forEach(k=>{if(typeof ts[k]==="number")ts[k]*=_u});
+  let fs=l.size*_u;const _font=()=>`900 ${fs}px ${l.fontStack||(l.font?("'"+l.font+"',"):"")}system-ui,"Segoe UI",sans-serif`;ctx.font=_font();
  let _txt=String(l.text);if(tr.textP!=null)_txt=_txt.slice(0,Math.max(1,Math.ceil(_txt.length*tr.textP)))+(tr.textP<1?"▌":"");
  const lines=_txt.split("\n"),_ls=ts.letterSpacing||0,_lh=ts.lineHeight||1.18;
  const lineW=ln=>ctx.measureText(ln).width+_ls*Math.max(0,[...ln].length-1);
  const maxW=Math.max(...lines.map(lineW),1);
  if(maxW>W*.86){fs=Math.floor(fs*(W*.86)/maxW);ctx.font=_font()}
- const _pad=ts.bgOn?(ts.bgPad||0):12;
- l._bw=Math.min(W*.92,Math.max(...lines.map(lineW),40))+_pad*2;l._bh=lines.length*fs*_lh+_pad*1.4;l._fs=fs;
- if(ts.pathMode==="circle"){l._bw=l._bh=2*Math.max(24,ts.pathAmt||160)+fs}
+ const _pad=ts.bgOn?(ts.bgPad||0):12*_u;
+ l._bw=Math.min(W*.92,Math.max(...lines.map(lineW),40*_u))+_pad*2;l._bh=lines.length*fs*_lh+_pad*1.4;l._fs=fs;
+ if(ts.pathMode==="circle"){l._bw=l._bh=2*Math.max(24*_u,ts.pathAmt||160*_u)+fs}
  else if(ts.pathMode==="wave")l._bh+=fs*.8;
- else if(ts.pathMode==="arc"){const _R=Math.max(24,ts.pathAmt||160);l._bh+=(1-Math.cos(Math.min(1.4,maxW/2/_R)))*_R}
+ else if(ts.pathMode==="arc"){const _R=Math.max(24*_u,ts.pathAmt||160*_u);l._bh+=(1-Math.cos(Math.min(1.4,maxW/2/_R)))*_R}
  if(l.captionBg||ts.bgOn){ctx.save();if(ts.bgOn)ctx.globalAlpha*=ts.bgOpacity==null?.55:ts.bgOpacity;
   ctx.fillStyle=ts.bgOn?ts.bgColor:l.captionBg;ctx.beginPath();
-  ctx.roundRect(-l._bw/2,-l._bh/2,l._bw,l._bh,ts.bgOn?(ts.bgRadius||16):16);ctx.fill();ctx.restore()}
+  ctx.roundRect(-l._bw/2,-l._bh/2,l._bw,l._bh,ts.bgOn?(ts.bgRadius||16*_u):16*_u);ctx.fill();ctx.restore()}
  ctx.textAlign="center";ctx.textBaseline="middle";
  const _tc=((l.kf&&l.kf.color&&l.kf.color.length)?_wt.color:l.color);
  const _fill=()=>{if(!ts.gradientOn)return _tc;const a=(ts.gradAngle||90)*Math.PI/180,
@@ -6050,13 +6168,13 @@ case"redGlitch":transGlitch={mode:"red",q,st,local};tr.dx+=(Math.sin(local*180)*
   g.addColorStop(0,ts.grad1);if(ts.gradMid)g.addColorStop(.52,ts.gradMid);g.addColorStop(1,ts.grad2);return g};
  const paint=(str,x,y)=>{const fl=_fill();
   if(ts.extrude>0){ctx.save();ctx.fillStyle=ts.extrudeColor;
-   for(let i=Math.round(ts.extrude);i>=1;i--)ctx.fillText(str,x+i*.8,y+i*.8);ctx.restore()}
+   for(let i=Math.round(ts.extrude);i>=1;i--)ctx.fillText(str,x+i*.8*_u,y+i*.8*_u);ctx.restore()}
   if(ts.glow>0){ctx.save();ctx.shadowColor=ts.glowColor;ctx.shadowBlur=ts.glow;ctx.fillStyle=fl;
    for(let i=0;i<3;i++)ctx.fillText(str,x,y);ctx.restore()}
   ctx.save();
   if(ts.shadowBlur>0||ts.shadowX||ts.shadowY){ctx.shadowColor=ts.shadowColor;ctx.shadowBlur=ts.shadowBlur||0;
    ctx.shadowOffsetX=ts.shadowX||0;ctx.shadowOffsetY=ts.shadowY||0}
-  if(l.strokeW>0){ctx.lineWidth=l.strokeW;ctx.strokeStyle=l.stroke;ctx.lineJoin="round";ctx.strokeText(str,x,y)}
+  if(l.strokeW>0){ctx.lineWidth=l.strokeW*_u;ctx.strokeStyle=l.stroke;ctx.lineJoin="round";ctx.strokeText(str,x,y)}
   ctx.fillStyle=fl;ctx.fillText(str,x,y);ctx.restore()};
  const _maxLW=Math.max(...lines.map(lineW),1);
  const _align=(l.align==="left"||l.align==="right")?l.align:"center";
@@ -6068,7 +6186,7 @@ case"redGlitch":transGlitch={mode:"red",q,st,local};tr.dx+=(Math.sin(local*180)*
     ctx.save();ctx.translate(pt.x,y+pt.y);ctx.rotate(pt.rot);
     paint(ch,0,0);ctx.restore();cx+=w+_ls});return}
   if(ts.curve&&chars.length>1){const tot=lineW(line),sgn=Math.sign(ts.curve),
-   R=Math.max(60,tot/Math.max(.05,Math.abs(ts.curve)/100*1.7));
+   R=Math.max(60*_u,tot/Math.max(.05,Math.abs(ts.curve)/100*1.7));
    let cx=-tot/2+_off;chars.forEach(ch=>{const w=ctx.measureText(ch).width,s=cx+w/2,th=s/R;
     ctx.save();ctx.translate(Math.sin(th)*R,y+sgn*(1-Math.cos(th))*R);ctx.rotate(sgn*th);
     paint(ch,0,0);ctx.restore();cx+=w+_ls});return}
@@ -6076,21 +6194,33 @@ case"redGlitch":transGlitch={mode:"red",q,st,local};tr.dx+=(Math.sin(local*180)*
    paint(ch,cx+w/2,y);cx+=w+_ls});return}
   paint(line,_off,y)};
  const _ta=l.textAnim||{};
- if(_ta.mode&&_ta.mode!=="none"&&lines.length===1&&!(ts.pathMode&&ts.pathMode!=="none")){
-  const units=_ta.mode==="word"?_txt.split(/(\s+)/):[..._txt];
-  const widths=units.map(u=>ctx.measureText(u).width+(_ta.mode==="char"?_ls:0)),tot=widths.reduce((a,b)=>a+b,0);
-  let cx=-tot/2;const stag=_ta.stagger==null?.06:_ta.stagger;
-  units.forEach((u,i)=>{const w=widths[i];if(!u.trim()){cx+=w;return}
-   const pr=Math.max(0,Math.min(1,(lt-i*stag)/.45)),e=EASE.easeOut(pr);
-   ctx.save();ctx.globalAlpha*=e;
-   let dy=0,sc2=1,dx=0;
-   if(_ta.style==="bounce"){dy=-(1-EASE.bounce(pr))*fs*.7;sc2=.5+.5*EASE.bounce(pr)}
-   else if(_ta.style==="glitch"){dx=(pr<1?Math.sin(lt*70+i*9)*fs*.08*(1-pr):0);dy=(pr<1?Math.cos(lt*55+i)*fs*.04*(1-pr):0)}
-   else{dy=(1-e)*fs*.55;sc2=.7+.3*e}
-   ctx.translate(cx+w/2+dx,dy);ctx.scale(sc2,sc2);ctx.textAlign="center";
-   paint(u,0,0);ctx.restore();cx+=w});
+ if(_ta.mode&&_ta.mode!=="none"&&!(ts.pathMode&&ts.pathMode!=="none")){
+  /* v29w2 #4: animator across ALL lines (was single-line only),
+     per-line/word/char units, spin style, adjustable unit duration */
+  const stag=_ta.stagger==null?.06:_ta.stagger;
+  const dur=Math.max(.05,_ta.dur==null?.45:_ta.dur);
+  const units=textAnimUnits(_txt,_ta.mode);
+  const byLine={};units.forEach(u=>{(byLine[u.line]=byLine[u.line]||[]).push(u)});
+  let idx=0;
+  lines.forEach((line,li)=>{
+   const us=byLine[li]||[];
+   const widths=us.map(u=>ctx.measureText(u.unit).width+(_ta.mode==="char"?_ls:0));
+   const tot=widths.reduce((a,b)=>a+b,0);
+   let cx=-tot/2+_alignOff(line);
+   const y=(li-(lines.length-1)/2)*fs*_lh;
+   us.forEach((u,k)=>{const w=widths[k],i=idx++;
+    if(!u.unit.trim()){cx+=w;return}
+    const pr=Math.max(0,Math.min(1,(lt-i*stag)/dur)),e=EASE.easeOut(pr);
+    ctx.save();ctx.globalAlpha*=e;
+    let dy=0,sc2=1,dx=0,rot2=0;
+    if(_ta.style==="bounce"){dy=-(1-EASE.bounce(pr))*fs*.7;sc2=.5+.5*EASE.bounce(pr)}
+    else if(_ta.style==="glitch"){dx=(pr<1?Math.sin(lt*70+i*9)*fs*.08*(1-pr):0);dy=(pr<1?Math.cos(lt*55+i)*fs*.04*(1-pr):0)}
+    else if(_ta.style==="spin"){rot2=(1-e)*1.9;dy=(1-e)*fs*.35;sc2=.55+.45*e}
+    else{dy=(1-e)*fs*.55;sc2=.7+.3*e}
+    ctx.translate(cx+w/2+dx,y+dy);ctx.rotate(rot2);ctx.scale(sc2,sc2);
+    ctx.textAlign="center";paint(u.unit,0,0);ctx.restore();cx+=w})});
  }else lines.forEach((line,i)=>drawLine(line,(i-(lines.length-1)/2)*fs*_lh))}
- ctx.restore();} /* end repeater copies */
+ ctx.restore();}} /* end ghost samples + repeater copies */
  if(_matte&&_before){const _res=poolCanvas("matteRes",W,H);_res.getContext("2d").clearRect(0,0,W,H);
   _res.getContext("2d").drawImage(canvas,0,0);
   ctx.save();ctx.globalCompositeOperation="source-over";ctx.globalAlpha=1;ctx.filter="none";
@@ -6394,6 +6524,7 @@ function refreshTimeline(){const inner=$("#tlInner"),w=tlWidth(),PX=pxPS();inner
   row.appendChild(jb)}
  row.appendChild(d);drawClipWave(d.querySelector("canvas.wave"),c)});
  const lr=$("#layerRow");lr.innerHTML="";
+ S.multiLayer=(S.multiLayer||[]).filter(id=>S.layers.some(l=>l.id===id)); /* v29w2 #1 prune */
  const tot=Math.max(totalDur(),.1);
  S.layers.forEach(l=>{const rowEl=document.createElement("div");rowEl.className="layerRowItem";
  const eye=document.createElement("button");eye.className="eye"+(l.hidden?"":" on");eye.title=l.hidden?"Show layer":"Hide layer";
@@ -6402,7 +6533,7 @@ function refreshTimeline(){const inner=$("#tlInner"),w=tlWidth(),PX=pxPS();inner
  const lock=document.createElement("button");lock.className="lock"+(l.locked?" on":"");lock.title=l.locked?"Unlock layer":"Lock layer";
  lock.innerHTML=l.locked?ICONS_JS.lock:ICONS_JS.unlock;
  lock.onclick=()=>{l.locked=!l.locked;refreshTimeline();toast(l.locked?"Layer locked":"Layer unlocked")};
- const bar=document.createElement("button");bar.className="layerBar"+(l.id===S.selLayer?" sel":"")+((l.type==="effect"||l.type==="adjust")?" fxBar":"");
+ const bar=document.createElement("button");bar.className="layerBar"+(l.id===S.selLayer?" sel":"")+(((S.multiLayer||[]).includes(l.id))?" multi":"")+((l.type==="effect"||l.type==="adjust")?" fxBar":"");bar.dataset.lid=l.id;bar.setAttribute("aria-pressed",((S.multiLayer||[]).includes(l.id))?"true":"false");
  const left=Math.min(96,(l.start||0)/tot*100),wid=Math.max(12,(Math.min(l.end,tot)-(l.start||0))/tot*100);
  /* v16: keyframe markers on the layer bar (one diamond per keyframe time,
     all properties merged; tap a diamond to seek to it) */
@@ -6418,8 +6549,14 @@ function refreshTimeline(){const inner=$("#tlInner"),w=tlWidth(),PX=pxPS();inner
  bar.innerHTML=`<i style="left:${left}%;width:${wid}%">${_fxTrim}</i>${kfMarks}<b>${l.type==="text"?"T":l.type==="sticker"?"S":l.type==="shape"?"\u25ad":l.type==="draw"||l.type==="path"?"\u270e":l.type==="null"?"N":l.type==="adjust"?"\u25d0":l.type==="effect"?"\u2726":l.type==="pip"?"\u25a3":"O"} \u00b7 ${String(l.text||l.name||"Overlay").replace(/\s+/g," ").slice(0,20)}${(l.type==="effect"||l.type==="adjust")?" \u00b7 "+Math.max(0,Math.min(l.end,tot)-(l.start||0)).toFixed(1)+"s":""}${l._mediaMissing?" \u00b7 media missing":""}</b>`;
  bar.title="Drag bar \u2190\u2192 to move in time \u2022 drag white edges to trim start/end \u2022 drag \u2195 to reorder"+
   (kfMap.size?" \u2022 \u25c6 "+kfMap.size+" keyframe time(s)":"");
- bar.onclick=()=>{if(bar.dataset.dragged){delete bar.dataset.dragged;return}
-  S.selLayer=l.id;refreshAll()};
+ bar.onclick=e=>{if(bar.dataset.dragged){delete bar.dataset.dragged;return}
+  /* v29w2 #1: layer multi-select shares Multi mode / Ctrl+tap with clips */
+  if(S.multiMode||(e&&(e.ctrlKey||e.metaKey))){S.multiLayer=S.multiLayer||[];
+   const k=S.multiLayer.indexOf(l.id);
+   if(k>=0)S.multiLayer.splice(k,1);else S.multiLayer.push(l.id);
+   S.selLayer=l.id;refreshAll();
+   toast(S.multiLayer.length+" layer(s) selected");return}
+  S.multiLayer=[l.id];S.selLayer=l.id;refreshAll()};
  bindLayerTimeDrag(bar,l,tot);bindFxTrim(bar,l,tot);
  rowEl.append(eye,lock,bar);lr.appendChild(rowEl)});
  if(!S.layers.length)lr.innerHTML='<span class="mut small">No text/sticker layers yet \u2014 add from toolbar below</span>';
@@ -6551,7 +6688,8 @@ function refreshTrackBar(){const el=$("#trkBar");if(!el)return;
   t[b.dataset.flag]=!t[b.dataset.flag];refreshAll();
   toast(b.dataset.trk+" "+b.dataset.flag+" "+(t[b.dataset.flag]?"on":"off"))});
  const mb=$("#tlMulti");if(mb){mb.classList.toggle("on",!!S.multiMode);
-  mb.textContent="Multi-select"+(S.multi.length?" ("+S.multi.length+")":"")}}
+  const _mc=S.multi.length+(S.multiLayer||[]).length;
+  mb.textContent="Multi-select"+(_mc?" ("+_mc+")":"")}}
 function bindClipPointer(d,c,i){d.addEventListener("pointerdown",e=>{
  const trim=e.target.classList.contains("trim")?(e.target.classList.contains("l")?"l":"r"):null;
  const startX=e.clientX,startY=e.clientY,orig={dur:c.dur,inPoint:c.inPoint};
@@ -6681,7 +6819,7 @@ function autoCut(){pushHistory();let n=0;const beats=[...S.beats].sort((a,b)=>a-
 /* v26 batch5: Replace Clip — only media identity changes. Trim (dur/
    inPoint), speed/curve, volume/mute, fx, adj/grade/quality/enhance,
    keyframes, transition, mask/blend/anim all stay on the same clip. */
-const REPLACE_KEEP=["id","dur","inPoint","speed","speedCurve","vol","muted",
+const REPLACE_KEEP=["id","dur","inPoint","speed","speedCurve","speedPts","vol","muted",
  "adj","grade","quality","enhance","retouch","fx","kf","kfBase","kfEase",
  "kfBezier","trans","transDir","transDur","transStrength","transColor",
  "mask","maskSize","maskInvert","maskFeather","blend","animIn","animOut",
@@ -6695,7 +6833,9 @@ function replaceClipPreserve(c,media){if(!c||!media)return c;
 /*/v26b5-pure*/
 let _replaceTarget=null;
 function replaceClipFile(c,file){if(!c||!file)return;
- const url=URL.createObjectURL(file),isVideo=file.type.startsWith("video");
+ const cls=classifyMediaFile(file);
+ if(!cls.ok){toast(mediaCorruptText(file&&file.name||"File"),1);return}
+ const url=URL.createObjectURL(file),isVideo=cls.kind==="video";
  const finish=srcDur=>{pushHistory();
   replaceClipPreserve(c,{type:isVideo?"video":"image",src:url,name:file.name});
   attachMid(c,file,url);
@@ -6707,19 +6847,49 @@ function replaceClipFile(c,file){if(!c||!file)return;
     clamped=true}}
   S.selClip=c.id;loadMedia(c);if(c.type==="video")generateProxyForClip(c);refreshAll();
   toast(clamped?T('replaceClamp'):T('replacedWord'))};
- if(isVideo){const v=document.createElement("video");v.preload="metadata";
-  v.onloadedmetadata=()=>finish(v.duration||0);v.onerror=()=>finish(0);v.src=url}
- else finish(0)}
+ probeMediaFile(url,cls.kind,(ok,dur)=>{
+  if(!ok){URL.revokeObjectURL(url);
+   toast(mediaCorruptText(file.name),1);return} /* original clip kept */
+  finish(isVideo?(dur||0):0)})}
 function startReplaceClip(c){if(!c)return;_replaceTarget=c;$("#fileMedia").click()}
-function addMediaFile(file){const url=URL.createObjectURL(file);const isVideo=file.type.startsWith("video");
+/* v29w2 #2: classify an import before it enters the timeline.
+   Empty/zero-byte and non-media files are rejected by name; a media
+   file that fails to decode is rejected by probeMediaFile below —
+   never added as a silent blank clip. Pure, unit-tested. */
+function classifyMediaFile(f){
+ if(!f)return{ok:false,reason:"no-file"};
+ if(!f.size)return{ok:false,reason:"empty"};
+ const type=String(f.type||""),name=String(f.name||"");
+ if(type.startsWith("video/")||/\.(mp4|mov|webm|m4v|mkv|3gp)$/i.test(name))
+  return{ok:true,kind:"video"};
+ if(type.startsWith("image/")||/\.(png|jpe?g|webp|gif|bmp|avif|svg)$/i.test(name))
+  return{ok:true,kind:"image"};
+ return{ok:false,reason:"not-media"}}
+function probeMediaFile(url,kind,cb){
+ if(kind==="video"){const v=document.createElement("video");
+  v.preload="metadata";let done=false;
+  const fin=(ok,dur)=>{if(done)return;done=true;cb(ok,dur||0)};
+  v.onloadedmetadata=()=>fin(v.videoWidth>0&&isFinite(v.duration)&&v.duration>0,v.duration);
+  v.onerror=()=>fin(false,0);v.src=url;
+  setTimeout(()=>fin(false,0),15000)}
+ else{const im=new Image();let done=false;
+  const fin=ok=>{if(done)return;done=true;cb(ok,0)};
+  im.onload=()=>fin(im.naturalWidth>0);im.onerror=()=>fin(false);
+  im.src=url;setTimeout(()=>fin(false),15000)}}
+function addMediaFile(file){
+ const cls=classifyMediaFile(file);
+ if(!cls.ok){toast(mediaCorruptText(file&&file.name||"File"),1);return}
+ const url=URL.createObjectURL(file);const isVideo=cls.kind==="video";
  const finish=dur=>{if(_pendingFresh){_pendingFresh=false;freshProject(S.ratio,_pendingProject);_pendingProject=null}else pushHistory();
  const c=makeClip(isVideo?"video":"image",url,file.name,Math.min(dur||4,60));
  attachMid(c,file,url);
  S.clips.push(c);loadMedia(c);S.selClip=c.id;S.selLayer=null;S.time=clipStart(S.clips.length-1);openEditor();refreshAll();
   if(isVideo)generateProxyForClip(c);
  toast((isVideo?"Video":"Photo")+" added to timeline ")};
- if(isVideo){const v=document.createElement("video");v.preload="metadata";v.onloadedmetadata=()=>finish(v.duration||4);v.onerror=()=>finish(4);v.src=url}
- else finish(4)}
+ probeMediaFile(url,cls.kind,(ok,dur)=>{
+  if(!ok){URL.revokeObjectURL(url);
+   toast(mediaCorruptText(file.name),1);return}
+  finish(isVideo?(dur||4):4)})}
 $("#fileMedia").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
  if(_replaceTarget&&S.clips.includes(_replaceTarget)){const c=_replaceTarget;
   _replaceTarget=null;replaceClipFile(c,f);return}
@@ -6729,9 +6899,15 @@ $("#fileMedia").addEventListener("change",e=>{const f=e.target.files[0];e.target
   c.name=f.name;c.media=null;c.mediaReady=false;c._mediaMissing=false;
   attachMid(c,f,c.src);loadMedia(c);if(c.type==="video")generateProxyForClip(c);refreshAll();toast("Media relinked: "+f.name);return}
  _relinkTarget=null;addMediaFile(f)});
-$("#fileOverlay").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;pushHistory();
- const l={id:uid++,type:"overlay",name:f.name,src:URL.createObjectURL(f),text:"",x:.5,y:.4,size:64,color:"#fff",stroke:"#000",strokeW:0,scale:1,opacity:1,rot:0,start:0,end:999,animIn:"fade",animOut:"none",animDur:.5,curve:"ease",kf:{pos:[],scale:[],opacity:[],rot:[]},media:null};
- attachMid(l,f,l.src);loadLayerMedia(l);S.layers.push(l);S.selLayer=l.id;refreshAll();toast("Overlay photo added ");e.target.value=""});
+$("#fileOverlay").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+ const _oc=classifyMediaFile(f);
+ if(!_oc.ok||_oc.kind!=="image"){toast(mediaCorruptText(f.name),1);return}
+ const _ourl=URL.createObjectURL(f);
+ probeMediaFile(_ourl,"image",ok=>{
+  if(!ok){URL.revokeObjectURL(_ourl);toast(mediaCorruptText(f.name),1);return}
+  pushHistory();
+ const l={id:uid++,type:"overlay",name:f.name,src:_ourl,text:"",x:.5,y:.4,size:64,color:"#fff",stroke:"#000",strokeW:0,scale:1,opacity:1,rot:0,start:0,end:999,animIn:"fade",animOut:"none",animDur:.5,curve:"ease",kf:{pos:[],scale:[],opacity:[],rot:[]},media:null};
+ attachMid(l,f,l.src);loadLayerMedia(l);S.layers.push(l);S.selLayer=l.id;refreshAll();toast("Overlay photo added ")});});
 
 /* ================= PANELS ================= */
 const TOOLS=[["edit","Edit"],["text","Text"],["sticker","Stickers"],["elements","Elements"],["overlay","Overlay"],["filter","Filter / CC"],
@@ -7003,14 +7179,14 @@ if(!l){p.innerHTML='<h3 style="margin-top:0">◆ Keyframe</h3><p class="mut">No 
  <label>Loop keyframes</label><div class="pills" id="exprLoop">${[["none","Off"],["cycle","Cycle"],["pingpong","Ping-pong"]].map(([v,n])=>`<button data-loop="${v}" class="${((l.expr&&l.expr.loop)||"none")===v?"on":""}">${n}</button>`).join("")}</div>
  <div class="sliders">${slider("Loop length",.4,6,.1,(l.expr&&l.expr.loopDur)||2,"{v}s","loopD")}</div>
  <h3>Motion blur + Track matte</h3>
- <label><input type="checkbox" id="mbOn" ${l.motionBlur?"checked":""} style="width:auto"> Motion blur (velocity)</label>
+ <label><input type="checkbox" id="mbOn" ${l.motionBlur?"checked":""} style="width:auto"> ${T('v29MotionBlur')}</label>
  <div class="sliders">${slider("Shutter angle",0,1,.05,l.shutter==null?.5:l.shutter,"{v}","mbSh")}</div>
  <label>Track matte</label><div class="pills" id="matteMode">${[["none","None"],["alpha","Alpha"],["luma","Luma"]].map(([v,n])=>`<button data-matte="${v}" class="${((l.matte&&l.matte.mode)||"none")===v?"on":""}">${n}</button>`).join("")}</div>
  <label>Matte source layer</label><select id="matteSrc"><option value="">— pick layer —</option>${S.layers.filter(q=>q.id!==l.id).map(q=>`<option value="${q.id}" ${l.matte&&l.matte.sourceId===q.id?"selected":""}>${String(q.text||q.name||q.type).slice(0,26)}</option>`).join("")}</select>
  <h3 data-kfsec="textanim">Text animator</h3>
- <label>Animate by</label><div class="pills" id="taMode">${[["none","Off"],["char","Per character"],["word","Per word"]].map(([v,n])=>`<button data-ta="${v}" class="${((l.textAnim&&l.textAnim.mode)||"none")===v?"on":""}">${n}</button>`).join("")}</div>
- <label>Style</label><div class="pills" id="taStyle">${[["fade","Fade rise"],["bounce","Bounce"],["glitch","Glitch"]].map(([v,n])=>`<button data-tas="${v}" class="${((l.textAnim&&l.textAnim.style)||"fade")===v?"on":""}">${n}</button>`).join("")}</div>
- <div class="sliders">${slider("Stagger",0,.3,.01,(l.textAnim&&l.textAnim.stagger==null?.06:l.textAnim.stagger),"{v}s","taSt")}</div>
+ <label>Animate by</label><div class="pills" id="taMode">${[["none","Off"],["char","Per character"],["word","Per word"],["line","Per line"]].map(([v,n])=>`<button data-ta="${v}" class="${((l.textAnim&&l.textAnim.mode)||"none")===v?"on":""}">${n}</button>`).join("")}</div>
+ <label>Style</label><div class="pills" id="taStyle">${[["fade","Fade rise"],["bounce","Bounce"],["glitch","Glitch"],["spin","Spin in"]].map(([v,n])=>`<button data-tas="${v}" class="${((l.textAnim&&l.textAnim.style)||"fade")===v?"on":""}">${n}</button>`).join("")}</div>
+ <div class="sliders">${slider("Stagger",0,.3,.01,(l.textAnim&&l.textAnim.stagger==null?.06:l.textAnim.stagger),"{v}s","taSt")}${slider(T('v29TaDur'),.1,1.5,.05,(l.textAnim&&l.textAnim.dur==null?.45:l.textAnim.dur),"{v}s","taDur")}</div>
  <p class="mut">Text animator plays from layer start. Matte clips this layer to the source layer shape (alpha) or its brightness (luma).</p>`}
  {const _cc=selClipObj();if(_cc){p.insertAdjacentHTML("afterbegin",clipKfPanelHTML(_cc));
    bindClipKfPanel(p,_cc)}}
@@ -7022,7 +7198,7 @@ if(!l){p.innerHTML='<h3 style="margin-top:0">◆ Keyframe</h3><p class="mut">No 
  panelHandlers.repCopies=v=>l.repeater.copies=Math.round(v);panelHandlers.repDx=v=>l.repeater.dx=v;
  panelHandlers.repDy=v=>l.repeater.dy=v;panelHandlers.repRot=v=>l.repeater.rot=v;panelHandlers.repScale=v=>l.repeater.scale=v;
  panelHandlers.wigF=v=>l.expr.wigFreq=v;panelHandlers.wigA=v=>l.expr.wigAmp=v;panelHandlers.loopD=v=>l.expr.loopDur=v;
- panelHandlers.mbSh=v=>l.shutter=v;panelHandlers.taSt=v=>l.textAnim.stagger=v;
+ panelHandlers.mbSh=v=>l.shutter=v;panelHandlers.taSt=v=>l.textAnim.stagger=v;panelHandlers.taDur=v=>l.textAnim.dur=v;
  const add=(arr,v)=>{pushHistory();const ex=arr.find(k=>Math.abs(k.t-S.time)<.05);
  const interp=(l.kfInterp&&l.kfInterp!=="curve")?l.kfInterp:undefined;
  if(ex){ex.v=v;ex.interp=interp}else arr.push({t:S.time,v,interp});refreshPanel();render();toast("Keyframe added ◆"+(interp?" ("+interp+")":""))};
@@ -7947,11 +8123,21 @@ let _lastTool=null;function refreshPanel(){const p=$("#panel"),c=selClipObj();le
  <div class="sliders">${slider(T('customSpeed'),.1,4,.05,c.speed,"{v}x","spd")}</div>
  <label>${T('speedCurvePreset')}</label>
  <div class="pills">${Object.entries(SPEED_CURVES).map(([id,v])=>`<button data-spcurve="${id}" class="${(c.speedCurve||"none")===id?"on":""}">${T('sp_'+id)}</button>`).join("")}</div>
+ ${(c.speedCurve==="custom")?`<div class="sliders">${slider(T('v29RampStart'),.1,3,.05,(sanitizeSpeedPts(c.speedPts)[0][1]),"{v}x","spA")}${slider(T('v29RampMid'),.1,3,.05,(sanitizeSpeedPts(c.speedPts).find(pt=>Math.abs(pt[0]-.5)<.01)||[0,1])[1],"{v}x","spB")}${slider(T('v29RampEnd'),.1,3,.05,(sanitizeSpeedPts(c.speedPts).slice(-1)[0][1]),"{v}x","spC")}</div><p class="mut">${T('v29RampHint')}</p>`:""}
  <canvas id="spdCurveCv" width="360" height="80" style="width:100%;background:#0b0f18;border-radius:10px"></canvas>
  <p class="mut">${T('spd_'+(c.speedCurve||'none'))}. ${T('speedCurveHint')}</p>`;
  p.querySelectorAll("[data-sp]").forEach(b=>b.onclick=()=>{pushHistory();c.speed=parseFloat(b.dataset.sp);syncVideo();refreshAll();toast("Speed "+c.speed+"x ⏩")});
  panelHandlers.spd=v=>{c.speed=v;syncVideo()};
+ const _setRamp=(i,v)=>{const pts=sanitizeSpeedPts(c.speedPts);
+  const base=[[0,pts[0][1]],[.5,(pts.find(pt=>Math.abs(pt[0]-.5)<.01)||[0,1])[1]],[1,pts[pts.length-1][1]]];
+  base[i][1]=v;c.speedPts=base;c._spAvgKey=null;syncVideo();render()};
+ panelHandlers.spA=v=>_setRamp(0,v);panelHandlers.spB=v=>_setRamp(1,v);
+ panelHandlers.spC=v=>_setRamp(2,v);
  p.querySelectorAll("[data-spcurve]").forEach(b=>b.onclick=()=>{pushHistory();
+  if(b.dataset.spcurve==="custom"&&c.speedCurve!=="custom"){
+   /* start custom from the current curve shape — no jump */
+   c.speedPts=[[0,speedCurveMult(c,0)],[.5,speedCurveMult(c,.5)],[1,speedCurveMult(c,1)]];
+   c._spAvgKey=null}
   c.speedCurve=b.dataset.spcurve;syncVideo();refreshAll();
   toast(T("speedCurvePreset")+": "+T("sp_"+c.speedCurve))});
  const scv=$("#spdCurveCv");if(scv){const g=scv.getContext("2d");
@@ -10948,14 +11134,23 @@ function projectThumb(){try{const[tw,th]=thumbSize(canvas.width,canvas.height);
  const cv=document.createElement("canvas");cv.width=tw;cv.height=th;
  cv.getContext("2d").drawImage(canvas,0,0,tw,th);
  return cv.toDataURL("image/jpeg",.6)}catch(e){return""}}
+/* v29w2 #2: damaged project-list storage is backed up once and
+   autosave keeps working instead of failing forever as "storage full". */
+function safeProjectList(){
+ const raw=localStorage.getItem("naloxProjects");
+ if(!raw)return[];
+ try{const all=JSON.parse(raw);return Array.isArray(all)?all:[]}
+ catch(e){try{if(!localStorage.getItem("naloxProjectsCorrupt"))
+   localStorage.setItem("naloxProjectsCorrupt",raw)}catch(_){}
+  return[]}}
 function autosave(){clearTimeout(autosaveTimer);autosaveTimer=setTimeout(()=>{try{
- const all=JSON.parse(localStorage.getItem("naloxProjects")||"[]");
+ const all=safeProjectList();
  const entry={name:S.title+" (autosave)",date:new Date().toLocaleString(),data:snapshot(),auto:true,
  thumb:projectThumb()};
  const rest=all.filter(x=>!x.auto);localStorage.setItem("naloxProjects",JSON.stringify([entry,...rest].slice(0,20)))}catch(e){
  if(!_autosaveWarned){_autosaveWarned=true;
   toast("Autosave failed: storage full — delete old projects to free space",1)}}},600)}
-function saveProject(){try{const all=JSON.parse(localStorage.getItem("naloxProjects")||"[]");
+function saveProject(){try{const all=safeProjectList();
  all.unshift({name:S.title,date:new Date().toLocaleString(),data:snapshot(),
  thumb:projectThumb()});
  localStorage.setItem("naloxProjects",JSON.stringify(all.slice(0,20)));
@@ -12397,7 +12592,7 @@ body:not(.pc) #timeline{max-height:168px;padding:4px 0 6px}
 body:not(.pc) .transport{padding:2px 12px}
 #nxBar{display:none!important}
 </style>
-<script>document.title="Nalox Motion — v28";</script>
+<script>document.title="Nalox Motion — v29";</script>
 
 <style id="v12css">
 /* v12 clean-room interface pass: own design */
@@ -12469,7 +12664,7 @@ body:not(.pc) #v10Rows button{min-height:44px}
   new MutationObserver(()=>{if(add.parentNode!==clipRow||clipRow.lastChild!==add)clipRow.appendChild(add)})
    .observe(clipRow,{childList:true});
   clipRow.appendChild(add)}
- document.title="Nalox Motion — v28";
+ document.title="Nalox Motion — v29";
 })();
 </script>
 <style id="v15css">
@@ -12511,7 +12706,7 @@ button{transition:background-color .12s ease,color .12s ease}
 </style>
 <script id="v15js">
 (function(){
- document.title="Nalox Motion — v28";
+ document.title="Nalox Motion — v29";
  const panel=document.getElementById("panel"),bar=document.getElementById("v10Bar");
  const titles={edit:"Edit",audio:"Audio",text:"Text",effects:"Effects",overlay:"Overlay",
   captions:"Captions",filter:"Filter / CC",sticker:"Stickers",transitions:"Transitions",
@@ -12646,7 +12841,7 @@ body.pc .toast{top:calc(env(safe-area-inset-top,0px) + 52px)!important;bottom:au
 /* ===== v17 Chrome fixes ===== */
 (function(){
 "use strict";
-document.title="Nalox Motion — v28";
+document.title="Nalox Motion — v29";
 const $q=s=>document.querySelector(s),$$q=s=>[...document.querySelectorAll(s)];
 const TITLES={edit:"Edit",audio:"Audio",text:"Text",effects:"Effects",overlay:"Overlay",
  captions:"Captions",filter:"Filter / CC",sticker:"Stickers",transitions:"Transitions",
@@ -12890,11 +13085,11 @@ setTimeout(()=>{dedupeSheet();syncPresetCounts();try{fitStage()}catch(e){}},80);
 })();
 </script><script id="v20js">
 (function(){
- document.title="Nalox Motion — v28";
+ document.title="Nalox Motion — v29";
  function walk(fn){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())fn(n)}
  function fix(){
   walk(n=>{let t=n.nodeValue,o=t;
-   t=t.replace(/Nalox Motion v(1[89]|2[0-7])/g,"Nalox Motion v28");
+   t=t.replace(/Nalox Motion v(1[89]|2[0-8])/g,"Nalox Motion v29");
    t=t.replace(/\d+\.\d{3,}/g,m=>parseFloat(m).toFixed(2));
    if(t!==o)n.nodeValue=t});
   // export estimate format-aware + sync render queue resolution
@@ -12912,7 +13107,7 @@ setTimeout(()=>{dedupeSheet();syncPresetCounts();try{fitStage()}catch(e){}},80);
 })();
 </script><script id="v21js">
 (function(){
- document.title="Nalox Motion — v28";
+ document.title="Nalox Motion — v29";
  /* Preset count unify: one total everywhere. Built-in pack = rows loaded;
     catalog total includes user's own uploads, and pack line says both. */
  function unify(){
@@ -13556,5 +13751,981 @@ textarea:focus-visible,[tabindex]:focus-visible{
   setInterval(()=>{if(document.activeElement===ruler)sync()},500)}
 })();
 </script>
+<style id="v29css1">
+/* v29 #1: toast docked clear of headings/nav/toolbar (JS measures);
+   CSS fallback stays above the bottom nav, never at heading height. */
+.toast{top:auto!important;bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;
+ max-height:38dvh;overflow:hidden;overflow-wrap:anywhere}
+body.pc .toast{bottom:18px!important;top:auto!important}
+</style>
+<script id="v29js1">
+/* v29 #1 autosave/toast overlap: place every toast in measured free
+   space — below an open sheet's heading, above the editor toolbar/
+   panel, or above the bottom nav — never over a heading. */
+(function(){
+ function toastTop(o){ /* pure, unit-tested via window.__v29 */
+  var vh=o.vh,th=o.th||44;
+  if(o.headBottom!=null)return Math.min(o.headBottom+8,Math.max(8,vh-th-8));
+  var floor=o.floorTop!=null?o.floorTop:vh;
+  return Math.max(8,floor-th-10)}
+ function place(d){
+  try{
+   var vh=window.innerHeight||document.documentElement.clientHeight;
+   var head=null,modal=document.querySelector(".modalWrap.on .sheetHead,.modalWrap.on .pdTop");
+   if(modal&&modal.getBoundingClientRect().height)head=modal.getBoundingClientRect().bottom;
+   var floor=null,ed=document.querySelector("#editor.on");
+   if(head==null&&ed){
+    var bar=document.querySelector("#toolbarWrap"),pan=document.querySelector("#panel");
+    var tops=[bar,pan].filter(function(el){return el&&el.offsetParent!==null})
+     .map(function(el){return el.getBoundingClientRect().top});
+    if(tops.length)floor=Math.min.apply(null,tops)}
+   if(head==null&&floor==null){
+    var nav=document.querySelector("#bottomnav");
+    if(nav&&nav.offsetParent!==null)floor=nav.getBoundingClientRect().top}
+   var top=toastTop({vh:vh,th:d.offsetHeight||44,headBottom:head,floorTop:floor});
+   d.style.setProperty("top",top+"px","important");
+   d.style.setProperty("bottom","auto","important");
+  }catch(e){}}
+ if(typeof toast==="function"&&!window.__v29toast){
+  window.__v29toast=1;var _toast=toast;
+  toast=function(msg,err,n){var r=_toast(msg,err,n);
+   var d=document.querySelector(".toast:last-of-type")||document.querySelector(".toast");
+   if(d){d.setAttribute("role",err?"alert":"status");
+    d.setAttribute("aria-live",err?"assertive":"polite");place(d);
+    requestAnimationFrame(function(){place(d)})}
+   return r}}
+ window.__v29=Object.assign(window.__v29||{},{toastTop:toastTop});
+})();
+</script>
+<script id="v29js2">
+/* v29 #2: remaining i18n — PC menubar/tools/panes, Profile, Admin,
+   Library (static + dynamic renders), EN/HI/BN parity. Paint runs on
+   load and on every setLang; dynamic renderers are wrapped so their
+   fresh English output is repainted in the active language. */
+(function(){
+var D={
+en:{menu0:"File",menu1:"Edit",menu2:"Composition",menu3:"Layer",menu4:"Effect",menu5:"Animation",menu6:"View",menu7:"Window",menu8:"Help",pcDesktop:"PC Mode • Desktop",
+pc_newComp:"New Composition…",pc_addMedia:"Add Video / Photo…",pc_sample:"Open Sample Project",pc_save:"Save Project",pc_importFile:"Import PC File…",pc_importFFX:"Import PC .ffx Preset…",pc_renderQueue:"Add to Render Queue",pc_export:"Export…",pc_home:"Back to Home",pc_phone:"Phone Mode",
+pc_undo:"Undo",pc_redo:"Redo",pc_split:"Split at Playhead",pc_dupClip:"Duplicate Clip",pc_delClip:"Delete Clip",pc_copyLayer:"Copy Layer",pc_pasteLayer:"Paste Layer",pc_deselect:"Deselect Layer",pc_snapT:"Toggle Snap to Center",
+pc_ratio916:"9:16 Reels / Shorts",pc_ratio169:"16:9 YouTube",pc_ratio11:"1:1 Square",pc_ratio45:"4:5 Portrait",pc_compSettings:"Composition Settings…",pc_safeT:"Toggle Safe Zones",pc_enhanceQ:"Enhance Quality (Instant 4K)",
+pc_newText:"New Text Layer",pc_newShape:"New Shape Layer",pc_newNull:"New Null Object",pc_newSolid:"New Solid Layer",pc_newSticker:"New Sticker Layer",pc_newOverlay:"New Overlay Photo…",pc_dupLayer:"Duplicate Layer",pc_delLayer:"Delete Layer",pc_layerForward:"Bring Layer Forward",pc_layerBackward:"Send Layer Backward",pc_toggleLayer:"Show / Hide Layer",
+pc_enhance:"✦ Enhance — Instant 4K",pc_qualityPanel:"Quality / Upscale Panel",pc_effectsPanel:"Effect Controls",pc_addSharpen:"Add Nalox Sharpen Pro",pc_addGlow:"Add Nalox Glow Pro",pc_addGrade:"Add Nalox Film Grade",pc_addShake:"Add Hard Twitch Shake",pc_filterPanel:"Filter / CC",pc_adjustPanel:"Adjust",pc_clearFx:"Clear Clip Effects",
+pc_animPanel:"Animation Panel",pc_kfPanel:"Keyframe / Graph Editor",pc_kfPos:"Add Position Keyframe",pc_kfScale:"Add Scale Keyframe",pc_kfOpacity:"Add Opacity Keyframe",pc_kfColor:"Color Keyframe…",pc_kfHold:"Hold Interpolation…",pc_kfWiggle:"Wiggle Expression…",pc_kfTextAnim:"Text Animator…",pc_speedPanel:"Speed / Slow Motion",pc_beatPanel:"Beat Markers",pc_autoCut:"Auto Cut on Beats",
+pc_zoomIn:"Zoom In",pc_zoomOut:"Zoom Out",pc_zoomFit:"Fit Composition",pc_previewFull:"Preview: Full",pc_previewHalf:"Preview: Half",
+pc_winProject:"Project",pc_winEffects:"Effect Controls",pc_winProperties:"Properties",pc_winFxPresets:"Effects & Presets",pc_winTimeline:"Timeline",pc_winAdmin:"Admin / Community Uploads",pc_helpKeys:"Keyboard Shortcuts",pc_helpAbout:"About Nalox Motion",pc_helpHonest:"What works today",
+tool_selection:"➤ Selection",tool_hand:"Hand",tool_zoom:"⌕ Zoom",tool_panbehind:"◎ Pan Behind",tool_shape:"▭ Shape",tool_pen:"✎ Pen",tool_type:"T Type",tool_brush:"Brush",
+tool_selectionT:"Selection tool (V)",tool_handT:"Hand tool — drag composition (H)",tool_zoomT:"Zoom tool — click in, Shift-click out (Z)",tool_panbehindT:"Pan Behind — drag anchor point (Y)",tool_shapeT:"Shape tool — drag on composition (Q)",tool_penT:"Pen tool — drag to draw path (G)",tool_typeT:"Type tool — click composition to add text (T)",tool_brushT:"Brush tool — drag to paint (B)",
+shapeKind:"Shape kind",shapeRect:"Rectangle",shapeEllipse:"Ellipse",shapeStar:"Star",shapeLine:"Line",brushColor:"Shape / pen / brush color",enhance4k:"✦ Enhance 4K",renderQueueW:"Render Queue",
+pcTabProject:"Project",pcTabEffects:"Effect Controls",pcSearchFootage:"Search footage / layers…",pcFootage:"＋ Footage",pcNewComp:"New Comp",pcHProject:"Project",pcHLayers:"Layers",pcHClips:"Clips",
+compositionW:"Composition:",enhanceW:"✦ Enhance",zoomW:"Zoom",fitW:"Fit",safeZones:"Safe Zones",snapW:"Snap",
+secPreview:"Preview",secEnhance:"✦ Enhance Quality",secProps:"Properties",secAlign:"Align",secAudio:"Audio",secFx:"Effects & Presets",
+prevStart:"⏮ Start",playW:"▶ Play",pauseW:"⏸ Pause",prevEnd:"End ⏭",loopOff:"Loop Off",loopOn:"Loop On",
+enhanceInstant:"✦ Enhance — Instant 4K",enhOffSel:"Enhancement off for selected clip.",hdrD:"Contrast + saturation lift",stabT:"Stabilization",stabD:"Dampens shake, slight crop",deblurT:"Motion Deblur",deblurD:"Extra sharpen + detail",
+outRes:"Output resolution",resOriginal:"Original",res1080:"1080p upscale",res4k:"4K upscale",res8k:"8K upscale — true 4320×7680 portrait / 7680×4320 landscape",openEnhPanel:"Open full Enhance panel",
+alignLeft:"⇤ Left",alignCenter:"↔ Center",alignRight:"Right ⇥",alignTop:"⤒ Top",alignMiddle:"↕ Middle",alignBottom:"Bottom ⤓",alignNote:"Aligns the selected layer in the composition.",
+previewVol:"Preview volume:",unmutePrev:"Unmute preview",mutePrev:"Mute preview",beatMarkers:"Beat Markers",autoCutBeats:"Auto Cut on Beats",volNote:"Volume controls preview sound.",
+pcSearchFx:"Search effects…",presetCatalog:"Preset catalog",catQuality:"Quality",catText:"Text",catViral:"Viral",allVariants:"All {n} variants",quickNote:"Quick buttons apply a preset from that category. All {n} variants opens the full catalog.",importFfxBtn:"Import PC .ffx Preset…",
+timelineW:"Timeline",rqOutput:"Output",rqStatusL:"Status",rqNotQueued:"Not queued yet.",rqQueue:"＋ Queue",rqRender:"▶ Render",rqPreviewQ:"Preview Queue",rqNoPreview:"No preview queued. Use Enhance panel → Preview queue.",
+rqNote:"Render records the real composition canvas up to true 8K (4320×7680 portrait) at 60fps, highest bitrate. If this device/browser cannot hold 8K, it steps down and tells you. Neural upscale is coming in a future update.",
+rq540:"540p MP4",rq720:"720p MP4",rq1080:"1080p MP4",rq1440:"2K (1440) max",rq2160:"4K max",rq4320:"8K MAX (slow)",
+stMemory:"Memory",stPreview:"Preview",stComp:"Composition",stTool:"Tool",stVariants:"Variants",stSame:"Same project in Phone and PC Mode — switching never resets it.",
+dynClips:"clips",dynLayers:"layers",dynSafe:"Safe zones",dynEnhOn:"Enhancement ON",dynStabilized:"Stabilized",dynDeblur:"Deblur",dynInterp:"interp",dynEnhOff:"Enhancement off for",dynNoClip:"No clip selected.",dynHidden:"hidden",dynNoLayers:"No layers",dynNothingMatch:"Nothing matches that search.",dynEnhanced:"Enhanced",dynLayerW:"layer",dynNoFxMatch:"No effect matches that search.",
+insLayer:"Layer:",insClip:"Clip:",insPosX:"Position X:",insPosY:"Position Y:",insScale:"Scale:",insOpacity:"Opacity:",insRotation:"Rotation:",insParent:"Parent (Null object)",insNone:"None",insCurve:"Curve",insSelectLayer:"Select a layer",insEnhanced:"✦ Enhanced",insSpeed:"Speed:",insBright:"Brightness:",insContrast:"Contrast:",insSat:"Saturation:",insDup:"Duplicate",insDel:"Delete",insShow:"Show",insHide:"Hide",insAnchorReset:"Reset Anchor",insLayerColor:"Layer color",insAnchorNote:"Anchor:",insPanNote:"Pan Behind tool drags it.",insSkew:"Skew",insSkewX:"Skew X:",insSkewY:"Skew Y:",insRepeater:"Shape Repeater",insRepCopies:"Repeater copies:",insRepDx:"Copy offset X:",insRepDy:"Copy offset Y:",insRepRot:"Copy rotation:",insRepScale:"Copy scale:",insTrim:"Trim Paths",insTrimS:"Trim start:",insTrimE:"Trim end:",insTrimO:"Trim offset:",insTextPath:"Text on Path",insPathShape:"Path shape",insPathAmt:"Path radius / wave length:",insEnhClip:"✦ Enhance this clip",insScopes:"Color Scopes",
+profProjects:"Projects",profCredits:"Credits",profPlan:"Plan",profUsername:"Username",profUsernamePh:"e.g. your.name",profCreate:"Create account",profEmail:"Email (Gmail)",profDisplay:"Display name",profDisplayPh:"Your name",profSavedNote:"Account is saved on this device for now — Google sign-in coming soon.",profGuestBtn:"Continue as Guest — editing free",profBio:"Profile bio",profBioPh:"Video editor",profSaveProfile:"Save profile",profSignOut:"Sign out",
+profGuest:"Guest",profGuestSub:"Guest — editing works without account",profFree:"Free",profAdmin:"Admin",profSavedDevice:"saved on this device",profAccountW:"Account",
+freeNote:"Almost everything is FREE — editor, presets, stickers, keyframes, PC Mode and export. Only a few Pro features are marked ◆.",
+perMonth:"/month",proLi1:"◆ Pro presets pack (marked presets)",proLi2:"◆ 4K export",proLi3:"PC .ffx import — free for everyone",proLi4:"◆ AI captions HI/BN",proLi5:"No watermark • Priority support",seePro:"See Pro — ₹79/month",
+ultraLi1:"Everything in Pro",ultraLi2:"◆ Cloud render",ultraLi3:"◆ AI upscale 4x",ultraLi4:"◆ Community Rooms",ultraLi5:"Priority everything",seeUltra:"See Ultra — ₹179/month",madeBy:"Made by Nalox • Nalox Motion v29",
+planClose:"Close",planComing:"Membership coming soon",planComingD:"No payment is taken now. Everything stays free until membership opens.",loginTitle:"Continue with email",loginCancel:"Cancel",loginNote:"Account is saved on this device for now — Google sign-in coming soon.",loginEmail:"Email (Gmail)",loginGo:"Continue",
+admTitle:"Admin Uploads",admTag:"YOUR FILES",admNote:"Upload your own presets, logo, intro/outro, stickers and fonts. They appear in the app immediately and stay saved on this device. Only upload files you own or have rights to use.",
+admPresetName:"Preset name (optional, single file)",admPresetNamePh:"e.g. My 4K Quality CC",admCredit:"Credit name (shown as preset author)",admCreditPh:"e.g. @yourname",admCreditNote:"Your credit stays with the preset in its detail page and exported pack. Leave blank to use your account username.",admCat:"Preset category",admCatAuto:"Auto detect",
+admBtnPreset:"Admin Preset Upload",admBtnPresetD:".ffx / .json pack / .cube",admBtnCommunity:"Community Upload",admBtnCommunityD:"same flow, community label",admBtnLogo:"Upload Logo",admBtnLogoD:"image → logo layer",admBtnIntro:"Upload Intro",admBtnIntroD:"video / image template",admBtnOutro:"Upload Outro",admBtnOutroD:"video / image template",admBtnSticker:"Upload Sticker",admBtnStickerD:"image / SVG",admBtnFont:"Upload Font",admBtnFontD:".ttf / .otf / .woff",admBtnPack:"Export Preset Pack",admBtnPackD:"download JSON",admBtnConfig:"Export Online Config",admBtnConfigD:"config.json — edit + upload to server",admBtnCheckCfg:"Check Online Config",admBtnCheckCfgD:"fetch latest config.json now",
+admCfgChecking:"Online config: checking…",admFilePreset:"Admin preset file (.ffx / .json pack / .cube)",admFileCommunity:"Community preset file (.ffx / .json / .cube)",admAssetKind:"Logo / intro / outro / sticker / font",admKindLogo:"Logo image",admKindIntro:"Intro video/image",admKindOutro:"Outro video/image",admKindSticker:"Sticker image/SVG",admKindFont:"Font .ttf/.otf/.woff",admAssetFile:"Admin asset file",admNoneYet:"No custom uploads yet.",
+admCount:"{p} custom preset(s), {a} custom asset(s) saved on this device. Catalog total {n}.",admBy:"by",admEffects:"effects",admApply:"Apply",admDelete:"Delete",admAddLogo:"Add logo",admUseFont:"Use font",admSessionOnly:"session only",admEmpty:"Nothing uploaded yet. Add the first preset with Admin or Community upload.",
+libTitle:"Nalox Library",libNote:"Search once, import straight into your edit. Stickers & photos come from Openverse / Wikimedia Commons (free images, creator credit kept). Fonts load for real from Google Fonts. Templates open ready to edit.",
+libSearchPh:"Search library… crown, gaming, Poppins, intro",libSearch:"Search",libStickers:"Stickers",libPhotos:"Photos",libFonts:"Fonts",libTemplates:"Templates",
+libHint:"Pick a category, type what you need, tap Search — then tap any result to import it into the editor.",libMore:"More places to find assets",
+libPin:"Search on Pinterest ↗",libPinD:"Opens Pinterest in your browser — save an image there, then import it here. No auto login.",libGiphy:"Search on GIPHY ↗",libGiphyD:"Opens GIPHY in your browser — download a GIF/sticker, then import it here.",
+libHonest:"Honest note: Pinterest & GIPHY open as external sites (their rules need their own login for in-app access). Everything searched inside Nalox Library imports directly, no download step."},
+hi:{menu0:"File (फ़ाइल)",menu1:"Edit (बदलो)",menu2:"Composition (कैनवस)",menu3:"Layer (परत)",menu4:"Effect (प्रभाव)",menu5:"Animation (गति)",menu6:"View (देखो)",menu7:"Window (खिड़की)",menu8:"Help (मदद)",pcDesktop:"PC Mode • Desktop (बड़ी screen)",
+pc_newComp:"नया Composition…",pc_addMedia:"Video / Photo जोड़ो…",pc_sample:"Sample Project खोलो",pc_save:"Project Save करो",pc_importFile:"PC File Import करो…",pc_importFFX:"PC .ffx Preset Import करो…",pc_renderQueue:"Render Queue में डालो",pc_export:"एक्सपोर्ट…",pc_home:"Home वापस",pc_phone:"Phone Mode (फ़ोन)",
+pc_undo:"वापस लो",pc_redo:"फिर करो",pc_split:"Playhead पर काटो",pc_dupClip:"Clip की copy",pc_delClip:"Clip हटाओ",pc_copyLayer:"Layer copy करो",pc_pasteLayer:"Layer paste करो",pc_deselect:"Layer चुनाव हटाओ",pc_snapT:"Center Snap चालू/बंद",
+pc_ratio916:"9:16 Reels / Shorts (हिन्दी)",pc_ratio169:"16:9 YouTube (हिन्दी)",pc_ratio11:"1:1 Square (चौकोर)",pc_ratio45:"4:5 Portrait (हिन्दी)",pc_compSettings:"Composition Settings… (कैनवस)",pc_safeT:"Safe Zones चालू/बंद",pc_enhanceQ:"Quality बढ़ाओ (Instant 4K)",
+pc_newText:"नया Text Layer",pc_newShape:"नया Shape Layer",pc_newNull:"नया Null Object",pc_newSolid:"नया Solid Layer",pc_newSticker:"नया Sticker Layer",pc_newOverlay:"नया Overlay Photo…",pc_dupLayer:"Layer की copy",pc_delLayer:"Layer हटाओ",pc_layerForward:"Layer आगे लाओ",pc_layerBackward:"Layer पीछे भेजो",pc_toggleLayer:"Layer दिखाओ / छिपाओ",
+pc_enhance:"✦ Enhance — Instant 4K (बेहतर करो)",pc_qualityPanel:"Quality / Upscale Panel (गुणवत्ता)",pc_effectsPanel:"Effect Controls (प्रभाव)",pc_addSharpen:"Nalox Sharpen Pro जोड़ो",pc_addGlow:"Nalox Glow Pro जोड़ो",pc_addGrade:"Nalox Film Grade जोड़ो",pc_addShake:"Hard Twitch Shake जोड़ो",pc_filterPanel:"Filter / CC (हिन्दी)",pc_adjustPanel:"Adjust (ठीक करो)",pc_clearFx:"Clip Effects साफ़ करो",
+pc_animPanel:"Animation Panel (पैनल)",pc_kfPanel:"Keyframe / Graph Editor (हिन्दी)",pc_kfPos:"Position Keyframe जोड़ो",pc_kfScale:"Scale Keyframe जोड़ो",pc_kfOpacity:"Opacity Keyframe जोड़ो",pc_kfColor:"Color Keyframe… (हिन्दी)",pc_kfHold:"Hold Interpolation… (हिन्दी)",pc_kfWiggle:"Wiggle Expression… (हिन्दी)",pc_kfTextAnim:"Text Animator… (लिखावट)",pc_speedPanel:"Speed / Slow Motion (धीमा)",pc_beatPanel:"Beat Markers (बीट)",pc_autoCut:"Beats पर Auto Cut",
+pc_zoomIn:"Zoom बढ़ाओ",pc_zoomOut:"Zoom घटाओ",pc_zoomFit:"Composition Fit करो",pc_previewFull:"Preview: पूरा",pc_previewHalf:"Preview: आधा",
+pc_winProject:"Project (प्रोजेक्ट)",pc_winEffects:"Effect Controls (प्रभाव)",pc_winProperties:"Properties (गुण)",pc_winFxPresets:"Effects & Presets (प्रीसेट)",pc_winTimeline:"Timeline (टाइमलाइन)",pc_winAdmin:"Admin / Community Uploads (अपलोड)",pc_helpKeys:"Keyboard Shortcuts (कीबोर्ड)",pc_helpAbout:"Nalox Motion के बारे में",pc_helpHonest:"आज क्या काम करता है",
+tool_selection:"➤ Selection (चुनो)",tool_hand:"Hand (हाथ)",tool_zoom:"⌕ Zoom (ज़ूम)",tool_panbehind:"◎ Pan Behind (हिन्दी)",tool_shape:"▭ Shape (आकार)",tool_pen:"✎ Pen (पेन)",tool_type:"T Type (लिखो)",tool_brush:"Brush (ब्रश)",
+tool_selectionT:"Selection tool (V) (चुनाव)",tool_handT:"Hand tool — composition खींचो (H)",tool_zoomT:"Zoom tool — click अंदर, Shift-click बाहर (Z)",tool_panbehindT:"Pan Behind — anchor point खींचो (Y)",tool_shapeT:"Shape tool — composition पर खींचो (Q)",tool_penT:"Pen tool — खींचकर path बनाओ (G)",tool_typeT:"Type tool — composition click करके text जोड़ो (T)",tool_brushT:"Brush tool — खींचकर रंगो (B)",
+shapeKind:"Shape का प्रकार",shapeRect:"Rectangle (आयत)",shapeEllipse:"Ellipse (अंडाकार)",shapeStar:"Star (तारा)",shapeLine:"Line (रेखा)",brushColor:"Shape / pen / brush का रंग",enhance4k:"✦ Enhance 4K (बेहतर करो)",renderQueueW:"Render Queue (रेंडर)",
+pcTabProject:"Project (प्रोजेक्ट)",pcTabEffects:"Effect Controls (प्रभाव)",pcSearchFootage:"Footage / layers खोजो…",pcFootage:"＋ Footage (हिन्दी)",pcNewComp:"नया Comp",pcHProject:"Project (प्रोजेक्ट)",pcHLayers:"Layers (परतें)",pcHClips:"Clips (क्लिप)",
+compositionW:"Composition: (कैनवस)",enhanceW:"✦ Enhance (बेहतर करो)",zoomW:"Zoom (ज़ूम)",fitW:"Fit (फिट करो)",safeZones:"Safe Zones (सुरक्षित)",snapW:"Snap (चिपकाओ)",
+secPreview:"Preview (झलक)",secEnhance:"✦ Enhance Quality (गुणवत्ता)",secProps:"Properties (गुण)",secAlign:"Align (सजाओ)",secAudio:"Audio (आवाज़)",secFx:"Effects & Presets (प्रीसेट)",
+prevStart:"⏮ शुरू",playW:"▶ चलाओ",pauseW:"⏸ रोको",prevEnd:"अंत ⏭",loopOff:"Loop बंद",loopOn:"Loop चालू",
+enhanceInstant:"✦ Enhance — Instant 4K (बेहतर करो)",enhOffSel:"चुने clip पर enhancement बंद है।",hdrD:"Contrast + saturation बढ़ाओ",stabT:"Stabilization (स्थिर करो)",stabD:"Shake घटाता है, थोड़ा crop",deblurT:"Motion Deblur (धुंधलापन हटाओ)",deblurD:"Extra sharpen + detail (हिन्दी)",
+outRes:"Output resolution (आउटपुट)",resOriginal:"Original (असली)",res1080:"1080p upscale (बड़ा करो)",res4k:"4K upscale (बड़ा करो)",res8k:"8K upscale — असली 4320×7680 portrait / 7680×4320 landscape",openEnhPanel:"पूरा Enhance panel खोलो",
+alignLeft:"⇤ बायाँ",alignCenter:"↔ बीच",alignRight:"दायाँ ⇥",alignTop:"⤒ ऊपर",alignMiddle:"↕ मध्य",alignBottom:"नीचे ⤓",alignNote:"चुनी layer को composition में सजाता है।",
+previewVol:"Preview आवाज़:",unmutePrev:"Preview आवाज़ चालू करो",mutePrev:"Preview आवाज़ बंद करो",beatMarkers:"Beat Markers (बीट)",autoCutBeats:"Beats पर Auto Cut",volNote:"Volume preview की आवाज़ control करता है।",
+pcSearchFx:"Effects खोजो…",presetCatalog:"Preset catalog (प्रीसेट)",catQuality:"Quality (गुणवत्ता)",catText:"Text (लिखावट)",catViral:"Viral (वायरल)",allVariants:"सारे {n} variants",quickNote:"Quick button उस category का preset लगाता है। सारे {n} variants पूरा catalog खोलता है।",importFfxBtn:"PC .ffx Preset Import करो…",
+timelineW:"Timeline (टाइमलाइन)",rqOutput:"Output (आउटपुट)",rqStatusL:"Status (हालत)",rqNotQueued:"अभी queue नहीं हुआ।",rqQueue:"＋ Queue (कतार)",rqRender:"▶ Render (रेंडर)",rqPreviewQ:"Preview Queue (झलक)",rqNoPreview:"कोई preview queue नहीं। Enhance panel → Preview queue इस्तेमाल करो।",
+rqNote:"Render असली composition canvas को true 8K (4320×7680 portrait) तक 60fps, सबसे ऊँचे bitrate पर record करता है। Device/browser 8K न रख पाए तो step-down करके बता देता है। Neural upscale आगे के update में आएगा।",
+rq540:"540p MP4",rq720:"720p MP4",rq1080:"1080p MP4",rq1440:"2K (1440) max (अधिकतम)",rq2160:"4K max (अधिकतम)",rq4320:"8K MAX (धीमा)",
+stMemory:"Memory (याद)",stPreview:"Preview (झलक)",stComp:"Composition (कैनवस)",stTool:"Tool (औज़ार)",stVariants:"Variants (प्रकार)",stSame:"Phone और PC Mode में एक ही project — switch करने से reset नहीं होता।",
+dynClips:"clips (क्लिप)",dynLayers:"layers (परतें)",dynSafe:"Safe zones (सुरक्षित)",dynEnhOn:"Enhancement चालू",dynStabilized:"Stabilized (स्थिर)",dynDeblur:"Deblur (धुंधलापन हटाओ)",dynInterp:"interp (बीच के frame)",dynEnhOff:"Enhancement बंद है:",dynNoClip:"कोई clip चुना नहीं।",dynHidden:"छिपा",dynNoLayers:"कोई layer नहीं",dynNothingMatch:"इस search से कुछ नहीं मिला।",dynEnhanced:"Enhanced (बेहतर करो)",dynLayerW:"layer (हिन्दी)",dynNoFxMatch:"इस search से कोई effect नहीं मिला।",
+insLayer:"Layer: (परत)",insClip:"Clip: (क्लिप)",insPosX:"Position X (जगह X):",insPosY:"Position Y (जगह Y):",insScale:"Scale (आकार):",insOpacity:"Opacity (अपारदर्शिता):",insRotation:"Rotation (घुमाव):",insParent:"Parent (Null object) (हिन्दी)",insNone:"कोई नहीं",insCurve:"Curve (वक्र)",insSelectLayer:"एक layer चुनो",insEnhanced:"✦ Enhanced (बेहतर करो)",insSpeed:"Speed (गति):",insBright:"Brightness (चमक):",insContrast:"Contrast: (कंट्रास्ट)",insSat:"Saturation: (रंग गहराई)",insDup:"Copy बनाओ",insDel:"हटाओ",insShow:"दिखाओ",insHide:"छिपाओ",insAnchorReset:"Anchor Reset करो",insLayerColor:"Layer का रंग",insAnchorNote:"Anchor: (एंकर)",insPanNote:"Pan Behind tool इसे खींचता है।",insSkew:"Skew (तिरछा)",insSkewX:"Skew X: (तिरछा)",insSkewY:"Skew Y: (तिरछा)",insRepeater:"Shape Repeater (दोहराव)",insRepCopies:"Repeater copies: (दोहराव)",insRepDx:"Copy offset X: (नकल)",insRepDy:"Copy offset Y: (नकल)",insRepRot:"Copy rotation: (नकल)",insRepScale:"Copy scale: (नकल)",insTrim:"Trim Paths (काटो)",insTrimS:"Trim शुरू:",insTrimE:"Trim अंत:",insTrimO:"Trim offset: (काटो)",insTextPath:"Text on Path (लिखावट)",insPathShape:"Path का आकार",insPathAmt:"Path radius / wave length: (रास्ता)",insEnhClip:"✦ इस clip को Enhance करो",insScopes:"Color Scopes (हिन्दी)",
+profProjects:"Projects (प्रोजेक्ट)",profCredits:"Credits (क्रेडिट)",profPlan:"Plan (प्लान)",profUsername:"Username (उपयोगकर्ता नाम)",profUsernamePh:"जैसे your.name",profCreate:"Account बनाओ",profEmail:"Email (Gmail) (ईमेल)",profDisplay:"Display name (दिखने वाला नाम)",profDisplayPh:"तुम्हारा नाम",profSavedNote:"Account अभी इसी device पर save होता है — Google sign-in जल्द आ रहा है।",profGuestBtn:"Guest में जारी रखो — editing free",profBio:"Profile bio (परिचय)",profBioPh:"Video editor (एडिटर)",profSaveProfile:"Profile save करो",profSignOut:"Sign out करो",
+profGuest:"Guest (मेहमान)",profGuestSub:"Guest — बिना account editing चलती है",profFree:"Free (मुफ़्त)",profAdmin:"Admin (एडमिन)",profSavedDevice:"इसी device पर save है",profAccountW:"Account (हिन्दी)",
+freeNote:"लगभग सब FREE है — editor, presets, stickers, keyframes, PC Mode और export। सिर्फ़ कुछ Pro features ◆ marked हैं।",
+perMonth:"/महीना",proLi1:"◆ Pro presets pack (marked presets) (हिन्दी)",proLi2:"◆ 4K export (एक्सपोर्ट)",proLi3:"PC .ffx import — सबके लिए free",proLi4:"◆ AI captions HI/BN (कैप्शन)",proLi5:"No watermark • Priority support (वॉटरमार्क)",seePro:"Pro देखो — ₹79/महीना",
+ultraLi1:"Pro का सब कुछ",ultraLi2:"◆ Cloud render (क्लाउड)",ultraLi3:"◆ AI upscale 4x (बड़ा करो)",ultraLi4:"◆ Community Rooms (समुदाय)",ultraLi5:"सबमें Priority",seeUltra:"Ultra देखो — ₹179/महीना",madeBy:"Made by Nalox • Nalox Motion v29 (बनाया)",
+planClose:"बंद करो",planComing:"Membership जल्द आ रही है",planComingD:"अभी कोई payment नहीं लिया जाता। Membership खुलने तक सब free रहेगा।",loginTitle:"Email से जारी रखो",loginCancel:"रद्द करो",loginNote:"Account अभी इसी device पर save होता है — Google sign-in जल्द आ रहा है।",loginEmail:"Email (Gmail) (ईमेल)",loginGo:"जारी रखो",
+admTitle:"Admin Uploads (अपलोड)",admTag:"तुम्हारी FILES",admNote:"अपने presets, logo, intro/outro, stickers और fonts upload करो। App में तुरंत दिखेंगे और इसी device पर save रहेंगे। सिर्फ़ वही files upload करो जिनके अधिकार तुम्हारे पास हैं।",
+admPresetName:"Preset नाम (optional, single file)",admPresetNamePh:"जैसे My 4K Quality CC",admCredit:"Credit नाम (preset author दिखेगा)",admCreditPh:"जैसे @yourname",admCreditNote:"तुम्हारा credit preset की detail page और exported pack में रहेगा। खाली छोड़ो तो account username लगेगा।",admCat:"Preset category (प्रीसेट)",admCatAuto:"Auto detect (अपने आप)",
+admBtnPreset:"Admin Preset Upload (अपलोड)",admBtnPresetD:".ffx / .json pack / .cube",admBtnCommunity:"Community Upload (अपलोड)",admBtnCommunityD:"वही flow, community label",admBtnLogo:"Logo Upload करो",admBtnLogoD:"image → logo layer (तस्वीर)",admBtnIntro:"Intro Upload करो",admBtnIntroD:"video / image template (तस्वीर)",admBtnOutro:"Outro Upload करो",admBtnOutroD:"video / image template (तस्वीर)",admBtnSticker:"Sticker Upload करो",admBtnStickerD:"image / SVG (तस्वीर)",admBtnFont:"Font Upload करो",admBtnFontD:".ttf / .otf / .woff",admBtnPack:"Preset Pack Export करो",admBtnPackD:"JSON download करो",admBtnConfig:"Online Config Export करो",admBtnConfigD:"config.json — edit करके server पर upload करो",admBtnCheckCfg:"Online Config Check करो",admBtnCheckCfgD:"अभी latest config.json लाओ",
+admCfgChecking:"Online config: check हो रहा है…",admFilePreset:"Admin preset file (.ffx / .json pack / .cube) (एडमिन)",admFileCommunity:"Community preset file (.ffx / .json / .cube) (समुदाय)",admAssetKind:"Logo / intro / outro / sticker / font (इंट्रो)",admKindLogo:"Logo image (तस्वीर)",admKindIntro:"Intro video/image (तस्वीर)",admKindOutro:"Outro video/image (तस्वीर)",admKindSticker:"Sticker image/SVG (स्टिकर)",admKindFont:"Font .ttf/.otf/.woff (फ़ॉन्ट)",admAssetFile:"Admin asset file (एडमिन)",admNoneYet:"अभी कोई custom upload नहीं।",
+admCount:"{p} custom preset, {a} custom asset इसी device पर save हैं। Catalog कुल {n}।",admBy:"द्वारा",admEffects:"effects (प्रभाव)",admApply:"लगाओ",admDelete:"हटाओ",admAddLogo:"Logo जोड़ो",admUseFont:"Font इस्तेमाल करो",admSessionOnly:"सिर्फ़ इस session",admEmpty:"अभी कुछ upload नहीं हुआ। Admin या Community upload से पहला preset जोड़ो।",
+libTitle:"Nalox Library (लाइब्रेरी)",libNote:"एक बार search करो, सीधे edit में import करो। Stickers और photos Openverse / Wikimedia Commons से आते हैं (free images, creator credit रहता है)। Fonts Google Fonts से सच में load होते हैं। Templates edit के लिए ready खुलते हैं।",
+libSearchPh:"Library खोजो… crown, gaming, Poppins, intro",libSearch:"खोजो",libStickers:"Stickers (स्टिकर)",libPhotos:"Photos (फ़ोटो)",libFonts:"Fonts (फ़ॉन्ट)",libTemplates:"Templates (टेम्पलेट)",
+libHint:"Category चुनो, जो चाहिए लिखो, Search tap करो — फिर किसी result को tap करके editor में import करो।",libMore:"Assets खोजने की और जगहें",
+libPin:"Pinterest पर खोजो ↗",libPinD:"Pinterest browser में खुलता है — वहाँ image save करके यहाँ import करो। Auto login नहीं।",libGiphy:"GIPHY पर खोजो ↗",libGiphyD:"GIPHY browser में खुलता है — GIF/sticker download करके यहाँ import करो।",
+libHonest:"सच्ची बात: Pinterest और GIPHY external site खुलते हैं (उनके नियमों के लिए in-app access में उनका अपना login चाहिए)। Nalox Library के अंदर खोजा सब सीधे import होता है, download step नहीं।"},
+bn:{menu0:"File (ফাইল)",menu1:"Edit (বদলাও)",menu2:"Composition (ক্যানভাস)",menu3:"Layer (স্তর)",menu4:"Effect (প্রভাব)",menu5:"Animation (গতি)",menu6:"View (দেখো)",menu7:"Window (জানালা)",menu8:"Help (সাহায্য)",pcDesktop:"PC Mode • Desktop (বড় screen)",
+pc_newComp:"নতুন Composition…",pc_addMedia:"Video / Photo যোগ করো…",pc_sample:"Sample Project খোলো",pc_save:"Project Save করো",pc_importFile:"PC File Import করো…",pc_importFFX:"PC .ffx Preset Import করো…",pc_renderQueue:"Render Queue-তে দাও",pc_export:"এক্সপোর্ট…",pc_home:"Home-এ ফিরে যাও",pc_phone:"Phone Mode (ফোন)",
+pc_undo:"ফিরিয়ে নাও",pc_redo:"আবার করো",pc_split:"Playhead-এ কাটো",pc_dupClip:"Clip-এর copy",pc_delClip:"Clip মুছো",pc_copyLayer:"Layer copy করো",pc_pasteLayer:"Layer paste করো",pc_deselect:"Layer বাছা সরাও",pc_snapT:"Center Snap চালু/বন্ধ",
+pc_ratio916:"9:16 Reels / Shorts (বাংলা)",pc_ratio169:"16:9 YouTube (বাংলা)",pc_ratio11:"1:1 Square (চারকোণা)",pc_ratio45:"4:5 Portrait (বাংলা)",pc_compSettings:"Composition Settings… (ক্যানভাস)",pc_safeT:"Safe Zones চালু/বন্ধ",pc_enhanceQ:"Quality বাড়াও (Instant 4K)",
+pc_newText:"নতুন Text Layer",pc_newShape:"নতুন Shape Layer",pc_newNull:"নতুন Null Object",pc_newSolid:"নতুন Solid Layer",pc_newSticker:"নতুন Sticker Layer",pc_newOverlay:"নতুন Overlay Photo…",pc_dupLayer:"Layer-এর copy",pc_delLayer:"Layer মুছো",pc_layerForward:"Layer সামনে আনো",pc_layerBackward:"Layer পিছনে পাঠাও",pc_toggleLayer:"Layer দেখাও / লুকাও",
+pc_enhance:"✦ Enhance — Instant 4K (ভালো করো)",pc_qualityPanel:"Quality / Upscale Panel (মান)",pc_effectsPanel:"Effect Controls (প্রভাব)",pc_addSharpen:"Nalox Sharpen Pro যোগ করো",pc_addGlow:"Nalox Glow Pro যোগ করো",pc_addGrade:"Nalox Film Grade যোগ করো",pc_addShake:"Hard Twitch Shake যোগ করো",pc_filterPanel:"Filter / CC (বাংলা)",pc_adjustPanel:"Adjust (ঠিক করো)",pc_clearFx:"Clip Effects পরিষ্কার করো",
+pc_animPanel:"Animation Panel (প্যানেল)",pc_kfPanel:"Keyframe / Graph Editor (বাংলা)",pc_kfPos:"Position Keyframe যোগ করো",pc_kfScale:"Scale Keyframe যোগ করো",pc_kfOpacity:"Opacity Keyframe যোগ করো",pc_kfColor:"Color Keyframe… (বাংলা)",pc_kfHold:"Hold Interpolation… (বাংলা)",pc_kfWiggle:"Wiggle Expression… (বাংলা)",pc_kfTextAnim:"Text Animator… (লেখা)",pc_speedPanel:"Speed / Slow Motion (ধীর)",pc_beatPanel:"Beat Markers (বিট)",pc_autoCut:"Beat-এ Auto Cut",
+pc_zoomIn:"Zoom বাড়াও",pc_zoomOut:"Zoom কমাও",pc_zoomFit:"Composition Fit করো",pc_previewFull:"Preview: পুরো",pc_previewHalf:"Preview: অর্ধেক",
+pc_winProject:"Project (প্রজেক্ট)",pc_winEffects:"Effect Controls (প্রভাব)",pc_winProperties:"Properties (গুণ)",pc_winFxPresets:"Effects & Presets (প্রিসেট)",pc_winTimeline:"Timeline (টাইমলাইন)",pc_winAdmin:"Admin / Community Uploads (আপলোড)",pc_helpKeys:"Keyboard Shortcuts (কিবোর্ড)",pc_helpAbout:"Nalox Motion সম্পর্কে",pc_helpHonest:"আজ কী কাজ করে",
+tool_selection:"➤ Selection (বাছো)",tool_hand:"Hand (হাত)",tool_zoom:"⌕ Zoom (জুম)",tool_panbehind:"◎ Pan Behind (বাংলা)",tool_shape:"▭ Shape (আকার)",tool_pen:"✎ Pen (কলম)",tool_type:"T Type (লেখো)",tool_brush:"Brush (ব্রাশ)",
+tool_selectionT:"Selection tool (V) (বাছাই)",tool_handT:"Hand tool — composition টানো (H)",tool_zoomT:"Zoom tool — click ভিতরে, Shift-click বাইরে (Z)",tool_panbehindT:"Pan Behind — anchor point টানো (Y)",tool_shapeT:"Shape tool — composition-এ টানো (Q)",tool_penT:"Pen tool — টেনে path বানাও (G)",tool_typeT:"Type tool — composition click করে text যোগ করো (T)",tool_brushT:"Brush tool — টেনে রং করো (B)",
+shapeKind:"Shape-এর ধরন",shapeRect:"Rectangle (আয়ত)",shapeEllipse:"Ellipse (ডিম্বাকার)",shapeStar:"Star (তারা)",shapeLine:"Line (রেখা)",brushColor:"Shape / pen / brush-এর রঙ",enhance4k:"✦ Enhance 4K (ভালো করো)",renderQueueW:"Render Queue (রেন্ডার)",
+pcTabProject:"Project (প্রজেক্ট)",pcTabEffects:"Effect Controls (প্রভাব)",pcSearchFootage:"Footage / layer খোঁজো…",pcFootage:"＋ Footage (বাংলা)",pcNewComp:"নতুন Comp",pcHProject:"Project (প্রজেক্ট)",pcHLayers:"Layers (স্তর)",pcHClips:"Clips (ক্লিপ)",
+compositionW:"Composition: (ক্যানভাস)",enhanceW:"✦ Enhance (ভালো করো)",zoomW:"Zoom (জুম)",fitW:"Fit (ফিট করো)",safeZones:"Safe Zones (নিরাপদ)",snapW:"Snap (আটকাও)",
+secPreview:"Preview (ঝলক)",secEnhance:"✦ Enhance Quality (মান)",secProps:"Properties (গুণ)",secAlign:"Align (সাজাও)",secAudio:"Audio (শব্দ)",secFx:"Effects & Presets (প্রিসেট)",
+prevStart:"⏮ শুরু",playW:"▶ চালাও",pauseW:"⏸ থামাও",prevEnd:"শেষ ⏭",loopOff:"Loop বন্ধ",loopOn:"Loop চালু",
+enhanceInstant:"✦ Enhance — Instant 4K (ভালো করো)",enhOffSel:"বাছা clip-এ enhancement বন্ধ।",hdrD:"Contrast + saturation বাড়াও",stabT:"Stabilization (স্থির করো)",stabD:"Shake কমায়, অল্প crop",deblurT:"Motion Deblur (ঝাপসা সরাও)",deblurD:"Extra sharpen + detail (বাংলা)",
+outRes:"Output resolution (আউটপুট)",resOriginal:"Original (আসল)",res1080:"1080p upscale (বড় করো)",res4k:"4K upscale (বড় করো)",res8k:"8K upscale — আসল 4320×7680 portrait / 7680×4320 landscape",openEnhPanel:"পুরো Enhance panel খোলো",
+alignLeft:"⇤ বাম",alignCenter:"↔ মাঝখান",alignRight:"ডান ⇥",alignTop:"⤒ উপর",alignMiddle:"↕ মধ্য",alignBottom:"নিচে ⤓",alignNote:"বাছা layer-কে composition-এ সাজায়।",
+previewVol:"Preview শব্দ:",unmutePrev:"Preview শব্দ চালু করো",mutePrev:"Preview শব্দ বন্ধ করো",beatMarkers:"Beat Markers (বিট)",autoCutBeats:"Beat-এ Auto Cut",volNote:"Volume preview-র শব্দ control করে।",
+pcSearchFx:"Effect খোঁজো…",presetCatalog:"Preset catalog (প্রিসেট)",catQuality:"Quality (মান)",catText:"Text (লেখা)",catViral:"Viral (ভাইরাল)",allVariants:"সব {n} variants",quickNote:"Quick button ওই category-র preset লাগায়। সব {n} variants পুরো catalog খোলে।",importFfxBtn:"PC .ffx Preset Import করো…",
+timelineW:"Timeline (টাইমলাইন)",rqOutput:"Output (আউটপুট)",rqStatusL:"Status (অবস্থা)",rqNotQueued:"এখনো queue হয়নি।",rqQueue:"＋ Queue (সারি)",rqRender:"▶ Render (রেন্ডার)",rqPreviewQ:"Preview Queue (ঝলক)",rqNoPreview:"কোনো preview queue নেই। Enhance panel → Preview queue ব্যবহার করো।",
+rqNote:"Render আসল composition canvas true 8K (4320×7680 portrait) পর্যন্ত 60fps, সবচেয়ে বেশি bitrate-এ record করে। Device/browser 8K রাখতে না পারলে step-down করে জানিয়ে দেয়। Neural upscale পরের update-এ আসবে।",
+rq540:"540p MP4",rq720:"720p MP4",rq1080:"1080p MP4",rq1440:"2K (1440) max (সর্বোচ্চ)",rq2160:"4K max (সর্বোচ্চ)",rq4320:"8K MAX (ধীর)",
+stMemory:"Memory (মেমরি)",stPreview:"Preview (ঝলক)",stComp:"Composition (ক্যানভাস)",stTool:"Tool (টুল)",stVariants:"Variants (ধরন)",stSame:"Phone আর PC Mode-এ একই project — switch করলে reset হয় না।",
+dynClips:"clips (ক্লিপ)",dynLayers:"layers (স্তর)",dynSafe:"Safe zones (নিরাপদ)",dynEnhOn:"Enhancement চালু",dynStabilized:"Stabilized (স্থির)",dynDeblur:"Deblur (ঝাপসা সরাও)",dynInterp:"interp (মাঝের frame)",dynEnhOff:"Enhancement বন্ধ:",dynNoClip:"কোনো clip বাছা নেই।",dynHidden:"লুকানো",dynNoLayers:"কোনো layer নেই",dynNothingMatch:"এই search-এ কিছু মেলেনি।",dynEnhanced:"Enhanced (ভালো করো)",dynLayerW:"layer (বাংলা)",dynNoFxMatch:"এই search-এ কোনো effect মেলেনি।",
+insLayer:"Layer: (স্তর)",insClip:"Clip: (ক্লিপ)",insPosX:"Position X (জায়গা X):",insPosY:"Position Y (জায়গা Y):",insScale:"Scale (আকার):",insOpacity:"Opacity (অস্বচ্ছতা):",insRotation:"Rotation (ঘূর্ণন):",insParent:"Parent (Null object) (বাংলা)",insNone:"কেউ না",insCurve:"Curve (বক্র)",insSelectLayer:"একটা layer বাছো",insEnhanced:"✦ Enhanced (ভালো করো)",insSpeed:"Speed (গতি):",insBright:"Brightness (উজ্জ্বলতা):",insContrast:"Contrast: (কনট্রাস্ট)",insSat:"Saturation: (রঙের গভীরতা)",insDup:"Copy বানাও",insDel:"মুছো",insShow:"দেখাও",insHide:"লুকাও",insAnchorReset:"Anchor Reset করো",insLayerColor:"Layer-এর রঙ",insAnchorNote:"Anchor: (অ্যাংকর)",insPanNote:"Pan Behind tool এটা টানে।",insSkew:"Skew (বাঁকা)",insSkewX:"Skew X: (বাঁকা)",insSkewY:"Skew Y: (বাঁকা)",insRepeater:"Shape Repeater (পুনরাবৃত্তি)",insRepCopies:"Repeater copies: (পুনরাবৃত্তি)",insRepDx:"Copy offset X: (নকল)",insRepDy:"Copy offset Y: (নকল)",insRepRot:"Copy rotation: (নকল)",insRepScale:"Copy scale: (নকল)",insTrim:"Trim Paths (কাটো)",insTrimS:"Trim শুরু:",insTrimE:"Trim শেষ:",insTrimO:"Trim offset: (কাটো)",insTextPath:"Text on Path (লেখা)",insPathShape:"Path-এর আকার",insPathAmt:"Path radius / wave length: (পথ)",insEnhClip:"✦ এই clip Enhance করো",insScopes:"Color Scopes (বাংলা)",
+profProjects:"Projects (প্রজেক্ট)",profCredits:"Credits (ক্রেডিট)",profPlan:"Plan (প্ল্যান)",profUsername:"Username (ব্যবহারকারীর নাম)",profUsernamePh:"যেমন your.name",profCreate:"Account বানাও",profEmail:"Email (Gmail) (ইমেল)",profDisplay:"Display name (দেখানো নাম)",profDisplayPh:"তোমার নাম",profSavedNote:"Account এখন এই device-এই save হয় — Google sign-in শীঘ্রই আসছে।",profGuestBtn:"Guest হিসেবে চালিয়ে যাও — editing free",profBio:"Profile bio (পরিচিতি)",profBioPh:"Video editor (এডিটর)",profSaveProfile:"Profile save করো",profSignOut:"Sign out করো",
+profGuest:"Guest (অতিথি)",profGuestSub:"Guest — account ছাড়াই editing চলে",profFree:"Free (ফ্রি)",profAdmin:"Admin (অ্যাডমিন)",profSavedDevice:"এই device-এ save আছে",profAccountW:"Account (বাংলা)",
+freeNote:"প্রায় সবই FREE — editor, presets, stickers, keyframes, PC Mode আর export। শুধু কিছু Pro feature ◆ marked।",
+perMonth:"/মাস",proLi1:"◆ Pro presets pack (marked presets) (বাংলা)",proLi2:"◆ 4K export (এক্সপোর্ট)",proLi3:"PC .ffx import — সবার জন্য free",proLi4:"◆ AI captions HI/BN (ক্যাপশন)",proLi5:"No watermark • Priority support (ওয়াটারমার্ক)",seePro:"Pro দেখো — ₹79/মাস",
+ultraLi1:"Pro-র সবকিছু",ultraLi2:"◆ Cloud render (ক্লাউড)",ultraLi3:"◆ AI upscale 4x (বড় করো)",ultraLi4:"◆ Community Rooms (সম্প্রদায়)",ultraLi5:"সবকিছুতে Priority",seeUltra:"Ultra দেখো — ₹179/মাস",madeBy:"Made by Nalox • Nalox Motion v29 (বানিয়েছে)",
+planClose:"বন্ধ করো",planComing:"Membership শীঘ্রই আসছে",planComingD:"এখন কোনো payment নেওয়া হয় না। Membership খোলার আগে সব free থাকবে।",loginTitle:"Email দিয়ে চালিয়ে যাও",loginCancel:"বাতিল করো",loginNote:"Account এখন এই device-এই save হয় — Google sign-in শীঘ্রই আসছে।",loginEmail:"Email (Gmail) (ইমেল)",loginGo:"চালিয়ে যাও",
+admTitle:"Admin Uploads (আপলোড)",admTag:"তোমার FILES",admNote:"নিজের presets, logo, intro/outro, stickers আর fonts upload করো। App-এ সঙ্গে সঙ্গে দেখা যাবে আর এই device-এ save থাকবে। শুধু সেই file upload করো যার অধিকার তোমার আছে।",
+admPresetName:"Preset নাম (optional, single file)",admPresetNamePh:"যেমন My 4K Quality CC",admCredit:"Credit নাম (preset author দেখাবে)",admCreditPh:"যেমন @yourname",admCreditNote:"তোমার credit preset-এর detail page আর exported pack-এ থাকবে। ফাঁকা রাখলে account username লাগবে।",admCat:"Preset category (প্রিসেট)",admCatAuto:"Auto detect (নিজে বুঝবে)",
+admBtnPreset:"Admin Preset Upload (আপলোড)",admBtnPresetD:".ffx / .json pack / .cube",admBtnCommunity:"Community Upload (আপলোড)",admBtnCommunityD:"একই flow, community label",admBtnLogo:"Logo Upload করো",admBtnLogoD:"image → logo layer (ছবি)",admBtnIntro:"Intro Upload করো",admBtnIntroD:"video / image template (ছবি)",admBtnOutro:"Outro Upload করো",admBtnOutroD:"video / image template (ছবি)",admBtnSticker:"Sticker Upload করো",admBtnStickerD:"image / SVG (ছবি)",admBtnFont:"Font Upload করো",admBtnFontD:".ttf / .otf / .woff",admBtnPack:"Preset Pack Export করো",admBtnPackD:"JSON download করো",admBtnConfig:"Online Config Export করো",admBtnConfigD:"config.json — edit করে server-এ upload করো",admBtnCheckCfg:"Online Config Check করো",admBtnCheckCfgD:"এখনই latest config.json আনো",
+admCfgChecking:"Online config: check হচ্ছে…",admFilePreset:"Admin preset file (.ffx / .json pack / .cube) (অ্যাডমিন)",admFileCommunity:"Community preset file (.ffx / .json / .cube) (সম্প্রদায়)",admAssetKind:"Logo / intro / outro / sticker / font (ইন্ট্রো)",admKindLogo:"Logo image (ছবি)",admKindIntro:"Intro video/image (ছবি)",admKindOutro:"Outro video/image (ছবি)",admKindSticker:"Sticker image/SVG (স্টিকার)",admKindFont:"Font .ttf/.otf/.woff (ফন্ট)",admAssetFile:"Admin asset file (অ্যাডমিন)",admNoneYet:"এখনো কোনো custom upload নেই।",
+admCount:"{p} custom preset, {a} custom asset এই device-এ save আছে। Catalog মোট {n}।",admBy:"দ্বারা",admEffects:"effects (প্রভাব)",admApply:"লাগাও",admDelete:"মুছো",admAddLogo:"Logo যোগ করো",admUseFont:"Font ব্যবহার করো",admSessionOnly:"শুধু এই session",admEmpty:"এখনো কিছু upload হয়নি। Admin বা Community upload দিয়ে প্রথম preset যোগ করো।",
+libTitle:"Nalox Library (লাইব্রেরি)",libNote:"একবার search করো, সরাসরি edit-এ import করো। Stickers আর photos Openverse / Wikimedia Commons থেকে আসে (free images, creator credit থাকে)। Fonts Google Fonts থেকে সত্যি load হয়। Templates edit-এর জন্য ready খোলে।",
+libSearchPh:"Library খোঁজো… crown, gaming, Poppins, intro",libSearch:"খোঁজো",libStickers:"Stickers (স্টিকার)",libPhotos:"Photos (ছবি)",libFonts:"Fonts (ফন্ট)",libTemplates:"Templates (টেমপ্লেট)",
+libHint:"Category বাছো, যা দরকার লেখো, Search tap করো — তারপর কোনো result tap করে editor-এ import করো।",libMore:"Asset খোঁজার আরও জায়গা",
+libPin:"Pinterest-এ খোঁজো ↗",libPinD:"Pinterest browser-এ খোলে — ওখানে image save করে এখানে import করো। Auto login নেই।",libGiphy:"GIPHY-তে খোঁজো ↗",libGiphyD:"GIPHY browser-এ খোলে — GIF/sticker download করে এখানে import করো।",
+libHonest:"সত্যি কথা: Pinterest আর GIPHY external site হিসেবে খোলে (তাদের নিয়মে in-app access-এর জন্য নিজের login লাগে)। Nalox Library-র ভিতরে খোঁজা সব সরাসরি import হয়, download step নেই।"}};
+function L(){return D[(typeof lang!=="undefined"&&D[lang])?lang:"en"]}
+function q(s){return document.querySelector(s)}function qa(s){return[...document.querySelectorAll(s)]}
+function txt(sel,v){qa(sel).forEach(function(el){if(el)el.textContent=v})}
+function firstText(el,v){if(!el)return;for(var i=0;i<el.childNodes.length;i++){var n=el.childNodes[i];
+ if(n.nodeType===3&&n.textContent.trim()){n.textContent=v;return}}el.insertBefore(document.createTextNode(v),el.firstChild)}
+function btnSpan(sel,v,d){qa(sel).forEach(function(el){firstText(el,v);
+ var sp=el.querySelector("span");if(sp&&d!=null)sp.textContent=d})}
+var MENUMAP={newComp:"pc_newComp",addMedia:"pc_addMedia",sample:"pc_sample",save:"pc_save",importFFX:"pc_importFFX",renderQueue:"pc_renderQueue",export:"pc_export",home:"pc_home",phone:"pc_phone",undo:"pc_undo",redo:"pc_redo",split:"pc_split",dupClip:"pc_dupClip",delClip:"pc_delClip",copyLayer:"pc_copyLayer",pasteLayer:"pc_pasteLayer",deselect:"pc_deselect",snap:"pc_snapT",compSettings:"pc_compSettings",safe:"pc_safeT",enhance:"pc_enhance",newText:"pc_newText",newShape:"pc_newShape",newNull:"pc_newNull",newSolid:"pc_newSolid",newSticker:"pc_newSticker",newOverlay:"pc_newOverlay",dupLayer:"pc_dupLayer",delLayer:"pc_delLayer",layerForward:"pc_layerForward",layerBackward:"pc_layerBackward",toggleLayer:"pc_toggleLayer",qualityPanel:"pc_qualityPanel",effectsPanel:"pc_effectsPanel",addFxSharpen:"pc_addSharpen",addFxGlow:"pc_addGlow",addFxGrade:"pc_addGrade",addFxShake:"pc_addShake",filterPanel:"pc_filterPanel",adjustPanel:"pc_adjustPanel",clearFx:"pc_clearFx",animPanel:"pc_animPanel",keyframePanel:"pc_kfPanel",kfPos:"pc_kfPos",kfScale:"pc_kfScale",kfOpacity:"pc_kfOpacity",kfColorPanel:"pc_kfColor",kfHoldPanel:"pc_kfHold",kfWigglePanel:"pc_kfWiggle",kfTextAnimPanel:"pc_kfTextAnim",speedPanel:"pc_speedPanel",beatPanel:"pc_beatPanel",autoCut:"pc_autoCut",zoomIn:"pc_zoomIn",zoomOut:"pc_zoomOut",zoomFit:"pc_zoomFit",previewFull:"pc_previewFull",previewHalf:"pc_previewHalf",winProject:"pc_winProject",winEffects:"pc_winEffects",winProperties:"pc_winProperties",winFxPresets:"pc_winFxPresets",winTimeline:"pc_winTimeline",winAdmin:"pc_winAdmin",helpKeys:"pc_helpKeys",helpAbout:"pc_helpAbout",helpHonest:"pc_helpHonest"};
+function paint(){
+ var d=L(),i,el;
+ /* PC menubar */
+ qa("#menubar .menu > button[data-menu]").forEach(function(b,i){b.textContent=d["menu"+i]+" ▾"});
+ txt("#menubar > .mut",d.pcDesktop);
+ qa("#menubar .drop button[data-pcact]").forEach(function(b){var k=MENUMAP[b.dataset.pcact];
+  if(k)b.textContent=(b.dataset.pcact==="winPresets")?b.textContent:d[k]});
+ qa('#menubar .drop button[data-pcact="winPresets"]').forEach(function(b){
+  var m=b.textContent.match(/[\d,]+/);b.textContent=d.presetCatalog+" ("+(m?m[0]:"3,220")+" variants)"});
+ txt("#mImport",d.pc_importFile);
+ qa("#menubar .drop button[data-ratio]").forEach(function(b){
+  b.textContent=d[{ "9:16":"pc_ratio916","16:9":"pc_ratio169","1:1":"pc_ratio11","4:5":"pc_ratio45"}[b.dataset.ratio]]||b.textContent});
+ /* PC tools */
+ qa("#pcTools button[data-pctool]").forEach(function(b){b.textContent=d["tool_"+b.dataset.pctool];
+  b.title=d["tool_"+b.dataset.pctool+"T"]});
+ el=q("#pcShapeKind");if(el){el.title=d.shapeKind;
+  var so={rect:"shapeRect",ellipse:"shapeEllipse",star:"shapeStar",line:"shapeLine"};
+  [...el.options].forEach(function(o){o.textContent=d[so[o.value]]||o.textContent})}
+ el=q("#pcBrushColor");if(el)el.title=d.brushColor;
+ qa('#pcTools button[data-pcact="enhance"]').forEach(function(b){b.textContent=d.enhance4k});
+ qa('#pcTools button[data-pcact="renderQueue"]').forEach(function(b){b.textContent=d.renderQueueW});
+ /* PC left */
+ txt('[data-pcleft="project"]',d.pcTabProject);txt('[data-pcleft="effects"]',d.pcTabEffects);
+ el=q("#pcProjectSearch");if(el)el.placeholder=d.pcSearchFootage;
+ txt('#pcPaneProject button[data-pcact="addMedia"]',d.pcFootage);
+ txt('#pcPaneProject button[data-pcact="newComp"]',d.pcNewComp);
+ qa("#pcPaneProject > h3").forEach(function(h,i){h.textContent=[d.pcHProject,d.pcHLayers,d.pcHClips][i]||h.textContent});
+ /* PC center */
+ firstText(q("#pcCompHead .compTab"),d.compositionW+" ");
+ qa('#pcCompHead button[data-pcact="enhance"]').forEach(function(b){b.textContent=d.enhanceW});
+ var foot=q("#pcCompFoot");
+ if(foot){firstText(foot.querySelector("span"),d.zoomW);
+  qa('#pcCompFoot button[data-pcact="zoomFit"]').forEach(function(b){b.textContent=d.fitW});
+  qa('#pcCompFoot button[data-pcact="safe"]').forEach(function(b){b.textContent=d.safeZones});
+  qa('#pcCompFoot button[data-pcact="snap"]').forEach(function(b){b.textContent=d.snapW});
+  el=q("#pcZoomLabel");if(el&&/^(Fit|फिट|ফিট)$/.test(el.textContent.trim()))el.textContent=d.fitW}
+ /* PC right sections */
+ var sec={pcSecPreview:"secPreview",pcSecEnhance:"secEnhance",pcSecProps:"secProps",pcSecAlign:"secAlign",pcSecAudio:"secAudio",pcSecFx:"secFx"};
+ qa(".pcSecHead[data-collapse]").forEach(function(b){firstText(b,d[sec[b.dataset.collapse]]+" ")});
+ txt('#pcSecPreview button[data-pcact="prevStart"]',d.prevStart);
+ txt('#pcSecPreview button[data-pcact="prevEnd"]',d.prevEnd);
+ qa('#pcSecPreview button[data-pcact="zoomFit"]').forEach(function(b){b.textContent=d.fitW});
+ qa('#pcSecPreview button[data-pcact="safe"]').forEach(function(b){b.textContent=d.safeZones});
+ qa('#pcSecEnhance button[data-pcact="enhance"]').forEach(function(b){b.textContent=d.enhanceInstant});
+ var sw=qa("#pcSecEnhance .switchRow");
+ if(sw[0]){sw[0].querySelector("span").textContent=d.hdrD}
+ if(sw[1]){sw[1].querySelector("b").textContent=d.stabT;sw[1].querySelector("span").textContent=d.stabD}
+ if(sw[2]){sw[2].querySelector("b").textContent=d.deblurT;sw[2].querySelector("span").textContent=d.deblurD}
+ qa("#pcSecEnhance > label").forEach(function(l){l.textContent=d.outRes});
+ el=q("#pcEnhRes");if(el){var ro={original:"resOriginal",1080:"res1080",2160:"res4k",4320:"res8k"};
+  [...el.options].forEach(function(o){o.textContent=d[ro[o.value]]||o.textContent})}
+ qa('#pcSecEnhance button[data-pcact="qualityPanel"]').forEach(function(b){b.textContent=d.openEnhPanel});
+ var al={left:"alignLeft",centerH:"alignCenter",right:"alignRight",top:"alignTop",centerV:"alignMiddle",bottom:"alignBottom"};
+ qa("#pcSecAlign button[data-align]").forEach(function(b){b.textContent=d[al[b.dataset.align]]});
+ txt("#pcSecAlign > p.mut",d.alignNote);
+ qa("#pcSecAudio > label").forEach(function(l){firstText(l,d.previewVol+" ")});
+ el=q("#pcMuteBtn");if(el)el.textContent=/Unmute|चालू|চালু/.test(el.textContent)?d.unmutePrev:d.mutePrev;
+ qa('#pcSecAudio button[data-pcact="beatPanel"]').forEach(function(b){b.textContent=d.beatMarkers});
+ qa('#pcSecAudio button[data-pcact="autoCut"]').forEach(function(b){b.textContent=d.autoCutBeats});
+ txt("#pcSecAudio > p.mut",d.volNote);
+ el=q("#pcFxSearch");if(el)el.placeholder=d.pcSearchFx;
+ txt("#pcSecFx > h3",d.presetCatalog);
+ qa("#pcSecFx button[data-presetcat]").forEach(function(b){
+  b.textContent=d[{Quality:"catQuality",Text:"catText",Viral:"catViral"}[b.dataset.presetcat]]||b.dataset.presetcat});
+ qa('#pcSecFx button[data-pcact="winPresets"]').forEach(function(b){
+  var m=b.textContent.match(/[\d,]+/);var n=m?m[0]:"3,220";
+  b.textContent=d.allVariants.replace("{n}",n);
+  var note=q("#pcSecFx > p.mut");if(note)note.textContent=d.quickNote.replace("{n}",n)});
+ qa('#pcSecFx button[data-pcact="importFFX"]').forEach(function(b){b.textContent=d.importFfxBtn});
+ /* PC bottom + render queue + status */
+ txt('[data-pcbottom="timeline"]',d.timelineW);txt('[data-pcbottom="render"]',d.renderQueueW);
+ qa("#renderQueue .rqGrid > div > b").forEach(function(b){b.textContent=d.renderQueueW});
+ qa("#renderQueue .rqGrid label").forEach(function(l,i){l.textContent=[d.rqOutput,d.rqStatusL][i]||l.textContent});
+ el=q("#rqRes");if(el)[...el.options].forEach(function(o){o.textContent=d["rq"+o.value]||o.textContent});
+ el=q("#rqStatus");if(el&&/Not queued|queue नहीं|queue হয়নি/.test(el.textContent))el.textContent=d.rqNotQueued;
+ txt("#rqAdd",d.rqQueue);txt("#rqRender",d.rqRender);
+ txt("#renderQueue > h3",d.rqPreviewQ);
+ el=q("#rqPreviewList > p.mut");if(el)el.textContent=d.rqNoPreview;
+ qa("#renderQueue > p.mut").forEach(function(p){p.textContent=d.rqNote});
+ var st=qa("#pcStatus > span");
+ [d.stMemory,d.stPreview,d.stComp,d.stTool,d.stVariants].forEach(function(v,i){
+  if(st[i])firstText(st[i],v+" ")});
+ el=q("#pcStatusMsg");if(el)el.textContent=d.stSame;
+ /* Profile */
+ var stats=qa("#tab-me .statRow > div > span");
+ [d.profProjects,d.profCredits,d.profPlan].forEach(function(v,i){if(stats[i])stats[i].textContent=v});
+ qa("#signupBox > label").forEach(function(l,i){l.textContent=[d.profUsername,d.profEmail,d.profDisplay][i]||l.textContent});
+ el=q("#usernameInput");if(el)el.placeholder=d.profUsernamePh;
+ txt("#btnSignup",d.profCreate);
+ el=q("#displayInput");if(el)el.placeholder=d.profDisplayPh;
+ qa("#signupBox > p.mut").forEach(function(p){p.textContent=d.profSavedNote});
+ txt("#btnGuest",d.profGuestBtn);
+ qa("#profileEdit > label").forEach(function(l){l.textContent=d.profBio});
+ el=q("#bioInput");if(el)el.placeholder=d.profBioPh;
+ txt("#btnSaveProfile",d.profSaveProfile);txt("#btnSignOut",d.profSignOut);
+ txt("#tab-me .freeNote",d.freeNote);
+ qa("#tab-me .plan .price .mut").forEach(function(s){s.textContent=d.perMonth});
+ qa("#tab-me .plan").forEach(function(pl){
+  var head=pl.querySelector("b");if(!head)return;
+  var lis=pl.querySelectorAll("li");
+  if(/Pro/.test(head.textContent)&&lis.length===5)
+   [d.proLi1,d.proLi2,d.proLi3,d.proLi4,d.proLi5].forEach(function(v,i){lis[i].textContent=v});
+  if(/Ultra/.test(head.textContent)&&lis.length===5)
+   [d.ultraLi1,d.ultraLi2,d.ultraLi3,d.ultraLi4,d.ultraLi5].forEach(function(v,i){lis[i].textContent=v})});
+ txt('[data-plan="Pro"]',d.seePro);txt('[data-plan="Ultra"]',d.seeUltra);
+ qa("#tab-me > p.mut").forEach(function(p){if(/Made by Nalox/.test(p.textContent))p.textContent=d.madeBy});
+ /* plan + login sheets */
+ txt("#planClose",d.planClose);
+ var cs=q("#planModal .comingSoon");
+ if(cs){firstText(cs,d.planComing);var sp=cs.querySelector("span");if(sp)sp.textContent=d.planComingD}
+ txt("#planPay",d.planComing);
+ qa("#loginModal .sheetHead b").forEach(function(b){b.textContent=d.loginTitle});
+ txt("#loginClose",d.loginCancel);
+ qa("#loginModal .sheet > p.mut").forEach(function(p){if(!p.id)p.textContent=d.loginNote});
+ qa("#loginModal .sheet > label").forEach(function(l){l.textContent=d.loginEmail});
+ txt("#loginGo",d.loginGo);
+ /* Admin */
+ qa("#adminBox .row > b").forEach(function(b){b.textContent=d.admTitle});
+ qa("#adminBox .phaseTag").forEach(function(s){s.textContent=d.admTag});
+ qa("#adminBox > p.mut").forEach(function(p,i){if(i===0)p.textContent=d.admNote});
+ qa("#adminBox > label").forEach(function(l){
+  var map={"adminPresetName":d.admPresetName};l.textContent=l.textContent});
+ var admLabels=qa("#adminBox > label");
+ [d.admPresetName,d.admCredit,d.admCat].forEach(function(v,i){if(admLabels[i])admLabels[i].textContent=v});
+ el=q("#adminPresetName");if(el)el.placeholder=d.admPresetNamePh;
+ el=q("#adminCreditName");if(el)el.placeholder=d.admCreditPh;
+ qa("#adminBox > p.mut").forEach(function(p){if(/credit stays|credit preset|credit preset-এর/.test(p.textContent))p.textContent=d.admCreditNote});
+ el=q("#adminPresetCat");if(el&&el.options[0])el.options[0].textContent=d.admCatAuto;
+ btnSpan("#btnAdminPreset",d.admBtnPreset,d.admBtnPresetD);
+ btnSpan("#btnCommunityPreset",d.admBtnCommunity,d.admBtnCommunityD);
+ btnSpan("#btnAdminLogo",d.admBtnLogo,d.admBtnLogoD);
+ btnSpan("#btnAdminIntro",d.admBtnIntro,d.admBtnIntroD);
+ btnSpan("#btnAdminOutro",d.admBtnOutro,d.admBtnOutroD);
+ btnSpan("#btnAdminSticker",d.admBtnSticker,d.admBtnStickerD);
+ btnSpan("#btnAdminFont",d.admBtnFont,d.admBtnFontD);
+ btnSpan("#btnExportPack",d.admBtnPack,d.admBtnPackD);
+ btnSpan("#btnExportConfig",d.admBtnConfig,d.admBtnConfigD);
+ btnSpan("#btnCheckConfig",d.admBtnCheckCfg,d.admBtnCheckCfgD);
+ el=q("#cfgStatus");if(el&&/checking|check हो|check হচ্ছে/.test(el.textContent))el.textContent=d.admCfgChecking;
+ qa('#adminBox label[for="fileAdminPresetVisible"]').forEach(function(l){l.textContent=d.admFilePreset});
+ qa('#adminBox label[for="fileCommunityPresetVisible"]').forEach(function(l){l.textContent=d.admFileCommunity});
+ qa('#adminBox label[for="adminAssetKindVisible"]').forEach(function(l){l.textContent=d.admAssetKind});
+ el=q("#adminAssetKindVisible");if(el){var ko={logo:"admKindLogo",intro:"admKindIntro",outro:"admKindOutro",sticker:"admKindSticker",font:"admKindFont"};
+  [...el.options].forEach(function(o){o.textContent=d[ko[o.value]]||o.textContent})}
+ qa('#adminBox label[for="fileAdminAssetVisible"]').forEach(function(l){l.textContent=d.admAssetFile});
+ /* Library */
+ txt("#tab-library > h2",d.libTitle);
+ qa("#tab-library > p.mut").forEach(function(p,i){p.textContent=i===0?d.libNote:d.libHonest});
+ el=q("#libSearch");if(el)el.placeholder=d.libSearchPh;
+ txt("#libGo",d.libSearch);
+ qa("#libCats button[data-libcat]").forEach(function(b){
+  b.textContent=d[{stickers:"libStickers",photos:"libPhotos",fonts:"libFonts",templates:"libTemplates"}[b.dataset.libcat]]});
+ el=q("#libResults > p.mut");if(el&&q("#libResults").children.length===1)el.textContent=d.libHint;
+ txt("#tab-library > h3",d.libMore);
+ var pin=q("#libPinterest");if(pin){firstText(pin,d.libPin);
+  var ps=pin.querySelector("span");if(ps)ps.textContent=d.libPinD}
+ var gif=q("#libGiphy");if(gif){firstText(gif,d.libGiphy);
+  var gs=gif.querySelector("span");if(gs)gs.textContent=d.libGiphyD}
+ paintDynamic();
+}
+function phraseWalk(root,pairs){
+ if(!root)return;
+ var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;
+ while(n=w.nextNode()){var t=n.textContent;
+  pairs.forEach(function(pr){if(t.indexOf(pr[0])>=0)t=t.split(pr[0]).join(pr[1])});
+  if(t!==n.textContent)n.textContent=t}}
+function paintDynamic(){
+ var d=L();
+ /* account dynamic */
+ var acc=null;try{acc=typeof getAcc==="function"?getAcc():null}catch(e){}
+ var admin=false;try{admin=typeof isAdmin==="function"&&isAdmin(acc)}catch(e){}
+ if(!(acc&&acc.username)){txt("#accountName",d.profGuest);txt("#accountSub",d.profGuestSub);
+  txt("#statPlan",d.profFree)}
+ else{var sub=q("#accountSub");
+  if(sub)sub.textContent=sub.textContent.replace(/saved on this device.*$/,"").replace(/\s*•\s*$/,"")+" • "+d.profSavedDevice;
+  var plan=q("#statPlan");if(plan&&/^(Free|Admin)$/.test(plan.textContent.trim()))
+   plan.textContent=admin?d.profAdmin:d.profFree}
+ /* admin dynamic */
+ var cnt=q("#adminCount");
+ if(cnt&&typeof CUSTOM_PRESETS!=="undefined"&&typeof CUSTOM_ASSETS!=="undefined"){
+  var total=(typeof PRESET_COUNTS!=="undefined"&&PRESET_COUNTS.All)||"";
+  cnt.textContent=d.admCount.replace("{p}",CUSTOM_PRESETS.length)
+   .replace("{a}",CUSTOM_ASSETS.length).replace("{n}",total)}
+ phraseWalk(q("#adminList"),[["by ",d.admBy+" "],[" effects"," "+d.admEffects],
+  ["session only",d.admSessionOnly],
+  ["Nothing uploaded yet. Admin ya Community upload se pehla preset add karo.",d.admEmpty]]);
+ txt("#adminList [data-admin-apply]",d.admApply);
+ txt("#adminList [data-admin-del-preset],#adminList [data-admin-del-asset]",d.admDelete);
+ txt("#adminList [data-admin-logo]",d.admAddLogo);
+ txt("#adminList [data-admin-font]",d.admUseFont);
+ /* PC dynamic */
+ var el=q("#pcCompInfo");
+ if(el)el.textContent=el.textContent.replace(/ clips/g," "+d.dynClips).replace(/ layers/g," "+d.dynLayers);
+ el=q("#pcPreviewInfo");
+ if(el)el.textContent=el.textContent.replace(/^Preview /,"Preview ")
+  .replace("Safe zones",d.dynSafe);
+ el=q("#pcPlayBtn");if(el)el.textContent=/Pause|रोको|থামাও/.test(el.textContent)?d.pauseW:d.playW;
+ el=q("#pcLoopBtn");if(el)el.textContent=/On|चालू|চালু/.test(el.textContent)?d.loopOn:d.loopOff;
+ el=q("#pcEnhanceStatus");
+ if(el){var t=el.textContent;
+  if(/^Enhancement off for selected/.test(t))t=d.enhOffSel;
+  else if(/^No clip selected/.test(t))t=d.dynNoClip;
+  else t=t.replace("Enhancement ON",d.dynEnhOn).replace("Stabilized",d.dynStabilized)
+   .replace("Deblur",d.dynDeblur).replace("interp",d.dynInterp)
+   .replace(/^Enhancement off for/,d.dynEnhOff);
+  el.textContent=t}
+ el=q("#rqComp");if(el)el.textContent=el.textContent.replace(/^Composition:/,d.compositionW);
+ phraseWalk(q("#pcLayers"),[["(hidden)","("+d.dynHidden+")"],["No layers",d.dynNoLayers]]);
+ phraseWalk(q("#pcProjectList"),[["Nothing matches that search.",d.dynNothingMatch],
+  ["Enhanced",d.dynEnhanced],[" layer"," "+d.dynLayerW]]);
+ phraseWalk(q("#pcFxList"),[["No effect matches that search.",d.dynNoFxMatch]]);
+ /* inspector labels (fresh EN after each render) */
+ var pairs=[["Layer:",d.insLayer],["Clip:",d.insClip],["Position X:",d.insPosX],
+  ["Position Y:",d.insPosY],["Scale:",d.insScale],["Opacity:",d.insOpacity],
+  ["Rotation:",d.insRotation],["Parent (Null object)",d.insParent],
+  ["Select a layer",d.insSelectLayer],["✦ Enhanced",d.insEnhanced],
+  ["Speed:",d.insSpeed],["Brightness:",d.insBright],["Contrast:",d.insContrast],
+  ["Saturation:",d.insSat],["Reset Anchor",d.insAnchorReset],
+  ["Layer color",d.insLayerColor],["Anchor:",d.insAnchorNote],
+  ["Pan Behind tool drags it.",d.insPanNote],["Shape Repeater",d.insRepeater],
+  ["Repeater copies:",d.insRepCopies],["Copy offset X:",d.insRepDx],
+  ["Copy offset Y:",d.insRepDy],["Copy rotation:",d.insRepRot],
+  ["Copy scale:",d.insRepScale],["Trim Paths",d.insTrim],["Trim start:",d.insTrimS],
+  ["Trim end:",d.insTrimE],["Trim offset:",d.insTrimO],["Text on Path",d.insTextPath],
+  ["Path shape",d.insPathShape],["Path radius / wave length:",d.insPathAmt],
+  ["✦ Enhance this clip",d.insEnhClip],["Color Scopes",d.insScopes],
+  ["Skew X:",d.insSkewX],["Skew Y:",d.insSkewY]];
+ phraseWalk(q("#inspector"),pairs);phraseWalk(q("#pcPropsExtra"),pairs);
+ qa("#pcPropsExtra button[data-pcact]").forEach(function(b){
+  if(b.dataset.pcact==="dupLayer")b.textContent=d.insDup;
+  if(b.dataset.pcact==="delLayer")b.textContent=d.insDel;
+  if(b.dataset.pcact==="toggleLayer")b.textContent=/Show|दिखाओ|দেখাও/.test(b.textContent)?d.insShow:d.insHide});
+ qa("#inspector #insParent option").forEach(function(o){
+  if(o.value==="")o.textContent=d.insNone});
+ qa("#inspector > label").forEach(function(l){
+  if(l.textContent.trim()==="Curve")l.textContent=d.insCurve});
+}
+function wrap(name,after){
+ try{var orig=window[name];if(typeof orig!=="function"||orig.__v29)return;
+  var f=function(){var r=orig.apply(this,arguments);try{after()}catch(e){}return r};
+  f.__v29=1;window[name]=f}catch(e){}}
+wrap("renderAccount",paintDynamic);
+wrap("renderAdminList",paintDynamic);
+wrap("updatePcChrome",paintDynamic);
+wrap("renderPCLists",paintDynamic);
+wrap("renderInspector",paintDynamic);
+wrap("renderPcFxList",paintDynamic);
+if(typeof setLang==="function"&&!window.__v29lang){window.__v29lang=1;var _sl=setLang;
+ setLang=function(l){var r=_sl(l);try{paint()}catch(e){}
+  try{if(typeof renderAccount==="function")renderAccount()}catch(e){}
+  try{if(typeof renderAdminList==="function")renderAdminList()}catch(e){}
+  return r}}
+paint();
+window.__v29=Object.assign(window.__v29||{},{i18n:D,paintV29:paint});
+})();
+</script>
+<style id="v29css3">
+/* v29 #3 accessibility widths 320/360/375/412 + touch targets.
+   Layout-math tested in v29-evidence/test3-a11y.mjs (browser owed). */
+html,body{overflow-x:hidden}
+#home,#editor,.tabpage,.sheet,.plan,.card,.pcard,.libItem,.proj{min-width:0;max-width:100%}
+.row>*{min-width:0}
+input,select,textarea{max-width:100%}
+.pills button,.seg button,.langs button{min-height:40px}
+#bottomnav button{min-height:52px}
+.transport #scrub{min-width:0;flex:1 1 40px}
+.edtop #projTitle{min-width:0}
+@media(max-width:412px){
+ .adminGrid{grid-template-columns:1fr 1fr}
+ .statRow{gap:6px}.statRow div{padding:8px 4px}
+ .importGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .transport{gap:4px}.transport button{flex:none}
+ body.pc #pcGrid{grid-template-columns:132px minmax(0,1fr) 156px}
+}
+@media(max-width:375px){
+ #home{padding-left:10px;padding-right:10px}
+ .cards{gap:7px}.card{padding:10px 8px}
+ .edtop{gap:4px;padding:7px 6px}.edtop button{padding:7px 6px;font-size:11.5px}
+ #btnEnhance{max-width:104px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .sheet{padding:14px 12px}
+ body.pc #pcGrid{grid-template-columns:118px minmax(0,1fr) 140px}
+ #menubar{overflow-x:auto;scrollbar-width:none}
+}
+@media(max-width:360px){
+ .importGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .adminGrid{grid-template-columns:1fr}
+ .statRow{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .statRow b{font-size:14px}.statRow span{font-size:10px}
+ .grid3{gap:5px}.grid3 .pcard .cap{font-size:9.5px}
+ #bottomnav button span:last-child{font-size:10px}
+ .transport #timeLabel{font-size:11px}
+ body.pc #pcGrid{grid-template-columns:104px minmax(0,1fr) 126px}
+ .pcBtnGrid{grid-template-columns:1fr}
+}
+@media(max-width:320px){
+ #home{padding-left:8px;padding-right:8px}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .grid3{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sliders{grid-template-columns:minmax(0,1fr)}
+ .hero .row{flex-direction:column}.hero .row button{width:100%}
+ .edtop button{padding:6px 5px;font-size:11px}
+ #btnImportEd{padding:6px 4px} /* shrink, never hide a feature */
+ .transport{gap:2px;padding-left:4px;padding-right:4px}
+ .transport button{width:30px;height:34px;padding:0}
+ #btnKfToggle{width:30px;height:34px}
+ .sheet{padding:12px 10px;border-radius:14px 14px 0 0}
+ body.pc #pcGrid{grid-template-columns:92px minmax(0,1fr) 112px}
+ #pcLeft,#pcRight{padding:8px}
+ .plan .price{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;
+  animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+<script id="v29js3">
+/* v29 #3 tab semantics: real tablist/tab/tabpanel wiring for bottom
+   nav, PC left panes and PC bottom tabs; filter/radio pill groups get
+   role=group + aria-pressed (they are not tabs — no panel). Arrow-key
+   navigation on every tablist. Editor dock button is an action, not
+   a tab, so it loses the tab role v28 paintTabs gave it. */
+(function(){
+ function q(s){return document.querySelector(s)}
+ function qa(s){return[...document.querySelectorAll(s)]}
+ function keyNav(root,sel){
+  if(!root||root.__v29keys)return;root.__v29keys=1;
+  root.addEventListener("keydown",function(e){
+   if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;
+   var tabs=qa(sel).filter(function(t){return root.contains(t)});
+   var i=tabs.indexOf(document.activeElement);if(i<0)return;
+   e.preventDefault();
+   i=e.key==="Home"?0:e.key==="End"?tabs.length-1:
+    (i+(e.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length;
+   tabs[i].focus();tabs[i].click()})}
+ function paintTablist(root,btnSel,panelFor){
+  if(!root)return;
+  root.setAttribute("role","tablist");
+  var btns=[...root.querySelectorAll(btnSel)];
+  btns.forEach(function(b){
+   b.setAttribute("role","tab");
+   var on=b.classList.contains("on");
+   b.setAttribute("aria-selected",on?"true":"false");
+   b.tabIndex=on?0:-1;
+   var pid=panelFor?panelFor(b):null;
+   if(pid){b.setAttribute("aria-controls",pid);
+    if(!b.id)b.id="tabbtn-"+pid;
+    var p=document.getElementById(pid);
+    if(p){p.setAttribute("role","tabpanel");p.setAttribute("aria-labelledby",b.id)}}});
+  if(btns.length&&!btns.some(function(b){return b.tabIndex===0}))btns[0].tabIndex=0;
+  keyNav(root,btnSel)}
+ function observe(root,fn){
+  if(!root)return;fn();
+  new MutationObserver(fn).observe(root,
+   {attributes:true,attributeFilter:["class"],subtree:true})}
+ /* bottom nav: data-tab buttons are tabs, Editor button is an action */
+ var nav=q("#bottomnav");
+ function paintNav(){
+  paintTablist(nav,"button[data-tab]",function(b){return "tab-"+b.dataset.tab});
+  var ed=q("#v26NavEditor");
+  if(ed){ed.removeAttribute("role");ed.removeAttribute("aria-selected");ed.tabIndex=0}}
+ observe(nav,paintNav);
+ /* PC left panes + bottom tabs */
+ qa(".pcTabs").forEach(function(root){
+  observe(root,function(){paintTablist(root,"button[data-pcleft]",function(b){
+   return b.dataset.pcleft==="effects"?"pcPaneEffects":"pcPaneProject"})})});
+ var pcb=q("#pcBottomTabs");
+ observe(pcb,function(){paintTablist(pcb,"button[data-pcbottom]",function(b){
+  return b.dataset.pcbottom==="render"?"renderQueue":"timeline"})});
+ /* editor tool categories: tablist controlling the sub-tool row */
+ function paintToolCats(){
+  qa(".toolCats").forEach(function(root){
+   paintTablist(root,"button[data-group]",function(){return "toolSubs"});
+   [...root.querySelectorAll("button[data-group]")].forEach(function(b){
+    var on=b.classList.contains("open");
+    b.setAttribute("aria-selected",on?"true":"false");b.tabIndex=on?0:-1})})}
+ var tb=q("#toolbar");
+ if(tb)new MutationObserver(paintToolCats).observe(tb,{childList:true});
+ paintToolCats();
+ /* filter / radio groups: aria-pressed, synced on class change */
+ var GROUPS=["#libCats","#tplCats","#presetCats","#presetFolders",
+  "#presetFilters","#boardPills","#captionStyles","#segTheme",
+  "#npFps",".langs","#newRatios"];
+ GROUPS.forEach(function(sel){qa(sel).forEach(function(root){
+  root.setAttribute("role","group");
+  var paint=function(){[...root.querySelectorAll("button")].forEach(function(b){
+   b.setAttribute("aria-pressed",b.classList.contains("on")?"true":"false")})};
+  observe(root,paint)})});
+ /* icon-only transport buttons get names */
+ [["#btnStart","Start"],["#btnEnd","End"]].forEach(function(pr){
+  var b=q(pr[0]);if(b&&!b.getAttribute("aria-label")){b.setAttribute("aria-label",pr[1]);b.title=pr[1]}});
+ window.__v29=Object.assign(window.__v29||{},{paintTablist:paintTablist});
+})();
+</script>
+<script id="v29js4">
+/* v29 #4 placeholder honesty cleanup:
+   - fake Credits stat -> real Templates count
+   - Google button says email (that is what it opens; no Google auth)
+   - Pro/Ultra planned features labelled planned, note under buttons
+   - live aboutStats counts (templates/transitions/animations)
+   - GPU readback scope: between passes only, final frame excluded
+   - Instant 4K note: sharpen/detail/upscale, not true recovered 4K
+   - remaining EN-only input placeholders get EN/HI/BN text */
+(function(){
+ var D=(window.__v29&&window.__v29.i18n)||null;
+ var NOTE={
+  en:{plan:"Membership is not open yet — no payment is taken. ◆ items above are planned, not available today. Everything else stays free.",
+      tpl:"Templates",phInspire:"Search pins — gaming, glow, thumbnail, pose…",phBoard:"New board name, e.g. My CC Ideas",
+      phCaption:"Type the spoken words here…",phStickers:"Search stickers… star, crown, gaming",
+      phOnlineSt:"Search online stickers… crown, fire, gaming",phTrans:"Search transitions — glitch, whip, light, wipe…",
+      phFx:"Search {n} effects… glow, shake, blur",phNote:"What did this preset do well?",
+      phPresets:"Search presets…",searchTrans:"Search transitions",searchPresets:"Search presets",
+      qNote:"Instant 4K = sharpen + detail + upscale render at up to 4K output. It does not recover true 4K detail that was never recorded; neural upscale is a future update.",
+      planned:" (planned — not available yet)"},
+  hi:{plan:"Membership अभी खुली नहीं — कोई payment नहीं लिया जाता। ऊपर ◆ items planned हैं, आज उपलब्ध नहीं। बाकी सब free रहेगा।",
+      tpl:"Templates (टेम्पलेट)",phInspire:"Pins खोजो — gaming, glow, thumbnail, pose…",phBoard:"नया board नाम, जैसे My CC Ideas",
+      phCaption:"बोले गए शब्द यहाँ लिखो…",phStickers:"Stickers खोजो… star, crown, gaming",
+      phOnlineSt:"Online stickers खोजो… crown, fire, gaming",phTrans:"Transitions खोजो — glitch, whip, light, wipe…",
+      phFx:"{n} effects खोजो… glow, shake, blur",phNote:"इस preset ने क्या अच्छा किया?",
+      phPresets:"Presets खोजो…",searchTrans:"Transitions खोजो",searchPresets:"Presets खोजो",
+      qNote:"Instant 4K = sharpen + detail + upscale render, 4K output तक। जो असली 4K detail record ही नहीं हुई, वह वापस नहीं आती; neural upscale आगे के update में आएगा।",
+      planned:" (planned — अभी उपलब्ध नहीं)"},
+  bn:{plan:"Membership এখনো খোলেনি — কোনো payment নেওয়া হয় না। উপরের ◆ item planned, আজ পাওয়া যাবে না। বাকি সব free থাকবে।",
+      tpl:"Templates (টেমপ্লেট)",phInspire:"Pin খোঁজো — gaming, glow, thumbnail, pose…",phBoard:"নতুন board নাম, যেমন My CC Ideas",
+      phCaption:"বলা কথাগুলো এখানে লেখো…",phStickers:"Sticker খোঁজো… star, crown, gaming",
+      phOnlineSt:"Online sticker খোঁজো… crown, fire, gaming",phTrans:"Transition খোঁজো — glitch, whip, light, wipe…",
+      phFx:"{n} effect খোঁজো… glow, shake, blur",phNote:"এই preset কী ভালো করেছে?",
+      phPresets:"Preset খোঁজো…",searchTrans:"Transition খোঁজো",searchPresets:"Preset খোঁজো",
+      qNote:"Instant 4K = sharpen + detail + upscale render, 4K output পর্যন্ত। যে আসল 4K detail record-ই হয়নি, তা ফিরে আসে না; neural upscale পরের update-এ আসবে।",
+      planned:" (planned — এখনো পাওয়া যাবে না)"}};
+ function cur(){return NOTE[(typeof lang!=="undefined"&&NOTE[lang])?lang:"en"]}
+ function q(s){return document.querySelector(s)}
+ function qa(s){return[...document.querySelectorAll(s)]}
+ /* planned suffixes on Pro/Ultra lists (via v29 i18n dict, then repaint) */
+ if(D){["en","hi","bn"].forEach(function(l){
+   ["proLi1","proLi2","proLi4","proLi5","ultraLi2","ultraLi3","ultraLi4","ultraLi5"]
+    .forEach(function(k){if(D[l][k]&&D[l][k].indexOf(NOTE[l].planned)<0)D[l][k]+=NOTE[l].planned})})}
+ /* Google button honesty: it opens the email sheet, not Google auth */
+ if(typeof I18N!=="undefined"){
+  I18N.en.google="Continue with email (on this device)";
+  I18N.hi.google="Email से जारी रखो (इसी device पर)";
+  I18N.bn.google="Email দিয়ে চালিয়ে যাও (এই device-এ)";
+  /* readback scope honesty */
+  I18N.en.gpuDiagText="GPU · {stages} stages · {uploads} upload · {readbacks} readbacks between GPU passes (final frame readback not counted) · CPU fx: {cpu} · {fmt}";
+  I18N.hi.gpuDiagText="GPU · {stages} चरण · {uploads} upload · GPU passes के बीच {readbacks} readbacks (final frame readback गिना नहीं) · CPU fx: {cpu} · {fmt}";
+  I18N.bn.gpuDiagText="GPU · {stages} ধাপ · {uploads} upload · GPU pass-গুলোর মাঝে {readbacks} readbacks (final frame readback ধরা হয়নি) · CPU fx: {cpu} · {fmt}";
+ }
+ var _painting=false;
+ function paint(){
+  if(_painting)return;_painting=true;
+  try{paintInner()}finally{_painting=false}}
+ function paintInner(){
+  var d=cur();
+  /* real Templates stat instead of fake Credits */
+  var sc=q("#statCredits");
+  if(sc&&typeof TEMPLATES!=="undefined")sc.textContent=TEMPLATES.length;
+  var stats=qa("#tab-me .statRow > div > span");
+  if(stats[1])stats[1].textContent=d.tpl;
+  /* plan honesty note under each plan button */
+  qa("#tab-me .planBtn").forEach(function(b){
+   var n=b.parentElement.querySelector("[data-v29plan]");
+   if(!n){n=document.createElement("p");n.className="mut";
+    n.setAttribute("data-v29plan","1");n.style.marginTop="8px";b.after(n)}
+   n.textContent=d.plan});
+  /* live counts in About */
+  var about=q("#aboutStats");
+  if(about&&typeof TEMPLATES!=="undefined"){
+   var n=(typeof PRESETS!=="undefined"&&PRESETS.length)||3220;
+   var tr=(typeof TRANS_LIB!=="undefined"&&TRANS_LIB.length)||0;
+   var an=(typeof ANIM_LIB!=="undefined"&&ANIM_LIB.length)||0;
+   about.textContent=n.toLocaleString("en-IN")+" preset variants · "+
+    TEMPLATES.length+" templates · "+tr+" transitions · "+an+
+    " animations · Color Grade / Adjustment / PiP / Beat Detect · "+
+    "Skew / Trim Paths / Repeater / Text on Path / Scopes / History"}
+  /* placeholders (static + any dynamic ones currently in DOM) */
+  var ph={inspireSearch:d.phInspire,newBoardName:d.phBoard,captionText:d.phCaption,
+   stSearch:d.phStickers,ovSearch:d.phOnlineSt,transSearch:d.phTrans,
+   capTextEd:d.phCaption,pdNoteText:d.phNote,v17PresetSearch:d.phPresets};
+  Object.keys(ph).forEach(function(id){var el=document.getElementById(id);
+   if(el)el.placeholder=ph[id]});
+  var fx=document.getElementById("fxSearch");
+  if(fx)fx.placeholder=d.phFx.replace("{n}",
+   (typeof FX_LIBRARY!=="undefined"?FX_LIBRARY.length:""));
+  var ts=document.getElementById("transSearch");
+  if(ts)ts.setAttribute("aria-label",d.searchTrans);
+  var vp=document.getElementById("v17PresetSearch");
+  if(vp)vp.setAttribute("aria-label",d.searchPresets);
+  /* Instant 4K honesty note in Quality panel */
+  var qbtn=q("#qEnhanceNow");
+  if(qbtn&&!q("[data-v29q]")){
+   var p=document.createElement("p");p.className="mut";
+   p.setAttribute("data-v29q","1");p.textContent=d.qNote;qbtn.after(p)}
+  else{var qp=q("[data-v29q]");if(qp)qp.textContent=d.qNote}
+  if(window.__v29&&window.__v29.paintV29){/* keep plan li suffixes painted */}
+ }
+ function wrap(name){
+  try{var orig=window[name];if(typeof orig!=="function"||orig.__v29b)return;
+   var f=function(){var r=orig.apply(this,arguments);try{paint()}catch(e){}return r};
+   f.__v29b=1;window[name]=f}catch(e){}}
+ wrap("renderAccount");
+ if(typeof setLang==="function"&&!window.__v29lang4){window.__v29lang4=1;
+  var _sl=setLang;setLang=function(l){var r=_sl(l);try{paint()}catch(e){}return r}}
+ /* dynamic panels re-render placeholders in English: repaint on change */
+ var panel=q("#panel");
+ if(panel)new MutationObserver(function(){paint()})
+  .observe(panel,{childList:true});
+ paint();
+ setTimeout(paint,800);setTimeout(paint,2500);
+ window.__v29=Object.assign(window.__v29||{},{honesty:NOTE,paintHonesty:paint});
+})();
+</script>
+<script id="v29js5">
+/* v29 feature-preservation restore: My Projects tab existed but was
+   only reachable if Continue failed. Restore a visible entry in
+   Home > More tools and from the Profile Projects stat. */
+(function(){
+ function paint(){
+  var cards=document.querySelector("#homeMore .cards");
+  if(cards&&!document.getElementById("cardProjectsV29")){
+   var b=document.createElement("button");b.className="card";b.id="cardProjectsV29";
+   b.innerHTML='<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><b></b><span></span>';
+   cards.appendChild(b);
+   b.onclick=function(){if(typeof showTab==="function")showTab("projects")}}
+  var b2=document.getElementById("cardProjectsV29");
+  if(b2){var d={en:["My Projects","Saved + autosave projects — open or delete"],
+    hi:["मेरे Projects","Saved + autosave projects — खोलो या हटाओ"],
+    bn:["আমার Projects","Saved + autosave project — খোলো বা মোছো"]};
+   var v=d[(typeof lang!=="undefined"&&d[lang])?lang:"en"];
+   b2.querySelector("b").textContent=v[0];
+   b2.querySelector("span:last-child").textContent=v[1]}
+  var stat=document.getElementById("statProjects");
+  if(stat&&stat.parentElement&&!stat.parentElement.__v29proj){
+   stat.parentElement.__v29proj=1;stat.parentElement.style.cursor="pointer";
+   stat.parentElement.setAttribute("role","button");stat.parentElement.tabIndex=0;
+   stat.parentElement.setAttribute("aria-label","My Projects");
+   var go=function(){if(typeof showTab==="function")showTab("projects")};
+   stat.parentElement.addEventListener("click",go);
+   stat.parentElement.addEventListener("keydown",function(e){
+    if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})}}
+ if(typeof setLang==="function"&&!window.__v29lang5){window.__v29lang5=1;
+  var _sl=setLang;setLang=function(l){var r=_sl(l);try{paint()}catch(e){}return r}}
+ paint();
+})();
+</script>
+
+<style id="v29css6">
+/* v29w2 #1 layer multi-select */
+.layerBar.multi{outline:2px solid #22c55e;outline-offset:-2px}
+#layerMultiBar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 2px}
+#layerMultiBar[hidden]{display:none}
+#layerMultiBar .mut{flex-basis:100%}
+</style>
+<script id="v29js6">
+/* v29w2 #1: layer multi-select + honest partial precomp.
+   Multi mode (or Ctrl/Cmd+tap) on layer bars toggles S.multiLayer.
+   Group = existing identity-Null parenting (groupLayers): one Null
+   controller moves/scales/rotates/keyframes the selected layers
+   together. This is precomp-STYLE grouping only — children stay
+   separate editable layers; there is no nested composition or
+   separate comp timeline yet, and the UI says so. */
+(function(){
+ var D={
+ en:{count:"{n} layer(s) selected — tap more layer bars",group:"Group / Precomp-style",
+  dup:"Duplicate selected",hide:"Hide selected",show:"Show selected",
+  del:"Delete selected",clear:"Clear selection",
+  note:"Partial precomp: one Null controller moves / scales / rotates / keyframes all selected together. Children stay separate editable layers — not a nested composition yet. Ungroup: select the Null, then Unparent all.",
+  need2:"Select at least 2 layers first (Multi-select on, tap layer bars)",
+  grouped:"Grouped {n} layer(s) under one Null controller",
+  dupDone:"Duplicated {n} layer(s)",delDone:"Deleted {n} layer(s)",
+  hidDone:"Hid {n} layer(s)",shownDone:"Shown {n} layer(s)"},
+ hi:{count:"{n} layer चुने — और layer bars tap करो",group:"Group / Precomp-style (समूह)",
+  dup:"चुने Duplicate करो",hide:"चुने छिपाओ",show:"चुने दिखाओ",
+  del:"चुने हटाओ",clear:"चुनाव साफ़ करो",
+  note:"आंशिक precomp: एक Null controller सभी चुने layers को साथ move / scale / rotate / keyframe करता है। Layers अलग-अलग editable रहते हैं — अभी nested composition नहीं है। Ungroup: Null चुनो, फिर Unparent all।",
+  need2:"पहले कम से कम 2 layers चुनो (Multi-select चालू करके layer bars tap करो)",
+  grouped:"{n} layers एक Null controller के नीचे group हुए",
+  dupDone:"{n} layers Duplicate हुए",delDone:"{n} layers हटे",
+  hidDone:"{n} layers छिपे",shownDone:"{n} layers दिखे"},
+ bn:{count:"{n}টি layer বাছা — আরও layer bar tap করো",group:"Group / Precomp-style (দল)",
+  dup:"বাছাগুলো Duplicate করো",hide:"বাছাগুলো লুকাও",show:"বাছাগুলো দেখাও",
+  del:"বাছাগুলো মোছো",clear:"বাছা পরিষ্কার করো",
+  note:"আংশিক precomp: একটা Null controller সব বাছা layer একসঙ্গে move / scale / rotate / keyframe করে। Layer-গুলো আলাদা editable থাকে — এখনো nested composition নয়। Ungroup: Null বেছে Unparent all করো।",
+  need2:"আগে অন্তত 2টি layer বাছো (Multi-select চালু করে layer bar tap করো)",
+  grouped:"{n}টি layer এক Null controller-এর নিচে group হলো",
+  dupDone:"{n}টি layer Duplicate হলো",delDone:"{n}টি layer মোছা হলো",
+  hidDone:"{n}টি layer লুকানো হলো",shownDone:"{n}টি layer দেখানো হলো"}};
+ function d(){return D[(typeof lang!=="undefined"&&D[lang])?lang:"en"]}
+ function toggleId(list,id){var out=(list||[]).slice(),k=out.indexOf(id);
+  if(k>=0)out.splice(k,1);else out.push(id);return out}
+ function pruneIds(list,layers){var ok={};(layers||[]).forEach(function(l){ok[l.id]=1});
+  return (list||[]).filter(function(id){return ok[id]})}
+ /* plan: which selected layers can group (non-Null), honest reason */
+ function multiLayerPlan(layers,ids){
+  var want={};(ids||[]).forEach(function(id){want[id]=1});
+  var sel=(layers||[]).filter(function(l){return want[l.id]});
+  var kids=sel.filter(function(l){return l.type!=="null"});
+  return{ok:kids.length>=2,selected:sel.map(function(l){return l.id}),
+   kidIds:kids.map(function(l){return l.id}),
+   reason:kids.length>=2?"":"need-2-layers"}}
+ function selLayers(){return (typeof S!=="undefined"&&S.layers||[])
+  .filter(function(l){return (S.multiLayer||[]).includes(l.id)})}
+ function paint(){
+  var tl=document.getElementById("timeline");if(!tl)return;
+  var bar=document.getElementById("layerMultiBar");
+  if(!bar){bar=document.createElement("div");bar.id="layerMultiBar";
+   var anchor=document.getElementById("tlBar");
+   if(anchor&&anchor.parentNode===tl)anchor.after(bar);else tl.prepend(bar);
+   bar.innerHTML='<b id="lmCount"></b>'+
+    '<button type="button" id="lmGroup"></button>'+
+    '<button type="button" id="lmDup"></button>'+
+    '<button type="button" id="lmHide"></button>'+
+    '<button type="button" id="lmDel"></button>'+
+    '<button type="button" id="lmClear"></button>'+
+    '<span class="mut small" id="lmNote"></span>';
+   bar.querySelector("#lmGroup").onclick=doGroup;
+   bar.querySelector("#lmDup").onclick=doDup;
+   bar.querySelector("#lmHide").onclick=doHide;
+   bar.querySelector("#lmDel").onclick=doDel;
+   bar.querySelector("#lmClear").onclick=function(){
+    S.multiLayer=[];refreshAll()}}
+  var n=(typeof S!=="undefined"&&(S.multiLayer||[]).length)||0;
+  var show=n>=2||(typeof S!=="undefined"&&S.multiMode&&n>=1);
+  bar.hidden=!show;if(!show)return;
+  var t=d(),sel=selLayers();
+  bar.querySelector("#lmCount").textContent=t.count.replace("{n}",n);
+  bar.querySelector("#lmGroup").textContent=t.group;
+  bar.querySelector("#lmDup").textContent=t.dup;
+  bar.querySelector("#lmHide").textContent=
+   sel.some(function(l){return !l.hidden})?t.hide:t.show;
+  bar.querySelector("#lmDel").textContent=t.del;
+  bar.querySelector("#lmClear").textContent=t.clear;
+  bar.querySelector("#lmNote").textContent=t.note}
+ function doGroup(){
+  var plan=multiLayerPlan(S.layers,S.multiLayer||[]);
+  if(!plan.ok)return toast(d().need2,1);
+  var before=S.layers.length;
+  var n=(typeof groupLayers==="function")?groupLayers(plan.kidIds):null;
+  if(n){S.multiLayer=[n.id];S.selLayer=n.id;refreshAll();
+   toast(d().grouped.replace("{n}",plan.kidIds.length))}}
+ function doDup(){
+  var sel=selLayers();if(!sel.length)return toast(d().need2,1);
+  pushHistory();var map={},copies=[];
+  sel.forEach(function(l){
+   var c=JSON.parse(JSON.stringify(l,function(k,v){
+    return (k==="media"||k==="_bw"||k==="_bh"||k==="_fs")?undefined:v}));
+   c.id=uid++;map[l.id]=c.id;
+   if(typeof c.x==="number")c.x=Math.min(.9,c.x+.04);
+   if(typeof c.y==="number")c.y=Math.min(.92,c.y+.04);
+   c.text=String(c.text||c.name||"Layer")+" copy";
+   copies.push(c)});
+  copies.forEach(function(c){
+   if(c.parentId&&map[c.parentId])c.parentId=map[c.parentId];
+   if(c.matte&&c.matte.sourceId&&map[c.matte.sourceId])
+    c.matte.sourceId=map[c.matte.sourceId];
+   S.layers.push(c);if(typeof loadLayerMedia==="function")loadLayerMedia(c)});
+  S.multiLayer=copies.map(function(c){return c.id});
+  S.selLayer=copies[0].id;refreshAll();
+  toast(d().dupDone.replace("{n}",copies.length))}
+ function doHide(){
+  var sel=selLayers();if(!sel.length)return;
+  pushHistory();var hide=sel.some(function(l){return !l.hidden});
+  sel.forEach(function(l){l.hidden=hide});refreshAll();
+  toast((hide?d().hidDone:d().shownDone).replace("{n}",sel.length))}
+ function doDel(){
+  var sel=selLayers();if(!sel.length)return;
+  pushHistory();var ids={};sel.forEach(function(l){ids[l.id]=1});
+  S.layers=S.layers.filter(function(l){return !ids[l.id]});
+  /* survivors parented to a deleted Null become unparented, not lost */
+  S.layers.forEach(function(l){if(l.parentId&&ids[l.parentId])l.parentId=null;
+   if(l.matte&&l.matte.sourceId&&ids[l.matte.sourceId])l.matte.sourceId=null});
+  S.multiLayer=[];S.selLayer=S.layers[0]?S.layers[0].id:null;refreshAll();
+  toast(d().delDone.replace("{n}",sel.length))}
+ if(typeof refreshTimeline==="function"&&!window.__v29lm){
+  window.__v29lm=1;var _rt=refreshTimeline;
+  refreshTimeline=function(){var r=_rt.apply(this,arguments);
+   try{paint()}catch(e){}return r}}
+ if(typeof setLang==="function"&&!window.__v29lang6){
+  window.__v29lang6=1;var _sl=setLang;
+  setLang=function(l){var r=_sl(l);try{paint()}catch(e){}return r}}
+ try{paint()}catch(e){}
+ window.__v29=Object.assign(window.__v29||{},
+  {toggleId:toggleId,pruneIds:pruneIds,multiLayerPlan:multiLayerPlan,
+   layerMultiI18n:D,paintLayerMulti:paint});
+})();
+</script>
+
+<script id="v29js7">
+/* v29w2 #2 exposure for evidence tests; recovery logic lives in
+   gpuInit/loadMedia/addMediaFile/restore above. */
+(function(){
+ var D={
+ en:{corrupt:"{name} could not be read (damaged or unsupported file)",
+  gpuLost:"GPU colour paused (graphics reset) — CPU colour is on, same settings",
+  gpuBack:"GPU colour recovered — preview + export back on GPU",
+  projBad:"That saved project is damaged — your current project was kept."},
+ hi:{corrupt:"{name} पढ़ा नहीं गया (खराब या unsupported file)",
+  gpuLost:"GPU रंग रुका (graphics reset) — CPU रंग चालू है, settings वही",
+  gpuBack:"GPU रंग वापस आया — preview + export फिर GPU पर",
+  projBad:"वह saved project खराब है — तुम्हारा current project सुरक्षित रखा।"},
+ bn:{corrupt:"{name} পড়া যায়নি (নষ্ট বা unsupported file)",
+  gpuLost:"GPU রঙ থেমেছে (graphics reset) — CPU রঙ চালু, settings একই",
+  gpuBack:"GPU রঙ ফিরে এসেছে — preview + export আবার GPU-তে",
+  projBad:"ওই saved project নষ্ট — তোমার current project রাখা হলো।"}};
+ if(typeof I18N!=="undefined")for(var l in D)
+  Object.assign(I18N[l],{v29Corrupt:D[l].corrupt,v29GpuLost:D[l].gpuLost,
+   v29GpuBack:D[l].gpuBack,v29ProjBad:D[l].projBad});
+ window.__v29=Object.assign(window.__v29||{},{
+  recoveryI18n:D,
+  gpuRecoveryPlan:(typeof gpuRecoveryPlan==="function")?gpuRecoveryPlan:null,
+  classifyMediaFile:(typeof classifyMediaFile==="function")?classifyMediaFile:null,
+  parseProjectData:(typeof parseProjectData==="function")?parseProjectData:null});
+})();
+</script>
+
+<script id="v29js8">
+/* v29w2 #3: full-res preview/export parity. Authored px live in
+   540-short-side space; renderNow scales them by parityUnit(W,H)
+   so text/sticker/PiP/shape/blur occupy the same fraction of the
+   frame at 540 preview and 1080/2K/4K/8K export. */
+(function(){
+ var D={
+ en:{note:"Full-res parity: text, stickers, PiP, shapes and blur scale with export size — same frame fraction as preview, at 540p to 8K."},
+ hi:{note:"Full-res parity: text, sticker, PiP, shape और blur export size के साथ scale होते हैं — preview जैसा ही frame हिस्सा, 540p से 8K तक।"},
+ bn:{note:"Full-res parity: text, sticker, PiP, shape আর blur export size-এর সঙ্গে scale হয় — preview-র মতোই frame-এর অংশ, 540p থেকে 8K পর্যন্ত।"}};
+ if(typeof I18N!=="undefined")for(var l in D)I18N[l].v29Parity=D[l].note;
+ /* pure report: frame-width fraction of an authored size per tier */
+ function parityReport(size,tiers){
+  return (tiers||[540,720,1080,1440,2160,4320]).map(function(short){
+   var W=short,H=Math.round(short*16/9);
+   var unit=(typeof parityUnit==="function")?parityUnit(W,H):Math.min(W,H)/540;
+   return{short:short,W:W,H:H,unit:unit,
+    textPx:size*unit,textFrac:(size*unit)/W,
+    stickerFrac:(size*2.4*unit)/W}})}
+ function paint(){
+  var host=document.getElementById("gpuStatus");if(!host)return;
+  var el=document.getElementById("parityNote");
+  if(!el){el=document.createElement("span");el.id="parityNote";
+   el.style.display="block";host.appendChild(el)}
+  var t=D[(typeof lang!=="undefined"&&D[lang])?lang:"en"];
+  if(el.textContent!==t.note)el.textContent=t.note}
+ if(typeof refreshPanel==="function"&&!window.__v29par){
+  window.__v29par=1;var _rp=refreshPanel;
+  refreshPanel=function(){var r=_rp.apply(this,arguments);
+   try{paint()}catch(e){}return r}}
+ if(typeof setLang==="function"&&!window.__v29lang8){
+  window.__v29lang8=1;var _sl=setLang;
+  setLang=function(l){var r=_sl(l);try{paint()}catch(e){}return r}}
+ window.__v29=Object.assign(window.__v29||{},
+  {parityI18n:D,parityReport:parityReport,
+   parityUnit:(typeof parityUnit==="function")?parityUnit:null});
+})();
+</script>
+
+<script id="v29js9">
+/* v29w2 #4 strings: custom speed ramp, directional motion blur,
+   text animator duration. Logic in speedCurveMult/motionGhosts/
+   textAnimUnits + renderNow above. */
+(function(){
+ var D={
+ en:{sp_custom:"Custom Ramp",spd_custom:"Your start / middle / end speeds",
+  v29RampStart:"Ramp start speed",v29RampMid:"Ramp middle speed",
+  v29RampEnd:"Ramp end speed",
+  v29RampHint:"Custom ramp changes playback rate across the clip for real (preview + export); total clip length stays the same.",
+  v29MotionBlur:"Motion blur (directional, velocity)",
+  v29TaDur:"Animator unit duration"},
+ hi:{sp_custom:"Custom Ramp (अपनी गति)",spd_custom:"तुम्हारी शुरुआत / बीच / अंत की speed",
+  v29RampStart:"Ramp शुरुआत speed",v29RampMid:"Ramp बीच speed",
+  v29RampEnd:"Ramp अंत speed",
+  v29RampHint:"Custom ramp clip भर में playback rate सच में बदलता है (preview + export); clip की कुल लंबाई वही रहती है।",
+  v29MotionBlur:"Motion blur (directional, velocity — दिशा वाला)",
+  v29TaDur:"Animator unit अवधि"},
+ bn:{sp_custom:"Custom Ramp (নিজের গতি)",spd_custom:"তোমার শুরু / মাঝ / শেষের speed",
+  v29RampStart:"Ramp শুরুর speed",v29RampMid:"Ramp মাঝের speed",
+  v29RampEnd:"Ramp শেষের speed",
+  v29RampHint:"Custom ramp clip জুড়ে playback rate সত্যিই বদলায় (preview + export); clip-এর মোট দৈর্ঘ্য একই থাকে।",
+  v29MotionBlur:"Motion blur (directional, velocity — দিকসহ)",
+  v29TaDur:"Animator unit সময়"}};
+ if(typeof I18N!=="undefined")for(var l in D)Object.assign(I18N[l],D[l]);
+ window.__v29=Object.assign(window.__v29||{},{
+  rampI18n:D,
+  sanitizeSpeedPts:(typeof sanitizeSpeedPts==="function")?sanitizeSpeedPts:null,
+  motionGhosts:(typeof motionGhosts==="function")?motionGhosts:null,
+  textAnimUnits:(typeof textAnimUnits==="function")?textAnimUnits:null});
+})();
+</script>
 </body>
+
 </html>
