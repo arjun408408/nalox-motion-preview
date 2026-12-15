@@ -2,7 +2,7 @@
    config.json / presets.json: network-first no-store (online updates land
    immediately, never stale pack); cache only as offline fallback.
    They are NOT precached, so an old pack can never be served as current. */
-const CACHE = "nalox-motion-v35";
+const CACHE = "nalox-motion-v36";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-512.png", "./logo.png", "./icon-192.png",
   "./offline-assets.json", "./fonts/Archivo-Variable.ttf",
   "./fonts/NotoSansBengali-Bold.ttf", "./fonts/NotoSansDevanagari-Bold.ttf"];
@@ -18,6 +18,9 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
+  /* v36: never intercept media range requests — Chrome video
+     fails with "Unable to play media" when a SW answers ranges */
+  if (req.headers.get("range") || /\.mp4($|\?)/i.test(req.url)) return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
   const freshFirst = /\/(config|presets)\.json$/.test(url.pathname) || req.mode === "navigate" || /\/(index\.html)?$/.test(url.pathname);
