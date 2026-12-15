@@ -8,7 +8,7 @@
 <link rel="apple-touch-icon" href="icon-512.png">
 <meta name="theme-color" content="#0b0d12">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Nalox Motion — v27</title>
+<title>Nalox Motion — v28</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#0b0d12;--card:#141824;--card2:#1b2030;--line:#262c3d;--txt:#eef1f7;--mut:#98a2b3;--acc:#6366f1;--acc2:#6366f1;--ok:#10b981;--warn:#f59e0b}
@@ -86,8 +86,8 @@ details.help p{color:var(--mut);font-size:13px;line-height:1.55;margin:8px 0 2px
 #benchFps{font-variant-numeric:tabular-nums;font-size:11px;color:#7dd3fc;white-space:nowrap}
 #timeline{flex:none;background:#0a0e17;border-top:1px solid var(--line);padding:6px 0 2px;overflow:hidden;position:relative}
 #tlInner{position:relative;min-width:100%;padding:0 14px}
-#ruler{height:18px;position:relative;color:var(--mut);font-size:9px;border-bottom:1px solid var(--line);cursor:pointer}
-#ruler span{position:absolute;top:2px;transform:translateX(-50%)}
+#ruler{height:30px;position:relative;color:var(--mut);font-size:9px;border-bottom:1px solid var(--line);cursor:pointer;touch-action:none} /* v28 #10: 30px scrub target */
+#ruler span{position:absolute;top:8px;transform:translateX(-50%);pointer-events:none}
 #beatRow{height:16px;position:relative}
 .beat{position:absolute;top:1px;width:3px;height:13px;background:#ffd60a;border-radius:2px;transform:translateX(-50%)}
 #clipRow{display:flex;gap:3px;padding:3px 0;min-height:46px}
@@ -189,7 +189,10 @@ body.pc #panel,body.pc #toolbar,body.pc #toolbarWrap{display:none}
 body.pc .toast{top:118px}
 /* v3.2 payment/account/attraction */
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.favStar{position:absolute;top:6px;right:6px;z-index:3;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#000a;color:#fff;font-size:17px;line-height:1}.favStar.on{color:#facc15}
+.pcardWrap{position:relative;display:block;min-width:0}.pcardWrap>.pcard{width:100%}
+.favStar{position:absolute;top:6px;right:6px;z-index:4;width:44px;height:44px;display:grid;place-items:center;border:0;padding:0;cursor:pointer;border-radius:50%;background:#000a;color:#fff;font-size:19px;line-height:1}.favStar.on{color:#facc15} /* v28 #6: 44px sibling, badges top-left */
+.badgeStack{position:absolute;top:6px;left:6px;z-index:5;display:flex;flex-direction:column;gap:4px;align-items:flex-start;pointer-events:none;max-width:calc(100% - 56px)}
+.badgeStack>*{position:static!important;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .grid3 .pcard{border-radius:11px}
 .grid3 .pcard .cap{padding:6px 7px;font-size:10.5px;line-height:1.25}
 .grid3 .pcard .cap span{font-size:9.5px}
@@ -695,9 +698,11 @@ body.pc #panel{overflow:visible}
 .clip .trim.r{right:0;left:auto;background:linear-gradient(-90deg,#fff8,transparent)}
 .clip .trim.l{left:0}
 .clip .thumbStrip{position:absolute;left:0;right:0;top:0;height:34px;background-repeat:repeat-x;background-size:auto 34px;opacity:.9;pointer-events:none}
+.clip .thumbPending{background:linear-gradient(135deg,#1e293b,#334155)} /* v28 #5: no <video> grey play icon while frame extracts */
 .clip canvas.wave{position:absolute;left:0;right:0;bottom:13px;width:100%;height:16px;pointer-events:none}
 .clip .badge69{position:absolute;top:2px;right:16px;background:#000c;color:#ffd60a;font-size:9px;padding:1px 5px;border-radius:8px;z-index:2}
 .modalWrap .sheet.expSheetFull{height:100dvh;max-height:100dvh!important;border-radius:0;overflow-y:auto;width:min(560px,100%);box-sizing:border-box}
+#gpuDiagBadge{position:absolute;top:8px;right:8px;z-index:5;background:#000c;color:#fff;border:1px solid var(--acc);font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;pointer-events:none;max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #proxyBadge{position:absolute;top:8px;left:8px;z-index:5;background:#000c;color:#7dd3fc;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;pointer-events:none;max-width:92%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .clip .proxyClipBadge{position:absolute;top:2px;left:2px;background:#000c;color:#7dd3fc;font-size:9px;font-weight:800;padding:1px 5px;border-radius:8px;z-index:2}
 #snapLine{position:absolute;top:0;bottom:0;width:2px;background:#22c55e;z-index:7;display:none;pointer-events:none;box-shadow:0 0 8px #22c55e}
@@ -1199,7 +1204,7 @@ body.pc #toolbarWrap:after{display:none!important}
  background:#f8fafc;color:#111827;border:2px solid #0b0d12;box-shadow:0 2px 8px #000a}
 .juncBtn svg{width:15px;height:15px;pointer-events:none}
 .juncBtn:active{transform:scale(.92)}
-.juncBtn.on{background:#e11d2e;color:#fff;border-color:#fff}
+.juncBtn.on{background:var(--acc);color:#fff;border-color:#fff}
 </style>
 <style id="v24loopcss">
 /* v24 loop: selected clip trim grips obvious */
@@ -1243,11 +1248,11 @@ body.pc #toolbarWrap:after{display:none!important}
   <p class="mut" style="margin:5px 0 0" data-i18n="importStudioD">Bring PC preset, project, photo-look and motion XML files. We read what we can and give you a clear Import Report.</p>
   <div class="importGrid">
    <button data-import="ffx"><span data-i18n="impPreset">PC Preset</span><span>.ffx</span></button>
-   <button data-import="aep"><span data-i18n="impProject">PC Project</span><span>.aep</span></button>
-   <button data-import="videoproject"><span data-i18n="impVideoProject">Video Project</span><span>.prproj / .prfpset</span></button>
+   <button data-import="aep"><span data-i18n="impProject">PC Project</span><span>.aep · <span data-i18n="reportOnly">Report only</span></span></button>
+   <button data-import="videoproject"><span data-i18n="impVideoProject">Video Project</span><span>.prproj / .prfpset · <span data-i18n="reportOnly">Report only</span></span></button>
    <button data-import="photolook"><span data-i18n="impPhotoLook">Photo Look</span><span>.xmp / .dng</span></button>
    <button data-import="lut">LUT<span>.cube</span></button>
-   <button data-import="psd"><span data-i18n="impLayered">Layered Image</span><span>.psd</span></button>
+   <button data-import="psd"><span data-i18n="impLayered">Layered Image</span><span>.psd · <span data-i18n="reportOnly">Report only</span></span></button>
    <button data-import="motionxml"><span data-i18n="impMotionXml">Motion XML</span><span>.xml</span></button>
    <button data-import="font"><span data-i18n="impFont">Font</span><span>.ttf / .otf</span></button>
    <button data-import="sticker"><span data-i18n="impStickerPack">Sticker Pack</span><span>.zip / image</span></button>
@@ -1441,7 +1446,7 @@ body.pc #toolbarWrap:after{display:none!important}
  <label><input type="checkbox" id="setSnap" checked style="width:auto"> <span data-i18n="snap">Snap layers to center</span></label>
  <label data-i18n="language">Language</label>
  <div class="langs"><button data-lang="en" class="on">English</button><button data-lang="hi">हिन्दी</button><button data-lang="bn">বাংলা</button></div>
- <p class="mut" style="margin-top:16px">Made by Nalox • Nalox Motion v27</p>
+ <p class="mut" style="margin-top:16px">Made by Nalox • Nalox Motion v28</p>
  </section>
 
  <!-- SETTINGS TAB (v6.6) -->
@@ -1474,11 +1479,11 @@ body.pc #toolbarWrap:after{display:none!important}
  <button class="setRow" id="btnClearAll" style="border-color:#7f1d1d"><span class="grow"><b style="color:#f87171" data-i18n="clearAll">Clear all app data</b><span data-i18n="clearAllD">Account, projects, uploads, favorites, settings — everything on this device.</span></span></button>
  <h3 data-i18n="help">Help</h3>
  <details class="help"><summary data-i18n="helpQ1">How do I apply a preset?</summary><p data-i18n="helpA1">Open Presets, tap any card to see the before/after, then tap Apply. The same effect renders in preview and export.</p></details>
- <details class="help"><summary data-i18n="helpQ2">How do I import a PC preset?</summary><p data-i18n="helpA2">Home → Import Studio → choose your .ffx / .cube file. Nalox maps each effect to its own equivalent — no plugin-missing message.</p></details>
+ <details class="help"><summary data-i18n="helpQ2">How do I import a PC preset?</summary><p data-i18n="helpA2">＋ New Project → Import Studio → choose your .ffx / .cube file. Nalox maps each effect to its own equivalent — no plugin-missing message.</p></details>
  <details class="help"><summary data-i18n="helpQ3">Where do exported videos go?</summary><p data-i18n="helpA3">In the Android app, exports save to Gallery (Nalox Motion folder). In a browser, they save to Downloads.</p></details>
  <details class="help"><summary data-i18n="helpQ4">Do I need an account or payment to edit?</summary><p data-i18n="helpA4">No. Editing works as guest and almost everything is free. A few Pro features are marked ◆; payment is coming soon.</p></details>
  <h3 data-i18n="about">About</h3>
- <div class="plan"><b>Nalox Motion</b> <span class="badge">v27</span>
+ <div class="plan"><b>Nalox Motion</b> <span class="badge">v28</span>
  <p class="mut" data-i18n="aboutD">Pro phone editor — presets, PC .ffx import, PC Mode, Library, captions, voiceover. English + Hindi + Bengali. Made by Nalox.</p>
  <p class="mut" id="aboutStats">3,220 preset variants · 61 templates · 54 transitions · 30 animations · Color Grade / Adjustment / PiP / Beat Detect · Skew / Trim Paths / Repeater / Text on Path / Scopes / History</p></div>
  </section>
@@ -1597,7 +1602,7 @@ body.pc #toolbarWrap:after{display:none!important}
   <div id="pcCompHead"><span class="compTab">Composition: <span id="pcCompName">Sample Project</span></span>
   <span class="mut" id="pcCompMeta">9:16 • 540×960</span><span class="grow"></span>
   <button class="enhanceBtn" data-pcact="enhance">✦ Enhance</button></div>
-  <div id="stageWrap"><canvas id="stage" width="540" height="960"></canvas><div id="proxyBadge" hidden></div></div>
+  <div id="stageWrap"><canvas id="stage" width="540" height="960"></canvas><div id="proxyBadge" hidden></div><div id="gpuDiagBadge" hidden></div></div>
   <div id="pcCompFoot"><span>Zoom</span><button data-pcact="zoomOut">−</button><b id="pcZoomLabel">Fit</b><button data-pcact="zoomIn">＋</button>
   <button data-pcact="zoomFit">Fit</button><span class="mut" id="pcCompInfo">540×960 • 8.0s</span><span class="grow"></span>
   <button data-pcact="safe">Safe Zones</button><button data-pcact="snap">Snap</button><span class="mut" id="pcPreviewInfo">Preview Full</span></div>
@@ -1793,9 +1798,9 @@ function setLang(l){lang=l;document.querySelectorAll("[data-lang]").forEach(b=>b
  try{const ed=document.querySelector("#editor");if(ed&&ed.classList.contains("on")){
   if(typeof buildToolbar==="function")buildToolbar();
   if(typeof refreshPanel==="function")refreshPanel()}}catch(e){}}
-Object.assign(I18N.en,{settingsT:"Settings",theme:"Theme",dark:"Dark",light:"Light",expQuality:"Default export quality",expQualityD:"Used when the export panel opens — you can still change it there.",editorPrefs:"Editor",storage:"Storage",storageUsed:"App data on this device",refresh:"Refresh",clearCache:"Clear cache",clearCacheD:"Notifications + preset-pack info. Projects and uploads stay.",clearProjects:"Delete saved projects",clearProjectsD:"Removes projects saved on this device.",clearAll:"Clear all app data",clearAllD:"Account, projects, uploads, favorites, settings — everything on this device.",help:"Help",about:"About",aboutD:"Pro phone editor — presets, PC .ffx import, PC Mode, Library, captions, voiceover. English + Hindi + Bengali. Made by Nalox.",helpQ1:"How do I apply a preset?",helpA1:"Open Presets, tap any card to see the before/after, then tap Apply. The same effect renders in preview and export.",helpQ2:"How do I import a PC preset?",helpA2:"Home → Import Studio → choose your .ffx / .cube file. Nalox maps each effect to its own equivalent — no plugin-missing message.",helpQ3:"Where do exported videos go?",helpA3:"In the Android app, exports save to Gallery (Nalox Motion folder). In a browser, they save to Downloads.",helpQ4:"Do I need an account or payment to edit?",helpA4:"No. Editing works as guest and almost everything is free. A few Pro features are marked ◆; payment is coming soon."});
-Object.assign(I18N.hi,{settingsT:"Settings",theme:"Theme",dark:"Dark",light:"Light",expQuality:"Default export quality",expQualityD:"Export panel खुलने पर यही लगेगा — वहाँ बदल भी सकते हो।",editorPrefs:"Editor",storage:"Storage",storageUsed:"इस device पर app data",refresh:"Refresh",clearCache:"Cache साफ़ करो",clearCacheD:"Notifications + preset-pack info. Projects और uploads रहेंगे।",clearProjects:"Saved projects हटाओ",clearProjectsD:"इस device के saved projects हट जाएंगे।",clearAll:"सारा app data साफ़ करो",clearAllD:"Account, projects, uploads, favorites, settings — इस device का सब कुछ।",help:"मदद",about:"About",aboutD:"Pro phone editor — presets, PC .ffx import, PC Mode, Library, captions, voiceover. English + Hindi + Bengali. Made by Nalox.",helpQ1:"Preset कैसे लगाऊं?",helpA1:"Presets खोलो, किसी card पर tap करके before/after देखो, फिर Apply tap करो। Preview और export में एक जैसा effect आएगा।",helpQ2:"PC preset कैसे import करूं?",helpA2:"Home → Import Studio → अपनी .ffx / .cube file चुनो। Nalox हर effect को अपने equivalent से map करता है — plugin-missing message नहीं आएगा।",helpQ3:"Export किया video कहाँ जाता है?",helpA3:"Android app में export Gallery (Nalox Motion folder) में save होता है। Browser में Downloads में save होता है।",helpQ4:"Edit करने के लिए account या payment चाहिए?",helpA4:"नहीं। Guest में editing चलती है और लगभग सब free है। कुछ Pro features ◆ marked हैं; payment जल्द आ रहा है।"});
-Object.assign(I18N.bn,{settingsT:"Settings",theme:"Theme",dark:"Dark",light:"Light",expQuality:"Default export quality",expQualityD:"Export panel খুললে এটাই থাকবে — ওখানে বদলাতেও পারবে।",editorPrefs:"Editor",storage:"Storage",storageUsed:"এই device-এ app data",refresh:"Refresh",clearCache:"Cache পরিষ্কার করো",clearCacheD:"Notifications + preset-pack info. Projects আর uploads থাকবে।",clearProjects:"Saved projects মুছো",clearProjectsD:"এই device-এর saved projects মুছে যাবে।",clearAll:"সব app data পরিষ্কার করো",clearAllD:"Account, projects, uploads, favorites, settings — এই device-এর সবকিছু।",help:"সাহায্য",about:"About",aboutD:"Pro phone editor — presets, PC .ffx import, PC Mode, Library, captions, voiceover. English + Hindi + Bengali. Made by Nalox.",helpQ1:"Preset কীভাবে লাগাব?",helpA1:"Presets খোলো, যেকোনো card-এ tap করে before/after দেখো, তারপর Apply tap করো। Preview আর export-এ একই effect আসবে।",helpQ2:"PC preset কীভাবে import করব?",helpA2:"Home → Import Studio → তোমার .ffx / .cube file বেছে নাও। Nalox প্রতিটা effect নিজের equivalent দিয়ে map করে — plugin-missing message আসবে না।",helpQ3:"Export করা video কোথায় যায়?",helpA3:"Android app-এ export Gallery (Nalox Motion folder)-এ save হয়। Browser-এ Downloads-এ save হয়।",helpQ4:"Edit করতে account বা payment লাগবে?",helpA4:"না। Guest-এ editing চলে আর প্রায় সবই free। কিছু Pro feature ◆ marked; payment শীঘ্রই আসছে।"});
+Object.assign(I18N.en,{settingsT:"Settings",theme:"Theme",dark:"Dark",light:"Light",expQuality:"Default export quality",expQualityD:"Used when the export panel opens — you can still change it there.",editorPrefs:"Editor",storage:"Storage",storageUsed:"App data on this device",refresh:"Refresh",clearCache:"Clear cache",clearCacheD:"Notifications + preset-pack info. Projects and uploads stay.",clearProjects:"Delete saved projects",clearProjectsD:"Removes projects saved on this device.",clearAll:"Clear all app data",clearAllD:"Account, projects, uploads, favorites, settings — everything on this device.",help:"Help",about:"About",aboutD:"Pro phone editor — presets, PC .ffx import, PC Mode, Library, captions, voiceover. English + Hindi + Bengali. Made by Nalox.",helpQ1:"How do I apply a preset?",helpA1:"Open Presets, tap any card to see the before/after, then tap Apply. The same effect renders in preview and export.",helpQ2:"How do I import a PC preset?",helpA2:"＋ New Project → Import Studio → choose your .ffx / .cube file. Nalox maps each effect to its own equivalent — no plugin-missing message.",helpQ3:"Where do exported videos go?",helpA3:"In the Android app, exports save to Gallery (Nalox Motion folder). In a browser, they save to Downloads.",helpQ4:"Do I need an account or payment to edit?",helpA4:"No. Editing works as guest and almost everything is free. A few Pro features are marked ◆; payment is coming soon."});
+Object.assign(I18N.hi,{settingsT:"Settings",theme:"Theme",dark:"Dark",light:"Light",expQuality:"Default export quality",expQualityD:"Export panel खुलने पर यही लगेगा — वहाँ बदल भी सकते हो।",editorPrefs:"Editor",storage:"Storage",storageUsed:"इस device पर app data",refresh:"Refresh",clearCache:"Cache साफ़ करो",clearCacheD:"Notifications + preset-pack info. Projects और uploads रहेंगे।",clearProjects:"Saved projects हटाओ",clearProjectsD:"इस device के saved projects हट जाएंगे।",clearAll:"सारा app data साफ़ करो",clearAllD:"Account, projects, uploads, favorites, settings — इस device का सब कुछ।",help:"मदद",about:"About",aboutD:"Pro phone editor — presets, PC .ffx import, PC Mode, Library, captions, voiceover. English + Hindi + Bengali. Made by Nalox.",helpQ1:"Preset कैसे लगाऊं?",helpA1:"Presets खोलो, किसी card पर tap करके before/after देखो, फिर Apply tap करो। Preview और export में एक जैसा effect आएगा।",helpQ2:"PC preset कैसे import करूं?",helpA2:"＋ नया Project → Import Studio → अपनी .ffx / .cube file चुनो। Nalox हर effect को अपने equivalent से map करता है — plugin-missing message नहीं आएगा।",helpQ3:"Export किया video कहाँ जाता है?",helpA3:"Android app में export Gallery (Nalox Motion folder) में save होता है। Browser में Downloads में save होता है।",helpQ4:"Edit करने के लिए account या payment चाहिए?",helpA4:"नहीं। Guest में editing चलती है और लगभग सब free है। कुछ Pro features ◆ marked हैं; payment जल्द आ रहा है।"});
+Object.assign(I18N.bn,{settingsT:"Settings",theme:"Theme",dark:"Dark",light:"Light",expQuality:"Default export quality",expQualityD:"Export panel খুললে এটাই থাকবে — ওখানে বদলাতেও পারবে।",editorPrefs:"Editor",storage:"Storage",storageUsed:"এই device-এ app data",refresh:"Refresh",clearCache:"Cache পরিষ্কার করো",clearCacheD:"Notifications + preset-pack info. Projects আর uploads থাকবে।",clearProjects:"Saved projects মুছো",clearProjectsD:"এই device-এর saved projects মুছে যাবে।",clearAll:"সব app data পরিষ্কার করো",clearAllD:"Account, projects, uploads, favorites, settings — এই device-এর সবকিছু।",help:"সাহায্য",about:"About",aboutD:"Pro phone editor — presets, PC .ffx import, PC Mode, Library, captions, voiceover. English + Hindi + Bengali. Made by Nalox.",helpQ1:"Preset কীভাবে লাগাব?",helpA1:"Presets খোলো, যেকোনো card-এ tap করে before/after দেখো, তারপর Apply tap করো। Preview আর export-এ একই effect আসবে।",helpQ2:"PC preset কীভাবে import করব?",helpA2:"＋ নতুন Project → Import Studio → তোমার .ffx / .cube file বেছে নাও। Nalox প্রতিটা effect নিজের equivalent দিয়ে map করে — plugin-missing message আসবে না।",helpQ3:"Export করা video কোথায় যায়?",helpA3:"Android app-এ export Gallery (Nalox Motion folder)-এ save হয়। Browser-এ Downloads-এ save হয়।",helpQ4:"Edit করতে account বা payment লাগবে?",helpA4:"না। Guest-এ editing চলে আর প্রায় সবই free। কিছু Pro feature ◆ marked; payment শীঘ্রই আসছে।"});
 /* v25 batch G: panel i18n (Edit/Text/Audio/Export/BG/Speed + toolbar) */
 Object.assign(I18N.en,{"tool_edit": "Edit", "tool_text": "Text", "tool_sticker": "Stickers", "tool_elements": "Elements", "tool_overlay": "Overlay", "tool_filter": "Filter / CC", "tool_transitions": "Transitions", "tool_effects": "Effects Library", "tool_quality": "Quality / Upscale", "tool_adjust": "Adjust", "tool_color": "Color Grade", "tool_pip": "PiP / Split", "tool_retouch": "Retouch", "tool_captions": "Captions", "tool_anim": "Animation", "tool_speed": "Speed", "tool_keyframe": "◆ Keyframe", "tool_mask": "Mask", "tool_beat": "Beat", "tool_audio": "Audio / Music", "tool_bg": "Background", "tool_export": "Export", "tool_draw": "Draw", "tool_shape": "Shape", "tool_null": "Null", "grp_Edit": "Edit", "grp_Text": "Text", "grp_Audio": "Audio", "grp_Effects": "Effects", "grp_Color": "Color", "grp_More": "More", "searchTools": "Search tools… (skew, repeater, path, scopes, trim)", "noToolFound": "No tool found — try “text”, “audio”, “export”, “skew”, “trim”…", "openWord": "Open", "panelWord": "panel", "del": "Delete", "volume": "Volume", "mute": "Mute", "unmute": "Unmute", "off": "Off", "apply": "Apply", "selectClipLayer": "Select a clip or layer in the timeline first.", "editClip": "Edit clip", "splitPlayhead": "Split at playhead", "duplicate": "Duplicate", "addMedia": "＋ Add video/photo", "autoCutBeats": "Auto Cut on beats", "history": "History", "undoSteps": "Undo steps", "redoSteps": "Redo steps", "keeps60": "keeps last 60", "undo": "Undo", "redo": "Redo", "tapStepJump": "Tap any step to jump straight to it.", "trimStart": "Trim start (s)", "clipLength": "Clip length (s)", "clipAudio": "Clip audio", "muteClip": "Mute clip", "unmuteClip": "Unmute clip", "detachAudio": "Detach audio", "clipVolHint": "Volume 0–200% for this clip only. Detach moves its sound to its own audio bar and mutes the clip.", "editHint": "Tap a clip in timeline to select. Drag ruler to scrub. Trim start cuts from the front of the selected clip.", "histOlder": "older undo step(s)", "histStep": "Step", "histBack": "tap to go back", "histCurrent": "● Current state", "histRedoStep": "Redo step", "histForward": "tap to go forward", "histMore": "more redo step(s)", "histNone": "No edits yet — make a change and it will appear here.", "textLayer": "Text layer", "yourTextPh": "Your Text — press Enter for a new line", "yourText": "Your Text", "update": "Update", "addText": "＋ Add Text", "deleteText": "Delete text", "textAlign": "Text align — multiline lines line up left / center / right (Enter = new line)", "alignLeft": "⇤ Left", "alignCenter": "↔ Center", "alignRight": "⇥ Right", "fontSize": "Font size", "scale": "Scale", "opacity": "Opacity", "strokeWidth": "Stroke width", "gfontsLabel": "Google Fonts — search any real family, tap to apply", "gfontsPh": "Search Google Fonts… e.g. Poppins, Bebas Neue", "loadFont": "Load Font", "dafontLabel": "Not on Google Fonts? DaFont + import your own font file", "searchDafont": "Search on DaFont ↗", "importFont": "Import .ttf/.otf/.zip", "dafontHint": "DaFont opens in a new tab — download the font zip there, then Import it here and it applies to your text automatically. Check each font's licence before commercial use.", "builtinFonts": "Built-in fonts — tap to apply to text", "textColor": "Text color", "strokeColor": "Stroke color", "textStudioFx": "Text Studio — effects", "textFxPresets": "Text effect presets", "tapCardApply": "tap a card to apply", "textEffect": "text effect", "textStudioOff": "Text Studio is turned off by online config right now.", "gradientText": "Gradient text", "bgBox": "Background box", "gradient1": "Gradient 1", "gradient2": "Gradient 2", "glowColor": "Glow color", "shadowColor": "Shadow color", "boxColor": "Box color", "color3d": "3D color", "glow": "Glow", "shadowBlur": "Shadow blur", "shadowX": "Shadow X", "shadowY": "Shadow Y", "gradAngle": "Gradient angle", "letterSpacing": "Letter spacing", "lineHeight": "Line height", "curveText": "Curve text", "extrudeDepth": "3D extrude depth", "boxPadding": "Box padding", "boxRadius": "Box radius", "boxOpacity": "Box opacity", "textOnPath": "Text on Path", "pathShape": "Path shape — each letter follows the path", "pathCircle": "Circle", "pathArc": "Arc", "pathWave": "Wave", "pathRadius": "Path radius / wave length", "pathHint": "Circle wraps text around a ring, Arc bends it over a hill, Wave makes it ripple. Radius controls size — bigger ring fits longer text. Works with the Curve slider off; path wins over Text Animator.", "textFxHint": "Stroke/outline = Stroke width + Stroke color above. Curve bends the whole line; 3D extrude stacks offset copies behind the text. All Text Studio effects render in preview and export.", "textDragHint": "Drag text on preview to move it. Select a text chip in timeline to edit it.", "speedWord": "Speed", "customSpeed": "Custom speed", "speedCurvePreset": "Speed curve preset", "speedCurveHint": "Curve changes playback rate across the clip for real (preview + export); total clip length stays the same.", "speedAcross": "speed across clip", "sp_none": "Normal", "sp_montage": "Montage", "sp_hero": "Hero Slow-Mo", "sp_rampUp": "Ramp Up", "sp_rampDown": "Ramp Down", "sp_bullet": "Bullet Time", "sp_pulse": "Pulse", "spd_none": "Constant speed", "spd_montage": "Fast-slow-fast, edit style", "spd_hero": "Fast in, slow hero moment, fast out", "spd_rampUp": "Starts slow, ends fast", "spd_rampDown": "Starts fast, ends slow", "spd_bullet": "Near-freeze in the middle", "spd_pulse": "Beat pulse speed waves", "audioTitle": "Audio / Music / SFX", "audioIntro": "Generated loops are synthesized live (WebAudio) — no files needed. Upload your own MP3/WAV too. Tracks play with preview and are mixed into export.", "offlinePack": "Offline pack — music + SFX (in app)", "loadingOffline": "Loading offline pack…", "offlineTracks": "offline tracks bundled — tap to add, works without internet.", "offlineInApp": "Offline music/SFX pack is inside the Android app.", "fadeDucking": "Fade + Ducking", "duckHint": "Ducking lowers music automatically while a voice track plays. Mark your voiceover as Voice, tick Duck on music tracks. Fades and ducking are baked into export too.", "ducking": "Ducking", "duckAmount": "Duck amount", "extractFromVideo": "Extract audio from a video file", "extractFromClip": "Extract audio from selected clip", "micLabel": "Mic voiceover — record your voice, it becomes a timeline track", "stopRecording": "⏹ Stop recording", "recordVoiceover": "⏺ Record voiceover", "recording": "● recording…", "micHint": "Browser will ask mic permission. Voiceover plays with preview, mixes into export, and gets voice effects below. Saved with the project on this device.", "uploadAudio": "Upload audio (music / voice / SFX)", "voiceEffect": "Voice effect", "pitchSpeed": "Pitch + speed", "fadeIn": "Fade in", "fadeOut": "Fade out", "voiceTrack": "Voice track", "duckUnderVoice": "Duck under voice", "deleteTrack": "Delete track", "noAudioTracks": "No audio tracks yet — add a loop above.", "kind_loop": "loop", "kind_upload": "upload", "kind_voice": "voice", "kind_detached": "detached", "vfx_normal": "Normal", "vfx_deep": "Deep Voice", "vfx_chipmunk": "Chipmunk", "vfx_slow": "Slow-Mo", "vfx_fast": "Fast Talk", "vfx_echo": "Echo Hall", "vfx_robot": "Robot", "vfx_telephone": "Telephone", "bgCanvas": "Background & canvas", "aspectRatio": "Aspect ratio", "bgMode": "Background mode", "solidColor": "Solid color", "blurPhoto": "Blur photo", "bgColor": "Background color", "safeGuides": "Safe-zone guides", "format": "Format", "pngFrame": "PNG frame", "pngSeq": "PNG sequence", "exportMode": "Export mode", "preciseMode": "Precise · frame-by-frame", "quickMode": "Quick · real-time", "preciseHint": "Precise renders every frame at its exact time (duration always matches the timeline) and always saves MP4. Quick records in real time — faster, but a slow phone can stretch the duration.", "preciseNoHint": "Precise needs Chrome's VideoEncoder, not available here — Quick records in real time.", "keepScreenOn": "Keep the screen on and don't switch app while exporting.", "frameRate": "Frame rate", "resolution": "Resolution", "maxSlow": "★ MAX (slow, big file)", "recMax": "(recommended max)", "bitrate": "Bitrate", "autoMax": "Auto MAX for resolution + fps (recommended)", "expEnhance": "✦ Export enhance (preview shows same)", "expEnhOn": "ON — preview already shows the same sharpen/detail/denoise pass", "expEnhOff": "OFF — export matches the preview exactly", "expEnhHint": "Turn it on and the preview updates too.", "exportEnhanceIs": "Export enhance is", "transparentBg": "Transparent background", "proxyPreview": "Proxy preview (smoother)", "thumbCover": "Thumbnail / cover", "pngFramePlayhead": "PNG frame at playhead", "naloxProject": "⬇ .nalox project", "importNalox": "⬆ Import .nalox", "outputWord": "Output", "forWord": "for", "enhPreviewSame": "ON (preview shows same)", "ram8k": "8K needs lots of RAM — close other apps", "tutorialReplay": "Watch the tutorial again", "tutorialReplayD": "Onboarding tutorial — replay anytime.", "shuttleStop": "K to stop", "shortcuts": "Keyboard shortcuts", "scPlay": "Play / Pause", "scSplit": "Split clip at playhead", "scShuttle": "Shuttle reverse / stop / forward (repeat = faster)", "scSave": "Save project", "scHelp": "This help", "scGestures": "Gestures: preview double-tap = fit · swipe left/right on preview = scrub · snap vibrates.", "closeWord": "Close", "skip": "Skip", "next": "Next", "startWord": "Start", "ob1t": "Welcome to Nalox Motion", "ob1d": "Pro editing on your phone. No account needed.", "ob2t": "Tap a tool", "ob2d": "Panels open only when you tap. Nothing cluttered.", "ob3t": "Presets + CC", "ob3d": "Tap a preset, see quality, apply to your clip.", "ob4t": "PC Mode", "ob4d": "Rotate to landscape desktop editing.", "ob5t": "Export", "ob5d": "Free export has watermark. Membership removes it.", "tapToSee": "tap to see", "todaysPick": "Today's Pick", "openProject": "Open", "noProjects": "No saved projects yet. Edit something, then Save.", "notOnGfonts": "is not on Google Fonts.", "searchWord": "Search", "onDafont": "on DaFont ↗", "dafontZipHint": "— download the zip, then Import it below."});
 Object.assign(I18N.hi,{"tool_edit": "एडिट", "tool_text": "टेक्स्ट", "tool_sticker": "स्टिकर", "tool_elements": "एलिमेंट्स", "tool_overlay": "ओवरले", "tool_filter": "फ़िल्टर / CC", "tool_transitions": "ट्रांज़िशन", "tool_effects": "इफ़ेक्ट्स लाइब्रेरी", "tool_quality": "क्वालिटी / अपस्केल", "tool_adjust": "एडजस्ट", "tool_color": "कलर ग्रेड", "tool_pip": "PiP / स्प्लिट", "tool_retouch": "रिटच", "tool_captions": "कैप्शन", "tool_anim": "एनिमेशन", "tool_speed": "स्पीड", "tool_keyframe": "◆ कीफ़्रेम", "tool_mask": "मास्क", "tool_beat": "बीट", "tool_audio": "ऑडियो / म्यूज़िक", "tool_bg": "बैकग्राउंड", "tool_export": "Export", "tool_draw": "ड्रॉ", "tool_shape": "शेप", "tool_null": "नल", "grp_Edit": "एडिट", "grp_Text": "टेक्स्ट", "grp_Audio": "ऑडियो", "grp_Effects": "इफ़ेक्ट्स", "grp_Color": "कलर", "grp_More": "और", "searchTools": "Tools खोजो… (skew, repeater, path, scopes, trim)", "noToolFound": "कोई tool नहीं मिला — “text”, “audio”, “export”, “skew”, “trim” try करो…", "openWord": "खोलो", "panelWord": "पैनल", "del": "हटाओ", "volume": "वॉल्यूम", "mute": "म्यूट", "unmute": "अनम्यूट", "off": "बंद", "apply": "लगाओ", "selectClipLayer": "पहले timeline में कोई clip या layer चुनो।", "editClip": "Clip एडिट करो", "splitPlayhead": "Playhead पर काटो", "duplicate": "कॉपी बनाओ", "addMedia": "＋ Video/photo जोड़ो", "autoCutBeats": "Beats पर Auto Cut", "history": "History", "undoSteps": "Undo steps", "redoSteps": "Redo steps", "keeps60": "आख़िरी 60 रहते हैं", "undo": "Undo", "redo": "Redo", "tapStepJump": "किसी step पर tap करो, सीधे वहीं पहुँच जाओगे।", "trimStart": "शुरुआत काटो (s)", "clipLength": "Clip की लंबाई (s)", "clipAudio": "Clip का audio", "muteClip": "Clip म्यूट करो", "unmuteClip": "Clip अनम्यूट करो", "detachAudio": "Audio अलग करो", "clipVolHint": "Volume 0–200%, सिर्फ़ इस clip के लिए। Detach करने से आवाज़ अपने audio bar में चली जाएगी और clip म्यूट हो जाएगा।", "editHint": "चुनने के लिए timeline में clip tap करो। Scrub के लिए ruler खींचो। Trim start चुने clip के आगे से काटता है।", "histOlder": "पुराने undo step", "histStep": "Step", "histBack": "tap करके पीछे जाओ", "histCurrent": "● अभी की हालत", "histRedoStep": "Redo step", "histForward": "tap करके आगे जाओ", "histMore": "और redo step", "histNone": "अभी कोई edit नहीं — कुछ बदलो, यहाँ दिखेगा।", "textLayer": "Text layer", "yourTextPh": "तुम्हारा Text — नई line के लिए Enter दबाओ", "yourText": "तुम्हारा Text", "update": "Update करो", "addText": "＋ Text जोड़ो", "deleteText": "Text हटाओ", "textAlign": "Text align — कई lines बाएँ / बीच / दाएँ लगेंगी (Enter = नई line)", "alignLeft": "⇤ बाएँ", "alignCenter": "↔ बीच", "alignRight": "⇥ दाएँ", "fontSize": "Font size", "scale": "Scale", "opacity": "Opacity (पारदर्शिता)", "strokeWidth": "Stroke की मोटाई", "gfontsLabel": "Google Fonts — कोई भी असली font खोजो, tap करके लगाओ", "gfontsPh": "Google Fonts खोजो… जैसे Poppins, Bebas Neue", "loadFont": "Font लोड करो", "dafontLabel": "Google Fonts पर नहीं है? DaFont + अपनी font file import करो", "searchDafont": "DaFont पर खोजो ↗", "importFont": ".ttf/.otf/.zip Import करो", "dafontHint": "DaFont नए tab में खुलेगा — वहाँ font zip download करो, फिर यहाँ Import करो, text पर अपने आप लग जाएगा। Commercial use से पहले हर font का licence देख लो।", "builtinFonts": "Built-in fonts — tap करके text पर लगाओ", "textColor": "Text का रंग", "strokeColor": "Stroke का रंग", "textStudioFx": "Text Studio — effects", "textFxPresets": "Text effect presets", "tapCardApply": "card tap करके लगाओ", "textEffect": "text effect", "textStudioOff": "Text Studio अभी online config से बंद है।", "gradientText": "Gradient text", "bgBox": "Background box", "gradient1": "Gradient 1", "gradient2": "Gradient 2", "glowColor": "Glow का रंग", "shadowColor": "Shadow का रंग", "boxColor": "Box का रंग", "color3d": "3D रंग", "glow": "Glow", "shadowBlur": "Shadow blur", "shadowX": "Shadow X", "shadowY": "Shadow Y", "gradAngle": "Gradient angle", "letterSpacing": "अक्षरों की दूरी", "lineHeight": "Line की ऊँचाई", "curveText": "Text मोड़ो (curve)", "extrudeDepth": "3D गहराई", "boxPadding": "Box padding", "boxRadius": "Box के कोने (radius)", "boxOpacity": "Box opacity", "textOnPath": "Path पर Text", "pathShape": "Path की shape — हर अक्षर path पर चलेगा", "pathCircle": "गोला (Circle)", "pathArc": "Arc (मेहराब)", "pathWave": "Wave (लहर)", "pathRadius": "Path radius / wave की लंबाई", "pathHint": "Circle text को ring के चारों ओर लपेटता है, Arc पहाड़ी की तरह मोड़ता है, Wave लहर बनाता है। Radius से size बदलता है — बड़ा ring, लंबा text। Curve slider बंद रखो; path Text Animator से ऊपर रहता है।", "textFxHint": "Stroke/outline = ऊपर की Stroke width + Stroke color। Curve पूरी line मोड़ता है; 3D extrude text के पीछे copies लगाता है। सारे Text Studio effects preview और export दोनों में आते हैं।", "textDragHint": "Preview पर text खींचकर हटाओ। Edit करने के लिए timeline में text chip चुनो।", "speedWord": "स्पीड", "customSpeed": "अपनी speed", "speedCurvePreset": "Speed curve preset", "speedCurveHint": "Curve clip भर में playback rate सच में बदलता है (preview + export); clip की कुल लंबाई वही रहती है।", "speedAcross": "clip भर में speed", "sp_none": "Normal", "sp_montage": "Montage", "sp_hero": "Hero Slow-Mo", "sp_rampUp": "Ramp Up", "sp_rampDown": "Ramp Down", "sp_bullet": "Bullet Time", "sp_pulse": "Pulse", "spd_none": "एक जैसी speed", "spd_montage": "तेज़-धीमा-तेज़, edit style", "spd_hero": "तेज़ शुरुआत, धीमा hero moment, तेज़ अंत", "spd_rampUp": "धीमा शुरू, तेज़ ख़त्म", "spd_rampDown": "तेज़ शुरू, धीमा ख़त्म", "spd_bullet": "बीच में लगभग freeze", "spd_pulse": "Beat पर speed की लहरें", "audioTitle": "ऑडियो / म्यूज़िक / SFX", "audioIntro": "Loops live बनते हैं (WebAudio) — file नहीं चाहिए। अपना MP3/WAV भी upload कर सकते हो। Tracks preview के साथ बजते हैं और export में mix होते हैं।", "offlinePack": "Offline pack — music + SFX (app के अंदर)", "loadingOffline": "Offline pack लोड हो रहा है…", "offlineTracks": "offline tracks हैं — tap करके जोड़ो, बिना internet चलता है।", "offlineInApp": "Offline music/SFX pack Android app के अंदर है।", "fadeDucking": "Fade + Ducking", "duckHint": "Voice track बजते समय ducking music अपने आप धीमा कर देता है। Voiceover को Voice mark करो, music tracks पर Duck tick करो। Fades और ducking export में भी आते हैं।", "ducking": "Ducking", "duckAmount": "Duck कितना", "extractFromVideo": "Video file से audio निकालो", "extractFromClip": "चुने clip से audio निकालो", "micLabel": "Mic voiceover — अपनी आवाज़ record करो, timeline track बन जाएगी", "stopRecording": "⏹ Recording रोको", "recordVoiceover": "⏺ Voiceover record करो", "recording": "● recording हो रही है…", "micHint": "Browser mic permission मांगेगा। Voiceover preview के साथ बजता है, export में mix होता है, और नीचे voice effects मिलते हैं। Project के साथ इस device पर save रहता है।", "uploadAudio": "Audio upload करो (music / voice / SFX)", "voiceEffect": "Voice effect", "pitchSpeed": "Pitch + speed", "fadeIn": "Fade in", "fadeOut": "Fade out", "voiceTrack": "Voice track", "duckUnderVoice": "Voice के नीचे duck करो", "deleteTrack": "Track हटाओ", "noAudioTracks": "अभी कोई audio track नहीं — ऊपर से loop जोड़ो।", "kind_loop": "loop", "kind_upload": "upload", "kind_voice": "voice", "kind_detached": "अलग किया", "vfx_normal": "Normal", "vfx_deep": "भारी आवाज़", "vfx_chipmunk": "Chipmunk (पतली आवाज़)", "vfx_slow": "Slow-Mo", "vfx_fast": "तेज़ बोलना", "vfx_echo": "Echo Hall", "vfx_robot": "Robot", "vfx_telephone": "Telephone", "bgCanvas": "बैकग्राउंड और canvas", "aspectRatio": "Aspect ratio (आकार)", "bgMode": "Background mode", "solidColor": "सादा रंग", "blurPhoto": "Blur photo", "bgColor": "Background का रंग", "safeGuides": "Safe-zone guides", "format": "Format", "pngFrame": "PNG frame", "pngSeq": "PNG sequence", "exportMode": "Export mode", "preciseMode": "Precise · frame-by-frame", "quickMode": "Quick · real-time", "preciseHint": "Precise हर frame ठीक अपने समय पर render करता है (duration हमेशा timeline जितना) और हमेशा MP4 save करता है। Quick real time में record करता है — तेज़, पर धीमा phone duration बढ़ा सकता है।", "preciseNoHint": "Precise के लिए Chrome का VideoEncoder चाहिए, यहाँ नहीं है — Quick real time में record करेगा।", "keepScreenOn": "Export के समय screen चालू रखो और app मत बदलो।", "frameRate": "Frame rate", "resolution": "Resolution", "maxSlow": "★ MAX (धीमा, बड़ी file)", "recMax": "(recommended max)", "bitrate": "Bitrate", "autoMax": "Resolution + fps के लिए Auto MAX (recommended)", "expEnhance": "✦ Export enhance (preview में भी वैसा ही)", "expEnhOn": "ON — preview में वही sharpen/detail/denoise पहले से दिख रहा है", "expEnhOff": "OFF — export बिल्कुल preview जैसा होगा", "expEnhHint": "चालू करो तो preview भी update हो जाएगा।", "exportEnhanceIs": "Export enhance है", "transparentBg": "Transparent background", "proxyPreview": "Proxy preview (smooth चलेगा)", "thumbCover": "Thumbnail / cover", "pngFramePlayhead": "Playhead पर PNG frame", "naloxProject": "⬇ .nalox project", "importNalox": "⬆ .nalox Import करो", "outputWord": "Output", "forWord": "के लिए", "enhPreviewSame": "ON (preview में भी वैसा ही)", "ram8k": "8K के लिए बहुत RAM चाहिए — बाकी apps बंद करो", "tutorialReplay": "Tutorial फिर से देखो", "tutorialReplayD": "Onboarding tutorial — कभी भी फिर देखो।", "shuttleStop": "रोकने के लिए K", "shortcuts": "Keyboard shortcuts", "scPlay": "Play / Pause", "scSplit": "Playhead पर clip काटो", "scShuttle": "Shuttle पीछे / रोक / आगे (फिर दबाओ = तेज़)", "scSave": "Project save करो", "scHelp": "यह help", "scGestures": "Gestures: preview double-tap = fit · preview पर बाएँ/दाएँ swipe = scrub · snap पर vibrate होता है।", "closeWord": "बंद करो", "skip": "Skip करो", "next": "आगे", "startWord": "शुरू करो", "ob1t": "Nalox Motion में स्वागत है", "ob1d": "Phone पर pro editing। Account नहीं चाहिए।", "ob2t": "Tool tap करो", "ob2d": "Panel तभी खुलता है जब tap करो। कोई भीड़ नहीं।", "ob3t": "Presets + CC", "ob3d": "Preset tap करो, quality देखो, clip पर लगाओ।", "ob4t": "PC Mode", "ob4d": "Landscape घुमाओ, desktop जैसी editing।", "ob5t": "Export", "ob5d": "Free export में watermark है। Membership से हटता है।", "tapToSee": "tap करके देखो", "todaysPick": "आज की पसंद", "openProject": "खोलो", "noProjects": "अभी कोई saved project नहीं। कुछ edit करो, फिर Save करो।", "notOnGfonts": "Google Fonts पर नहीं है।", "searchWord": "खोजो", "onDafont": "DaFont पर ↗", "dafontZipHint": "— zip download करो, फिर नीचे Import करो।"});
@@ -1807,6 +1812,8 @@ Object.assign(I18N.en,{proxyFull:"Full",proxyHalf:"Half",proxyQuarter:"Quarter",
  gpuColorOn:"GPU colour: ON (WebGL2 shader, same settings in preview + export)",
  gpuColorCpu:"GPU colour: OFF on this device — CPU colour path is used, same settings",
  gpuFloat16:"16-bit float colour chain",gpuFloat8:"8-bit colour chain (this device has no float buffers)",
+ gpuDiag:"GPU diagnostics overlay (readbacks between passes)",
+ gpuDiagText:"GPU \u00b7 {stages} stages \u00b7 {uploads} upload \u00b7 {readbacks} readbacks \u00b7 CPU fx: {cpu} \u00b7 {fmt}",gpuDiagNone:"none",
  cubeActive:"3D LUT (.cube) active on this clip",cubeRemove:"Remove 3D LUT",
  proxySet:"Proxy preview: "});
 Object.assign(I18N.hi,{proxyFull:"Full",proxyHalf:"Half (आधा)",proxyQuarter:"Quarter (चौथाई)",proxyAuto:"Auto",
@@ -1814,6 +1821,8 @@ Object.assign(I18N.hi,{proxyFull:"Full",proxyHalf:"Half (आधा)",proxyQuarte
  gpuColorOn:"GPU colour: ON (WebGL2 shader, preview + export में same settings)",
  gpuColorCpu:"GPU colour: इस device पर OFF — CPU colour path चलेगा, settings same रहेंगी",
  gpuFloat16:"16-bit float colour chain",gpuFloat8:"8-bit colour chain (इस device में float buffer नहीं है)",
+ gpuDiag:"GPU diagnostics overlay (passes के बीच readbacks)",
+ gpuDiagText:"GPU \u00b7 {stages} चरण \u00b7 {uploads} upload \u00b7 {readbacks} readbacks \u00b7 CPU fx: {cpu} \u00b7 {fmt}",gpuDiagNone:"कोई नहीं",
  cubeActive:"इस clip पर 3D LUT (.cube) active है",cubeRemove:"3D LUT हटाएँ",
  proxySet:"Proxy preview: "});
 Object.assign(I18N.bn,{proxyFull:"Full",proxyHalf:"Half (অর্ধেক)",proxyQuarter:"Quarter (এক-চতুর্থাংশ)",proxyAuto:"Auto",
@@ -1821,6 +1830,8 @@ Object.assign(I18N.bn,{proxyFull:"Full",proxyHalf:"Half (অর্ধেক)",pr
  gpuColorOn:"GPU colour: ON (WebGL2 shader, preview + export-এ same settings)",
  gpuColorCpu:"GPU colour: এই device-এ OFF — CPU colour path চলবে, settings same থাকবে",
  gpuFloat16:"16-bit float colour chain",gpuFloat8:"8-bit colour chain (এই device-এ float buffer নেই)",
+ gpuDiag:"GPU diagnostics overlay (pass-গুলোর মাঝে readbacks)",
+ gpuDiagText:"GPU \u00b7 {stages} ধাপ \u00b7 {uploads} upload \u00b7 {readbacks} readbacks \u00b7 CPU fx: {cpu} \u00b7 {fmt}",gpuDiagNone:"নেই",
  cubeActive:"এই clip-এ 3D LUT (.cube) active আছে",cubeRemove:"3D LUT সরান",
  proxySet:"Proxy preview: "});
 /* v27 batch5: export sheet + read-back strings */
@@ -1905,17 +1916,17 @@ Object.assign(I18N.en,{adjLayerWord:"Adjustment layer",addAdjLayer:"＋ Adjustme
  adjLayerHint:"Grades and adjusts everything below it, only inside its timeline bar. Drag the bar to move it, drag its white edges to trim.",
  maskBlendLayer:"Mask + blend — layer",maskBlendClip:"Mask + blend — clip",
  maskShapeW:"Mask shape",maskSizeW:"Mask size",maskFeatherW:"Mask feather",maskInvertW:"Invert mask (show outside the shape)",
- blendModeW:"Blend mode",maskHint:"Mask + blend apply for real in preview and export, same settings."});
+ blendModeW:"Blend mode",maskTargetW:"Mask applies to",maskHint:"Mask + blend apply for real in preview and export, same settings."});
 Object.assign(I18N.hi,{adjLayerWord:"Adjustment layer",addAdjLayer:"＋ Adjustment layer",
  adjLayerHint:"अपने नीचे की हर चीज़ को grade/adjust करता है, सिर्फ अपनी timeline bar के अंदर। Bar drag करके हटाओ, सफ़ेद किनारे drag करके trim करो।",
  maskBlendLayer:"Mask + blend — layer",maskBlendClip:"Mask + blend — clip",
  maskShapeW:"Mask shape",maskSizeW:"Mask size",maskFeatherW:"Mask feather",maskInvertW:"Mask उल्टा करो (shape के बाहर दिखाओ)",
- blendModeW:"Blend mode",maskHint:"Mask + blend preview और export दोनों में असली लगते हैं, same settings।"});
+ blendModeW:"Blend mode",maskTargetW:"Mask किस पर लगे",maskHint:"Mask + blend preview और export दोनों में असली लगते हैं, same settings।"});
 Object.assign(I18N.bn,{adjLayerWord:"Adjustment layer",addAdjLayer:"＋ Adjustment layer",
  adjLayerHint:"নিচের সবকিছুকে grade/adjust করে, শুধু নিজের timeline bar-এর ভিতরে। Bar drag করে সরাও, সাদা কিনারা drag করে trim করো।",
  maskBlendLayer:"Mask + blend — layer",maskBlendClip:"Mask + blend — clip",
  maskShapeW:"Mask shape",maskSizeW:"Mask size",maskFeatherW:"Mask feather",maskInvertW:"Mask উল্টো করো (shape-এর বাইরে দেখাও)",
- blendModeW:"Blend mode",maskHint:"Mask + blend preview আর export দুটোতেই সত্যি লাগে, same settings।"});
+ blendModeW:"Blend mode",maskTargetW:"Mask কার উপর লাগবে",maskHint:"Mask + blend preview আর export দুটোতেই সত্যি লাগে, same settings।"});
 /* v26 batch7: new project sheet + template slots strings */
 Object.assign(I18N.en,{npTitle:"New project",npHint:"Name it, pick canvas, frame rate, export resolution and background — preview and export use the same settings.",
  npName:"Project name",npNamePh:"e.g. My Gaming Edit",npCanvas:"Canvas ratio",npCustom:"Custom",npWidth:"Width (px)",npHeight:"Height (px)",
@@ -1957,7 +1968,7 @@ Object.assign(I18N.en,{pfFolders:"Folders",pfAllStyles:"All styles",pfFavOnly:"\
  saveFx:"Save FX as Preset",saveFxNamePh:"Preset name, e.g. My Glow CC",saveFxBtn:"Save preset",
  saveFxHint:"Saves this effect stack + adjust + grade on this device. It appears in Presets (CC \u2192 My FX) and applies like any preset.",
  saveFxDone:"Preset saved \u2014 find it in Presets \u2192 CC \u2192 My FX",saveFxEmpty:"Add an effect or change adjust/grade first, then save",
- saveFxNoLut:"Note: a loaded 3D LUT file is not stored inside the preset.",
+ saveFxLutKept:"3D LUT (.cube) stored inside the preset.",
  attrTitle:"Copy / paste attributes",attrHint:"Copy look/settings from this clip, select another clip, paste only what you tick.",
  attrCopy:"Copy attributes",attrPaste:"Paste attributes",attrAll:"All",
  attrAdj:"Adjust + quality",attrGrade:"Colour grade",attrFx:"Effects",attrAnim:"Animation",
@@ -1969,7 +1980,7 @@ Object.assign(I18N.hi,{pfFolders:"Folders",pfAllStyles:"सारे styles",pfF
  saveFx:"Save FX as Preset",saveFxNamePh:"Preset का नाम, जैसे My Glow CC",saveFxBtn:"Preset save करो",
  saveFxHint:"यह effect stack + adjust + grade इस device पर save होगा। Presets (CC \u2192 My FX) में दिखेगा और किसी भी preset की तरह लगेगा।",
  saveFxDone:"Preset save हो गया \u2014 Presets \u2192 CC \u2192 My FX में मिलेगा",saveFxEmpty:"पहले effect जोड़ो या adjust/grade बदलो, फिर save करो",
- saveFxNoLut:"Note: loaded 3D LUT file preset के अंदर store नहीं होती।",
+ saveFxLutKept:"3D LUT (.cube) preset के अंदर store हो गया।",
  attrTitle:"Copy / paste attributes",attrHint:"इस clip का look/settings copy करो, दूसरा clip चुनो, सिर्फ tick किया हुआ paste करो।",
  attrCopy:"Attributes copy करो",attrPaste:"Attributes paste करो",attrAll:"सारे",
  attrAdj:"Adjust + quality",attrGrade:"Colour grade",attrFx:"Effects",attrAnim:"Animation",
@@ -1981,7 +1992,7 @@ Object.assign(I18N.bn,{pfFolders:"Folders",pfAllStyles:"সব styles",pfFavOnly
  saveFx:"Save FX as Preset",saveFxNamePh:"Preset-এর নাম, যেমন My Glow CC",saveFxBtn:"Preset save করো",
  saveFxHint:"এই effect stack + adjust + grade এই device-এ save হবে। Presets (CC \u2192 My FX)-এ দেখাবে আর যেকোনো preset-এর মতো লাগবে।",
  saveFxDone:"Preset save হলো \u2014 Presets \u2192 CC \u2192 My FX-এ পাবে",saveFxEmpty:"আগে effect যোগ করো বা adjust/grade বদলাও, তারপর save করো",
- saveFxNoLut:"Note: loaded 3D LUT file preset-এর ভিতরে store হয় না।",
+ saveFxLutKept:"3D LUT (.cube) preset-এর ভিতরে store হয়েছে।",
  attrTitle:"Copy / paste attributes",attrHint:"এই clip-এর look/settings copy করো, অন্য clip বেছে নাও, শুধু tick করা জিনিস paste করো।",
  attrCopy:"Attributes copy করো",attrPaste:"Attributes paste করো",attrAll:"সব",
  attrAdj:"Adjust + quality",attrGrade:"Colour grade",attrFx:"Effects",attrAnim:"Animation",
@@ -2613,12 +2624,19 @@ function gpuBuildUniforms(o){o=o||{};const a=o.adj||{},g=o.grade||{},gl=o.glow||
    quality glow = blur(5+glow*20) brightness/saturate screen alpha
    glow*.34, no threshold. Kernel is now the 4-level Kawase pyramid
    (batch 2), params identical. */
+/* Glow tint: a near-black authored colour (BCC Film Glow reads
+   [0,0,0]) must NOT multiply bloom to zero — fall back to white.
+   Near-white also stays white; real colours pass through /255. */
+function glowTintFromColor(col){
+ if(!col||col.length<3)return[1,1,1];
+ const mx=Math.max(col[0]||0,col[1]||0,col[2]||0);
+ if(mx<20||(col[0]>=248&&col[1]>=248&&col[2]>=248))return[1,1,1];
+ return[(col[0]||0)/255,(col[1]||0)/255,(col[2]||0)/255]}
 function glowFromFx(fx){const k=(fx.intensity||0)/100,pr=fx.params||{};
  const thr=pr.threshold==null?.55:pr.threshold;
  const strength=pr.amt==null?k:pr.amt*k;
  const radius=pr.radius==null?8+k*24:Math.max(4,pr.radius*(.35+.65*k));
- const col=pr.color,tint=col&&(col[0]<248||col[1]<248||col[2]<248)
-  ?[col[0]/255,col[1]/255,col[2]/255]:[1,1,1];
+ const tint=glowTintFromColor(pr.color);
  return{threshold:thr,alpha1:Math.min(.92,strength*.9),radius1:radius*.6,
   alpha2:Math.min(.6,strength*.5),radius2:Math.max(2,radius*.18),tint}}
 function glowFromQuality(q){const glow=Math.min(100,(q&&q.glow)||0)/100;
@@ -2630,18 +2648,42 @@ function packCurveTex(curve,curveLUTfn){const lut=curveLUTfn(curve||{});
  for(let i=0;i<256;i++){data[i*4]=data[i*4+1]=data[i*4+2]=lut[i];data[i*4+3]=255}
  return{width:256,height:1,data}}
 /* .cube LUT: data order is r-fastest, then g, then b — exactly the
-   texImage3D upload order, so packing is a straight clamp+scale.
-   Hardware LINEAR filtering on TEXTURE_3D = trilinear, matching the
-   CPU lutLookup(). Returns null for malformed LUTs. */
-function packCubeTex(lut){if(!lut||!lut.size||!Array.isArray(lut.data))return null;
+   texImage3D upload order. Hardware LINEAR filtering on TEXTURE_3D
+   = trilinear, matching CPU lutLookup(). v28 #3b: pack as RGBA16F
+   half-float (filterable in WebGL2 core) instead of 8-bit, so a
+   33/65 LUT keeps its precision; byte pack is the honest fallback
+   if a driver rejects the half upload. Null for malformed LUTs. */
+function floatToHalf(v){const f=new Float32Array(1),u=new Uint32Array(f.buffer);
+ f[0]=v;const x=u[0],sign=(x>>16)&0x8000;let e=((x>>23)&0xff)-112;
+ if(e>=31)return sign|0x7c00;
+ if(e<=0){if(e<-10)return sign;
+  let m=(x&0x7fffff)|0x800000;
+  if(e<0){const sh=14-e;let h=m>>sh;
+   if((m>>(sh-1))&1&&(h&1||(m&((1<<(sh-1))-1))))h++;
+   return sign|h}
+  return sign|(m>>14)+(((m>>13)&1)&&((m&0x1fff)||((m>>14)&1))?1:0)}
+ let h=sign|(e<<10)|((x>>13)&0x3ff);
+ if((x>>12)&1&&((x&0xfff)||(h&1)))h++;
+ return h}
+function packCubeTex(lut,precision){
+ if(!lut||!lut.size||!Array.isArray(lut.data))return null;
  const n=lut.size;if(lut.data.length<n*n*n)return null;
- const data=new Uint8Array(n*n*n*4);
+ if(precision==="byte"){const data=new Uint8Array(n*n*n*4);
+  for(let i=0;i<n*n*n;i++){const e=lut.data[i]||[0,0,0];
+   data[i*4]=Math.round(_clamp01(e[0]||0)*255);
+   data[i*4+1]=Math.round(_clamp01(e[1]||0)*255);
+   data[i*4+2]=Math.round(_clamp01(e[2]||0)*255);
+   data[i*4+3]=255}
+  return{size:n,fmt:"RGBA8",data}}
+ const data=new Uint16Array(n*n*n*4),one=floatToHalf(1);
  for(let i=0;i<n*n*n;i++){const e=lut.data[i]||[0,0,0];
-  data[i*4]=Math.round(_clamp01(e[0]||0)*255);
-  data[i*4+1]=Math.round(_clamp01(e[1]||0)*255);
-  data[i*4+2]=Math.round(_clamp01(e[2]||0)*255);
-  data[i*4+3]=255}
- return{size:n,data}}
+  data[i*4]=floatToHalf(_clamp01(e[0]||0));
+  data[i*4+1]=floatToHalf(_clamp01(e[1]||0));
+  data[i*4+2]=floatToHalf(_clamp01(e[2]||0));
+  data[i*4+3]=one}
+ return{size:n,fmt:"RGBA16F",data}}
+/* LUT size policy: keep authored 33/65 precision, only cap above 65. */
+const LUT_MAX_SIZE=65;
 /* Proxy preview: scale affects preview canvas only, never export. */
 function proxyInitialScale(mode,env){env=env||{};
  if(mode==="full")return 1;if(mode==="half")return .5;if(mode==="quarter")return .25;
@@ -2805,7 +2847,52 @@ function gradeParts(g){g=g||{};
   wheels:Object.values(g.wheels||{}).some(w=>w&&(w.x||w.y||w.lum)),
   lut:!!(g.lut&&g.lut.id!=="none"&&(g.lut.intensity||0)>0),
   cube:!!(g.lutCube&&(g.lutCubeIntensity==null||g.lutCubeIntensity>0))}}
-const GPU_FX_CHAIN_TYPES=["sharpen","upscale","unsharp","glow","edgerays"];
+/* v28 #3a: vibrance/curves/levels/exposure/colorbalance/tritone as
+   GPU fxcolor stages (shader mode 10). Descriptor mirrors the exact
+   CPU math in applyFxOne; curves carry per-channel 256 LUTs built
+   with the identical expand/blend arithmetic. */
+function fxCurveLuts(fx){const k=(fx.intensity||0)/100,pr=fx.params;
+ if(pr&&pr.levels){const L=pr.levels,lut=[]; /* v28 #8 levels LUT */
+  for(let i=0;i<256;i++){let x=(i/255-L.ib)/Math.max(.01,L.iw-L.ib);
+   x=Math.max(0,Math.min(1,x));x=Math.pow(x,1/L.gamma);
+   lut.push(Math.round(i+((L.ob+(L.ow-L.ob)*x)*255-i)*k))}
+  return[lut,lut.slice(),lut.slice()]}
+ if(pr&&pr.lut){const expand=a=>{const l=new Uint8ClampedArray(256);
+   for(let i=0;i<256;i++){const x=i/255*32,j=Math.min(31,Math.floor(x));
+    l[i]=a[j]+(a[j+1]-a[j])*(x-j)}return l};
+  const master=expand(pr.lut[0]),chan=[1,2,3].map(c=>expand(pr.lut[c]||pr.lut[0]));
+  return[0,1,2].map(c=>{const l=new Uint8ClampedArray(256);
+   for(let i=0;i<256;i++)l[i]=i+(chan[c][master[i]]-i)*k;return Array.from(l)})}
+ const s2=fx.type==="curves"?k*.55:k*.42,lut=[];
+ for(let i=0;i<256;i++){const x=i/255;
+  lut.push(Math.round(255*(x+s2*Math.sin((x-.5)*Math.PI)*.5)))}
+ return[lut,lut.slice(),lut.slice()]}
+function fxColorUniforms(fx){const k=(fx.intensity||0)/100,pr=fx.params;
+ const base={kind:0,p0:[k,0,0,0],shadow:[0,0,0],mid:[0,0,0],high:[0,0,0],luts:null};
+ if(fx.type==="vibrance"){base.kind=1;
+  base.p0=pr?[k,(pr.vibrance||0)*.0055,(pr.sat||0)*.0035,1]:[k,.55,0,0]}
+ else if(fx.type==="curves"||fx.type==="levels"){base.kind=2;
+  base.luts=fxCurveLuts(fx)}
+ else if(fx.type==="exposure"){base.kind=3;
+  if(pr){const stops=Math.max(-1.5,Math.min(1.5,(pr.exposure||0)*k));
+   base.p0=[Math.pow(2,stops),1+((pr.gamma||1)-1)*.4*k,1,(pr.offset||0)*k]}
+  else base.p0=[1+k*.18,1+k*.05,1+k*.06,0]}
+ else if(fx.type==="colorbalance"){base.kind=4;
+  if(pr){base.p0=[k,1,0,0];
+   base.shadow=(pr.shadow||[0,0,0]).map(v=>(v||0)/255);
+   base.mid=(pr.mid||[0,0,0]).map(v=>(v||0)/255);
+   base.high=(pr.high||[0,0,0]).map(v=>(v||0)/255)}}
+ else if(fx.type==="tritone")base.kind=5;
+ return base}
+/* 4K halo clamp: cap each CAS amount and the cumulative CAS budget
+   of one chain (double S_Sharpen + quality detail/sharpen stacked
+   past ~1.35 bakes crunchy halos, esp. before a contrast grade). */
+function casClampAmounts(amounts){
+ const capped=(amounts||[]).map(a=>Math.max(0,Math.min(1,+a||0)));
+ const sum=capped.reduce((x,y)=>x+y,0),budget=1.35;
+ return sum>budget?capped.map(a=>a*budget/sum):capped}
+const GPU_FX_CHAIN_TYPES=["sharpen","upscale","unsharp","glow","edgerays",
+ "vibrance","curves","levels","exposure","colorbalance","tritone"];
 /* Stage plan for one chain run, in the exact old render order:
    adj -> fx stack -> quality (denoise, face, detail, sharpen, glow)
    -> grade. Adj+grade fuse into ONE uber draw when nothing sits
@@ -2827,6 +2914,9 @@ function gpuStagePlan(spec){spec=spec||{};
   if(f.type==="glow"||f.type==="edgerays"){
    const gl=glowFromFx(f);
    if(gl.alpha1>0||gl.alpha2>0)mid.push({kind:"glow",glow:gl,src:f.type})}
+  else if(["vibrance","curves","levels","exposure","colorbalance",
+    "tritone"].includes(f.type))
+   mid.push({kind:"fxcolor",fx:fxColorUniforms(f),src:f.type});
   else{const a=sharpenAmountFromFx(f);
    if(a>0)mid.push({kind:"cas",amount:a,src:f.type})}}
  for(const a of spec.cas||[])if(a>0)mid.push({kind:"cas",amount:a,src:"cas"});
@@ -2840,6 +2930,9 @@ function gpuStagePlan(spec){spec=spec||{};
   if(glow>0)mid.push({kind:"glow",glow:glowFromQuality(q),src:"quality"})}
  if(spec.glow&&(spec.glow.alpha1>0||spec.glow.alpha2>0))
   mid.push({kind:"glow",glow:spec.glow,src:"glow"});
+ const _casIdx=mid.map((m,i)=>m.kind==="cas"?i:-1).filter(i=>i>=0);
+ casClampAmounts(_casIdx.map(i=>mid[i].amount))
+  .forEach((a,j)=>{mid[_casIdx[j]].amount=a});
  const bits=(a,g)=>(a?1:0)|(g&&parts.curve?2:0)|(g&&parts.hsl?4:0)|
   (g&&parts.wheels?8:0)|(g&&parts.lut?16:0)|(g&&parts.cube?32:0);
  const stages=[];
@@ -2853,12 +2946,38 @@ function gpuStagePlan(spec){spec=spec||{};
  if(stages[0].kind!=="uber")stages.unshift({kind:"decode"});
  stages.push({kind:"final"});
  return{ok:true,reason:"",stages,uploads:1,readbacks:0}}
+/* v28 #3d: segmentation — one unsupported (CPU-only) effect or an
+   adj blur must NOT force the whole chain onto CPU. Consecutive
+   GPU stages stay in one FBO graph segment; only the unsupported
+   effect itself runs on CPU, in exact stack order, then the GPU
+   graph resumes. Quality/grade attach to the trailing GPU segment
+   when nothing CPU sits between. */
+function gpuSegmentPlan(spec){spec=spec||{};
+ const segments=[];let cur=null;
+ const ensureGpu=()=>{if(!cur){cur={kind:"gpu",spec:{fx:[]}};
+   if(spec.includeVig)cur.spec.includeVig=true;
+   segments.push(cur)}return cur};
+ const adj=spec.adj||null;
+ if(adj&&(adj.blur||0)>0){segments.push({kind:"adjCpu"});cur=null}
+ else if(adj)ensureGpu().spec.adj=adj;
+ for(const f of (spec.fx||[]).filter(f=>f&&f.on&&(f.intensity||0)>0)){
+  if(GPU_FX_CHAIN_TYPES.includes(f.type)&&!f.anim)ensureGpu().spec.fx.push(f); /* v28 #8 animated curve = CPU */
+  else{segments.push({kind:"cpuFx",fx:f});cur=null}}
+ if(spec.quality)ensureGpu().spec.quality=spec.quality;
+ if(spec.grade)ensureGpu().spec.grade=spec.grade;
+ const gpuSegments=segments.filter(x=>x.kind==="gpu").length;
+ const cpuFx=segments.filter(x=>x.kind==="cpuFx").map(x=>x.fx.type);
+ return{segments,gpuSegments,cpuFx,
+  adjCpu:segments.some(x=>x.kind==="adjCpu"),
+  readbacksBetweenPasses:0}}
 /*GPU-PURE-END*/
 const _GPU_VS="#version 300 es\nlayout(location=0) in vec2 aPos;out vec2 vUv;"+
  "void main(){vUv=aPos*.5+.5;gl_Position=vec4(aPos,0.,1.);}";
 const _GPU_FS="#version 300 es\nprecision highp float;precision highp sampler3D;\n"+
 "in vec2 vUv;out vec4 outColor;\n"+
 "uniform sampler2D uSrc;uniform sampler2D uCurve;uniform sampler3D uCube;\n"+
+"uniform sampler2D uFxCurve;uniform int uFxKind;\n"+
+"uniform vec4 uFxP0;uniform vec3 uFxShadow,uFxMid,uFxHigh;\n"+
 "uniform sampler2D uBlur1;uniform sampler2D uBlur2;\n"+
 "uniform int uMode;uniform int uStages;uniform int uInputSrgb;\n"+
 "uniform vec2 uRes;uniform vec2 uDir;uniform vec2 uTexel;\n"+
@@ -2986,6 +3105,29 @@ const _GPU_FS="#version 300 es\nprecision highp float;precision highp sampler3D;
    tonemapSoft); drawn to the default framebuffer, blitted once */
 "if(uMode==8){vec3 t=mix(c,.9+.15*(1.-exp(-(c-.9)/.15)),step(.9,c));\n"+
 " outColor=vec4(toSrgb(t),src.a);return;}\n"+
+/* mode 10: fx colour (vibrance/curves/exposure/colorbalance/
+   tritone) in sRGB values, linear in/out — mirrors applyFxOne */
+"if(uMode==10){vec3 s=toSrgb(c);"+
+" if(uFxKind==1){float mx=max(s.r,max(s.g,s.b)),mn=min(s.r,min(s.g,s.b));"+
+"  float avg=(s.r+s.g+s.b)/3.;"+
+"  float amt=uFxP0.x*(uFxP0.y*(1.-(mx-mn))+uFxP0.z);"+
+"  s+=(s-vec3(avg))*amt;}"+
+" else if(uFxKind==2){vec3 q=(clamp(s,0.,1.)*255.+.5)/256.;"+
+"  s=vec3(texture(uFxCurve,vec2(q.r,.5)).r,"+
+"         texture(uFxCurve,vec2(q.g,.5)).g,"+
+"         texture(uFxCurve,vec2(q.b,.5)).b);}"+
+" else if(uFxKind==3){s*=uFxP0.x;s=(s-.5)*uFxP0.y+.5;"+
+"  s=satMat(s,uFxP0.z);s+=uFxP0.w;}"+
+" else if(uFxKind==4){if(uFxP0.y>.5){"+
+"   float l=dot(s,vec3(.299,.587,.114));"+
+"   float ws=(1.-l)*(1.-l),wh=l*l,wm=1.-ws-wh;"+
+"   s+=uFxP0.x*.6*(uFxShadow*ws+uFxMid*wm+uFxHigh*wh);}"+
+"  else s*=vec3(1.+uFxP0.x*.22,1.+uFxP0.x*.06,1.-uFxP0.x*.22);}"+
+" else if(uFxKind==5){float l=dot(s,vec3(.299,.587,.114));"+
+"  vec3 tri=l<.5?vec3(40.+l*300.,25.+l*210.,70.+l*180.)/255."+
+"   :vec3(115.+(l-.5)*280.,77.+(l-.5)*320.,115.+(l-.5)*240.)/255.;"+
+"  s=mix(s,tri,uFxP0.x*.75);}"+
+" outColor=vec4(toLin(s),src.a);return;}\n"+
 /* mode 9: decode copy sRGB upload -> linear FBO */
 "outColor=vec4(toLin(c),src.a);}";
 let _gpu=null,_gpuTried=false,_gpuFail="";
@@ -3022,7 +3164,8 @@ function gpuInit(){if(_gpuTried)return _gpu;_gpuTried=true;
    gl.texParameteri(target,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
    gl.texParameteri(target,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
    return{tex:t,w:0,h:0,fmt:""}};
-  const U={};["uSrc","uCurve","uCube","uBlur1","uBlur2","uMode","uStages",
+  const U={};["uSrc","uCurve","uCube","uFxCurve","uFxKind","uFxP0",
+   "uFxShadow","uFxMid","uFxHigh","uBlur1","uBlur2","uMode","uStages",
    "uInputSrgb","uRes","uDir","uTexel","uBright","uContrast","uSat",
    "uHue","uSepia","uVig","uHsl","uWheel","uLutK","uLutCon","uLutSat",
    "uLutBright","uLutFade","uCubeK","uLutTint","uLutSh","uLutHi",
@@ -3034,12 +3177,13 @@ function gpuInit(){if(_gpuTried)return _gpu;_gpuTried=true;
   _gpu={cv,gl,prog,U,maxTex:gl.getParameter(gl.MAX_TEXTURE_SIZE),
    fmt:gpuFloatFormat(!!extF,!!extH),
    src:mkTex(gl.TEXTURE_2D),curve:mkTex(gl.TEXTURE_2D),
+   fxCurve:mkTex(gl.TEXTURE_2D),
    cube:mkTex(gl.TEXTURE_3D),ping:[mkTex(gl.TEXTURE_2D),mkTex(gl.TEXTURE_2D)],
    pyrA:[0,1,2,3].map(()=>mkTex(gl.TEXTURE_2D)),
    pyrB:[0,1,2,3].map(()=>mkTex(gl.TEXTURE_2D)),
    blur2:mkTex(gl.TEXTURE_2D),fbo:gl.createFramebuffer(),
    curveKey:"",cubeRef:null,uploads:0,readbacks:0};
-  [_gpu.curve].forEach(slot=>{
+  [_gpu.curve,_gpu.fxCurve].forEach(slot=>{
    gl.bindTexture(gl.TEXTURE_2D,slot.tex);
    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,
     new Uint8Array([0,0,0,255]));slot.w=1;slot.h=1});
@@ -3120,12 +3264,19 @@ function _gpuDraw(mode,u,W,H,opt){
  gl.uniform1f(U.uCasPeak,opt.casPeak||0);
  gl.uniform1f(U.uMix,opt.mix||0);
  gl.uniform1f(U.uFaceAmt,opt.faceAmt||0);
+ const fxu=opt.fx||null;
+ gl.uniform1i(U.uFxKind,fxu?fxu.kind:0);
+ gl.uniform4fv(U.uFxP0,fxu?fxu.p0:[0,0,0,0]);
+ gl.uniform3fv(U.uFxShadow,fxu?fxu.shadow:[0,0,0]);
+ gl.uniform3fv(U.uFxMid,fxu?fxu.mid:[0,0,0]);
+ gl.uniform3fv(U.uFxHigh,fxu?fxu.high:[0,0,0]);
  gl.viewport(0,0,W,H);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
 function _gpuBindStatics(){
  const G=_gpu,gl=G.gl,U=G.U;
  _gpuBind(G.curve,1,U.uCurve);
  gl.activeTexture(gl.TEXTURE0+2);
  gl.bindTexture(gl.TEXTURE_3D,G.cube.tex);gl.uniform1i(U.uCube,2);
+ _gpuBind(G.fxCurve,5,U.uFxCurve);
  gl.activeTexture(gl.TEXTURE0)}
 function _gpuBlitBack(cv){
  const G=_gpu,o=cv.getContext("2d");
@@ -3141,11 +3292,20 @@ function _gpuGradeTextures(grade){
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,1,0,gl.RGBA,
    gl.UNSIGNED_BYTE,p.data);G.curveKey=key}
  if(grade.lutCube&&G.cubeRef!==grade.lutCube){
-  const p=packCubeTex(grade.lutCube);if(!p)return false;
   gl.activeTexture(gl.TEXTURE0+2);gl.bindTexture(gl.TEXTURE_3D,G.cube.tex);
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
-  gl.texImage3D(gl.TEXTURE_3D,0,gl.RGBA,p.size,p.size,p.size,0,gl.RGBA,
-   gl.UNSIGNED_BYTE,p.data);G.cubeRef=grade.lutCube}
+  let p=packCubeTex(grade.lutCube,G.cubeHalfOk===false?"byte":"half");
+  if(!p)return false;
+  if(p.fmt==="RGBA16F"){
+   gl.texImage3D(gl.TEXTURE_3D,0,gl.RGBA16F,p.size,p.size,p.size,0,
+    gl.RGBA,gl.HALF_FLOAT,p.data);
+   if(gl.getError()!==gl.NO_ERROR){G.cubeHalfOk=false;
+    p=packCubeTex(grade.lutCube,"byte");
+    gl.texImage3D(gl.TEXTURE_3D,0,gl.RGBA,p.size,p.size,p.size,0,
+     gl.RGBA,gl.UNSIGNED_BYTE,p.data)}}
+  else gl.texImage3D(gl.TEXTURE_3D,0,gl.RGBA,p.size,p.size,p.size,0,
+   gl.RGBA,gl.UNSIGNED_BYTE,p.data);
+  G.cubeFmt=p.fmt;G.cubeRef=grade.lutCube}
  return true}
 /* 4-level Kawase glow pyramid from the current linear texture.
    Leaves the wide blur in pyrB[0] (half res) and, when alpha2 is on,
@@ -3213,6 +3373,18 @@ function gpuChainRun(cv,spec){
       grade:st.grade?grade:null,
       lutEntry:st.grade&&grade?lutById(grade.lut&&grade.lut.id):null});
      _gpuDraw(0,u,W,H,{stages:st.bits,inputSrgb:curIsSrgb})}
+    else if(st.kind==="fxcolor"){
+     if(st.fx.luts){const data=new Uint8Array(256*4);
+      for(let i=0;i<256;i++){data[i*4]=st.fx.luts[0][i];
+       data[i*4+1]=st.fx.luts[1][i];data[i*4+2]=st.fx.luts[2][i];
+       data[i*4+3]=255}
+      gl.activeTexture(gl.TEXTURE0+5);
+      gl.bindTexture(gl.TEXTURE_2D,G.fxCurve.tex);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,1,0,gl.RGBA,
+       gl.UNSIGNED_BYTE,data);
+      _gpuBind(cur,0,G.U.uSrc);_gpuBindStatics()}
+     _gpuDraw(10,gpuBuildUniforms({}),W,H,{fx:st.fx})}
     else if(st.kind==="decode")
      _gpuDraw(9,gpuBuildUniforms({}),W,H,null);
     else if(st.kind==="cas"){const cp=casParams(st.amount);
@@ -3230,6 +3402,30 @@ function gpuChainRun(cv,spec){
    cur=next;curIsSrgb=false}
   return false;
  }catch(e){return false}}
+/* Diagnostics for the last segmented graph run (overlay, #3e).
+   readbacks = getImageData readbacks inside GPU passes: always 0;
+   blits = final drawImage back per GPU segment. */
+let _gpuDiag={gpuSegments:0,cpuFx:[],adjCpu:false,stages:0,
+ uploads:0,blits:0,readbacks:0,fmt:"",cubeFmt:"",at:0};
+function gpuSegmentedRun(cv,spec,cpuFxFn,adjCpuFn){
+ const plan=gpuSegmentPlan(spec);
+ if(!plan.segments.length)return true;
+ if(!gpuAvailable())return false;
+ let stages=0,uploads=0,blits=0;
+ for(const seg of plan.segments){
+  if(seg.kind==="adjCpu"){if(adjCpuFn)adjCpuFn();continue}
+  if(seg.kind==="cpuFx"){cpuFxFn(seg.fx);continue}
+  const sp=gpuStagePlan(seg.spec);
+  if(!sp.ok)return false;
+  if(!sp.stages.length)continue;
+  if(!gpuChainRun(cv,seg.spec))return false;
+  stages+=sp.stages.length;uploads+=sp.uploads;blits++}
+ _gpuDiag={gpuSegments:plan.gpuSegments,cpuFx:plan.cpuFx,
+  adjCpu:plan.adjCpu,stages,uploads,blits,
+  readbacks:plan.readbacksBetweenPasses,
+  fmt:_gpu?_gpu.fmt:"",cubeFmt:_gpu?_gpu.cubeFmt||"":"",at:Date.now()};
+ if(typeof updateGpuDiagBadge==="function")updateGpuDiagBadge();
+ return true}
 function gpuAdjPass(cv,adj){
  if(adjIsNeutral(adj))return true;
  if(adj&&adj.blur)return false;
@@ -3377,10 +3573,25 @@ function effectiveAdj(c){const a={...c.adj},e=c.enhance,r=c.retouch;
  if(e&&e.on){if(e.hdr){a.bright+=4;a.contrast+=18;a.sat+=22}if(e.deblur)a.blur=Math.max(0,a.blur-1)}return a}
 function effectiveQuality(c){const q={...clipQuality(c)},e=c.enhance;if(_expEnhancePreview){q.sharpen=Math.max(q.sharpen,62);q.detail=Math.max(q.detail,58);q.denoise=Math.max(q.denoise,18)}if(e&&e.on){q.sharpen=Math.max(q.sharpen,55);q.detail=Math.max(q.detail,50);q.denoise=Math.max(q.denoise,20);if(e.deblur){q.sharpen=Math.min(100,q.sharpen+25);q.detail=Math.min(100,q.detail+20)}}return q}
 function makeClip(type,src,name,dur){return{id:uid++,type,src,name,dur:dur||4,inPoint:0,speed:1,adj:defaultAdj(),quality:defaultQuality(),enhance:defaultEnhance(),retouch:defaultRetouch(),animIn:"none",animOut:"none",animDur:0.6,shake:0,mask:"none",maskSize:84,maskInvert:false,maskFeather:0,blend:"source-over",speedCurve:"none",trans:"none",transDir:"auto",grade:defaultGrade(),fx:[],vol:1,muted:false,kf:{pos:[],scale:[],opacity:[],rot:[]},kfBase:{x:0,y:0,scale:1,opacity:1,rot:0},kfEase:"easeInOut",kfBezier:{x1:.42,y1:0,x2:.58,y2:1},media:null,mediaReady:false}}
+/* v28 #5: user blob: video -> 120x90 JPEG thumbPoster frame, so the
+   timeline strip is a div background, never an inline <video> (which
+   Android WebView paints with a grey play icon). Plate clips keep
+   their shipped .jpg poster. Tainted/failed capture -> gradient. */
+function captureClipThumb(c,v){try{
+ if(!c||c.type!=="video"||!v||!v.videoWidth||!v.videoHeight)return false;
+ if(c._thumbFor===c.src&&c.thumbPoster)return true;
+ const cv=document.createElement("canvas");cv.width=120;cv.height=90;
+ const x=cv.getContext("2d"),s=Math.max(120/v.videoWidth,90/v.videoHeight),
+  w=v.videoWidth*s,hh=v.videoHeight*s;
+ x.drawImage(v,(120-w)/2,(90-hh)/2,w,hh);
+ c.thumbPoster=cv.toDataURL("image/jpeg",.72);c._thumbFor=c.src;
+ if(typeof refreshTimeline==="function")refreshTimeline();return true
+}catch(e){return false}}
 function loadMedia(c){if(c&&c._proxySrc!==c.src){clearClipProxy(c);c._proxySrc=c.src}
+ if(c&&c._thumbFor&&c._thumbFor!==c.src){c.thumbPoster=null;c._thumbFor=null}
  if(!c.src){c.media=null;c.mediaReady=false;return}if(c.type==="image"){const im=new Image();im.crossOrigin="anonymous";im.onload=()=>{c.media=im;c.mediaReady=true;render()};im.src=c.src}
  else{if(c.media&&c.media.pause)try{c.media.pause()}catch(e){} detachClipAudioNode(c);
- const v=document.createElement("video");v.src=c.src;v.muted=true;v.playsInline=true;v.preload="auto";v.onloadeddata=()=>{c.media=v;c.mediaReady=true;render()};v.onseeked=()=>render();c.media=v}}
+ const v=document.createElement("video");v.src=c.src;v.muted=true;v.playsInline=true;v.preload="auto";v.onloadeddata=()=>{c.media=v;c.mediaReady=true;if(!/plate-\d+\.mp4/.test(c.src||""))captureClipThumb(c,v);render()};v.onseeked=()=>render();c.media=v}}
 
 /* ===== v27 batch3: proxy-first runtime =====
    Import (addMediaFile / replace / relink) generates a 540/720 proxy in
@@ -3413,6 +3624,23 @@ function updateProxyBadge(){
  const cur=(typeof clipAt==="function"&&typeof S!=="undefined")?clipAt(S.time):null;
  const txt=cur?proxyBadgeFor(cur.clip):"";
  if(txt!==_proxyBadgeText){_proxyBadgeText=txt;
+  el.textContent=txt;el.hidden=!txt}}
+/* v28 #3e: GPU diagnostics overlay — stages/uploads/readbacks
+   (0 between FBO passes), CPU-only fx names, chain + LUT format.
+   DOM badge only: never baked into preview canvas or export. */
+function gpuDiagText(d){
+ d=d||_gpuDiag;
+ return T("gpuDiagText")
+  .replace("{stages}",d.stages).replace("{uploads}",d.uploads)
+  .replace("{readbacks}",d.readbacks)
+  .replace("{cpu}",d.cpuFx&&d.cpuFx.length?d.cpuFx.join(","):T("gpuDiagNone"))
+  .replace("{fmt}",(d.fmt||"GPU")+(d.cubeFmt?" + LUT "+d.cubeFmt:""))}
+let _gpuDiagBadgeText="";
+function updateGpuDiagBadge(){
+ const el=document.getElementById("gpuDiagBadge");if(!el)return;
+ const on=typeof SETTINGS!=="undefined"&&SETTINGS.gpuDiag===true&&_gpuDiag.at>0;
+ const txt=on?gpuDiagText():"";
+ if(txt!==_gpuDiagBadgeText){_gpuDiagBadgeText=txt;
   el.textContent=txt;el.hidden=!txt}}
 function clearClipProxy(c){
  if(!c)return;c._proxyToken=(c._proxyToken||0)+1;
@@ -4019,7 +4247,7 @@ function referencedMids(){const keep=new Set();
  return keep}
 
 /* undo */
-function snapshot(){return JSON.stringify({clips:S.clips.map(c=>({...c,src:persistSrc(c.src),mid:c.mid||null,_mediaMissing:false,media:null,mediaReady:false,_audSrcNode:null,_audGain:null,_audEl:null,_audFailed:false,_audRemote:false,vol:c.vol==null?1:c.vol,muted:!!c.muted})),layers:S.layers.map(l=>({...normalizeLayerV9(l),src:persistSrc(l.src),mid:l.mid||null,_mediaMissing:false,media:null})),beats:S.beats,title:S.title,ratio:S.ratio,bg:S.bg,proj:{customW:S.customW,customH:S.customH,ratioLabel:S.ratioLabel,fps:(()=>{try{return SETTINGS.expFps}catch(e){return 30}})(),res:(()=>{try{return SETTINGS.expRes}catch(e){return 1080}})()},audioTracks:(S.audioTracks||[]).map(t=>({id:t.id,name:t.name,start:t.start||0,kind:t.kind||"loop",fx:t.fx||"normal",rate:t.rate||1,inPoint:t.inPoint||0,dur:t.dur==null?null:t.dur,volume:t.volume,muted:!!t.muted,fadeIn:t.fadeIn||0,fadeOut:t.fadeOut||0,isVoice:!!t.isVoice,duck:t.duck!==false,loopId:t.loopId||null,mid:t.mid||null,src:persistSrc(t.src)}))})}
+function snapshot(){return JSON.stringify({clips:S.clips.map(c=>({...c,src:persistSrc(c.src),mid:c.mid||null,_mediaMissing:false,media:null,mediaReady:false,thumbPoster:null,_thumbFor:null,_audSrcNode:null,_audGain:null,_audEl:null,_audFailed:false,_audRemote:false,vol:c.vol==null?1:c.vol,muted:!!c.muted})),layers:S.layers.map(l=>({...normalizeLayerV9(l),src:persistSrc(l.src),mid:l.mid||null,_mediaMissing:false,media:null})),beats:S.beats,title:S.title,ratio:S.ratio,bg:S.bg,proj:{customW:S.customW,customH:S.customH,ratioLabel:S.ratioLabel,fps:(()=>{try{return SETTINGS.expFps}catch(e){return 30}})(),res:(()=>{try{return SETTINGS.expRes}catch(e){return 1080}})()},audioTracks:(S.audioTracks||[]).map(t=>({id:t.id,name:t.name,start:t.start||0,kind:t.kind||"loop",fx:t.fx||"normal",rate:t.rate||1,inPoint:t.inPoint||0,dur:t.dur==null?null:t.dur,volume:t.volume,muted:!!t.muted,fadeIn:t.fadeIn||0,fadeOut:t.fadeOut||0,isVoice:!!t.isVoice,duck:t.duck!==false,loopId:t.loopId||null,mid:t.mid||null,src:persistSrc(t.src)}))})}
 function pushHistory(){S.history.push(snapshot());if(S.history.length>60)S.history.shift();S.future=[]}
 function restore(json){const o=JSON.parse(json);S.clips=o.clips||[];S.layers=o.layers||[];S.beats=o.beats||[];S.title=o.title||"Project";S.ratio=o.ratio||"9:16";S.bg=o.bg||S.bg;if(o.proj){S.customW=o.proj.customW;S.customH=o.proj.customH;S.ratioLabel=o.proj.ratioLabel||S.ratio;try{if(o.proj.fps)SETTINGS.expFps=o.proj.fps;if(o.proj.res)SETTINGS.expRes=o.proj.res;saveSettings()}catch(e){}}else S.ratioLabel=S.ratio;if(o.audioTracks)S.audioTracks=o.audioTracks.filter(t=>t.loopId||t.src||t.mid).map(t=>({...t,buffer:null,_buf:null,_src:null,_gain:null}));
  S.clips.forEach(c=>{normalizeClipKf(c);if(c.vol==null)c.vol=1;if(c.muted==null)c.muted=false;c._mediaMissing=false;
@@ -4174,6 +4402,45 @@ function ffxMapLabel(type,hasParams,notes){
  if(!FFX_NATIVE_TYPES.has(type))return"Approximation";
  if(type!=="invert"&&!hasParams)return"Approximation";
  return"Native"}
+/* v28 #8: benign .ffx params must not demote an exact-math effect
+   from Native. Benign = preview-only / UI / group-header metadata, or
+   a known parameter sitting at its identity value (per-channel
+   Exposure 0/0/1, Jitter 0, Colorize with 0 saturation, legacy off).
+   Anything else unmapped still demotes honestly. */
+const FFX_BENIGN_NAMES=new Set(["","use legacy","channels","channels:",
+ "channel","compare","compare mode","wipe/slide","edit mocha","mocha",
+ "load preset","save preset","help","presets","effect presets & docs",
+ "placeholder","positions & colors","master","red","green","blue",
+ "channel range","colorize","view mask / matte","host layer",
+ "matte from layer","matte from path","quality","subpixel","show"]);
+function ffxBenignParam(p,type,inst){
+ if(!p)return true;
+ const name=(p.name||"").trim().toLowerCase(),v=p.vals&&p.vals[0];
+ if(FFX_BENIGN_NAMES.has(name)){
+  if(name==="use legacy")return !v; /* legacy math differs when on */
+  return true}
+ if(/^color \d+$/.test(name)&&p.kind==="scalar"&&!v)return true;
+ if(type==="exposure"&&/^(red|green|blue) (exposure|offset)$/.test(name))
+  return !v;
+ if(type==="exposure"&&/^(red|green|blue) gamma correction$/.test(name))
+  return v===1;
+ if(name==="jitter"||name==="ramp scatter")return !v;
+ if(name==="preserve luminosity")return !v;
+ if(/^colorize /.test(name)&&inst){
+  const sat=inst.params.find(q=>(q.name||"").toLowerCase()==="colorize saturation");
+  return !sat||!sat.vals[0]}
+ return false}
+function ffxRawLeft(inst,used,type){
+ return inst.params.filter(p=>!used.has(p.mn)&&
+  !ffxBenignParam(p,type,inst)).length}
+/* v28 #8: ldat animated float curve, linear between key values over
+   the effect bar (frac 0..1). Pure. */
+function ffxAnimAt(keys,frac){
+ if(!keys||!keys.length)return 0;
+ if(keys.length===1)return keys[0];
+ const x=Math.max(0,Math.min(1,frac||0))*(keys.length-1),
+  i=Math.min(keys.length-2,Math.floor(x));
+ return keys[i]+(keys[i+1]-keys[i])*(x-i)}
 function ffxLabelCounts(mapped,unmapped,disabled){
  const c={Native:0,Approximation:0,Unsupported:(unmapped||[]).length,
   Disabled:(disabled||[]).length};
@@ -4297,8 +4564,12 @@ function ffxReadInstances(buf){
    for(let o=start;o+8<=c.e&&vals.length<12;o+=8){
     const v=dv.getFloat64(o,false);vals.push(Number.isFinite(v)?_ffxRound(v):0)}
    if(!vals.length)continue;
-   const kind=c.e-c.s>=96?"color":c.e-c.s>=48?"point":"scalar";
-   params.push({mn,suffix:mn.split("-").pop(),name:dispNames[mn]||"",vals,kind})}
+   /* v28 #8: ldat = animated values; a long key list must not be
+      misread as a colour by byte length. Basic float curve kept. */
+   const kind=c.tag==="ldat"?"scalar":
+    c.e-c.s>=96?"color":c.e-c.s>=48?"point":"scalar";
+   params.push({mn,suffix:mn.split("-").pop(),name:dispNames[mn]||"",vals,kind,
+    ...(c.tag==="ldat"&&vals.length>1?{anim:true,keys:vals.slice()}:{})})}
   return params}
  const instances=[];
  const sspcs=chunks.filter(c=>c.tag==="LIST"&&c.form==="sspc");
@@ -4326,7 +4597,8 @@ function ffxReadInstances(buf){
       const v=dv.getFloat64(o,false);vals.push(Number.isFinite(v)?_ffxRound(v):0)}
      if(vals.length)params=[{mn:desc.paramLeaf||desc.leaf,
       suffix:(desc.paramLeaf||"").split("-").pop(),
-      name:sn?ffxUtf8(buf,sn.s,sn.e):"",vals,kind:"scalar"}]}}
+      name:sn?ffxUtf8(buf,sn.s,sn.e):"",vals,kind:"scalar",
+      ...(val.tag==="ldat"&&vals.length>1?{anim:true,keys:vals.slice()}:{})}]}}
    instances.push({matchname:desc.leaf,display:desc.leaf,tdix:desc.tdix,
     enabled:true,style:false,params})})}
  /* layer styles: "<style>/enabled" tdmn followed by its tdgp group,
@@ -4444,6 +4716,39 @@ function ffxMapParams(type,inst){
   const span=a<=5?a*22:Math.min(64,a*.4);
   return{params:{span:_ffxClamp(span,2,72),angle:byName("Angle")||0},
    intensity:100,notes,used}}
+ case"vignette":{ /* v28 #8: CS Vignette centre/amount/size/feather */
+  let amt=byName("Amount","Vignette Amount","Intensity","Opacity");
+  const pt=ps.find(p=>/^(center|centre|vignette center)$/i.test(p.name||"")&&p.kind==="point");
+  if(pt)used.add(pt.mn);
+  if(amt==null&&!pt)break;
+  if(amt!=null&&Math.abs(amt)>1.5)amt=amt/100; /* percent form */
+  /* AE points are stored in comp-height units: a 16:9 centre reads
+     [0.889,0.5]. Normalise that (and any x>1) back to 0..1. */
+  let cx=.5,cy=.5;
+  if(pt){cx=pt.vals[0];cy=pt.vals[1];
+   if(cx>1)cx=cx/(16/9);
+   else if(Math.abs(cx-.889)<.02&&Math.abs(cy-.5)<.02)cx=.5;
+   cx=_ffxClamp(cx,0,1);cy=_ffxClamp(cy,0,1)}
+  const size=byName("Radius","Size","Vignette Size"),
+   feather=byName("Feather","Softness","Roundness"),col=colorOf("Color");
+  return{params:{amount:_ffxClamp(amt==null?.6:amt,-1,1),cx:_ffxRound(cx),
+   cy:_ffxRound(cy),...(size!=null?{size:_ffxClamp(Math.abs(size)>1.5?size/100:size,.05,2)}:{}),
+   ...(feather!=null?{feather:_ffxClamp(Math.abs(feather)>1.5?feather/100:feather,0,1)}:{}),
+   ...(col?{color:col}:{})},
+   intensity:Math.round(_ffxClamp(Math.abs(amt==null?.6:amt),0,1)*100),notes,used}}
+ case"tint":{const blk=colorOf("Map Black To"),wht=colorOf("Map White To"),
+   amt=byName("Amount");
+  if(!blk&&!wht&&amt==null)break;
+  return{params:{black:(blk||[0,0,0,1]).slice(0,3),
+   white:(wht||[255,255,255,1]).slice(0,3),
+   amount:_ffxClamp((amt==null?100:amt)/100,0,1)},intensity:100,notes,used}}
+ case"levels":{const ib=byName("Input Black"),iw=byName("Input White"),
+   gm=byName("Gamma"),ob=byName("Output Black"),ow=byName("Output White");
+  if(ib==null&&iw==null&&gm==null&&ob==null&&ow==null)break;
+  const norm=v=>v==null?null:_ffxClamp(v>1.5?v/255:v,0,1);
+  return{params:{levels:{ib:norm(ib)??0,iw:norm(iw)??1,
+   gamma:_ffxClamp(gm==null?1:gm,.1,10),ob:norm(ob)??0,ow:norm(ow)??1}},
+   intensity:100,notes,used}}
  case"fill":{const col=colorOf("color","Color");if(!col)break;
   const op=byName("opacity","Opacity");
   return{params:{color:col,opacity:_ffxClamp((op==null?100:op)/100,0,1)},
@@ -4499,7 +4804,7 @@ function parseFFXEffects(buf){
   const label=inst.style?inst.matchname:(inst.display||inst.matchname);
   found.push(inst.matchname);paramCount+=inst.params.length;
   if(!inst.enabled){disabled.push(label);continue}
-  let type,params={},intensity=null,notes=[];
+  let type,params={},intensity=null,notes=[],anim=null; /* v28 #8 */
   if(inst.style){const sf=ffxStyleFx(inst);
    if(!sf){unmapped.push(label);continue}
    type=sf.type;params=sf.params;intensity=sf.intensity;notes=sf.notes}
@@ -4510,8 +4815,10 @@ function parseFFXEffects(buf){
      inst.params.length+"): "+names.slice(0,8).join(", ")+(names.length>8?"…":""));
     continue}
    const r=ffxMapParams(type,inst);params=r.params;intensity=r.intensity;notes=r.notes;
-   const rawLeft=inst.params.length-r.used.size;
-   if(rawLeft>0)notes.push(rawLeft+" raw param(s) read, not mapped")}
+   const rawLeft=ffxRawLeft(inst,r.used,type); /* v28 #8 benign ignored */
+   if(rawLeft>0)notes.push(rawLeft+" raw param(s) read, not mapped");
+   for(const p of inst.params)if(p.anim&&r.used.has(p.mn)){
+    (anim=anim||{})[p.name||p.mn]=p.keys}}
   approximations.push(...notes.map(n=>label+": "+n));
   const repeat=seenType[type]||0;seenType[type]=repeat+1;
   mapped.push({id:uid++,type,src:label,
@@ -4519,6 +4826,7 @@ function parseFFXEffects(buf){
    ...(notes.length?{mapNotes:notes.slice()}:{}),
    intensity:intensity==null?mappedFxIntensity(type,repeat):intensity,on:true,
    ...(Object.keys(params).length?{params}:{}),
+   ...(anim?{anim}:{}),
    ...(type==="proshake"?{style:/twitch/i.test(inst.matchname)?"hardTwitch":
      /swing/i.test(inst.matchname)?"swing":/zoom/i.test(inst.matchname)?"zoomPunch":"hardTwitch",
      speed:1,seed:7+mapped.length*13}:{})})}
@@ -4535,7 +4843,10 @@ function ffxReportLines(fileName,sizeKB,r){
   "",
   "Mapped to Nalox equivalents ("+r.mapped.length+") \u2014 these really render in preview + export, with the file's own values:",
   ...r.mapped.map((f,i)=>(i+1)+". ["+(f.mapLabel||"Approximation")+"] "+f.src+"  \u2192  "+fxLabel(f)+" ("+f.intensity+"%)"+
-   (f.params?"  ["+ffxParamSummary(f.params)+"]":"")),
+   (f.params?"  ["+ffxParamSummary(f.params)+"]":"")+
+   (f.anim?"  [animated "+Object.entries(f.anim).map(([n,ks])=>
+     n+" "+ks[0]+"\u2192"+ks[ks.length-1]).join(", ")+
+     ", curve over the effect bar]":"")),
   ...(r.disabled.length?["","\u26a0 [Disabled] in the file ("+r.disabled.length+") \u2014 NOT applied: "+
    r.disabled.join(", ")]:[]),
   ...(r.unmapped.length?["","\u26a0 [Unsupported] Not mapped honestly ("+r.unmapped.length+"):",
@@ -4694,6 +5005,12 @@ function applyProShake(cv,fx,local){
  o.restore()}
 
 function applyFxOne(cv,fx,t,local){
+ /* v28 #8: ldat animated float scales this effect over its bar */
+ if(fx.anim){const ks=Object.values(fx.anim)[0];
+  if(ks&&ks.length>1&&ks[0]){const span=fx._span||fx.animDur||2;
+   const f=Math.max(0,Math.min(2,
+    ffxAnimAt(ks,(local||0)/span)/ks[0]));
+   if(Math.abs(f-1)>.001)fx={...fx,intensity:fx.intensity*f}}}
  const k=fx.intensity/100,W=cv.width,H=cv.height,o=cv.getContext("2d");
  if(k<=0)return;
  switch(fx.type){
@@ -4718,12 +5035,12 @@ function applyFxOne(cv,fx,t,local){
   const bw=Math.max(2,W>>1),bh=Math.max(2,H>>1);
   if(_fxTmp2.width!==bw||_fxTmp2.height!==bh){_fxTmp2.width=bw;_fxTmp2.height=bh}
   const bg=_fxTmp2.getContext("2d");bg.clearRect(0,0,bw,bh);bg.drawImage(_fxTmp,0,0,bw,bh);
-  const col=pr.color,tint=col&&(col[0]<248||col[1]<248||col[2]<248);
+  const tint=glowTintFromColor(pr.color);
   fxPixels(_fxTmp2,d=>{for(let i=0;i<d.length;i+=4){
    const lum=(d[i]*.299+d[i+1]*.587+d[i+2]*.114)/255;
    const f=lum<=thr?0:Math.min(1,(lum-thr)/Math.max(.05,1-thr));
    d[i]*=f;d[i+1]*=f;d[i+2]*=f;
-   if(tint){d[i]*=col[0]/255;d[i+1]*=col[1]/255;d[i+2]*=col[2]/255}}});
+   d[i]*=tint[0];d[i+1]*=tint[1];d[i+2]*=tint[2]}});
   o.save();o.globalCompositeOperation="screen";
   o.filter=`blur(${radius*.6}px)`;o.globalAlpha=Math.min(.92,strength*.9);
   o.drawImage(_fxTmp2,0,0,W,H);
@@ -4733,12 +5050,20 @@ function applyFxOne(cv,fx,t,local){
   if(pr)fxFilter(cv,`hue-rotate(${pr.hue*k}deg) saturate(${100+pr.sat*k}%) brightness(${100+(pr.light||0)*.5*k}%)`);
   else fxFilter(cv,`hue-rotate(${-14*k}deg) saturate(${100+k*75}%) contrast(${100+k*22}%)`);break}
  case"vibrance":{const pr=fx.params;
+  if(gpuChainRun(cv,{fx:[fx]}))break;
   fxPixels(cv,d=>{for(let i=0;i<d.length;i+=4){
    const r=d[i],g=d[i+1],b=d[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b),avg=(r+g+b)/3;
    const amt=pr?k*((pr.vibrance||0)*.0055*(1-(mx-mn)/255)+(pr.sat||0)*.0035)
     :k*.55*(1-(mx-mn)/255);
    d[i]=r+(r-avg)*amt;d[i+1]=g+(g-avg)*amt;d[i+2]=b+(b-avg)*amt}});break}
  case"curves":case"levels":{const pr=fx.params;
+  if(gpuChainRun(cv,{fx:[fx]}))break;
+  if(pr&&pr.levels){const L=pr.levels,lut=new Uint8ClampedArray(256);
+   for(let i=0;i<256;i++){let x=(i/255-L.ib)/Math.max(.01,L.iw-L.ib);
+    x=Math.max(0,Math.min(1,x));x=Math.pow(x,1/L.gamma);
+    const y=(L.ob+(L.ow-L.ob)*x)*255;lut[i]=i+(y-i)*k}
+   fxPixels(cv,d=>{for(let i=0;i<d.length;i+=4){
+    d[i]=lut[d[i]];d[i+1]=lut[d[i+1]];d[i+2]=lut[d[i+2]]}});break}
   if(pr&&pr.lut){const expand=a=>{const l=new Uint8ClampedArray(256);
     for(let i=0;i<256;i++){const x=i/255*32,j=Math.min(31,Math.floor(x));
      l[i]=a[j]+(a[j+1]-a[j])*(x-j)}return l};
@@ -4754,17 +5079,27 @@ function applyFxOne(cv,fx,t,local){
   if(pr)fxFilter(cv,`brightness(${100+pr.brightness*.5*k}%) contrast(${100+pr.contrast*k}%)`);
   else fxFilter(cv,`brightness(${100+k*8}%) contrast(${100+k*38}%)`);break}
  case"exposure":{const pr=fx.params;
+  if(gpuChainRun(cv,{fx:[fx]}))break;
   if(pr){const stops=Math.max(-1.5,Math.min(1.5,pr.exposure*k));
    fxFilter(cv,`brightness(${Math.pow(2,stops)*100}%) contrast(${100+((pr.gamma||1)-1)*40*k}%)`);
    if(Math.abs(pr.offset||0)>.001){const off=pr.offset*255*k;
     fxPixels(cv,d=>{for(let i=0;i<d.length;i+=4){d[i]+=off;d[i+1]+=off;d[i+2]+=off}})}}
   else fxFilter(cv,`brightness(${100+k*18}%) contrast(${100+k*5}%) saturate(${100+k*6}%)`);break}
- case"tint":fxFilter(cv,`sepia(${k*55}%) hue-rotate(${-12*k}deg) saturate(${100-k*25}%)`);break;
- case"tritone":fxPixels(cv,d=>{for(let i=0;i<d.length;i+=4){
+ case"tint":{const pr=fx.params;
+  if(pr&&pr.black&&pr.white){const amt=k*(pr.amount==null?1:pr.amount);
+   fxPixels(cv,d=>{for(let i=0;i<d.length;i+=4){
+    const l=(d[i]*.299+d[i+1]*.587+d[i+2]*.114)/255;
+    for(let c=0;c<3;c++){const m=pr.black[c]+(pr.white[c]-pr.black[c])*l;
+     d[i+c]+=(m-d[i+c])*amt}}})}
+  else fxFilter(cv,`sepia(${k*55}%) hue-rotate(${-12*k}deg) saturate(${100-k*25}%)`);
+  break}
+ case"tritone":if(gpuChainRun(cv,{fx:[fx]}))break;
+  fxPixels(cv,d=>{for(let i=0;i<d.length;i+=4){
    const l=(d[i]*.299+d[i+1]*.587+d[i+2]*.114)/255;
    const tr=l<.5?40+l*2*150:115+(l-.5)*2*140,tg=l<.5?25+l*2*105:77+(l-.5)*2*160,tb=l<.5?70+l*2*90:115+(l-.5)*2*120;
    d[i]=d[i]*(1-k*.75)+tr*k*.75;d[i+1]=d[i+1]*(1-k*.75)+tg*k*.75;d[i+2]=d[i+2]*(1-k*.75)+tb*k*.75}});break;
  case"colorbalance":{const pr=fx.params;
+  if(gpuChainRun(cv,{fx:[fx]}))break;
   if(pr)fxPixels(cv,d=>{for(let i=0;i<d.length;i+=4){
    const l=(d[i]*.299+d[i+1]*.587+d[i+2]*.114)/255;
    const ws=(1-l)*(1-l),wh=l*l,wm=1-ws-wh;
@@ -4853,10 +5188,26 @@ function applyFxOne(cv,fx,t,local){
   o.fillStyle=pat;o.fillRect(0,0,W,H);o.restore();
   if(fx.type==="filmdamage")fxFilter(cv,`contrast(${100+k*38}%) sepia(${k*22}%)`);break}
  case"tile":{fxCopyTo(cv,_fxTmp);o.save();o.clearRect(0,0,W,H);
-  const s=1+k*.9,tw=W*s/2,th=H*s/2;
-  o.drawImage(_fxTmp,0,0,tw,th);o.save();o.translate(W,0);o.scale(-1,1);o.drawImage(_fxTmp,0,0,tw,th);o.restore();
-  o.save();o.translate(0,H);o.scale(1,-1);o.drawImage(_fxTmp,0,0,tw,th);o.restore();
-  o.save();o.translate(W,H);o.scale(-1,-1);o.drawImage(_fxTmp,0,0,tw,th);o.restore();o.restore();break}
+  /* v28 #1: centre stays upright and is never overwritten. The full
+     source is drawn upright into the centre rect (last); only the
+     margin strips around it are mirrored reflections of that centre,
+     each hard-clipped to its own margin so no scale(-1,-1) quadrant
+     can paint over the face/text (the old 2x2 mirror did exactly
+     that, leaving the frame upside-down). k=0 => identity. */
+  const mx=Math.round(W*.11*k),my=Math.round(H*.065*k),cw=W-2*mx,ch=H-2*my;
+  const strip=(x,y,w,h,tx,ty,sx,sy)=>{if(w<=0||h<=0)return;o.save();
+   o.beginPath();o.rect(x,y,w,h);o.clip();o.translate(tx,ty);o.scale(sx,sy);
+   o.drawImage(_fxTmp,mx,my,cw,ch);o.restore()};
+  strip(0,my,mx,ch,2*mx,0,-1,1);            /* left margin */
+  strip(W-mx,my,mx,ch,2*(W-mx),0,-1,1);    /* right margin */
+  strip(mx,0,cw,my,0,2*my,1,-1);           /* top margin */
+  strip(mx,H-my,cw,my,0,2*(H-my),1,-1);    /* bottom margin */
+  strip(0,0,mx,my,2*mx,2*my,-1,-1);        /* corners: double mirror, clipped */
+  strip(W-mx,0,mx,my,2*(W-mx),2*my,-1,-1);
+  strip(0,H-my,mx,my,2*mx,2*(H-my),-1,-1);
+  strip(W-mx,H-my,mx,my,2*(W-mx),2*(H-my),-1,-1);
+  o.drawImage(_fxTmp,mx,my,cw,ch);         /* upright centre, drawn last */
+  o.restore();break}
  case"invert":fxFilter(cv,`invert(${Math.round(k*100)}%)`);break; /* CSS invert(a) == c+a*(255-2c), same as old pixel loop */
  case"bevel":case"stroke":case"choker":{const a=k*1.1;
   fxConvolve(cv,[-a,-a,0,-a,1, a,0,a,a],1);
@@ -4864,8 +5215,19 @@ function applyFxOne(cv,fx,t,local){
  case"proshake":case"shake":case"twitch":applyProShake(cv,fx,local==null?t:local);break
  case"flicker":{const f=.5+.5*Math.sin(t*23)+.25*Math.sin(t*41);
   fxFilter(cv,`brightness(${100+(f-.6)*k*46}%) contrast(${100+k*10}%)`);break}
- case"vignette":{o.save();const g=o.createRadialGradient(W/2,H/2,Math.min(W,H)*.30,W/2,H/2,Math.max(W,H)*.72);
-  g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,`rgba(0,0,0,${k*.85})`);
+ case"vignette":{const pr=fx.params||{};o.save();
+  /* v28 #8: file centre/amount/size/feather/colour when imported;
+     amount already folded into intensity, k carries it. Negative
+     amount = light vignette (screen), positive = dark. */
+  const cx=(pr.cx==null?.5:pr.cx)*W,cy=(pr.cy==null?.5:pr.cy)*H,
+   size=pr.size==null?1:pr.size,feather=pr.feather==null?.55:pr.feather,
+   r0=Math.min(W,H)*.30*size*(1-feather*.6),
+   r1=Math.max(W,H)*.72*size,col=pr.color||[0,0,0],
+   light=(pr.amount||0)<0;
+  if(light)o.globalCompositeOperation="screen";
+  const g=o.createRadialGradient(cx,cy,Math.max(1,r0),cx,cy,Math.max(r0+1,r1));
+  g.addColorStop(0,`rgba(${col[0]},${col[1]},${col[2]},0)`);
+  g.addColorStop(1,`rgba(${col[0]},${col[1]},${col[2]},${Math.min(1,k*.85)})`);
   o.fillStyle=g;o.fillRect(0,0,W,H);o.restore();break}
  case"lightsweep":case"lightrays":{o.save();o.globalCompositeOperation="screen";
   const p=((t*.35)%1.4)-.2,x=p*(W+H);
@@ -4926,7 +5288,7 @@ function renderClipWithFx(c,W,H,tr,tBlur,local){
     quality, enhance, grade, fx stack (fxStackSignature), size, transform,
     transition blur and the source-frame/time bucket — a hit is pixel-equal
     to recomputing, so preview and export values cannot diverge. */
- const _timeFx=stack.some(f=>FX_TIME_TYPES.has(f.type));
+ const _timeFx=stack.some(f=>FX_TIME_TYPES.has(f.type)||f.anim); /* v28 #8 */
   const _dm=clipDrawMedia(c);
   const _settled=c.type==="image"||(_dm&&_dm.readyState>=2&&!_dm.seeking);
  const cacheable=_settled&&(!_timeFx||c.type==="image")&&
@@ -4950,13 +5312,19 @@ function renderClipWithFx(c,W,H,tr,tBlur,local){
   tr.dx,tr.dy,c.focusY,g);
  const _q=(qualityActive(c)||enhanceActive(c)||_expEnhancePreview)
   ?effectiveQuality(c):null;
- const _stack=stack.map(fx=>(c.enhance&&c.enhance.on&&c.enhance.stabilize&&
-  (fx.type==="proshake"||fx.type==="shake"))
-  ?{...fx,intensity:Math.round(fx.intensity*.35)}:fx);
+ const _stack=stack.map(fx=>({...fx,_span:c.dur||2, /* v28 #8 anim span */
+  ...(c.enhance&&c.enhance.on&&c.enhance.stabilize&&
+  (fx.type==="proshake"||fx.type==="shake")
+  ?{intensity:Math.round(fx.intensity*.35)}:{})}));
  _drawRaw();
- const _chained=gpuChainRun(src,{adj:{..._ea,blur:(_ea.blur||0)+(tBlur||0)},
+ const _chained=gpuSegmentedRun(src,{adj:{..._ea,blur:(_ea.blur||0)+(tBlur||0)},
   includeVig:false,fx:_stack,quality:_q,
-  grade:gradeActive(clipGrade(c))?clipGrade(c):null});
+  grade:gradeActive(clipGrade(c))?clipGrade(c):null},
+  fx=>applyFxOne(src,fx,S.time,local==null?S.time:local),
+  ()=>{g.clearRect(0,0,W,H);
+   drawWithAdj(src,g,_ea,()=>drawCover(_dm,W,H,
+    tr.scale*((c.enhance&&c.enhance.on&&c.enhance.stabilize)?1.05:1),
+    tr.dx,tr.dy,c.focusY,g),_ea.blur+(tBlur||0),false)});
  if(!_chained){g.clearRect(0,0,W,H);
  drawWithAdj(src,g,_ea,()=>drawCover(_dm,W,H,
   tr.scale*((c.enhance&&c.enhance.on&&c.enhance.stabilize)?1.05:1),
@@ -5507,13 +5875,16 @@ case"redGlitch":transGlitch={mode:"red",q,st,local};tr.dx+=(Math.sin(local*180)*
   const og=out.getContext("2d");
   og.drawImage(src,0,0);
   /* v27: adj+fx+quality+grade one GPU chain; fallback = old sequence */
-  if(!gpuChainRun(out,{adj:l.adj||null,includeVig:true,
+  if(!gpuSegmentedRun(out,{adj:l.adj||null,includeVig:true,
     fx:(l.fx||[]).filter(f=>f.on),quality:l.quality||null,
-    grade:l.grade&&gradeActive(l.grade)?l.grade:null})){
+    grade:l.grade&&gradeActive(l.grade)?l.grade:null},
+    fx=>applyFxOne(out,{...fx,_span:Math.max(.1,l.end-l.start)},t,t-l.start),
+    ()=>{og.clearRect(0,0,W,H);
+     drawWithAdj(out,og,l.adj,()=>og.drawImage(src,0,0),l.adj.blur||0,true)})){
    og.clearRect(0,0,W,H);
    if(l.adj)drawWithAdj(out,og,l.adj,()=>og.drawImage(src,0,0),l.adj.blur||0,true);
    else og.drawImage(src,0,0);
-   for(const fx of (l.fx||[]).filter(f=>f.on))applyFxOne(out,fx,t,t-l.start);
+   for(const fx of (l.fx||[]).filter(f=>f.on))applyFxOne(out,{...fx,_span:Math.max(.1,l.end-l.start)},t,t-l.start);
    if(l.quality&&(l.quality.sharpen||l.quality.denoise||l.quality.detail||l.quality.glow||l.quality.face))applyQuality(out,l.quality);
    if(l.grade&&gradeActive(l.grade))applyGradePixels(out,l.grade)}
   {const _fb=(l.mask&&l.mask!=="none"&&(l.maskFeather||0)>0)?
@@ -5537,8 +5908,10 @@ case"redGlitch":transGlitch={mode:"red",q,st,local};tr.dx+=(Math.sin(local*180)*
    const tmp=poolCanvas("adjLayer",W,H),_tg=tmp.getContext("2d");
    _tg.clearRect(0,0,W,H);_tg.drawImage(srcA,0,0);
    /* v27: adj+grade fuse into one uber draw, one upload */
-   if(!gpuChainRun(tmp,{adj:l.adj||null,includeVig:true,
-     grade:gradeActive(g)?g:null})){
+   if(!gpuSegmentedRun(tmp,{adj:l.adj||null,includeVig:true,
+     grade:gradeActive(g)?g:null},()=>{},
+     ()=>{_tg.clearRect(0,0,W,H);
+      drawWithAdj(tmp,_tg,l.adj,()=>_tg.drawImage(srcA,0,0),l.adj.blur||0,true)})){
     _tg.clearRect(0,0,W,H);
     if(l.adj&&!adjIsNeutral(l.adj))
      drawWithAdj(tmp,_tg,l.adj,()=>_tg.drawImage(srcA,0,0),l.adj.blur||0,true);
@@ -5740,7 +6113,7 @@ case"redGlitch":transGlitch={mode:"red",q,st,local};tr.dx+=(Math.sin(local*180)*
  $("#timeLabel").textContent=t.toFixed(1)+"s / "+totalDur().toFixed(1)+"s";
  const sc=$("#scrub");if(document.activeElement!==sc)sc.value=totalDur()?Math.round(t/totalDur()*1000):0;
  positionPlayhead();
- updateProxyBadge();
+ updateProxyBadge();updateGpuDiagBadge();
  if(_pt0){const _ms=performance.now()-_pt0;recordFrameSample(_ms);
   if(_proxyModeCache==="auto")proxyFrameTick(_ms)}
 }
@@ -5989,8 +6362,8 @@ function refreshTimeline(){const inner=$("#tlInner"),w=tlWidth(),PX=pxPS();inner
  const row=$("#clipRow");row.innerHTML="";row.style.width=w+"px";
  S.clips.forEach((c,i)=>{const d=document.createElement("div");d.className="clip"+(c.id===S.selClip?" sel":"")+((S.multi||[]).includes(c.id)?" multi":"");
  d.style.width=Math.max(26,c.dur*PX-3)+"px";d.dataset.cid=c.id;
- const poster=c.src?(c.type==="image"?c.src:(/plate-\d+\.mp4/.test(c.src)?c.src.replace(".mp4",".jpg"):null)):null;
- d.innerHTML=(c._mediaMissing||!c.src?`<div class="mediaMissing" title="Media missing — tap to relink">Media missing — tap to relink</div>`:(poster?`<div class="thumbStrip" style="background-image:url('${poster}')"></div>`:(c.type==="video"?`<video src="${c.src}" muted preload="metadata"></video>`:`<img src="${c.src}" alt="">`)))+
+ const poster=c.src?(c.type==="image"?c.src:(/plate-\d+\.mp4/.test(c.src)?c.src.replace(".mp4",".jpg"):(c.thumbPoster||null))):null; /* v28 #5 */
+ d.innerHTML=(c._mediaMissing||!c.src?`<div class="mediaMissing" title="Media missing — tap to relink">Media missing — tap to relink</div>`:(poster?`<div class="thumbStrip" style="background-image:url('${poster}')"></div>`:(c.type==="video"?`<div class="thumbStrip thumbPending"></div>`:`<img src="${c.src}" alt="">`)))+
  `<canvas class="wave" width="220" height="32"></canvas>`+
  ((c.freeze||c.reverse)?`<span class="badge69">${c.freeze?"FREEZE":"REVERSE"}</span>`:"")+
   (c.proxyReady&&c.proxyDims?`<span class="proxyClipBadge">PROXY ${c.proxyDims.cap}p</span>`:
@@ -6110,9 +6483,16 @@ function refreshTimeline(){const inner=$("#tlInner"),w=tlWidth(),PX=pxPS();inner
  positionPlayhead();refreshTrackBar();renderPCLists()}
 function positionPlayhead(){const ph=$("#playhead");if(ph)ph.style.left=(14+Math.min(tlWidth(),S.time*pxPS()))+"px"}
 $("#ruler").addEventListener("pointerdown",e=>{const r=$("#ruler").getBoundingClientRect();
- const move=ev=>{seekTo((ev.clientX-r.left)/pxPS())};
- move(e);const up=()=>{removeEventListener("pointermove",move);removeEventListener("pointerup",up);refreshTimeline();refreshPanel()};
- addEventListener("pointermove",move);addEventListener("pointerup",up)});
+ /* v28 #10: tap anywhere on the 30px ruler scrubs; capture keeps the
+    drag alive outside the ruler; second finger = pinch, stop scrub */
+ try{$("#ruler").setPointerCapture(e.pointerId)}catch(_){}
+ const move=ev=>{if(ev.pointerId!==e.pointerId)return;
+  seekTo(Math.max(0,(ev.clientX-r.left)/pxPS()))};
+ move(e);const up=ev=>{if(ev.pointerId!==e.pointerId)return;
+  removeEventListener("pointermove",move);removeEventListener("pointerup",up);
+  removeEventListener("pointercancel",up);refreshTimeline();refreshPanel()};
+ addEventListener("pointermove",move);addEventListener("pointerup",up);
+ addEventListener("pointercancel",up)});
 
 /* ===== v6.9 Phase 1 timeline ===== */
 function trackVisible(k){const tr=S.tracks||{};if(tr[k]&&tr[k].hide)return false;
@@ -6696,7 +7076,9 @@ if(!l){p.innerHTML='<h3 style="margin-top:0">◆ Keyframe</h3><p class="mut">No 
  else{const ab=$("#kfAddText");if(ab)ab.onclick=()=>{addTextLayerAt();openKeyframePanel()}}
  
 }
-/* v26 batch6: one reusable mask+blend control set for clip and layer */
+/* v26 batch6: one reusable mask+blend control set for clip and layer.
+   v28 #2: exactly one set is shown at a time (Clip|Layer pill). */
+let _maskTarget="clip";
 function maskBlendHTML(o,prefix,title){normalizeMaskBlend(o);
  return `<h3 style="margin-top:0">${title}</h3>
  <label>${T('maskShapeW')}</label>
@@ -7361,10 +7743,10 @@ let _lastTool=null;function refreshPanel(){const p=$("#panel"),c=selClipObj();le
   const built=buildFxPreset({name:$("#fxSaveName").value,...src,
    defaultGrade:defaultGrade()});
   if(!built)return toast(T("saveFxEmpty"),1);
-  const dropped=built.droppedLutCube;delete built.droppedLutCube;
+  const keptLut=built.keptLutCube;delete built.keptLutCube;
   const saved=addCustomPreset(built);
   renderPresets();renderHomePresets();
-  toast(T("saveFxDone")+" \u00b7 "+saved.name+(dropped?" "+T("saveFxNoLut"):""))};
+  toast(T("saveFxDone")+" \u00b7 "+saved.name+(keptLut?" \u00b7 "+T("saveFxLutKept"):""))};
  const fc=$("#fxClear");if(fc)fc.onclick=()=>{pushHistory();fxArr.length=0;refreshAll();toast("Effects cleared")};
  p.querySelectorAll("[data-fxtoggle]").forEach(b=>b.onclick=()=>{pushHistory();
   const f=fxArr[+b.dataset.fxtoggle];f.on=!f.on;refreshAll()});
@@ -7583,11 +7965,21 @@ let _lastTool=null;function refreshPanel(){const p=$("#panel"),c=selClipObj();le
  else if(activeTool==="keyframe"){try{renderKeyframePanel(p,l)}catch(err){console.error("renderKeyframePanel",err);p.dataset.tool="keyframe";p.innerHTML='<h3 style="margin-top:0">◆ Keyframe</h3><p class="mut" style="color:#fda4af">Keyframe panel error: '+esc(String(err&&err.message||err))+'</p><button class="primary" id="kfRetry2" style="padding:11px 16px">Retry</button>';const r=$("#kfRetry2");if(r)r.onclick=()=>openKeyframePanel();toast("Keyframe panel error — details shown in panel",1)}}
  else if(activeTool==="mask"&&(c||l)){normalizeMaskBlend(c||{});
   if(l)normalizeMaskBlend(l);
-  p.innerHTML=(c?maskBlendHTML(c,"clip",T('maskBlendClip')+" — "+esc(c.name)):"")+
-   (l?maskBlendHTML(l,"layer",T('maskBlendLayer')+" — "+esc(String(l.text||l.name||l.type).slice(0,24))):
-    '<p class="mut">'+T('maskHint')+'</p>');
-  if(c)bindMaskBlend(p,c,"clip");
-  if(l)bindMaskBlend(p,l,"layer");
+  if(_maskTarget==="layer"&&!l)_maskTarget="clip";
+  if(_maskTarget==="clip"&&!c)_maskTarget="layer";
+  const _mt=_maskTarget,_mo=_mt==="layer"?l:c;
+  const _pill=(c&&l)?'<label>'+T('maskTargetW')+'</label>'+
+   '<div class="pills" role="tablist" aria-label="'+T('maskTargetW')+'">'+
+   [["clip",T('clipWord')],["layer",T('layerWord')]].map(([id,nm])=>
+    '<button data-masktarget="'+id+'" role="tab" aria-selected="'+(_mt===id)+
+    '" class="'+(_mt===id?"on":"")+'">'+nm+'</button>').join("")+"</div>":"";
+  p.innerHTML=_pill+maskBlendHTML(_mo,_mt,
+   (_mt==="layer"?T('maskBlendLayer')+" — "+esc(String(l.text||l.name||l.type).slice(0,24))
+                 :T('maskBlendClip')+" — "+esc(c.name)));
+  bindMaskBlend(p,_mo,_mt);
+  p.querySelectorAll("[data-masktarget]").forEach(b=>b.onclick=()=>{
+   if(_maskTarget===b.dataset.masktarget)return;
+   _maskTarget=b.dataset.masktarget;refreshPanel()});
   }
  else if(activeTool==="beat"){const bi=window._beatInfo;
  p.innerHTML=`<h3 style="margin-top:0">Beat markers + Beat Detect</h3>
@@ -7749,6 +8141,7 @@ let _lastTool=null;function refreshPanel(){const p=$("#panel"),c=selClipObj();le
  <p class="mut" id="expEstimate"></p>
  <label><input type="checkbox" id="expTransparent" ${SETTINGS.transparent?"checked":""} style="width:auto"> ${T('transparentBg')}</label>
  <label>${T('proxyPreview')}</label><div class="pills" id="expProxyPills">${[["full",T('proxyFull')], ["half",T('proxyHalf')], ["quarter",T('proxyQuarter')], ["auto",T('proxyAuto')]].map(([v,l])=>`<button data-proxy="${v}" class="${proxyMode()===v?"on":""}">${l}</button>`).join("")}</div>
+ <label><input type="checkbox" id="gpuDiagToggle" ${SETTINGS.gpuDiag===true?"checked":""} style="width:auto"> ${T('gpuDiag')}</label>
  <p class="mut" id="gpuStatus">${gpuStatusText()} · ${T('proxyHint')}${proxyMode()==="auto"?" ("+Math.round(_proxyScale*100)+"%)":""}<br>${esc(benchText())}</p>
  <button class="primary" id="expGo" style="width:100%;padding:14px;margin-top:10px">${T('export')}</button>
  <button id="expSheetBtn" style="width:100%;padding:11px;margin-top:8px">${T('expSheetOpen')}</button>
@@ -7764,6 +8157,9 @@ let _lastTool=null;function refreshPanel(){const p=$("#panel"),c=selClipObj();le
  p.querySelectorAll("#expFpsPills button").forEach(b=>b.onclick=()=>{SETTINGS.expFps=+b.dataset.fps;saveSettings();refreshPanel();toast("Export "+SETTINGS.expFps+" fps")});
  const _er=$("#expRes");if(_er)_er.onchange=()=>{SETTINGS.expRes=+_er.value;saveSettings();_est();toast("Export "+exportTierLabel(SETTINGS.expRes))};
  const _eb=$("#expBitrate");if(_eb)_eb.onchange=()=>{SETTINGS.bitrate=+_eb.value;saveSettings();_est();toast(SETTINGS.bitrate?"Bitrate "+SETTINGS.bitrate+" Mbps":"Bitrate Auto MAX")};
+ const _gd=$("#gpuDiagToggle");if(_gd)_gd.onchange=()=>{
+  SETTINGS.gpuDiag=_gd.checked;saveSettings();render();
+  updateGpuDiagBadge();toast(T("gpuDiag")+" "+(_gd.checked?"ON":"OFF"))};
  const _ee=$("#expEnhance");if(_ee)_ee.onchange=()=>{SETTINGS.expEnhance=_ee.checked;_expEnhancePreview=_ee.checked;saveSettings();render();refreshPanel();toast("Export enhance "+(_ee.checked?"ON — preview shows same":"OFF"))};
  _est();
  $("#expTransparent").onchange=e=>{SETTINGS.transparent=e.target.checked;saveSettings();toast("Transparent "+(SETTINGS.transparent?"ON — layers only":"OFF"))};
@@ -8459,11 +8855,54 @@ async function decodeClipAudio(c){
  const buf=await audioCtx().decodeAudioData(await blob.arrayBuffer());
  _clipAudioCache.set(c,{src:c.src,buf});
  return buf}
+/* v28 #10: does this MP4 actually carry an audio track? Box-walk
+   moov>trak>mdia>hdlr handler_type. true/false, null = not MP4 /
+   unreadable. A silent clip must never raise a false MISSING. */
+/*V28-MP4AUDIO-PURE-START*/
+function mp4HasAudioTrack(bytes){
+ const u=bytes instanceof Uint8Array?bytes:new Uint8Array(bytes);
+ const tag=o=>String.fromCharCode(u[o],u[o+1],u[o+2],u[o+3]);
+ const u32=o=>((u[o]<<24)|(u[o+1]<<16)|(u[o+2]<<8)|u[o+3])>>>0;
+ let found=null;
+ (function walk(start,end,depth){
+  let off=start;
+  while(off+8<=end&&depth<8){
+   let size=u32(off);const type=tag(off+4);
+   if(size===1){if(off+16>end)return;
+    size=Number((BigInt(u32(off+8))<<32n)|BigInt(u32(off+12)))}
+   else if(size===0)size=end-off;
+   if(size<8||off+size>end+8)return;
+   const body=off+8,boxEnd=Math.min(end,off+size);
+   if(type==="hdlr"&&body+12<=boxEnd){
+    const h=tag(body+8); /* version/flags+pre_defined, then handler */
+    if(h==="soun")found=true;
+    else if(h==="vide"&&found===null)found=false}
+   if(["moov","trak","mdia","minf","stbl"].includes(type))
+    walk(body,boxEnd,depth+1);
+   off+=size}})(0,u.length,0);
+ return found}
+/*V28-MP4AUDIO-PURE-END*/
+async function clipIsSilent(c){
+ if(c._silentAudio)return true;
+ const m=c.media;
+ if(m&&m.audioTracks&&typeof m.audioTracks.length==="number")
+  return m.audioTracks.length===0;
+ if(m&&"mozHasAudio" in m)return !m.mozHasAudio;
+ try{let blob=null;
+  if(c.mid)blob=await mediaStore.get(c.mid);
+  if(!blob)blob=await (await fetch(c.src)).blob();
+  const bytes=new Uint8Array(await blob.arrayBuffer());
+  const has=mp4HasAudioTrack(bytes);
+  if(has===false){c._silentAudio=true;return true}
+  if(has===true)return false}catch(e){}
+ return false}
 async function preciseAudioPreflight(X){
- const clipBufs=new Map(),missing=[];
+ const clipBufs=new Map(),missing=[],silent=[];
  for(const c of S.clips){if(!clipAudible(c))continue;
+  if(await clipIsSilent(c)){silent.push(c.name||"clip");continue}
   try{clipBufs.set(c,await decodeClipAudio(c))}
-  catch(e){missing.push((c.name||"clip")+" (clip sound)")}}
+  catch(e){if(await clipIsSilent(c))silent.push(c.name||"clip");
+   else missing.push((c.name||"clip")+" (clip sound)")}}
  for(const t of (S.audioTracks||[])){if(!trackAudible(t))continue;
   if(t.buffer||t.loopId)continue;
   try{let blob=null;
@@ -8474,7 +8913,7 @@ async function preciseAudioPreflight(X){
   catch(e){missing.push((t.name||"audio track")+" (audio track)")}}
  const hasAudio=clipBufs.size>0||
   (S.audioTracks||[]).some(t=>trackAudible(t)&&(t.buffer||t.loopId));
- return{clipBufs,missing,hasAudio}}
+ return{clipBufs,missing,hasAudio,silent}}
 async function renderPreciseAudio(X,clipBufs){
  const sr=48000,oc=new OfflineAudioContext(2,Math.ceil(X.dur*sr),sr);
  const tracks=(S.audioTracks||[]).filter(trackAudible);
@@ -8594,7 +9033,9 @@ async function seekFrameMedia(t){
    jobs.push([l.media,(t-l.start)%l.media.duration])});
  let timeouts=0;
  await Promise.all(jobs.map(async([m,want])=>{
-  if(!await seekMediaTo(m,want,1200))timeouts++}));
+  /* v28 #10: one retry with a longer budget before giving up */
+  if(!await seekMediaTo(m,want,1200)&&
+     !await seekMediaTo(m,want,2500))timeouts++}));
  return timeouts}
 async function pickAvcConfig(X){
  const codecs=["avc1.640034","avc1.64002A","avc1.640028","avc1.64001F","avc1.42001F"];
@@ -8672,7 +9113,11 @@ async function exportPrecise(X){
    if(X.cancelled)break;
    const t=k/X.fps;
    S.time=Math.min(t,Math.max(0,X.dur-.001));
-   seekTimeouts+=await seekFrameMedia(S.time);
+   seekTimeouts=await seekFrameMedia(S.time);
+   if(seekTimeouts>0){ /* v28 #10: never encode a stale frame */
+    encErr=new Error("frame seek timed out at "+t.toFixed(2)+
+     "s — stale frame was NOT encoded. No file made; try Quick export or a lower resolution.");
+    break}
    if(X.cancelled)break;
    render();
    const frame=new VideoFrame(canvas,{timestamp:sched.tsUs(k),
@@ -8706,7 +9151,7 @@ async function exportPrecise(X){
  const blob=new Blob([bytes],{type:"video/mp4"});
  const notes=[];
  if(picked.mbps<X.mbps)notes.push("bitrate capped to "+picked.mbps+" Mbps by encoder");
- if(seekTimeouts)notes.push(seekTimeouts+" frame seek(s) timed out — check those frames");
+/* v28 #10: seek timeout aborts above, so no stale-frame note here */
  if(pre.missing.length)notes.push("missing sound: "+pre.missing.join(", "));
  if(!useAudio&&pre.hasAudio)notes.push("exported silent (no AAC encoder)");
  await finishExport(X,blob,"mp4",notes.join(" · "))}
@@ -9606,7 +10051,7 @@ function renderHomePresets(){
  $$("[data-pick]").forEach(b=>b.onclick=()=>openPresetDetail(PRESET_BY_ID[+b.dataset.pick],picks));
  const viralList=PRESET_BY_CAT.Viral.filter((p,i)=>i%Math.max(1,Math.floor(PRESET_BY_CAT.Viral.length/6))===0).slice(0,6); /* v26: Trending 6 */
  $("#viralNow").innerHTML=viralList.map((p,i)=>
-  `<button class="pcard" data-viral="${i}">${presetView(p)}<div class="cap">${esc(p.name)}<span>${esc(p.viralName||"Viral")} • ${p.cat}</span></div></button>`).join("");
+  `<button class="pcard" data-viral="${i}">${presetView(p)}<div class="cap">${esc(p.name)}<span>${esc([p.viralName&&p.viralName!==p.name?p.viralName:"",p.cat].filter(Boolean).join(" • "))}</span></div></button>`).join("");
  $$("[data-viral]").forEach(b=>b.onclick=()=>openPresetDetail(viralList[+b.dataset.viral],PRESET_BY_CAT.Viral));
 }
 renderHomePresets();
@@ -9707,8 +10152,10 @@ function openTemplate(t,slotFiles){
  S.layers=[makeText(t.text,.5,.8,56,"#fff","#6366f1"),makeSticker("vfx_energy_bolt",.84,.14,64)];
  S.selClip=S.clips[0].id;S.selLayer=S.layers[0].id;S.title=t.name;S.time=0;openEditor();refreshAll();
  toast(T("tplReady"))}
-function probeClipDur(c){const v=document.createElement("video");v.preload="metadata";
+function probeClipDur(c){const v=document.createElement("video");
+ v.muted=true;v.playsInline=true;v.preload="auto";
  v.onloadedmetadata=()=>{if(v.duration&&isFinite(v.duration)){c.dur=Math.min(v.duration,60);refreshAll()}};
+ v.onloadeddata=()=>captureClipThumb(c,v); /* v28 #5 */
  v.src=c.src}
 function openTemplateSlots(t){
  if(!t)return;
@@ -9813,20 +10260,83 @@ function presetView(p,detail){
  const txt=p.kind==="text"?`<div class="txtAnim ${ta}" style="color:${p.textColor||"#fff"};--tstroke:${p.strokeColor||"#000"};--tglow:${p.glowColor||"#00e5ff"}${detail?";clip-path:inset(0 0 0 50%)":""}">NALOX</div>`:"";
  const pro=(typeof isProPreset==="function"&&isProPreset(p))?'<span class="proBadge">◆ PRO</span>':"";
  const cust=p.custom?`<span class="customBadge">${esc(adminLabel(p.sourceLabel||"CUSTOM"))}</span>`:"";
- const viral=p.viral?'<span class="customBadge" style="left:auto;right:8px;background:#7c2d12;color:#fdba74">VIRAL</span>':"";
+ const viral=p.viral?'<span class="customBadge" style="background:#7c2d12;color:#fdba74">VIRAL</span>':""; /* v28 #6 top-left */
  const chip=detail?"":`<span class="naloxChip">NALOX ${p.cat.toUpperCase()}</span>`;
  const sliderAttrs=detail?' tabindex="0" role="slider" aria-label="Before after comparison slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"':"";
  const zoom=Math.max(1.18,Math.min(1.55,(p.animScale||1.3)));
- return `<div class="pview ${presetAnimClass(p)}"${sliderAttrs} style="--pos:${p.pos||"50% 50%"};--adur:${p.adur||"1.6s"};--zoom:${zoom.toFixed(2)};--shk:${p.kind==="shake"?Math.max(5,(p.amp||16)*.5).toFixed(1):8}px"><img class="main platePoster" loading="lazy" alt="" src="${presetImg(p)}" style="filter:${f}"><video class="main" data-plate data-src="${plateVideo(p)}" poster="${presetImg(p)}" muted loop playsinline preload="none" style="filter:${f}"></video>${overlays}${transOv}${split}${txt}${cust}${viral}${pro}${chip}</div>`}
+ const graded=hasGrade&&!detail; /* v28 #6: real GPU-rendered thumb */
+ const cached=graded?gpuThumbCache.get(gpuThumbKey(p)):null;
+ const imgSrc=cached||presetImg(p),imgFilter=cached?"":f;
+ const vid=graded?"":`<video class="main" data-plate data-src="${plateVideo(p)}" poster="${presetImg(p)}" muted loop playsinline preload="none" style="filter:${f}"></video>`;
+ const badges=(cust||viral||pro)?`<span class="badgeStack">${cust}${viral}${pro}</span>`:"";
+ return `<div class="pview ${presetAnimClass(p)}"${sliderAttrs} style="--pos:${p.pos||"50% 50%"};--adur:${p.adur||"1.6s"};--zoom:${zoom.toFixed(2)};--shk:${p.kind==="shake"?Math.max(5,(p.amp||16)*.5).toFixed(1):8}px"><img class="main platePoster" loading="lazy" alt="" src="${imgSrc}" style="filter:${imgFilter}"${graded&&!cached?` data-gputhumb="${p.id}"`:""}>${vid}${overlays}${transOv}${split}${txt}${badges}${chip}</div>`}
+/* v28 #6 GPU thumbnail parity: CC/Quality/fxstack card thumbs are
+   rendered through the SAME gpuSegmentedRun chain (adj+fx+quality+
+   grade) that applying the preset uses, on the plate photo, then
+   cached (LRU 90). CSS-filter plate stays as honest fallback until
+   the render lands or if WebGL2/canvas fails. */
+const gpuThumbCache=new Map();
+function gpuThumbKey(p){return [p.id,plateIdx(p),
+ JSON.stringify([presetFxAdj(p),p.quality||null,p.fx||[],p.grade||null])].join("|")}
+function gpuThumbStore(key,url){gpuThumbCache.delete(key);
+ gpuThumbCache.set(key,url);while(gpuThumbCache.size>90)
+  gpuThumbCache.delete(gpuThumbCache.keys().next().value)}
+const _gpuThumbQueue=[];let _gpuThumbBusy=0;
+function queueGpuThumbs(){document.querySelectorAll("img[data-gputhumb]:not([data-gtq])")
+ .forEach(img=>{img.dataset.gtq="1";_gpuThumbQueue.push(img)});pumpGpuThumbs()}
+function pumpGpuThumbs(){while(_gpuThumbBusy<2&&_gpuThumbQueue.length){
+ const img=_gpuThumbQueue.shift();if(!img.isConnected)continue;
+ _gpuThumbBusy++;renderGpuThumb(img).catch(()=>{}).finally(()=>{
+  _gpuThumbBusy--;pumpGpuThumbs()})}}
+async function renderGpuThumb(img){
+ const p=(typeof PRESET_BY_ID!=="undefined"&&PRESET_BY_ID[+img.dataset.gputhumb])||
+  PRESETS.find(x=>x.id===+img.dataset.gputhumb);if(!p)return;
+ const key=gpuThumbKey(p),hit=gpuThumbCache.get(key);
+ const swap=url=>{if(!img.isConnected)return;img.src=url;img.style.filter="";
+  const ov=img.closest(".pview")?.querySelector(".vigOverlay");if(ov)ov.remove()};
+ if(hit){swap(hit);return}
+ const src=new Image();src.crossOrigin="anonymous";
+ await new Promise((res,rej)=>{src.onload=res;src.onerror=rej;
+  src.src=presetImg(p)});
+ const W=180,H=240,cv=document.createElement("canvas");cv.width=W;cv.height=H;
+ const g=cv.getContext("2d"),adj={...defaultAdj(),...presetFxAdj(p)};
+ const drawRaw=()=>drawCover(src,W,H,1,0,0,null,g);
+ drawRaw();
+ const ok=gpuSegmentedRun(cv,{adj,includeVig:true,fx:p.fx||[],
+   quality:p.quality||null,grade:p.grade||null},
+  fx=>applyFxOne(cv,fx,0,0),
+  ()=>{g.clearRect(0,0,W,H);g.save();g.filter=adjFilter(adj);drawRaw();
+   g.restore()});
+ if(!ok)return; /* keep CSS-filter fallback, never fake parity */
+ const url=cv.toDataURL("image/jpeg",.82);
+ gpuThumbStore(key,url);swap(url)}
+new MutationObserver(()=>{clearTimeout(window.__gtT);
+ window.__gtT=setTimeout(queueGpuThumbs,80)})
+ .observe(document.body,{childList:true,subtree:true});
+setTimeout(queueGpuThumbs,400);
 function isProPreset(p){return !!p.pro}
+/* v28 #6: subtitle parts deduped against each other and the card
+   name (viralName == look == name no longer repeats 2-3 times) */
+function dedupeSubParts(name,parts){const norm=s=>String(s||"").toLowerCase()
+  .replace(/[^a-z0-9%]+/g," ").trim(),nName=norm(name),seen=new Set(),out=[];
+ for(const part of parts){const t=String(part||"").trim();if(!t)continue;
+  const n=norm(t);if(!n||seen.has(n))continue;
+  if(n===nName||(n.length>=6&&nName.includes(n)))continue;
+  if(n.length>=6&&out.some(k=>norm(k).includes(n)))continue;
+  seen.add(n);out.push(t)}return out}
 function presetCard(p){const shI=Number.isFinite(+p.intensity)?Math.round(+p.intensity):70,shS=Number.isFinite(+p.speed)?(+p.speed).toFixed(2):"1.00";
- const sub=(p.viral?(p.viralName||"Viral")+" • ":"")+(p.kind==="shake"?shakeStyleById(p.shakeStyle).label+" • "+shI+"% • "+shS+"x":
- p.kind==="quality"?(p.look||"Quality")+" • Sharp "+Math.round((p.quality||{}).sharpen||0)+"% • Instant 4K":p.kind==="cc"?(p.look||"Custom")+" CC • live preview":p.kind==="anim"?p.animLabel+" • "+p.animDur+"s":
- p.kind==="text"?p.textStyle+" Text • live preview":p.kind==="fxstack"?(p.fx?p.fx.length:0)+" effects • "+adminLabel(p.sourceLabel||"Custom"):
- p.kind==="lut"?"LUT "+(p.lut?p.lut.size+"³":"")+" • live preview":p.transLabel+" • "+p.transDur+"s");
+ const kindParts=p.kind==="shake"?[shakeStyleById(p.shakeStyle).label,shI+"%",shS+"x"]:
+ p.kind==="quality"?[p.look||"Quality","Sharp "+Math.round((p.quality||{}).sharpen||0)+"%","Instant 4K"]:
+ p.kind==="cc"?[(p.look||"Custom")+" CC","live preview"]:
+ p.kind==="anim"?[p.animLabel,p.animDur+"s"]:
+ p.kind==="text"?[p.textStyle+" Text","live preview"]:
+ p.kind==="fxstack"?[(p.fx?p.fx.length:0)+" effects",adminLabel(p.sourceLabel||"Custom")]:
+ p.kind==="lut"?["LUT "+(p.lut?p.lut.size+"³":""),"live preview"]:
+ [p.transLabel,p.transDur+"s"];
+ const sub=dedupeSubParts(p.name,[p.viral?(p.viralName||"Viral"):"",...kindParts]).join(" • ");
  const _fav=(typeof readPresetStore==="function"?readPresetStore("naloxFavPresets",[]):[]).includes(p.name);
- return `<button class="pcard" data-preset="${p.id}"><span class="favStar ${_fav?"on":""}" data-fav="${p.id}" role="button" aria-label="${_fav?T("pfFavRemove"):T("pfFavAdd")}" aria-pressed="${_fav}">${_fav?"\u2605":"\u2606"}</span>${presetView(p)}
- <div class="cap">${esc(p.name)}<span>${esc(sub)} • tap to see</span></div><span class="applyChip" data-apply="${p.id}" role="button" aria-label="Apply ${esc(p.name)}">${T("applyWord")}</span></button>`}
+ return `<span class="pcardWrap"><button class="pcard" data-preset="${p.id}">${presetView(p)}
+ <div class="cap">${esc(p.name)}<span>${esc(sub)} • tap to see</span></div><span class="applyChip" data-apply="${p.id}" role="button" aria-label="Apply ${esc(p.name)}">${T("applyWord")}</span></button><button type="button" class="favStar ${_fav?"on":""}" data-fav="${p.id}" aria-label="${_fav?T("pfFavRemove"):T("pfFavAdd")}" aria-pressed="${_fav}">${_fav?"\u2605":"\u2606"}</button></span>`}
 function readPresetStore(key,fallback){
  try{const value=JSON.parse(localStorage.getItem(key)||"null");
   return value==null?fallback:value}catch(e){return fallback}}
@@ -10136,6 +10646,8 @@ function openCreatorProfile(author){
   $$("#creatorSheet [data-cptab]").forEach(b=>b.onclick=()=>{tab=b.dataset.cptab;render()});
   $$("#creatorSheet [data-preset]").forEach(b=>b.onclick=()=>{
    const p=PRESET_BY_ID[+b.dataset.preset];if(p){$("#creatorModal").classList.remove("on");openPresetDetail(p,list)}});
+  $$("#creatorSheet [data-fav]").forEach(b=>b.onclick=e=>{e.stopPropagation();
+   const p=PRESET_BY_ID[+b.dataset.fav];if(p)togglePresetFav(p,b)}); /* v28 #6 sibling */
  };
  render();openModal("#creatorModal");$("#creatorSheet").scrollTop=0;
 }
@@ -10211,6 +10723,41 @@ function toggleFavName(names,name){
  if(i>=0)out.splice(i,1);else out.unshift(name);
  return out}
 const _cloneJSON=v=>v==null?v:JSON.parse(JSON.stringify(v));
+/* v28 #3c: .cube data survives SaveFX + persistence. Plain
+   {size,data:[[r,g,b]..]} in memory; compact u16-base64
+   (range -0.5..1.5, ~3e-5 steps) in localStorage / preset packs,
+   so a 33 LUT is ~0.29MB stored instead of ~0.72MB of JSON and a
+   65 LUT fits at all. decode accepts both shapes. */
+function encodeLutCube(lut){
+ if(!lut||!lut.size||!Array.isArray(lut.data))return null;
+ const n=lut.size;if(n<2||n>65||lut.data.length<n*n*n)return null;
+ const bytes=new Uint8Array(n*n*n*3*2);let o=0;
+ for(let i=0;i<n*n*n;i++){const e=lut.data[i]||[0,0,0];
+  for(let c=0;c<3;c++){
+   const v=Math.max(-.5,Math.min(1.5,+e[c]||0));
+   const q=Math.round((v+.5)/2*65535);
+   bytes[o++]=q&255;bytes[o++]=(q>>8)&255}}
+ let bin="";for(let i=0;i<bytes.length;i+=8192)
+  bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
+ return{size:n,enc:"u16b64",b64:btoa(bin)}}
+function decodeLutCube(raw){
+ if(!raw||typeof raw!=="object")return null;
+ const n=+raw.size;if(!Number.isInteger(n)||n<2||n>65)return null;
+ if(Array.isArray(raw.data)){
+  if(raw.data.length<n*n*n)return null;
+  return{size:n,data:raw.data.slice(0,n*n*n).map(e=>
+   [+e[0]||0,+e[1]||0,+e[2]||0])}}
+ if(raw.enc==="u16b64"&&typeof raw.b64==="string"){
+  try{const bin=atob(raw.b64);
+   if(bin.length<n*n*n*6)return null;
+   const data=[];
+   for(let i=0;i<n*n*n;i++){const e=[];
+    for(let c=0;c<3;c++){const o=(i*3+c)*2;
+     const q=bin.charCodeAt(o)|(bin.charCodeAt(o+1)<<8);
+     e.push(+(q/65535*2-.5).toFixed(6))}
+    data.push(e)}
+   return{size:n,data}}catch(e){return null}}
+ return null}
 function buildFxPreset(src){
  src=src||{};
  const fx=(src.fx||[]).filter(f=>f&&f.type).slice(0,48).map(f=>({
@@ -10221,8 +10768,11 @@ function buildFxPreset(src){
   ...(f.speed!=null?{speed:+f.speed||1}:{}),
   ...(f.seed!=null?{seed:+f.seed||7}:{})}));
  const adj=src.adj?_cloneJSON(src.adj):null;
- let grade=src.grade?_cloneJSON(src.grade):null,droppedLutCube=false;
- if(grade&&grade.lutCube){delete grade.lutCube;droppedLutCube=true}
+ let grade=src.grade?_cloneJSON(src.grade):null;
+ const keptLutCube=!!(grade&&grade.lutCube&&
+  decodeLutCube(grade.lutCube));
+ if(grade&&grade.lutCube&&!keptLutCube)delete grade.lutCube;
+ else if(keptLutCube)grade.lutCube=decodeLutCube(grade.lutCube);
  const quality=src.quality?_cloneJSON(src.quality):null;
  const adjOn=adj&&Object.entries(adj).some(([k,v])=>
   k==="bright"||k==="contrast"||k==="sat"?+v!==100:+v!==0);
@@ -10238,7 +10788,7 @@ function buildFxPreset(src){
   author:"You",fx,adj:adj||{bright:100,contrast:100,sat:100,blur:0,vig:0,hue:0,sepia:0},
   ...(gradeOn?{grade}:{}),...(qualityOn?{quality}:{}),
   tags:"my fx saved preset "+fx.map(f=>f.type).join(" "),
-  droppedLutCube}}
+  keptLutCube}}
 const ATTR_GROUPS={adj:["adj","quality","retouch","enhance"],
  grade:["grade"],fx:["fx"],
  anim:["animIn","animOut","animDur","animEasing","shake"],
@@ -10771,13 +11321,13 @@ function lutLookup(lut,r,g,b){const n=lut.size;if(!n||lut.data.length<n*n*n)retu
  return out}
 function applyLUT(lut,label){const c=selClipObj();
  if(!c){toast("Open a project first",1);return}
- const small=downsampleLUT(lut,17);
+ const small=downsampleLUT(lut,LUT_MAX_SIZE);
  if(!small.size||!small.data||small.data.length<small.size**3){
   toast("LUT file could not be read",1);return}
  pushHistory();
  const g=clipGrade(c);
  g.lutCube={size:small.size,
-  data:small.data.map(e=>[+e[0].toFixed(3),+e[1].toFixed(3),+e[2].toFixed(3)])};
+  data:small.data.map(e=>[+e[0].toFixed(6),+e[1].toFixed(6),+e[2].toFixed(6)])};
  g.lutCubeIntensity=100;
  openEditor();refreshAll();render();
  toast("3D LUT applied: "+label+" — adjust strength in Color Grade")}
@@ -10857,7 +11407,8 @@ async function handleImportChange(e){
  if(ext==="aep"){const buf=await file.arrayBuffer();const strs=stringsFrom(buf,5);
   const comps=strs.filter(x=>/comp|composition|layer|footage|solid|camera|null/i.test(x)).slice(0,10);
   addToLibrary({name:file.name,kind:"PC Project .aep",note:sizeKB+" KB — Import Report only"});
-  showImportReport(file.name,["PC project received: "+sizeKB+" KB.",
+  showImportReport(file.name,["⚠ Report only — nothing was applied or rendered.",
+   "PC project received: "+sizeKB+" KB.",
    "Readable names inside: "+(comps.length?comps.join(" | ").slice(0,300):"none readable (binary project)"),
    ".aep projects cannot render here yet. PC project import with a missing-footage report is coming in a future update.",
    "Nothing was applied."]);return}
@@ -10867,10 +11418,12 @@ async function handleImportChange(e){
   catch(err){text=await file.text();note="read as XML text"}
   const seq=(text.match(/<Sequence/g)||[]).length,clips=(text.match(/<Clip/g)||[]).length,
    effects=(text.match(/<Effect/g)||[]).length;
-  addToLibrary({name:file.name,kind:"Video Project ."+ext,note:seq+" sequences • "+clips+" clips • "+effects+" effects"});
-  showImportReport(file.name,["Video project file parsed: "+note+".","Sequences found: "+seq,
+  addToLibrary({name:file.name,kind:"Video Project ."+ext,note:seq+" sequences • "+clips+" clips • "+effects+" effects • Report only"});
+  showImportReport(file.name,["⚠ Report only — nothing was applied or rendered.",
+   "Video project file parsed: "+note+".","Sequences found: "+seq,
    "Clips found: "+clips,"Effects found: "+effects,
-   "Timeline rebuild is coming in a future update. This report is from your real file."]);return}
+   "Timeline rebuild is coming in a future update. This report is from your real file.",
+   "Nothing was applied."]);return}
  if(ext==="xml"){const text=await file.text();
   const doc=new DOMParser().parseFromString(text,"text/xml");
   const layers=doc.querySelectorAll("layer,shape,text,media").length;
@@ -10887,10 +11440,12 @@ async function handleImportChange(e){
   const sig=new TextDecoder().decode(new Uint8Array(buf.slice(0,4)));
   if(sig!=="8BPS")throw new Error("Not a valid PSD (signature "+sig+")");
   const channels=dv.getUint16(12),h=dv.getUint32(14),w=dv.getUint32(18),depth=dv.getUint16(22);
-  addToLibrary({name:file.name,kind:"Layered Image .psd",note:w+"x"+h+" • "+channels+" channels"});
-  showImportReport(file.name,["Layered image header parsed (real).","Canvas: "+w+" x "+h+" px",
+  addToLibrary({name:file.name,kind:"Layered Image .psd",note:w+"x"+h+" • "+channels+" channels • Report only"});
+  showImportReport(file.name,["⚠ Report only — nothing was applied or rendered.",
+   "Layered image header parsed (real).","Canvas: "+w+" x "+h+" px",
    "Channels: "+channels+" • Depth: "+depth+"-bit",
-   "Layer compositing is coming in a future update. Export PNG from your image app to use it as overlay today."]);return}
+   "Layer compositing is coming in a future update. Export PNG from your image app to use it as overlay today.",
+   "Nothing was applied."]);return}
  if(ext==="zip"||ext==="svg"){let items=[];
   if(ext==="svg")items=[{name:file.name,bytes:new Uint8Array(await file.arrayBuffer())}];
   else items=await unzipImages(file);
@@ -10973,7 +11528,11 @@ function removeCustomPreset(id,srcBtn){
  const k=CUSTOM_PRESETS.indexOf(p);if(k>=0)CUSTOM_PRESETS.splice(k,1);
  delete PRESET_BY_ID[id];recountPresets();saveAdminUploads();renderPresets();renderAdminList();
  toast("Deleted preset: "+p.name)}
-function serializePreset(p){const o={...p};delete o.searchText;return o}
+function serializePreset(p){const o={...p};delete o.searchText;
+ if(o.grade&&o.grade.lutCube)
+  o.grade={...o.grade,lutCube:encodeLutCube(o.grade.lutCube)||o.grade.lutCube};
+ if(o.lut)o.lut=encodeLutCube(o.lut)||o.lut;
+ return o}
 function saveAdminUploads(){
  const data={nextCustomId,presets:CUSTOM_PRESETS.map(serializePreset),
   assets:CUSTOM_ASSETS.filter(a=>!a.sessionOnly).map(a=>{const o={...a};delete o.objectUrl;delete o.loaded;return o})};
@@ -11030,16 +11589,21 @@ function sanitizePreset(raw,sourceLabel,creditName){
  if(kind==="trans"){p.trans=raw.trans||"fade";p.transLabel=raw.transLabel||"Transition";
   p.transDur=+raw.transDur||.45;p.transStrength=+raw.transStrength||1;p.easing=raw.easing||"ease"}
  if(kind==="cc"||kind==="fxstack"){
-  if(raw.grade&&typeof raw.grade==="object"&&JSON.stringify(raw.grade).length<8000){
-   p.grade=JSON.parse(JSON.stringify(raw.grade));delete p.grade.lutCube}
+  if(raw.grade&&typeof raw.grade==="object"){
+   const cube=decodeLutCube(raw.grade.lutCube);
+   const rest={...raw.grade};delete rest.lutCube;
+   if(JSON.stringify(rest).length<8000){
+    p.grade=JSON.parse(JSON.stringify(rest));
+    if(cube)p.grade.lutCube=cube}}
   if(raw.quality&&typeof raw.quality==="object"){const cl=v=>Math.max(0,Math.min(100,+v||0));
    p.quality={sharpen:cl(raw.quality.sharpen),denoise:cl(raw.quality.denoise),
     detail:cl(raw.quality.detail),glow:cl(raw.quality.glow),face:cl(raw.quality.face)}}}
  if(kind==="fxstack"){p.fx=sanitizeFx(raw.fx);if(!p.fx.length)return null;
   p.look=String(raw.look||"Custom").slice(0,40);
   p.adj=raw.adj||{bright:104,contrast:118,sat:122,blur:0,vig:24,hue:0,sepia:6}}
- if(kind==="lut"){if(!raw.lut||!raw.lut.size||!Array.isArray(raw.lut.data))return null;
-  p.lut=downsampleLUT(raw.lut,17);p.adj={bright:104,contrast:116,sat:124,blur:0,vig:18,hue:0,sepia:4}}
+ if(kind==="lut"){const lut=decodeLutCube(raw.lut);
+  if(!lut)return null;
+  p.lut=downsampleLUT(lut,LUT_MAX_SIZE);p.adj={bright:104,contrast:116,sat:124,blur:0,vig:18,hue:0,sepia:4}}
  return p}
 function downsampleLUT(lut,maxSize){
  const n=lut.size;if(!n||n<=maxSize)return{size:n,data:lut.data};
@@ -11084,7 +11648,7 @@ async function handleAdminPresetFiles(files,sourceLabel){
    else if(ext==="cube"){const lut=parseCube(await file.text());
     if(!lut.size||!lut.data.length)throw new Error("no LUT_3D data");
     addCustomPreset({name:files.length===1&&nameOverride?nameOverride:baseName,
-     cat:catChoice!=="Auto"?catChoice:"CC",kind:"lut",lut:downsampleLUT(lut,17),
+     cat:catChoice!=="Auto"?catChoice:"CC",kind:"lut",lut:downsampleLUT(lut,LUT_MAX_SIZE),
      adj:{bright:104,contrast:116,sat:124,blur:0,vig:18,hue:0,sepia:4},
      sourceLabel,author:creditName,tags:"cube lut color grade"},true);added++}
    else if(ext==="json"){const data=JSON.parse(await file.text());
@@ -11312,11 +11876,17 @@ function presetFromPack(row,i){
   p.freqScale=Math.max(.4,Math.min(2,q[5]/shakeStyleById(p.shakeStyle).freq));
   p.adur=Math.max(.35,shakeStyleById(p.shakeStyle).dur/p.speed).toFixed(2)+"s"}
  else if(cat==="CC"){p.kind="cc";p.look=sub;
-  p.adj={bright:q[0],contrast:q[1],sat:q[2],blur:q[3],vig:q[4],hue:q[5],sepia:q[6]};
+  /* v28 #3a: Sharp/Quality recipes must not blur before sharpening
+     (also keeps them GPU-chain eligible); guards cached packs too */
+  p.adj={bright:q[0],contrast:q[1],sat:q[2],
+   blur:/sharp|quality/i.test(name+" "+sub+" "+tags)&&(q[3]===0.4||q[3]===0.44)?0:q[3],
+   vig:q[4],hue:q[5],sepia:q[6]};
   p.fx=[];if(q[7]>4)p.fx.push({type:"sharpen",src:"Sharpen",intensity:Math.round(q[7]),on:true});
   if(q[8]>4)p.fx.push({type:"glow",src:"Deep Glow",intensity:Math.round(Math.min(110,q[8]*1.4)),on:true})}
  else if(cat==="Quality"){p.kind="quality";p.look=sub;
-  p.adj={bright:q[0],contrast:q[1],sat:q[2],blur:q[3],vig:q[4],hue:q[5],sepia:q[6]};
+  p.adj={bright:q[0],contrast:q[1],sat:q[2],
+   blur:/sharp|quality/i.test(name+" "+sub+" "+tags)&&(q[3]===0.4||q[3]===0.44)?0:q[3],
+   vig:q[4],hue:q[5],sepia:q[6]};
   if(qm){p.author="Nalox Team";p.styleLabel=qm[1];p.creditLine=qm[2];p.chips=qm[3];
    p.quality={sharpen:qm[4][0],denoise:qm[4][1],detail:qm[4][2],glow:qm[4][3],face:qm[4][4]};
    p.targetRes=qm[6];p.authorName="Nalox Team";p.authorBadge=qm[8];
@@ -11683,7 +12253,7 @@ body.nxPanelClosed:not(.pc) #panel{display:none!important}
  document.addEventListener("click",e=>{
    if(!e.target||e.target.nodeType!==1)return;
    if(e.target.closest("#toolbar,#toolbarWrap,.toolBtn,[data-tool]"))document.body.classList.remove("nxPanelClosed");
-   if(e.target.closest("#btnPC")){try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock("landscape")}catch(_){} try{window.NaloxNative&&NaloxNative.setOrientation&&NaloxNative.setOrientation("landscape")}catch(_){}}
+   if(e.target.closest("#btnPC")){try{screen.orientation&&screen.orientation.lock&&Promise.resolve(screen.orientation.lock("landscape")).catch(()=>{}) /* v28 #9 */}catch(_){} try{window.NaloxNative&&NaloxNative.setOrientation&&NaloxNative.setOrientation("landscape")}catch(_){}}
  },true);
  const bar=document.getElementById("nxBar");
  setInterval(()=>{const ed=document.getElementById("editor");bar.classList.toggle("on",!!(ed&&ed.offsetParent!==null&&window.S&&(S.selLayer||S.selClip)))},600);
@@ -11710,7 +12280,7 @@ body:not(.pc) #tlBar,body:not(.pc) #toolbarWrap,body:not(.pc) #pcBottomTabs,body
 body:not(.pc) #btnEnhance,body:not(.pc) #btnImportEd{display:none!important}
 body:not(.pc) .edtop{padding:8px 10px;gap:6px;background:#0b0d12}
 body:not(.pc) #projTitle{flex:1;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-body:not(.pc) #btnExportTop{background:#e11d2e;color:#fff;border:0;border-radius:12px;padding:9px 18px;font-weight:700}
+body:not(.pc) #btnExportTop{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:9px 18px;font-weight:700}
 body:not(.pc) #stageWrap{flex:1 1 auto;min-height:0;background:#000}
 body:not(.pc) .transport{padding:4px 12px;gap:10px;background:#0b0d12}
 body:not(.pc) #btnStart,body:not(.pc) #btnEnd{display:none}
@@ -11728,7 +12298,7 @@ body:not(.pc).v10sheet #panel{display:block!important;position:relative;flex:0 0
 body:not(.pc) #editor.on #v10Bar{display:flex}
 #v10Bar button{flex:1 0 58px;background:none;border:0;color:#e5e7eb;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;padding:4px 2px}
 #v10Bar button svg{width:22px;height:22px}
-#v10Bar button.on{color:#ff3b47}
+#v10Bar button.on{color:var(--acc)}
 #v10Sel{display:none;background:#161a24;padding:6px 8px;gap:6px;overflow-x:auto}
 body:not(.pc) #editor.on #v10Sel.on{display:flex}
 #v10Sel button{flex:none;background:#222839;color:#fff;border:0;border-radius:9px;padding:8px 12px;font-size:12px}
@@ -11809,7 +12379,7 @@ body.pc #timeline{max-height:150px}
  if(pcBtn)pcBtn.addEventListener("click",()=>{
    const on=document.body.classList.contains("pc");
    try{window.NaloxNative&&NaloxNative.setOrientation&&NaloxNative.setOrientation(on?"landscape":"portrait")}catch(e){}
-   try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock(on?"landscape":"portrait")}catch(e){}
+   try{screen.orientation&&screen.orientation.lock&&Promise.resolve(screen.orientation.lock(on?"landscape":"portrait")).catch(()=>{}) /* v28 #9 */}catch(e){}
    document.body.classList.remove("v10sheet");openTool=null;
  });
 })();
@@ -11827,17 +12397,17 @@ body:not(.pc) #timeline{max-height:168px;padding:4px 0 6px}
 body:not(.pc) .transport{padding:2px 12px}
 #nxBar{display:none!important}
 </style>
-<script>document.title="Nalox Motion — v27";</script>
+<script>document.title="Nalox Motion — v28";</script>
 
 <style id="v12css">
 /* v12 clean-room interface pass: own design */
 body:not(.pc) #v10Bar{scrollbar-width:none;padding-top:8px}
 body:not(.pc) #v10Bar button{flex:0 0 62px;min-height:52px;border-radius:12px}
-body:not(.pc) #v10Bar button.on{background:rgba(225,29,46,.14)}
-body:not(.pc).v10sheet #panel{max-height:52dvh;padding-top:8px}
+body:not(.pc) #v10Bar button.on{background:rgba(91,108,255,.14)}
+body:not(.pc).v10sheet #panel{max-height:52dvh;padding-top:0} /* v28 #2: no gap above sticky sheet head for content to bleed through */
 #v12SheetHead{display:none;align-items:center;gap:10px;padding:2px 2px 10px;position:sticky;top:0;background:#11141d;z-index:5}
 body.v10sheet #v12SheetHead{display:flex}
-#v12SheetHead .handle{position:absolute;left:50%;top:-2px;transform:translateX(-50%);width:44px;height:4px;border-radius:4px;background:#3a435c}
+#v12SheetHead .handle{position:absolute;left:50%;top:3px;transform:translateX(-50%);width:44px;height:4px;border-radius:4px;background:#3a435c}
 #v12SheetHead b{flex:1;font-size:15px;padding-top:6px}
 #v12SheetX{width:36px;height:36px;border-radius:50%;border:0;background:#222839;color:#fff;font-size:16px}
 body:not(.pc) .clip.sel{outline:3px solid #fff;outline-offset:-1px}
@@ -11874,7 +12444,8 @@ body:not(.pc) #v10Rows button{min-height:44px}
  head.querySelector("#v12SheetX").onclick=closeSheet;
  const titles={edit:"Edit",audio:"Audio",text:"Text",effects:"Effects",overlay:"Overlay",captions:"Captions",filter:"Filter / CC",sticker:"Stickers",transitions:"Transitions",adjust:"Adjust",anim:"Animation",speed:"Speed",keyframe:"◆ Keyframe"};
  function syncTitle(){const t=document.getElementById("v12SheetTitle");
-  if(t&&typeof activeTool!=="undefined")t.textContent=titles[activeTool]||"Edit";
+  if(t&&panel.querySelector("#v26MoreBody"))t.textContent=(typeof T==="function"?T("grp_More"):"More"); /* v28 #2 */
+  else if(t&&typeof activeTool!=="undefined")t.textContent=titles[activeTool]||"Edit";
   if(!panel.querySelector("#v12SheetHead"))panel.prepend(head)}
  bar.addEventListener("click",e=>{
   const b=e.target.closest("[data-v12]");
@@ -11898,7 +12469,7 @@ body:not(.pc) #v10Rows button{min-height:44px}
   new MutationObserver(()=>{if(add.parentNode!==clipRow||clipRow.lastChild!==add)clipRow.appendChild(add)})
    .observe(clipRow,{childList:true});
   clipRow.appendChild(add)}
- document.title="Nalox Motion — v27";
+ document.title="Nalox Motion — v28";
 })();
 </script>
 <style id="v15css">
@@ -11927,8 +12498,8 @@ body:not(.pc).v10sheet #timeline{max-height:118px}
 body:not(.pc).v10sheet #v10Rows{display:none!important}
 body:not(.pc) #panel{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-behavior:auto}
 #panel>h3{display:none} /* sheet head already shows the real tool name */
-#v12SheetHead{background:#11141d!important;margin:-8px -14px 8px;padding:12px 14px 10px}
-body.light #v12SheetHead{background:#fff!important}
+#v12SheetHead{background:#11141d!important;margin:0 -14px 8px;padding:12px 14px 10px;position:sticky;top:0;z-index:6;border-radius:18px 18px 0 0;box-shadow:0 1px 0 #11141d}
+body.light #v12SheetHead{background:#fff!important;box-shadow:0 1px 0 #fff}
 /* Speaker toggle in transport */
 #v15Sound{width:40px;height:40px;border-radius:50%;background:#161a24;color:#fff;font-size:17px;flex:none}
 #v15Sound.off{color:#98a2b3}
@@ -11940,7 +12511,7 @@ button{transition:background-color .12s ease,color .12s ease}
 </style>
 <script id="v15js">
 (function(){
- document.title="Nalox Motion — v27";
+ document.title="Nalox Motion — v28";
  const panel=document.getElementById("panel"),bar=document.getElementById("v10Bar");
  const titles={edit:"Edit",audio:"Audio",text:"Text",effects:"Effects",overlay:"Overlay",
   captions:"Captions",filter:"Filter / CC",sticker:"Stickers",transitions:"Transitions",
@@ -11958,7 +12529,8 @@ button{transition:background-color .12s ease,color .12s ease}
   if(panel.firstChild!==head)panel.prepend(head);
   const t=head.querySelector("#v12SheetTitle");
   const tool=(typeof activeTool!=="undefined"&&activeTool)||panel.dataset.tool||"edit";
-  if(t){const _tt=(typeof T==="function")?T("tool_"+tool):null;t.textContent=(_tt&&_tt!=="tool_"+tool)?_tt:(titles[tool]||(tool.charAt(0).toUpperCase()+tool.slice(1)))}
+  if(t&&panel.querySelector("#v26MoreBody"))t.textContent=(typeof T==="function"?T("grp_More"):"More"); /* v28 #2: More title is never overwritten */
+  else if(t){const _tt=(typeof T==="function")?T("tool_"+tool):null;t.textContent=(_tt&&_tt!=="tool_"+tool)?_tt:(titles[tool]||(tool.charAt(0).toUpperCase()+tool.slice(1)))}
  }
  function fitSoon(){setTimeout(()=>{try{fitStage();render()}catch(e){}},60)}
  /* refreshPanel rewrites panel HTML (killing the sheet head) — re-add + retitle every time */
@@ -12046,7 +12618,7 @@ body.light:not(.pc) #stageWrap{background:var(--bg,#f7f7f8)}
 #panel>#v12SheetHead{position:sticky;top:0;z-index:6}
 #panel>h3.v17DupTitle{display:none!important}
 /* 2) In-editor preset catalog overlay (editor stays open underneath) */
-.layerBar.fxBar i{background:linear-gradient(90deg,#e11d48,#f43f5e)}
+.layerBar.fxBar i{background:linear-gradient(90deg,var(--acc),#818cf8)}
 .layerBar .fxTrim,.audioBar .fxTrim{position:absolute;top:0;bottom:0;width:14px;z-index:3;cursor:ew-resize;touch-action:none}
 .layerBar .fxTrim.l,.audioBar .fxTrim.l{left:0;border-left:4px solid #fff;border-radius:6px 0 0 6px}
 .layerBar .fxTrim.r,.audioBar .fxTrim.r{right:0;border-right:4px solid #fff;border-radius:0 6px 6px 0}
@@ -12074,7 +12646,7 @@ body.pc .toast{top:calc(env(safe-area-inset-top,0px) + 52px)!important;bottom:au
 /* ===== v17 Chrome fixes ===== */
 (function(){
 "use strict";
-document.title="Nalox Motion — v27";
+document.title="Nalox Motion — v28";
 const $q=s=>document.querySelector(s),$$q=s=>[...document.querySelectorAll(s)];
 const TITLES={edit:"Edit",audio:"Audio",text:"Text",effects:"Effects",overlay:"Overlay",
  captions:"Captions",filter:"Filter / CC",sticker:"Stickers",transitions:"Transitions",
@@ -12106,7 +12678,8 @@ function dedupeSheet(){
   if(firstH3&&firstH3.previousElementSibling===head)firstH3.remove();
   const tool=(typeof activeTool!=="undefined"&&activeTool)||panel.dataset.tool||"edit";
   const t=head.querySelector("#v12SheetTitle");
-  if(t)t.textContent=TITLES[tool]||(tool.charAt(0).toUpperCase()+tool.slice(1));
+  if(t&&panel.querySelector("#v26MoreBody"))t.textContent=(typeof T==="function"?T("grp_More"):"More"); /* v28 #2 */
+  else if(t)t.textContent=TITLES[tool]||(tool.charAt(0).toUpperCase()+tool.slice(1));
  }finally{deduping=false}
 }
 if(typeof refreshPanel==="function"&&!window.__v17rp){window.__v17rp=1;const _rp=refreshPanel;
@@ -12317,11 +12890,11 @@ setTimeout(()=>{dedupeSheet();syncPresetCounts();try{fitStage()}catch(e){}},80);
 })();
 </script><script id="v20js">
 (function(){
- document.title="Nalox Motion — v27";
+ document.title="Nalox Motion — v28";
  function walk(fn){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())fn(n)}
  function fix(){
   walk(n=>{let t=n.nodeValue,o=t;
-   t=t.replace(/Nalox Motion v(1[89]|2[0-6])/g,"Nalox Motion v27");
+   t=t.replace(/Nalox Motion v(1[89]|2[0-7])/g,"Nalox Motion v28");
    t=t.replace(/\d+\.\d{3,}/g,m=>parseFloat(m).toFixed(2));
    if(t!==o)n.nodeValue=t});
   // export estimate format-aware + sync render queue resolution
@@ -12339,7 +12912,7 @@ setTimeout(()=>{dedupeSheet();syncPresetCounts();try{fitStage()}catch(e){}},80);
 })();
 </script><script id="v21js">
 (function(){
- document.title="Nalox Motion — v27";
+ document.title="Nalox Motion — v28";
  /* Preset count unify: one total everywhere. Built-in pack = rows loaded;
     catalog total includes user's own uploads, and pack line says both. */
  function unify(){
@@ -12387,14 +12960,14 @@ body:not(.pc) #v10Bar>[data-v10],body:not(.pc) #v10Bar>[data-v12]{display:none!i
 body:not(.pc) #editor.on #v26Dock{display:flex;flex:1}
 #v26Dock button{flex:1 1 0;min-width:0;background:none;border:0;color:#e5e7eb;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;padding:4px 2px;min-height:52px;border-radius:12px}
 #v26Dock button svg{width:22px;height:22px}
-#v26Dock button.on{color:#ff3b47;background:rgba(225,29,46,.14)}
+#v26Dock button.on{color:var(--acc);background:rgba(91,108,255,.14)}
 body.pc #v26Dock,body.pc #v26Sub{display:none!important}
 /* contextual sub-dock */
 #v26Sub{display:none;background:#10141d;border-top:1px solid #1c2233;padding:6px 10px;gap:6px;overflow-x:auto;scrollbar-width:none;align-items:center}
 body:not(.pc) #editor.on #v26Sub{display:flex}
 #v26Sub .v26Kind{flex:none;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#98a2b3;padding-right:2px}
 #v26Sub button{flex:none;background:#1b2030;color:#eef1f7;border:0;border-radius:99px;padding:8px 13px;font-size:12px;min-height:36px}
-#v26Sub button.on{background:#e11d2e;color:#fff;font-weight:700}
+#v26Sub button.on{background:var(--acc);color:#fff;font-weight:700}
 #v26Sub button.danger{background:#3a1717;color:#fda4af}
 /* More sheet */
 .v26Search{display:flex;align-items:center;gap:8px;background:#0e1320;border:1px solid var(--line);border-radius:12px;padding:0 12px;margin-bottom:12px}
@@ -12402,7 +12975,7 @@ body:not(.pc) #editor.on #v26Sub{display:flex}
 .v26Search input{border:0;background:none;padding:12px 0}
 .v26Grid{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
 .v26Grid button{flex:1 1 30%;min-height:44px;border-radius:12px;background:#1b2030;color:#eef1f7;border:0;font-size:12.5px;padding:9px 6px}
-.v26Grid button.on{background:#e11d2e;color:#fff;font-weight:700}
+.v26Grid button.on{background:var(--acc);color:#fff;font-weight:700}
 body.light .v26Grid button,body.light #v26Sub button{background:#e8ecf5;color:#141824}
 /* v27 b6: static 4-tab nav (Home/Editor/Presets/Profile) in HTML,
    fixed height so tab switches never jump layout */
@@ -12698,13 +13271,14 @@ if(homeCC){homeCC.style.display="none";
 const me=$q("#tab-me");
 if(me&&!$q("#v26ProfileMore")){
  const wrap=document.createElement("div");wrap.id="v26ProfileMore";
- wrap.innerHTML="<h3>"+tr("moreOnProfile")+'</h3><div class="v26ProfileGrid">'+
-  '<button data-v26go="library">'+tr("libraryWord")+"</button>"+
-  '<button data-v26go="ailab">'+tr("navAI")+"</button>"+
-  '<button data-v26go="inspire">'+tr("boardsWord")+"</button>"+
-  '<button data-v26go="templates">'+tr("navTpl")+"</button>"+
-  '<button data-v26go="projects">'+tr("projects")+"</button>"+
-  '<button data-v26go="admin">'+tr("adminWord")+"</button></div>";
+ const _admin=(typeof NALOX_ADMIN_UI!=="undefined"&&NALOX_ADMIN_UI); /* v28 #7 */
+ wrap.innerHTML='<h3 data-v26i18n="moreOnProfile">'+tr("moreOnProfile")+'</h3><div class="v26ProfileGrid">'+
+  '<button data-v26go="library" data-v26i18n="libraryWord">'+tr("libraryWord")+"</button>"+
+  '<button data-v26go="ailab" data-v26i18n="navAI">'+tr("navAI")+"</button>"+
+  '<button data-v26go="inspire" data-v26i18n="boardsWord">'+tr("boardsWord")+"</button>"+
+  '<button data-v26go="templates" data-v26i18n="navTpl">'+tr("navTpl")+"</button>"+
+  '<button data-v26go="projects" data-v26i18n="projects">'+tr("projects")+"</button>"+
+  (_admin?'<button data-v26go="admin" data-v26i18n="adminWord">'+tr("adminWord")+"</button>":"")+"</div>";
  const adminBox=$q("#adminBox");
  if(adminBox)adminBox.before(wrap);else me.appendChild(wrap);
  wrap.addEventListener("click",e=>{
@@ -12733,6 +13307,253 @@ document.addEventListener("click",e=>{
    $$q("[data-v26i18n]").forEach(el=>el.textContent=tr(el.dataset.v26i18n));
    if(moreOpen)openMore()},60);
 },true);
+})();
+</script>
+<style id="v28css4">
+/* v28 #4: sheet open must not collapse the preview (390x844:
+   stage >=290px). Timeline becomes a 40px ruler/scrubber strip,
+   panel caps at 36dvh, sheet-open chrome trims a few px so the
+   stage really fits instead of clipping under the dock. */
+@media(max-width:480px){
+ body:not(.pc).v10sheet #timeline{height:40px!important;max-height:40px!important;
+  padding:2px 0!important;overflow:hidden!important}
+ body:not(.pc).v10sheet #beatRow,body:not(.pc).v10sheet #layerRow,
+ body:not(.pc).v10sheet #audioRow{display:none!important}
+ body:not(.pc).v10sheet #clipRow{min-height:0!important;padding:1px 0!important}
+ body:not(.pc).v10sheet .clip{height:16px!important}
+ body:not(.pc).v10sheet .clip img,body:not(.pc).v10sheet .clip video,
+ body:not(.pc).v10sheet .clip .thumbStrip{height:16px!important}
+ body:not(.pc).v10sheet #v12AddClip{height:16px!important;width:34px!important;font-size:15px!important}
+ body:not(.pc).v10sheet #panel{max-height:36dvh!important}
+ body:not(.pc).v10sheet .edtop{padding-top:calc(env(safe-area-inset-top,0px) + 6px);
+  padding-bottom:6px}
+ body:not(.pc).v10sheet .transport{padding-top:2px;padding-bottom:2px}
+ body:not(.pc).v10sheet #btnPlay{width:44px;height:44px}
+ body:not(.pc).v10sheet #v26Sub{padding-top:4px;padding-bottom:4px}
+ body:not(.pc).v10sheet #v26Sub button{min-height:34px;padding-top:6px;padding-bottom:6px}
+ body:not(.pc).v10sheet #v10Bar{padding-top:4px;
+  padding-bottom:calc(4px + env(safe-area-inset-bottom,0px))}
+ body:not(.pc).v10sheet #v26Dock button{min-height:48px}
+}
+@media(max-width:480px) and (min-height:760px){
+ /* tall phones: reserve the 290px stage first; panel yields if
+    safe-area insets eat into the budget (36dvh stays the cap) */
+ body:not(.pc).v10sheet #panel{max-height:min(36dvh,
+  calc(100dvh - 526px - env(safe-area-inset-top,0px)
+   - env(safe-area-inset-bottom,0px)))!important}
+ body:not(.pc).v10sheet #stageWrap{min-height:290px}
+}
+</style>
+<style id="v28css7">
+/* v28 #7: compact home bar (<=58px) + single EN/HI/BN chip */
+.topbar{padding:calc(env(safe-area-inset-top,0px) + 8px) 14px 8px;
+ margin-bottom:10px;gap:0}
+.topbar .tagline{display:none}
+.topRow{gap:7px}
+.topRow .logo{flex:0 0 38px;width:38px;height:38px}
+.appTitle{font-size:clamp(15px,4.8vw,20px)}
+.topActions{gap:5px;position:relative;align-items:center}
+.topActions .bellBtn{width:38px;height:38px;flex:0 0 38px}
+#langChip{height:38px;min-width:50px;padding:0 8px;border-radius:11px;
+ background:var(--card2);color:var(--txt);border:1px solid var(--line);
+ font-weight:800;font-size:13px;flex:none}
+#langMenu{position:absolute;right:0;top:44px;z-index:1300;display:none;
+ flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--line);
+ border-radius:12px;padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+#langMenu.on{display:flex}
+#langMenu button{min-width:118px;text-align:left;padding:10px 12px;
+ border-radius:9px;background:none;color:var(--txt);border:0;font-weight:600}
+#langMenu button.on{background:var(--acc);color:#fff;font-weight:800}
+#v26Continue button{border-left:4px solid var(--acc)}
+@media(max-width:360px){.topRow .logo{flex-basis:34px;width:34px;height:34px}
+ .topActions .bellBtn{width:36px;height:36px;flex-basis:36px}
+ #langChip{min-width:46px;height:36px}.appTitle{font-size:15px}}
+</style>
+<script id="v28js7">
+/* v28 #7: EN/HI/BN collapsed into one header chip; choosing a
+   language clicks the existing [data-lang] button so SETTINGS,
+   setLang and every repaint handler run exactly as before. */
+(function(){
+ const actions=document.querySelector(".topActions");if(!actions)return;
+ const labels={en:"EN",hi:"\u0939\u093f",bn:"\u09ac\u09be\u0982"};
+ const chip=document.createElement("button");chip.id="langChip";chip.type="button";
+ chip.setAttribute("aria-label","Language");chip.setAttribute("aria-haspopup","true");
+ const menu=document.createElement("div");menu.id="langMenu";
+ menu.innerHTML='<button type="button" data-langchip="en">English</button>'+
+  '<button type="button" data-langchip="hi">\u0939\u093f\u0928\u094d\u0926\u0940</button>'+
+  '<button type="button" data-langchip="bn">\u09ac\u09be\u0982\u09b2\u09be</button>';
+ actions.prepend(chip);actions.appendChild(menu);
+ function paint(){const l=(typeof lang!=="undefined"&&lang)||"en";
+  chip.textContent=(labels[l]||"EN")+" \u25be";
+  menu.querySelectorAll("[data-langchip]").forEach(b=>
+   b.classList.toggle("on",b.dataset.langchip===l))}
+ chip.onclick=e=>{e.stopPropagation();menu.classList.toggle("on")};
+ menu.addEventListener("click",e=>{
+  const b=e.target.closest("[data-langchip]");if(!b)return;
+  menu.classList.remove("on");
+  const real=document.querySelector('[data-lang="'+b.dataset.langchip+'"]');
+  if(real)real.click();setTimeout(paint,30)});
+ document.addEventListener("click",e=>{
+  if(!e.target.closest("#langMenu,#langChip"))menu.classList.remove("on");
+  if(e.target.closest&&e.target.closest("[data-lang]"))setTimeout(paint,30)});
+ paint();
+})();
+</script>
+<style id="v28css9">
+/* v28 #9: 1-tap PC icon in phone header + landscape-phone PC Mode
+   fits 844x390 with no horizontal overflow and stage >=140px.
+   Height budget at 390: menubar32+pcTools30+edtop32+compFoot26
+   +transport32+timeline72 = 224, stage = 166. */
+#btnPCIcon{flex:none;width:38px;height:38px;padding:0;display:grid;
+ place-items:center;border-radius:10px}
+#btnPCIcon svg{width:21px;height:21px}
+body.pc #btnPCIcon{display:none!important}
+@media(max-width:360px){
+ body:not(.pc) .edtop{gap:4px;padding-left:8px;padding-right:8px}
+ body:not(.pc) .edtop #btnUndo,body:not(.pc) .edtop #btnRedo{width:34px}
+ #btnPCIcon{width:34px;height:34px}
+ body:not(.pc) #btnExportTop{padding:9px 12px}
+ #v26Ratio{padding:8px 6px}}
+@media(max-height:520px){
+ body.pc{overflow-x:hidden}
+ body.pc #editor{max-width:100vw;overflow-x:hidden}
+ body.pc #menubar{height:32px;flex:none;flex-wrap:nowrap!important;
+  overflow:visible!important;padding:2px 6px;gap:2px}
+ body.pc #menubar>b,body.pc #menubar>.mut{display:none}
+ body.pc #menubar .menu{flex:none}
+ body.pc #menubar .menu>button{padding:4px 7px;font-size:12px;
+  white-space:nowrap}
+ body.pc #pcTools{height:30px;padding:2px 6px;gap:4px;
+  flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden}
+ body.pc #pcTools button{padding:4px 8px;font-size:11.5px;
+  white-space:nowrap}
+ body.pc .edtop{height:32px;padding:2px 8px;gap:5px;flex-wrap:nowrap;
+  overflow:hidden}
+ body.pc .edtop button{padding:4px 8px;font-size:12px;white-space:nowrap}
+ body.pc #projTitle{min-width:0;overflow:hidden;text-overflow:ellipsis;
+  white-space:nowrap}
+ body.pc #pcGrid{grid-template-columns:190px minmax(0,1fr) 200px}
+ body.pc #pcCompHead{display:none!important}
+ body.pc #pcCompFoot{height:26px;padding:2px 6px;gap:5px;
+  flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;white-space:nowrap}
+ body.pc #pcCompFoot button{padding:3px 7px;white-space:nowrap;flex:none}
+ body.pc #pcCompFoot .grow{flex:1 0 4px}
+ body.pc #stageWrap{min-height:140px}
+ body.pc .transport{height:32px;padding:2px 8px;gap:6px}
+ body.pc .transport button{width:30px;height:28px;padding:0}
+ body.pc #pcBottomTabs{display:none!important}
+ body.pc #timeline{height:72px;max-height:72px;flex:none}
+ body.pc #pcStatus{display:none!important}
+ body.pc .pcSection:has(>#pcSecPreview),
+ body.pc .pcSection:has(>#pcSecEnhance){display:none}
+}
+</style>
+<script id="v28js9">
+/* v28 #9: compact PC icon beside Export on phone = 1 tap to PC Mode
+   (was More -> scroll -> PC Mode). Clicks the real #btnPC so
+   setPC + orientation handlers run exactly as before. */
+(function(){
+ const edtop=document.querySelector(".edtop"),pc=document.getElementById("btnPC");
+ if(!edtop||!pc||document.getElementById("btnPCIcon"))return;
+ const b=document.createElement("button");b.id="btnPCIcon";b.type="button";
+ b.setAttribute("aria-label","PC Mode");b.title="PC Mode";
+ b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '+
+  'stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" '+
+  'height="12" rx="2"/><path d="M9 20h6M12 16v4"/></svg>';
+ const exp=document.getElementById("btnExportTop");
+ if(exp)exp.before(b);else edtop.appendChild(b);
+ b.onclick=()=>pc.click();
+})();
+</script>
+<style id="v28css10">
+/* v28 #10: focus visible, ruler slider, kf toggle, width guards */
+button:focus-visible,input:focus-visible,select:focus-visible,
+textarea:focus-visible,[tabindex]:focus-visible{
+ outline:2px solid var(--acc);outline-offset:2px}
+#ruler:focus-visible{outline-offset:-2px}
+#btnKfToggle{flex:none;width:38px;height:38px;padding:0;font-size:17px;
+ border-radius:10px}
+#btnKfToggle.on{color:var(--acc);border-color:var(--acc)}
+@media(max-width:412px){.transport{gap:6px;padding-left:8px;padding-right:8px}
+ #timeLabel{font-size:12px;white-space:nowrap}}
+@media(max-width:360px){#btnKfToggle{width:34px;height:34px}
+ #benchFps{display:none}}
+</style>
+<script id="v28js10">
+/* v28 #10: HI/BN editor+export labels (zero English control labels in
+   editor/export), inline keyframe toggle, aria tab semantics. */
+(function(){
+ if(typeof I18N!=="undefined"){
+  Object.assign(I18N.en,{"reportOnly": "Report only"});
+  Object.assign(I18N.hi,{"export": "एक्सपोर्ट", "tool_export": "एक्सपोर्ट", "ratioWord": "कैनवस अनुपात", "npCanvas": "कैनवस अनुपात", "npCustom": "कस्टम", "npWidth": "चौड़ाई (px)", "npHeight": "ऊँचाई (px)", "npFps": "फ़्रेम दर", "npRes": "एक्सपोर्ट रिज़ॉल्यूशन", "npBg": "पृष्ठभूमि का रंग", "npSample": "सैंपल खोलो", "npElement": "नया एलिमेंट (स्टिकर)", "npSummary": "कैनवस", "npExportWord": "एक्सपोर्ट", "reportOnly": "सिर्फ़ रिपोर्ट", "gpuColorOn": "GPU रंग: चालू (WebGL2 shader, preview + export में same settings)", "gpuColorCpu": "GPU रंग: इस device पर बंद — CPU रंग path चलेगा, settings same रहेंगी", "gpuFloat16": "16-bit float रंग chain", "proxyFull": "पूरा", "proxyAuto": "ऑटो", "proxySet": "Proxy preview (হালকা preview): ", "proxyReady": "Proxy तैयार", "tlZoomWord": "ज़ूम", "tlMulti": "Multi-select (कई चुनो)", "tlCopy": "चुना कॉपी करो", "tlRipple": "Ripple हटाओ", "tlFreeze": "Freeze frame (फ़्रेम रोको)", "tlReverse": "उल्टा चलाओ", "undoWord": "वापस लो", "redoWord": "फिर करो", "playWord": "चलाओ / रोको", "undo": "वापस लो", "redo": "फिर करो", "history": "इतिहास", "undoSteps": "वापस के steps", "redoSteps": "फिर के steps", "histStep": "Step", "histRedoStep": "फिर का step", "chromaW": "Chroma key (green/blue screen हटाओ)", "chromaTol": "सहनशीलता", "chromaSoftW": "नरमी", "chromaKeyColor": "Key रंग", "textLayer": "Text layer (लिखावट)", "fontSize": "Font आकार", "scale": "आकार (Scale)", "textStudioFx": "Text Studio — effects", "textFxPresets": "Text effect presets", "textEffect": "text effect", "gradientText": "Gradient text", "bgBox": "Background box", "gradient1": "Gradient 1", "gradient2": "Gradient 2", "glow": "Glow (चमक)", "shadowBlur": "Shadow धुंधलापन", "shadowX": "Shadow X", "shadowY": "Shadow Y", "gradAngle": "Gradient कोण", "boxPadding": "Box padding", "boxOpacity": "Box अपारदर्शिता", "speedCurvePreset": "Speed curve preset", "sp_none": "सामान्य", "sp_montage": "Montage", "sp_hero": "Hero Slow-Mo", "sp_rampUp": "तेज़ होता हुआ", "sp_rampDown": "धीमा होता हुआ", "sp_bullet": "Bullet Time", "sp_pulse": "Pulse", "fadeDucking": "Fade + Ducking", "ducking": "Ducking (आवाज़ दबाओ)", "voiceEffect": "आवाज़ effect", "pitchSpeed": "Pitch + speed", "fadeIn": "Fade in (धीरे आए)", "fadeOut": "Fade out (धीरे जाए)", "voiceTrack": "आवाज़ track", "kind_loop": "loop", "kind_upload": "upload किया", "kind_voice": "आवाज़", "vfx_normal": "सामान्य", "vfx_slow": "Slow-Mo", "vfx_echo": "Echo Hall", "vfx_robot": "Robot", "vfx_telephone": "Telephone", "bgMode": "Background mode", "blurPhoto": "Photo धुंधली करो", "safeGuides": "Safe-zone guides (सुरक्षित रेखाएँ)", "format": "Format", "pngFrame": "PNG frame", "pngSeq": "PNG sequence", "exportMode": "एक्सपोर्ट mode", "preciseMode": "Precise · हर frame", "quickMode": "Quick · उसी समय", "frameRate": "फ़्रेम दर", "resolution": "रिज़ॉल्यूशन", "recMax": "(सुझाया अधिकतम)", "bitrate": "Bitrate", "transparentBg": "पारदर्शी background", "thumbCover": "Thumbnail / cover", "outputWord": "Output", "shortcuts": "Keyboard shortcuts", "scPlay": "चलाओ / रोको", "expQuality": "Default एक्सपोर्ट quality", "expVerified": "जाँची हुई file", "expDestGallery": "Gallery · Nalox Motion folder (ফোল্ডার)", "expDestDownloads": "Downloads folder (ফোল্ডার)", "expSheetOpen": "पूरी एक्सपोर्ट sheet", "expFrameWord": "Frame (ফ্রেম)", "benchMeasured": "नापा preview", "benchFrames": "frames (ফ্রেম)", "clipKf": "Clip के keyframes", "kfPosX": "Position X (जगह X)", "kfPosY": "Position Y (जगह Y)", "kfScaleW": "आकार (Scale)", "kfRotW": "घुमाव", "kfOpW": "अपारदर्शिता", "kfCustomBz": "Custom cubic-bezier (নিজের curve)", "adjLayerWord": "Adjustment layer", "addAdjLayer": "＋ Adjustment layer", "maskBlendLayer": "Mask + blend — layer (স্তর)", "maskBlendClip": "Mask + blend — clip (ক্লিপ)", "maskShapeW": "Mask आकार", "maskSizeW": "Mask size (আকার)", "maskFeatherW": "Mask feather (किनारा नरम)", "blendModeW": "Blend mode", "tplSlots": "Template slots (জায়গা)", "tplSlot": "Slot (জায়গা)", "tplOpenSample": "सैंपल खोलो", "pfFolders": "Folders (ফোল্ডার)", "saveFx": "FX को Preset बनाकर save करो", "attrTitle": "Attributes कॉपी / paste करो", "attrAdj": "Adjust + quality (মান)", "attrGrade": "रंग grade", "attrFx": "Effects (প্রভাব)", "attrAnim": "Animation (গতি)", "attrTrans": "Transition (বদল)", "attrSpeed": "Speed (গতি)", "attrAudio": "आवाज़ (Volume)", "attrMask": "Mask + blend (মেশাও)", "attrKf": "Keyframes (◆)", "kind_sfx": "SFX", "kind_extracted": "निकाला हुआ", "audLib": "Audio library (संगीत)", "audMusic": "संगीत", "audSfx": "SFX", "audVoice": "आवाज़", "audFavOnly": "★ पसंदीदा", "audPlay": "चलाओ", "audPause": "रोको", "audLoopsWord": "loops (সুর)", "hdrGlowTile": "HDR Glow", "motionTileTile": "Motion Tile", "clipWord": "Clip", "layerWord": "Layer", "layerUp": "Layer ↑", "layerDown": "Layer ↓", "enhanceWord": "✦ Enhance 4K", "expDestination": "Destination (कहाँ save होगा)"});
+  Object.assign(I18N.bn,{"export": "এক্সপোর্ট", "tool_export": "এক্সপোর্ট", "ratioWord": "ক্যানভাস অনুপাত", "npCanvas": "ক্যানভাস অনুপাত", "npCustom": "কাস্টম", "npWidth": "প্রস্থ (px)", "npHeight": "উচ্চতা (px)", "npFps": "ফ্রেম রেট", "npRes": "এক্সপোর্ট রেজোলিউশন", "npBg": "পেছনের রঙ", "npSample": "স্যাম্পল খোলো", "npElement": "নতুন এলিমেন্ট (স্টিকার)", "npSummary": "ক্যানভাস", "npExportWord": "এক্সপোর্ট", "reportOnly": "শুধু রিপোর্ট", "gpuColorOn": "GPU রঙ: চালু (WebGL2 shader, preview + export-এ same settings)", "gpuColorCpu": "GPU রঙ: এই device-এ বন্ধ — CPU রঙ path চলবে, settings same থাকবে", "gpuFloat16": "16-bit float রঙ chain", "proxyFull": "পুরো", "proxyAuto": "অটো", "proxySet": "Proxy preview (হালকা preview): ", "proxyReady": "Proxy তৈরি", "tlZoomWord": "জুম", "tlMulti": "Multi-select (অনেক বাছো)", "tlCopy": "বাছা কপি করো", "tlRipple": "Ripple মোছো", "tlFreeze": "Freeze frame (ফ্রেম থামাও)", "tlReverse": "উল্টো চালাও", "undoWord": "ফিরিয়ে নাও", "redoWord": "আবার করো", "playWord": "চালাও / থামাও", "undo": "ফিরিয়ে নাও", "redo": "আবার করো", "history": "ইতিহাস", "undoSteps": "ফেরানোর steps", "redoSteps": "আবারের steps", "histStep": "Step", "histRedoStep": "আবারের step", "chromaW": "Chroma key (green/blue screen সরাও)", "chromaTol": "সহনশীলতা", "chromaSoftW": "নরমতা", "chromaKeyColor": "Key রঙ", "textLayer": "Text layer (লেখা)", "fontSize": "Font আকার", "scale": "আকার (Scale)", "textStudioFx": "Text Studio — effects", "textFxPresets": "Text effect presets", "textEffect": "text effect", "gradientText": "Gradient text", "bgBox": "Background box", "gradient1": "Gradient 1", "gradient2": "Gradient 2", "glow": "Glow (ঝলক)", "shadowBlur": "Shadow ঝাপসা", "shadowX": "Shadow X", "shadowY": "Shadow Y", "gradAngle": "Gradient কোণ", "boxPadding": "Box padding", "boxOpacity": "Box অস্বচ্ছতা", "speedCurvePreset": "Speed curve preset", "sp_none": "সাধারণ", "sp_montage": "Montage", "sp_hero": "Hero Slow-Mo", "sp_rampUp": "দ্রুত হচ্ছে", "sp_rampDown": "ধীর হচ্ছে", "sp_bullet": "Bullet Time", "sp_pulse": "Pulse", "fadeDucking": "Fade + Ducking", "ducking": "Ducking (শব্দ চাপো)", "voiceEffect": "কণ্ঠ effect", "pitchSpeed": "Pitch + speed", "fadeIn": "Fade in (ধীরে আসুক)", "fadeOut": "Fade out (ধীরে যাক)", "voiceTrack": "কণ্ঠ track", "kind_loop": "loop", "kind_upload": "upload করা", "kind_voice": "কণ্ঠ", "vfx_normal": "সাধারণ", "vfx_slow": "Slow-Mo", "vfx_echo": "Echo Hall", "vfx_robot": "Robot", "vfx_telephone": "Telephone", "bgMode": "Background mode", "blurPhoto": "Photo ঝাপসা করো", "safeGuides": "Safe-zone guides (নিরাপদ রেখা)", "format": "Format", "pngFrame": "PNG frame", "pngSeq": "PNG sequence", "exportMode": "এক্সপোর্ট mode", "preciseMode": "Precise · প্রতি frame", "quickMode": "Quick · সঙ্গে সঙ্গে", "frameRate": "ফ্রেম রেট", "resolution": "রেজোলিউশন", "recMax": "(সুপারিশ করা সর্বোচ্চ)", "bitrate": "Bitrate", "transparentBg": "স্বচ্ছ background", "thumbCover": "Thumbnail / cover", "outputWord": "Output", "shortcuts": "Keyboard shortcuts", "scPlay": "চালাও / থামাও", "expQuality": "Default এক্সপোর্ট quality", "expVerified": "যাচাই করা file", "expDestGallery": "Gallery · Nalox Motion folder (ফোল্ডার)", "expDestDownloads": "Downloads folder (ফোল্ডার)", "expSheetOpen": "পুরো এক্সপোর্ট sheet", "expFrameWord": "Frame (ফ্রেম)", "benchMeasured": "মাপা preview", "benchFrames": "frames (ফ্রেম)", "clipKf": "Clip-এর keyframes", "kfPosX": "Position X (জায়গা X)", "kfPosY": "Position Y (জায়গা Y)", "kfScaleW": "আকার (Scale)", "kfRotW": "ঘূর্ণন", "kfOpW": "অস্বচ্ছতা", "kfCustomBz": "Custom cubic-bezier (নিজের curve)", "adjLayerWord": "Adjustment layer", "addAdjLayer": "＋ Adjustment layer", "maskBlendLayer": "Mask + blend — layer (স্তর)", "maskBlendClip": "Mask + blend — clip (ক্লিপ)", "maskShapeW": "Mask আকার", "maskSizeW": "Mask size (আকার)", "maskFeatherW": "Mask feather (ধার নরম)", "blendModeW": "Blend mode", "tplSlots": "Template slots (জায়গা)", "tplSlot": "Slot (জায়গা)", "tplOpenSample": "স্যাম্পল খোলো", "pfFolders": "Folders (ফোল্ডার)", "saveFx": "FX-কে Preset বানিয়ে save করো", "attrTitle": "Attributes কপি / paste করো", "attrAdj": "Adjust + quality (মান)", "attrGrade": "রঙ grade", "attrFx": "Effects (প্রভাব)", "attrAnim": "Animation (গতি)", "attrTrans": "Transition (বদল)", "attrSpeed": "Speed (গতি)", "attrAudio": "শব্দ (Volume)", "attrMask": "Mask + blend (মেশাও)", "attrKf": "Keyframes (◆)", "kind_sfx": "SFX", "kind_extracted": "বের করা", "audLib": "Audio library (গান)", "audMusic": "গান", "audSfx": "SFX", "audVoice": "কণ্ঠ", "audFavOnly": "★ পছন্দের", "audPlay": "চালাও", "audPause": "থামাও", "audLoopsWord": "loops (সুর)", "hdrGlowTile": "HDR Glow", "motionTileTile": "Motion Tile", "clipWord": "Clip", "layerWord": "Layer", "layerUp": "Layer ↑", "layerDown": "Layer ↓", "enhanceWord": "✦ Enhance 4K", "expDestination": "Destination (কোথায় save হবে)"});
+  if(typeof setLang==="function"&&typeof lang!=="undefined")setLang(lang)}
+ /* inline \u25c7 keyframe toggle beside Play */
+ const play=document.getElementById("btnPlay");
+ if(play&&!document.getElementById("btnKfToggle")){
+  const b=document.createElement("button");b.id="btnKfToggle";b.type="button";
+  b.textContent="\u25c7";b.setAttribute("aria-label","Keyframe");
+  b.title="Keyframe";play.after(b);
+  b.onclick=()=>{
+   try{
+    const cur=typeof clipAt==="function"?clipAt(S.time):null;
+    const c=cur?cur.clip:(typeof selClipObj==="function"?selClipObj():null);
+    if(!c||!cur)return toast(T("kfOutside"),1);
+    pushHistory();
+    const local=cur.local,has=CLIP_KF_PROPS.some(k=>
+     (c.kf[k]||[]).some(q=>Math.abs(q.t-local)<.05));
+    if(has){deleteClipKfAt(c,local);toast(T("kfDeleted"))}
+    else{const v=clipKfAt(c,local);
+     addClipKf(c,"pos",local,{x:v.dx,y:v.dy},c.kfEase,c.kfBezier);
+     addClipKf(c,"scale",local,v.scale,c.kfEase,c.kfBezier);
+     addClipKf(c,"rot",local,v.rot,c.kfEase,c.kfBezier);
+     addClipKf(c,"opacity",local,v.opacity,c.kfEase,c.kfBezier);
+     toast(T("kfAdded"))}
+    b.classList.toggle("on",!has);refreshAll();
+   }catch(e){}};}
+ /* aria tab semantics: bottom nav + editor dock */
+ function paintTabs(root){
+  if(!root)return;
+  root.setAttribute("role","tablist");
+  const tabs=[...root.querySelectorAll(":scope > button")];
+  tabs.forEach(t=>{t.setAttribute("role","tab");
+   const on=t.classList.contains("on");
+   t.setAttribute("aria-selected",on?"true":"false");
+   t.tabIndex=on?0:-1});
+  if(tabs.length&&!tabs.some(t=>t.tabIndex===0))tabs[0].tabIndex=0}
+ const roots=[document.getElementById("bottomnav"),
+  document.getElementById("v26Dock")].filter(Boolean);
+ roots.forEach(root=>{
+  paintTabs(root);
+  new MutationObserver(()=>paintTabs(root)).observe(root,
+   {attributes:true,attributeFilter:["class"],subtree:true});
+  root.addEventListener("keydown",e=>{
+   if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key))return;
+   const tabs=[...root.querySelectorAll(":scope > button")];
+   let i=tabs.indexOf(document.activeElement);if(i<0)return;
+   e.preventDefault();
+   i=e.key==="Home"?0:e.key==="End"?tabs.length-1:
+    (i+(e.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length;
+   tabs[i].focus();tabs[i].click()})});
+ /* ruler as an accessible slider */
+ const ruler=document.getElementById("ruler");
+ if(ruler){ruler.tabIndex=0;ruler.setAttribute("role","slider");
+  ruler.setAttribute("aria-label","Timeline scrub");
+  ruler.setAttribute("aria-valuemin","0");
+  const sync=()=>{try{const d=typeof totalDur==="function"?totalDur():0;
+   ruler.setAttribute("aria-valuemax",d.toFixed(2));
+   ruler.setAttribute("aria-valuenow",(S.time||0).toFixed(2));
+   ruler.setAttribute("aria-valuetext",(S.time||0).toFixed(1)+"s")}catch(e){}};
+  ruler.addEventListener("focus",sync);
+  ruler.addEventListener("keydown",e=>{
+   const step=e.shiftKey?5:1;let handled=true;
+   if(e.key==="ArrowLeft")seekTo(Math.max(0,S.time-step));
+   else if(e.key==="ArrowRight")seekTo(S.time+step);
+   else if(e.key==="Home")seekTo(0);
+   else if(e.key==="End")seekTo(Math.max(0,totalDur()-.01));
+   else handled=false;
+   if(handled){e.preventDefault();sync()}});
+  setInterval(()=>{if(document.activeElement===ruler)sync()},500)}
 })();
 </script>
 </body>

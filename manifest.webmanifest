@@ -28,5 +28,6 @@
  "scope": "./",
  "short_name": "Nalox Motion",
  "start_url": "./index.html",
- "theme_color": "#000000"
+ "theme_color": "#000000",
+ "version": "28.0"
 }

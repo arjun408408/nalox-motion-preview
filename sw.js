@@ -2,7 +2,7 @@
    config.json / presets.json: network-first no-store (online updates land
    immediately, never stale pack); cache only as offline fallback.
    They are NOT precached, so an old pack can never be served as current. */
-const CACHE = "nalox-motion-v27";
+const CACHE = "nalox-motion-v28";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-512.png", "./logo.png", "./icon-192.png",
   "./offline-assets.json", "./fonts/Archivo-Variable.ttf",
   "./fonts/NotoSansBengali-Bold.ttf", "./fonts/NotoSansDevanagari-Bold.ttf"];
